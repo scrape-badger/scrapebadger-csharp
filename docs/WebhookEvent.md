@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **RequestId** | **string** |  | 
 **BatchId** | **string** |  | 
 **Status** | **int** | The call&#39;s own HTTP status. | 
-**Headers** | **Dictionary&lt;string, string&gt;** | The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier). | 
+**Headers** | **Dictionary&lt;string, string&gt;** | The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). | 
 **ResultUrl** | **string** |  | 
 **ResultExpiresAt** | **int** | Unix time. | 
 **BodySize** | **int?** |  | 

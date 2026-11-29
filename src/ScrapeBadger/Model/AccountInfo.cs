@@ -27,7 +27,7 @@ using OpenAPIDateConverter = ScrapeBadger.Client.OpenAPIDateConverter;
 namespace ScrapeBadger.Model
 {
     /// <summary>
-    /// Account information response.
+    /// Account information response: credit balances and max concurrency.
     /// </summary>
     [DataContract(Name = "AccountInfo")]
     public partial class AccountInfo : IValidatableObject
@@ -43,27 +43,17 @@ namespace ScrapeBadger.Model
         /// <param name="creditsBalance">creditsBalance (required).</param>
         /// <param name="subscriptionCreditsBalance">subscriptionCreditsBalance (required).</param>
         /// <param name="totalCreditsBalance">totalCreditsBalance (required).</param>
-        /// <param name="tier">tier (required).</param>
-        /// <param name="rateLimitPerMinute">rateLimitPerMinute (required).</param>
+        /// <param name="maxConcurrency">maxConcurrency (required).</param>
+        /// <param name="concurrentRequests">concurrentRequests (required).</param>
         /// <param name="subscription">subscription.</param>
         /// <param name="agentTrial">agentTrial.</param>
-        public AccountInfo(int creditsBalance = default(int), int subscriptionCreditsBalance = default(int), int totalCreditsBalance = default(int), string tier = default(string), int? rateLimitPerMinute = default(int?), SubscriptionInfo subscription = default(SubscriptionInfo), AgentTrialInfo agentTrial = default(AgentTrialInfo))
+        public AccountInfo(int creditsBalance = default(int), int subscriptionCreditsBalance = default(int), int totalCreditsBalance = default(int), int maxConcurrency = default(int), int concurrentRequests = default(int), SubscriptionInfo subscription = default(SubscriptionInfo), AgentTrialInfo agentTrial = default(AgentTrialInfo))
         {
             this.CreditsBalance = creditsBalance;
             this.SubscriptionCreditsBalance = subscriptionCreditsBalance;
             this.TotalCreditsBalance = totalCreditsBalance;
-            // to ensure "tier" is required (not null)
-            if (tier == null)
-            {
-                throw new ArgumentNullException("tier is a required property for AccountInfo and cannot be null");
-            }
-            this.Tier = tier;
-            // to ensure "rateLimitPerMinute" is required (not null)
-            if (rateLimitPerMinute == null)
-            {
-                throw new ArgumentNullException("rateLimitPerMinute is a required property for AccountInfo and cannot be null");
-            }
-            this.RateLimitPerMinute = rateLimitPerMinute;
+            this.MaxConcurrency = maxConcurrency;
+            this.ConcurrentRequests = concurrentRequests;
             this.Subscription = subscription;
             this.AgentTrial = agentTrial;
         }
@@ -87,16 +77,16 @@ namespace ScrapeBadger.Model
         public int TotalCreditsBalance { get; set; }
 
         /// <summary>
-        /// Gets or Sets Tier
+        /// Gets or Sets MaxConcurrency
         /// </summary>
-        [DataMember(Name = "tier", IsRequired = true, EmitDefaultValue = true)]
-        public string Tier { get; set; }
+        [DataMember(Name = "max_concurrency", IsRequired = true, EmitDefaultValue = true)]
+        public int MaxConcurrency { get; set; }
 
         /// <summary>
-        /// Gets or Sets RateLimitPerMinute
+        /// Gets or Sets ConcurrentRequests
         /// </summary>
-        [DataMember(Name = "rate_limit_per_minute", IsRequired = true, EmitDefaultValue = true)]
-        public int? RateLimitPerMinute { get; set; }
+        [DataMember(Name = "concurrent_requests", IsRequired = true, EmitDefaultValue = true)]
+        public int ConcurrentRequests { get; set; }
 
         /// <summary>
         /// Gets or Sets Subscription
@@ -121,8 +111,8 @@ namespace ScrapeBadger.Model
             sb.Append("  CreditsBalance: ").Append(CreditsBalance).Append("\n");
             sb.Append("  SubscriptionCreditsBalance: ").Append(SubscriptionCreditsBalance).Append("\n");
             sb.Append("  TotalCreditsBalance: ").Append(TotalCreditsBalance).Append("\n");
-            sb.Append("  Tier: ").Append(Tier).Append("\n");
-            sb.Append("  RateLimitPerMinute: ").Append(RateLimitPerMinute).Append("\n");
+            sb.Append("  MaxConcurrency: ").Append(MaxConcurrency).Append("\n");
+            sb.Append("  ConcurrentRequests: ").Append(ConcurrentRequests).Append("\n");
             sb.Append("  Subscription: ").Append(Subscription).Append("\n");
             sb.Append("  AgentTrial: ").Append(AgentTrial).Append("\n");
             sb.Append("}\n");

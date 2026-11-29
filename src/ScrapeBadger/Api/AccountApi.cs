@@ -31,7 +31,7 @@ namespace ScrapeBadger.Api
         /// Get account info
         /// </summary>
         /// <remarks>
-        /// Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+        /// Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>AccountInfo</returns>
@@ -41,7 +41,7 @@ namespace ScrapeBadger.Api
         /// Get account info
         /// </summary>
         /// <remarks>
-        /// Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+        /// Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of AccountInfo</returns>
@@ -118,7 +118,7 @@ namespace ScrapeBadger.Api
         /// Get account info
         /// </summary>
         /// <remarks>
-        /// Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+        /// Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -129,7 +129,7 @@ namespace ScrapeBadger.Api
         /// Get account info
         /// </summary>
         /// <remarks>
-        /// Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+        /// Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -414,7 +414,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get account info Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+        /// Get account info Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>AccountInfo</returns>
@@ -425,7 +425,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get account info Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+        /// Get account info Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of AccountInfo</returns>
@@ -467,7 +467,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get account info Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+        /// Get account info Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -479,7 +479,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get account info Get account details for the authenticated API key.  Returns credit balances, tier, rate limit, and subscription details. No credits are deducted for this call.
+        /// Get account info Get account details for the authenticated API key.  Returns credit balances, max concurrency, requests in flight, and subscription details. No credits are deducted for this call.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

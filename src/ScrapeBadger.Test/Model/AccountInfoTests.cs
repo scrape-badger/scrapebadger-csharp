@@ -82,21 +82,21 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'Tier'
+        /// Test the property 'MaxConcurrency'
         /// </summary>
         [Fact]
-        public void TierTest()
+        public void MaxConcurrencyTest()
         {
-            // TODO unit test for the property 'Tier'
+            // TODO unit test for the property 'MaxConcurrency'
         }
 
         /// <summary>
-        /// Test the property 'RateLimitPerMinute'
+        /// Test the property 'ConcurrentRequests'
         /// </summary>
         [Fact]
-        public void RateLimitPerMinuteTest()
+        public void ConcurrentRequestsTest()
         {
-            // TODO unit test for the property 'RateLimitPerMinute'
+            // TODO unit test for the property 'ConcurrentRequests'
         }
 
         /// <summary>

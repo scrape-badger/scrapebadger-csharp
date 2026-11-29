@@ -70,7 +70,8 @@ paths:
       description: |-
         Get account details for the authenticated API key.
 
-        Returns credit balances, tier, rate limit, and subscription details.
+        Returns credit balances, max concurrency, requests in flight, and
+        subscription details.
         No credits are deducted for this call.
       operationId: account_get_account_info
       responses:
@@ -4396,7 +4397,7 @@ paths:
         in, deduped by review id. The same filter / sort / pagination contract
         applies to the collected set. When no source produced rows the answer is
         503 (``pool_exhausted``, or ``reviews_unavailable`` when both paths ran)
-        — never an empty 200 that reads as "no reviews". Auth, rate limits,
+        — never an empty 200 that reads as "no reviews". Auth, max concurrency,
         credits and usage logging are the gateway's, exactly as for every other
         mode of this endpoint.
       operationId: amazon_get_product_reviews
@@ -10060,7 +10061,7 @@ paths:
       description: |-
         Submit up to 100 GET reads in one call. Each item runs as its own
         ``Prefer: respond-async`` request under this key, with the same auth, credit
-        check, rate limit and billing as if it were sent alone, and returns a
+        check, max concurrency and billing as if it were sent alone, and returns a
         request_id to poll (or a webhook to ``callback_url``). At most 10 items of a
         batch run at the same time. Submitting is free; each item bills as it runs.
         Items are checked against the spendable balance first, at the endpoint's base
@@ -89194,22 +89195,22 @@ paths:
 components:
   schemas:
     AccountInfo:
-      description: Account information response.
+      description: "Account information response: credit balances and max concurrency."
       example:
         agent_trial:
           claim_url: claim_url
           expires_at: 2000-01-23T04:56:07.000+00:00
-          credits_remaining: 2
+          credits_remaining: 7
+        max_concurrency: 5
         total_credits_balance: 1
-        tier: tier
         subscription_credits_balance: 6
         credits_balance: 0
-        rate_limit_per_minute: 5
+        concurrent_requests: 5
         subscription:
           pending_plan_code: pending_plan_code
           plan_title: plan_title
           cancel_at_period_end: false
-          monthly_credits: 5
+          monthly_credits: 2
           plan_code: plan_code
           current_period_end: 2000-01-23T04:56:07.000+00:00
           cancel_effective_at: 2000-01-23T04:56:07.000+00:00
@@ -89228,21 +89229,21 @@ components:
         total_credits_balance:
           title: Total Credits Balance
           type: integer
-        tier:
-          nullable: true
-          type: string
-        rate_limit_per_minute:
-          nullable: true
+        max_concurrency:
+          title: Max Concurrency
+          type: integer
+        concurrent_requests:
+          title: Concurrent Requests
           type: integer
         subscription:
           $ref: '#/components/schemas/SubscriptionInfo'
         agent_trial:
           $ref: '#/components/schemas/AgentTrialInfo'
       required:
+      - concurrent_requests
       - credits_balance
-      - rate_limit_per_minute
+      - max_concurrency
       - subscription_credits_balance
-      - tier
       - total_credits_balance
       title: AccountInfo
     AgentTrialInfo:
@@ -89250,7 +89251,7 @@ components:
       example:
         claim_url: claim_url
         expires_at: 2000-01-23T04:56:07.000+00:00
-        credits_remaining: 2
+        credits_remaining: 7
       properties:
         credits_remaining:
           title: Credits Remaining
@@ -96409,7 +96410,7 @@ components:
         pending_plan_code: pending_plan_code
         plan_title: plan_title
         cancel_at_period_end: false
-        monthly_credits: 5
+        monthly_credits: 2
         plan_code: plan_code
         current_period_end: 2000-01-23T04:56:07.000+00:00
         cancel_effective_at: 2000-01-23T04:56:07.000+00:00
@@ -97661,7 +97662,7 @@ components:
             nullable: true
             type: string
           description: "The call's kept response headers, lower-case (content-type,\
-            \ x-credits-used, x-request-duration-ms, x-api-tier)."
+            \ x-credits-used, x-request-duration-ms)."
         result_url:
           nullable: true
           type: string

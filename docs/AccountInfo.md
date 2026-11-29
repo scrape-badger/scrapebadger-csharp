@@ -1,5 +1,5 @@
 # ScrapeBadger.Model.AccountInfo
-Account information response.
+Account information response: credit balances and max concurrency.
 
 ## Properties
 
@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **CreditsBalance** | **int** |  | 
 **SubscriptionCreditsBalance** | **int** |  | 
 **TotalCreditsBalance** | **int** |  | 
-**Tier** | **string** |  | 
-**RateLimitPerMinute** | **int?** |  | 
+**MaxConcurrency** | **int** |  | 
+**ConcurrentRequests** | **int** |  | 
 **Subscription** | [**SubscriptionInfo**](SubscriptionInfo.md) |  | [optional] 
 **AgentTrial** | [**AgentTrialInfo**](AgentTrialInfo.md) |  | [optional] 
 

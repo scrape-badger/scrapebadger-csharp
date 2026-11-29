@@ -63,7 +63,7 @@ namespace ScrapeBadger.Model
         /// <param name="requestId">requestId (required).</param>
         /// <param name="batchId">batchId (required).</param>
         /// <param name="status">The call&#39;s own HTTP status. (required).</param>
-        /// <param name="headers">The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier). (required).</param>
+        /// <param name="headers">The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). (required).</param>
         /// <param name="resultUrl">resultUrl (required).</param>
         /// <param name="resultExpiresAt">Unix time. (required).</param>
         /// <param name="bodySize">bodySize (required).</param>
@@ -142,9 +142,9 @@ namespace ScrapeBadger.Model
         public int Status { get; set; }
 
         /// <summary>
-        /// The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier).
+        /// The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
         /// </summary>
-        /// <value>The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier).</value>
+        /// <value>The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).</value>
         [DataMember(Name = "headers", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, string> Headers { get; set; }
 
