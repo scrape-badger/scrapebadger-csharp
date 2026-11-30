@@ -693,6 +693,7 @@ Class | Method | HTTP request | Description
 *TwitterApi* | [**TwitterSearchCommunities**](docs/TwitterApi.md#twittersearchcommunities) | **GET** /v1/twitter/communities/search | Search communities
 *TwitterApi* | [**TwitterSearchListTweets**](docs/TwitterApi.md#twittersearchlisttweets) | **GET** /v1/twitter/lists/{list_id}/search_tweets | Search list tweets
 *TwitterApi* | [**TwitterSearchPlaces**](docs/TwitterApi.md#twittersearchplaces) | **GET** /v1/twitter/geo/search | Search places
+*TwitterApi* | [**TwitterSearchTweetsAcrossCommunities**](docs/TwitterApi.md#twittersearchtweetsacrosscommunities) | **GET** /v1/twitter/communities/search_tweets | Search tweets across communities
 *TwitterApi* | [**TwitterSearchUsers**](docs/TwitterApi.md#twittersearchusers) | **GET** /v1/twitter/users/search_users | Search users
 *TwitterApi* | [**TwitterTestWebhookDelivery**](docs/TwitterApi.md#twittertestwebhookdelivery) | **POST** /v1/twitter/stream/webhooks/test | Test webhook delivery
 *TwitterApi* | [**TwitterTwitterScraperHealthCheck**](docs/TwitterApi.md#twittertwitterscraperhealthcheck) | **GET** /v1/twitter/health | Twitter scraper health check

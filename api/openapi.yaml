@@ -68413,6 +68413,182 @@ paths:
       summary: Search communities
       tags:
       - Twitter
+  /v1/twitter/communities/search_tweets:
+    get:
+      description: |-
+        Search tweets posted in communities, across every community.
+
+        The Top and Latest tabs of X's community search page. `tweet_type` is `Top`
+        (default) or `Latest`. Each tweet carries `community_id` and `community_name`,
+        the community it was posted in. `/communities/search` finds communities by
+        name; `/communities/{community_id}/search_tweets` searches inside one community.
+      operationId: twitter_search_tweets_across_communities
+      parameters:
+      - explode: true
+        in: query
+        name: query
+        required: true
+        schema:
+          title: Query
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: tweet_type
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: count
+        required: false
+        schema:
+          nullable: true
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: {}
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Search tweets across communities
+      tags:
+      - Twitter
   /v1/twitter/communities/{community_id}:
     get:
       description: Get details of a specific community.

@@ -884,6 +884,28 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test TwitterSearchTweetsAcrossCommunities
+        /// </summary>
+        [Fact]
+        public void TwitterSearchTweetsAcrossCommunitiesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string tweetType = null;
+            //int? count = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterSearchTweetsAcrossCommunities(query, tweetType, count, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test TwitterSearchUsers
         /// </summary>
         [Fact]
