@@ -13570,7 +13570,9 @@ paths:
       description: |-
         Search Booking.com properties by destination, with dates, occupancy,
         sorting and filters. Returns prices, review scores, coordinates, room
-        configuration and photos. Paginate with `offset`.
+        configuration and photos. Paginate with `offset`, up to 1000: split a search
+        with more results into narrower ones (property type, star class, a smaller
+        destination) and merge on `property_id`.
       operationId: booking_search_properties
       parameters:
       - description: "Free-text destination, e.g. 'Rome'"
@@ -13651,14 +13653,16 @@ paths:
           title: Rooms
           type: integer
         style: form
-      - description: Result offset for pagination
+      - description: "Result offset for pagination, 0 to 1000. Booking serves a search's\
+          \ first 1,000 results plus one page; a larger offset is a 400"
         explode: true
         in: query
         name: offset
         required: false
         schema:
           default: 0
-          description: Result offset for pagination
+          description: "Result offset for pagination, 0 to 1000. Booking serves a\
+            \ search's first 1,000 results plus one page; a larger offset is a 400"
           minimum: 0
           title: Offset
           type: integer
@@ -13684,7 +13688,10 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Semicolon-separated Booking filter ids, e.g. 'class=4'"
+      - description: "Semicolon-separated Booking filter ids, e.g. 'class=4;mealplan=1'.\
+          \ A filter Booking does not apply is a 400, never an unfiltered result.\
+          \ class takes 1 to 5: Booking has no unrated filter (unrated properties\
+          \ have a null star_rating)"
         explode: true
         in: query
         name: filters
