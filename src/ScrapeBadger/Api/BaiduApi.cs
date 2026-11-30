@@ -143,7 +143,7 @@ namespace ScrapeBadger.Api
         /// Baidu web search
         /// </summary>
         /// <remarks>
-        /// Baidu web SERP — organic results with real target URLs, related searches, total count.
+        /// Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;</param>
@@ -163,7 +163,7 @@ namespace ScrapeBadger.Api
         /// Baidu web search
         /// </summary>
         /// <remarks>
-        /// Baidu web SERP — organic results with real target URLs, related searches, total count.
+        /// Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;</param>
@@ -346,7 +346,7 @@ namespace ScrapeBadger.Api
         /// Baidu web search
         /// </summary>
         /// <remarks>
-        /// Baidu web SERP — organic results with real target URLs, related searches, total count.
+        /// Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;</param>
@@ -367,7 +367,7 @@ namespace ScrapeBadger.Api
         /// Baidu web search
         /// </summary>
         /// <remarks>
-        /// Baidu web SERP — organic results with real target URLs, related searches, total count.
+        /// Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;</param>
@@ -1298,7 +1298,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Baidu web search Baidu web SERP — organic results with real target URLs, related searches, total count.
+        /// Baidu web search Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;</param>
@@ -1319,7 +1319,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Baidu web search Baidu web SERP — organic results with real target URLs, related searches, total count.
+        /// Baidu web search Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;</param>
@@ -1412,7 +1412,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Baidu web search Baidu web SERP — organic results with real target URLs, related searches, total count.
+        /// Baidu web search Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;</param>
@@ -1434,7 +1434,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Baidu web search Baidu web SERP — organic results with real target URLs, related searches, total count.
+        /// Baidu web search Baidu web SERP — organic results with real target URLs, Baidu&#39;s own cards (Baike, its AI answer, images, goods ...) in &#x60;cards&#x60;, related searches, total count.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;咖啡机&#39; or &#39;coffee machine&#39;</param>

@@ -443,7 +443,7 @@ This endpoint does not need any parameter.
 
 Baidu web search
 
-Baidu web SERP — organic results with real target URLs, related searches, total count.
+Baidu web SERP — organic results with real target URLs, Baidu's own cards (Baike, its AI answer, images, goods ...) in `cards`, related searches, total count.
 
 ### Example
 ```csharp
