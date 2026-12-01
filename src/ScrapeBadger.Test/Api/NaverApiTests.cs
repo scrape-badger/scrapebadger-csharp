@@ -54,6 +54,608 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test NaverCafeSearch
+        /// </summary>
+        [Fact]
+        public void NaverCafeSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //int? page = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverCafeSearch(query, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverClipSearch
+        /// </summary>
+        [Fact]
+        public void NaverClipSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //int? page = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverClipSearch(query, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetGroupReviewSummary
+        /// </summary>
+        [Fact]
+        public void NaverGetGroupReviewSummaryTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string groupProductNo = null;
+            //string leafCategoryId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetGroupReviewSummary(groupProductNo, leafCategoryId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetLiveBroadcast
+        /// </summary>
+        [Fact]
+        public void NaverGetLiveBroadcastTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string broadcastId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetLiveBroadcast(broadcastId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetLiveBroadcastCounts
+        /// </summary>
+        [Fact]
+        public void NaverGetLiveBroadcastCountsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string broadcastId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetLiveBroadcastCounts(broadcastId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetLiveChannel
+        /// </summary>
+        [Fact]
+        public void NaverGetLiveChannelTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string channelId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetLiveChannel(channelId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetLiveShortclip
+        /// </summary>
+        [Fact]
+        public void NaverGetLiveShortclipTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string shortclipId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetLiveShortclip(shortclipId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetPlacePhotos
+        /// </summary>
+        [Fact]
+        public void NaverGetPlacePhotosTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string placeId = null;
+            //string mediaSource = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetPlacePhotos(placeId, mediaSource, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetProductDetail
+        /// </summary>
+        [Fact]
+        public void NaverGetProductDetailTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string productNo = null;
+            //string host = null;
+            //string storeUrl = null;
+            //string channelUid = null;
+            //string broadcastId = null;
+            //string liveChannelId = null;
+            //string query = null;
+            //bool? includeDetail = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetProductDetail(productNo, host, storeUrl, channelUid, broadcastId, liveChannelId, query, includeDetail, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetProductGroup
+        /// </summary>
+        [Fact]
+        public void NaverGetProductGroupTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string originProductNo = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetProductGroup(originProductNo, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetProductReviewSummary
+        /// </summary>
+        [Fact]
+        public void NaverGetProductReviewSummaryTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string originProductNo = null;
+            //string leafCategoryId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetProductReviewSummary(originProductNo, leafCategoryId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetReviewDetail
+        /// </summary>
+        [Fact]
+        public void NaverGetReviewDetailTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string reviewId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetReviewDetail(reviewId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetReviewPageData
+        /// </summary>
+        [Fact]
+        public void NaverGetReviewPageDataTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string reviewId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetReviewPageData(reviewId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetReviewVideoKey
+        /// </summary>
+        [Fact]
+        public void NaverGetReviewVideoKeyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string attachVid = null;
+            //string stamp = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetReviewVideoKey(attachVid, stamp, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetStoreBestsellers
+        /// </summary>
+        [Fact]
+        public void NaverGetStoreBestsellersTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string storeUrl = null;
+            //string host = null;
+            //string period = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetStoreBestsellers(storeUrl, host, period, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetStoreCategories
+        /// </summary>
+        [Fact]
+        public void NaverGetStoreCategoriesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string storeUrl = null;
+            //string host = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetStoreCategories(storeUrl, host, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetStoreProducts
+        /// </summary>
+        [Fact]
+        public void NaverGetStoreProductsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string storeUrl = null;
+            //string host = null;
+            //string categoryId = null;
+            //int? page = null;
+            //int? size = null;
+            //string sort = null;
+            //string channelUid = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetStoreProducts(storeUrl, host, categoryId, page, size, sort, channelUid, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverGetStoreProfile
+        /// </summary>
+        [Fact]
+        public void NaverGetStoreProfileTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string storeUrl = null;
+            //string host = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverGetStoreProfile(storeUrl, host, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverImageSearch
+        /// </summary>
+        [Fact]
+        public void NaverImageSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //int? page = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverImageSearch(query, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverKnowledgeInSearch
+        /// </summary>
+        [Fact]
+        public void NaverKnowledgeInSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverKnowledgeInSearch(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListLiveBroadcastProductCategories
+        /// </summary>
+        [Fact]
+        public void NaverListLiveBroadcastProductCategoriesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string broadcastId = null;
+            //string attachmentType = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListLiveBroadcastProductCategories(broadcastId, attachmentType, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListLiveBroadcastProducts
+        /// </summary>
+        [Fact]
+        public void NaverListLiveBroadcastProductsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string broadcastId = null;
+            //int? page = null;
+            //int? size = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListLiveBroadcastProducts(broadcastId, page, size, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListLiveChannelBroadcasts
+        /// </summary>
+        [Fact]
+        public void NaverListLiveChannelBroadcastsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string channelId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListLiveChannelBroadcasts(channelId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListLiveChannelProducts
+        /// </summary>
+        [Fact]
+        public void NaverListLiveChannelProductsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string channelId = null;
+            //string next = null;
+            //int? size = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListLiveChannelProducts(channelId, next, size, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListLiveChannelShortclips
+        /// </summary>
+        [Fact]
+        public void NaverListLiveChannelShortclipsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string channelId = null;
+            //string sortType = null;
+            //string next = null;
+            //int? size = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListLiveChannelShortclips(channelId, sortType, next, size, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListLiveReplayProducts
+        /// </summary>
+        [Fact]
+        public void NaverListLiveReplayProductsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string broadcastId = null;
+            //bool? includeBefore = null;
+            //string next = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListLiveReplayProducts(broadcastId, includeBefore, next, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListLiveShortclipProducts
+        /// </summary>
+        [Fact]
+        public void NaverListLiveShortclipProductsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string shortclipId = null;
+            //string attachmentType = null;
+            //int? page = null;
+            //int? size = null;
+            //string sort = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListLiveShortclipProducts(shortclipId, attachmentType, page, size, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListProductQA
+        /// </summary>
+        [Fact]
+        public void NaverListProductQATest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string originProductNo = null;
+            //string storeUrl = null;
+            //string productNo = null;
+            //string host = null;
+            //string channelUid = null;
+            //int? page = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListProductQA(originProductNo, storeUrl, productNo, host, channelUid, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverListProductReviews
+        /// </summary>
+        [Fact]
+        public void NaverListProductReviewsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string originProductNo = null;
+            //string storeUrl = null;
+            //string productNo = null;
+            //string host = null;
+            //string channelUid = null;
+            //int? checkoutMerchantNo = null;
+            //int? page = null;
+            //string sort = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverListProductReviews(originProductNo, storeUrl, productNo, host, channelUid, checkoutMerchantNo, page, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test NaverNaverBlogSearch
         /// </summary>
         [Fact]
@@ -85,6 +687,9 @@ namespace ScrapeBadger.Test.Api
             //string endDate = null;
             //string timeUnit = null;
             //int? count = null;
+            //string age = null;
+            //string gender = null;
+            //string device = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -92,7 +697,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.NaverNaverDatalabShoppingKeywordInsight(categoryId, startDate, endDate, timeUnit, count, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.NaverNaverDatalabShoppingKeywordInsight(categoryId, startDate, endDate, timeUnit, count, age, gender, device, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -105,6 +710,7 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
             //int? page = null;
+            //string sort = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -112,7 +718,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.NaverNaverNewsSearch(query, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.NaverNaverNewsSearch(query, page, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -143,6 +749,10 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
+            //int? start = null;
+            //int? display = null;
+            //decimal? x = null;
+            //decimal? y = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -150,7 +760,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.NaverNaverPlaceLocalSearch(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.NaverNaverPlaceLocalSearch(query, start, display, x, y, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -162,6 +772,8 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string placeId = null;
+            //string cursor = null;
+            //int? size = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -169,7 +781,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.NaverNaverPlaceVisitorReviews(placeId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.NaverNaverPlaceVisitorReviews(placeId, cursor, size, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -266,6 +878,7 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
             //int? page = null;
+            //string view = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -273,7 +886,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.NaverNaverWebSearch(query, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.NaverNaverWebSearch(query, page, view, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -293,6 +906,302 @@ namespace ScrapeBadger.Test.Api
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.NaverSearchSuggestions(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingBrandCategories
+        /// </summary>
+        [Fact]
+        public void NaverShoppingBrandCategoriesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string parentId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingBrandCategories(parentId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingBrandRankings
+        /// </summary>
+        [Fact]
+        public void NaverShoppingBrandRankingsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string categoryId = null;
+            //string ageType = null;
+            //string sortType = null;
+            //string periodType = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingBrandRankings(categoryId, ageType, sortType, periodType, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingCatalogSearch
+        /// </summary>
+        [Fact]
+        public void NaverShoppingCatalogSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string sort = null;
+            //int? page = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingCatalogSearch(query, sort, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingCategoryTree
+        /// </summary>
+        [Fact]
+        public void NaverShoppingCategoryTreeTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string parentId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingCategoryTree(parentId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingDeals
+        /// </summary>
+        [Fact]
+        public void NaverShoppingDealsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string gender = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingDeals(gender, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingFilteredSearch
+        /// </summary>
+        [Fact]
+        public void NaverShoppingFilteredSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string brandId = null;
+            //string attributeId = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingFilteredSearch(query, brandId, attributeId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingItItems
+        /// </summary>
+        [Fact]
+        public void NaverShoppingItItemsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingItItems(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingKeywordPeriods
+        /// </summary>
+        [Fact]
+        public void NaverShoppingKeywordPeriodsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string categoryId = null;
+            //string ageType = null;
+            //string sortType = null;
+            //string periodType = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingKeywordPeriods(categoryId, ageType, sortType, periodType, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingLiveKeywordRankings
+        /// </summary>
+        [Fact]
+        public void NaverShoppingLiveKeywordRankingsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingLiveKeywordRankings(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingPriceCompare
+        /// </summary>
+        [Fact]
+        public void NaverShoppingPriceCompareTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingPriceCompare(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingProductSearch
+        /// </summary>
+        [Fact]
+        public void NaverShoppingProductSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string tab = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingProductSearch(query, tab, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingSearchFilters
+        /// </summary>
+        [Fact]
+        public void NaverShoppingSearchFiltersTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingSearchFilters(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverShoppingVertical
+        /// </summary>
+        [Fact]
+        public void NaverShoppingVerticalTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string vertical = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverShoppingVertical(vertical, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverVideoSearch
+        /// </summary>
+        [Fact]
+        public void NaverVideoSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //int? page = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverVideoSearch(query, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test NaverWebVerticalSearch
+        /// </summary>
+        [Fact]
+        public void NaverWebVerticalSearchTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //int? page = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.NaverWebVerticalSearch(query, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
     }
