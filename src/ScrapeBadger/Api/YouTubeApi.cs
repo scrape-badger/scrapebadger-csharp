@@ -975,7 +975,7 @@ namespace ScrapeBadger.Api
         /// Stream formats
         /// </summary>
         /// <remarks>
-        /// Stream/format metadata (best-effort; media URLs may be PO-token gated).
+        /// Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="videoId"></param>
@@ -994,7 +994,7 @@ namespace ScrapeBadger.Api
         /// Stream formats
         /// </summary>
         /// <remarks>
-        /// Stream/format metadata (best-effort; media URLs may be PO-token gated).
+        /// Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="videoId"></param>
@@ -2421,7 +2421,7 @@ namespace ScrapeBadger.Api
         /// Stream formats
         /// </summary>
         /// <remarks>
-        /// Stream/format metadata (best-effort; media URLs may be PO-token gated).
+        /// Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="videoId"></param>
@@ -2441,7 +2441,7 @@ namespace ScrapeBadger.Api
         /// Stream formats
         /// </summary>
         /// <remarks>
-        /// Stream/format metadata (best-effort; media URLs may be PO-token gated).
+        /// Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="videoId"></param>
@@ -9117,7 +9117,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Stream formats Stream/format metadata (best-effort; media URLs may be PO-token gated).
+        /// Stream formats Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="videoId"></param>
@@ -9137,7 +9137,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Stream formats Stream/format metadata (best-effort; media URLs may be PO-token gated).
+        /// Stream formats Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="videoId"></param>
@@ -9225,7 +9225,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Stream formats Stream/format metadata (best-effort; media URLs may be PO-token gated).
+        /// Stream formats Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="videoId"></param>
@@ -9246,7 +9246,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Stream formats Stream/format metadata (best-effort; media URLs may be PO-token gated).
+        /// Stream formats Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media URLs).
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="videoId"></param>

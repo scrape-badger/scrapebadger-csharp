@@ -82,6 +82,7 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
             //int? page = null;
+            //string sort = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -89,7 +90,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.BaiduBaiduNewsSearch(query, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.BaiduBaiduNewsSearch(query, page, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -125,6 +126,9 @@ namespace ScrapeBadger.Test.Api
             //string query = null;
             //int? page = null;
             //int? num = null;
+            //string language = null;
+            //int? timeFrom = null;
+            //int? timeTo = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -132,7 +136,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.BaiduBaiduWebSearch(query, page, num, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.BaiduBaiduWebSearch(query, page, num, language, timeFrom, timeTo, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 

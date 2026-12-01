@@ -260,7 +260,7 @@ namespace ScrapeBadger.Api
         /// Web search
         /// </summary>
         /// <remarks>
-        /// Bing web SERP — organic results, ads, related searches and total count.
+        /// Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its &#x60;block&#x60; on the page (top, middle, bottom or right). &#x60;total_results&#x60; is null when Bing shows no result count.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;coffee machine&#39;</param>
@@ -282,7 +282,7 @@ namespace ScrapeBadger.Api
         /// Web search
         /// </summary>
         /// <remarks>
-        /// Bing web SERP — organic results, ads, related searches and total count.
+        /// Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its &#x60;block&#x60; on the page (top, middle, bottom or right). &#x60;total_results&#x60; is null when Bing shows no result count.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;coffee machine&#39;</param>
@@ -555,7 +555,7 @@ namespace ScrapeBadger.Api
         /// Web search
         /// </summary>
         /// <remarks>
-        /// Bing web SERP — organic results, ads, related searches and total count.
+        /// Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its &#x60;block&#x60; on the page (top, middle, bottom or right). &#x60;total_results&#x60; is null when Bing shows no result count.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;coffee machine&#39;</param>
@@ -578,7 +578,7 @@ namespace ScrapeBadger.Api
         /// Web search
         /// </summary>
         /// <remarks>
-        /// Bing web SERP — organic results, ads, related searches and total count.
+        /// Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its &#x60;block&#x60; on the page (top, middle, bottom or right). &#x60;total_results&#x60; is null when Bing shows no result count.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;coffee machine&#39;</param>
@@ -2171,7 +2171,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Web search Bing web SERP — organic results, ads, related searches and total count.
+        /// Web search Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its &#x60;block&#x60; on the page (top, middle, bottom or right). &#x60;total_results&#x60; is null when Bing shows no result count.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;coffee machine&#39;</param>
@@ -2194,7 +2194,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Web search Bing web SERP — organic results, ads, related searches and total count.
+        /// Web search Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its &#x60;block&#x60; on the page (top, middle, bottom or right). &#x60;total_results&#x60; is null when Bing shows no result count.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;coffee machine&#39;</param>
@@ -2297,7 +2297,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Web search Bing web SERP — organic results, ads, related searches and total count.
+        /// Web search Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its &#x60;block&#x60; on the page (top, middle, bottom or right). &#x60;total_results&#x60; is null when Bing shows no result count.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;coffee machine&#39;</param>
@@ -2321,7 +2321,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Web search Bing web SERP — organic results, ads, related searches and total count.
+        /// Web search Bing web SERP — organic results, ads, related searches and total count.  Each ad carries its &#x60;block&#x60; on the page (top, middle, bottom or right). &#x60;total_results&#x60; is null when Bing shows no result count.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search keywords, e.g. &#39;coffee machine&#39;</param>

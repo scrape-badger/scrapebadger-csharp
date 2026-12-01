@@ -98,7 +98,7 @@ namespace ScrapeBadger.Api
         /// Get active stories
         /// </summary>
         /// <remarks>
-        /// Active stories (account pool only).
+        /// Active stories.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -116,7 +116,7 @@ namespace ScrapeBadger.Api
         /// Get active stories
         /// </summary>
         /// <remarks>
-        /// Active stories (account pool only).
+        /// Active stories.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -201,7 +201,7 @@ namespace ScrapeBadger.Api
         /// Get followers
         /// </summary>
         /// <remarks>
-        /// Followers list, paginated (account pool).
+        /// Followers list, paginated.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -222,7 +222,7 @@ namespace ScrapeBadger.Api
         /// Get followers
         /// </summary>
         /// <remarks>
-        /// Followers list, paginated (account pool).
+        /// Followers list, paginated.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -618,6 +618,9 @@ namespace ScrapeBadger.Api
         /// <summary>
         /// Recent hashtag posts
         /// </summary>
+        /// <remarks>
+        /// Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
+        /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
         /// <param name="amount"> (optional, default to 20)</param>
@@ -636,7 +639,7 @@ namespace ScrapeBadger.Api
         /// Recent hashtag posts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -750,6 +753,9 @@ namespace ScrapeBadger.Api
         /// <summary>
         /// Top hashtag posts
         /// </summary>
+        /// <remarks>
+        /// Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
+        /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
         /// <param name="amount"> (optional, default to 20)</param>
@@ -768,7 +774,7 @@ namespace ScrapeBadger.Api
         /// Top hashtag posts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -870,7 +876,7 @@ namespace ScrapeBadger.Api
         /// Get active stories
         /// </summary>
         /// <remarks>
-        /// Active stories (account pool only).
+        /// Active stories.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -889,7 +895,7 @@ namespace ScrapeBadger.Api
         /// Get active stories
         /// </summary>
         /// <remarks>
-        /// Active stories (account pool only).
+        /// Active stories.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -985,7 +991,7 @@ namespace ScrapeBadger.Api
         /// Get followers
         /// </summary>
         /// <remarks>
-        /// Followers list, paginated (account pool).
+        /// Followers list, paginated.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -1007,7 +1013,7 @@ namespace ScrapeBadger.Api
         /// Get followers
         /// </summary>
         /// <remarks>
-        /// Followers list, paginated (account pool).
+        /// Followers list, paginated.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -1456,7 +1462,7 @@ namespace ScrapeBadger.Api
         /// Recent hashtag posts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -1477,7 +1483,7 @@ namespace ScrapeBadger.Api
         /// Recent hashtag posts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -1608,7 +1614,7 @@ namespace ScrapeBadger.Api
         /// Top hashtag posts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -1629,7 +1635,7 @@ namespace ScrapeBadger.Api
         /// Top hashtag posts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -2277,7 +2283,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get active stories Active stories (account pool only).
+        /// Get active stories Active stories.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -2296,7 +2302,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get active stories Active stories (account pool only).
+        /// Get active stories Active stories.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -2379,7 +2385,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get active stories Active stories (account pool only).
+        /// Get active stories Active stories.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -2399,7 +2405,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get active stories Active stories (account pool only).
+        /// Get active stories Active stories.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -2928,7 +2934,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get followers Followers list, paginated (account pool).
+        /// Get followers Followers list, paginated.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -2950,7 +2956,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get followers Followers list, paginated (account pool).
+        /// Get followers Followers list, paginated.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -3048,7 +3054,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get followers Followers list, paginated (account pool).
+        /// Get followers Followers list, paginated.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -3071,7 +3077,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get followers Followers list, paginated (account pool).
+        /// Get followers Followers list, paginated.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
@@ -5573,7 +5579,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Recent hashtag posts 
+        /// Recent hashtag posts Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -5594,7 +5600,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Recent hashtag posts 
+        /// Recent hashtag posts Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -5687,7 +5693,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Recent hashtag posts 
+        /// Recent hashtag posts Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -5709,7 +5715,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Recent hashtag posts 
+        /// Recent hashtag posts Recent posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -6433,7 +6439,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Top hashtag posts 
+        /// Top hashtag posts Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -6454,7 +6460,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Top hashtag posts 
+        /// Top hashtag posts Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -6547,7 +6553,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Top hashtag posts 
+        /// Top hashtag posts Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>
@@ -6569,7 +6575,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Top hashtag posts 
+        /// Top hashtag posts Top posts for a hashtag. An unbilled 503 means they can&#39;t be read right now; retry later.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="tag"></param>

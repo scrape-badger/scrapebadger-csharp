@@ -49,8 +49,8 @@ namespace ScrapeBadger.Model
         /// <param name="safeSearch">safeSearch (required).</param>
         /// <param name="resultCount">resultCount (required).</param>
         /// <param name="results">results (required).</param>
-        /// <param name="queryInfo">queryInfo (required).</param>
-        /// <param name="sourceUrl">sourceUrl (required).</param>
+        /// <param name="queryInfo">How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the &#x60;applied_preferences&#x60;. (required).</param>
+        /// <param name="sourceUrl">The Brave Search results page for the same request. (required).</param>
         /// <param name="fetchedAt">fetchedAt (required).</param>
         /// <param name="fetchedUtc">fetchedUtc (required).</param>
         public BraveResponse(string query = default(string), string country = default(string), string uiLanguage = default(string), string safeSearch = default(string), int resultCount = default(int), List<BraveResult> results = default(List<BraveResult>), Dictionary<string, Object> queryInfo = default(Dictionary<string, Object>), string sourceUrl = default(string), string fetchedAt = default(string), decimal fetchedUtc = default(decimal))
@@ -145,14 +145,16 @@ namespace ScrapeBadger.Model
         public List<BraveResult> Results { get; set; }
 
         /// <summary>
-        /// Gets or Sets QueryInfo
+        /// How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the &#x60;applied_preferences&#x60;.
         /// </summary>
+        /// <value>How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the &#x60;applied_preferences&#x60;.</value>
         [DataMember(Name = "query_info", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, Object> QueryInfo { get; set; }
 
         /// <summary>
-        /// Gets or Sets SourceUrl
+        /// The Brave Search results page for the same request.
         /// </summary>
+        /// <value>The Brave Search results page for the same request.</value>
         [DataMember(Name = "source_url", IsRequired = true, EmitDefaultValue = true)]
         public string SourceUrl { get; set; }
 

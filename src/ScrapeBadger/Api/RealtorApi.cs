@@ -191,7 +191,7 @@ namespace ScrapeBadger.Api
         /// <param name="sqftMin">US only (optional)</param>
         /// <param name="sqftMax">US only (optional)</param>
         /// <param name="propertyType">US only, CSV of property types (optional)</param>
-        /// <param name="sort">relevant | newest | price_low | price_high | photo_count (optional, default to &quot;relevant&quot;)</param>
+        /// <param name="sort">relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. (optional, default to &quot;relevant&quot;)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="limit"> (optional)</param>
         /// <param name="latMin">CA bbox south (optional)</param>
@@ -225,7 +225,7 @@ namespace ScrapeBadger.Api
         /// <param name="sqftMin">US only (optional)</param>
         /// <param name="sqftMax">US only (optional)</param>
         /// <param name="propertyType">US only, CSV of property types (optional)</param>
-        /// <param name="sort">relevant | newest | price_low | price_high | photo_count (optional, default to &quot;relevant&quot;)</param>
+        /// <param name="sort">relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. (optional, default to &quot;relevant&quot;)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="limit"> (optional)</param>
         /// <param name="latMin">CA bbox south (optional)</param>
@@ -424,7 +424,7 @@ namespace ScrapeBadger.Api
         /// <param name="sqftMin">US only (optional)</param>
         /// <param name="sqftMax">US only (optional)</param>
         /// <param name="propertyType">US only, CSV of property types (optional)</param>
-        /// <param name="sort">relevant | newest | price_low | price_high | photo_count (optional, default to &quot;relevant&quot;)</param>
+        /// <param name="sort">relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. (optional, default to &quot;relevant&quot;)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="limit"> (optional)</param>
         /// <param name="latMin">CA bbox south (optional)</param>
@@ -459,7 +459,7 @@ namespace ScrapeBadger.Api
         /// <param name="sqftMin">US only (optional)</param>
         /// <param name="sqftMax">US only (optional)</param>
         /// <param name="propertyType">US only, CSV of property types (optional)</param>
-        /// <param name="sort">relevant | newest | price_low | price_high | photo_count (optional, default to &quot;relevant&quot;)</param>
+        /// <param name="sort">relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. (optional, default to &quot;relevant&quot;)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="limit"> (optional)</param>
         /// <param name="latMin">CA bbox south (optional)</param>
@@ -1574,7 +1574,7 @@ namespace ScrapeBadger.Api
         /// <param name="sqftMin">US only (optional)</param>
         /// <param name="sqftMax">US only (optional)</param>
         /// <param name="propertyType">US only, CSV of property types (optional)</param>
-        /// <param name="sort">relevant | newest | price_low | price_high | photo_count (optional, default to &quot;relevant&quot;)</param>
+        /// <param name="sort">relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. (optional, default to &quot;relevant&quot;)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="limit"> (optional)</param>
         /// <param name="latMin">CA bbox south (optional)</param>
@@ -1609,7 +1609,7 @@ namespace ScrapeBadger.Api
         /// <param name="sqftMin">US only (optional)</param>
         /// <param name="sqftMax">US only (optional)</param>
         /// <param name="propertyType">US only, CSV of property types (optional)</param>
-        /// <param name="sort">relevant | newest | price_low | price_high | photo_count (optional, default to &quot;relevant&quot;)</param>
+        /// <param name="sort">relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. (optional, default to &quot;relevant&quot;)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="limit"> (optional)</param>
         /// <param name="latMin">CA bbox south (optional)</param>
@@ -1771,7 +1771,7 @@ namespace ScrapeBadger.Api
         /// <param name="sqftMin">US only (optional)</param>
         /// <param name="sqftMax">US only (optional)</param>
         /// <param name="propertyType">US only, CSV of property types (optional)</param>
-        /// <param name="sort">relevant | newest | price_low | price_high | photo_count (optional, default to &quot;relevant&quot;)</param>
+        /// <param name="sort">relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. (optional, default to &quot;relevant&quot;)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="limit"> (optional)</param>
         /// <param name="latMin">CA bbox south (optional)</param>
@@ -1807,7 +1807,7 @@ namespace ScrapeBadger.Api
         /// <param name="sqftMin">US only (optional)</param>
         /// <param name="sqftMax">US only (optional)</param>
         /// <param name="propertyType">US only, CSV of property types (optional)</param>
-        /// <param name="sort">relevant | newest | price_low | price_high | photo_count (optional, default to &quot;relevant&quot;)</param>
+        /// <param name="sort">relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. (optional, default to &quot;relevant&quot;)</param>
         /// <param name="page"> (optional, default to 1)</param>
         /// <param name="limit"> (optional)</param>
         /// <param name="latMin">CA bbox south (optional)</param>

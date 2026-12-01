@@ -48,7 +48,25 @@ namespace ScrapeBadger.Model
             /// Enum POST for value: POST
             /// </summary>
             [EnumMember(Value = "POST")]
-            POST = 2
+            POST = 2,
+
+            /// <summary>
+            /// Enum PUT for value: PUT
+            /// </summary>
+            [EnumMember(Value = "PUT")]
+            PUT = 3,
+
+            /// <summary>
+            /// Enum PATCH for value: PATCH
+            /// </summary>
+            [EnumMember(Value = "PATCH")]
+            PATCH = 4,
+
+            /// <summary>
+            /// Enum DELETE for value: DELETE
+            /// </summary>
+            [EnumMember(Value = "DELETE")]
+            DELETE = 5
         }
 
 

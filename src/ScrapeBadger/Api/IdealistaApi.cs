@@ -125,7 +125,7 @@ namespace ScrapeBadger.Api
         /// Get listing engagement stats
         /// </summary>
         /// <remarks>
-        /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+        /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="propertyCode"></param>
@@ -145,7 +145,7 @@ namespace ScrapeBadger.Api
         /// Get listing engagement stats
         /// </summary>
         /// <remarks>
-        /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+        /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="propertyCode"></param>
@@ -544,7 +544,7 @@ namespace ScrapeBadger.Api
         /// Get listing engagement stats
         /// </summary>
         /// <remarks>
-        /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+        /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="propertyCode"></param>
@@ -565,7 +565,7 @@ namespace ScrapeBadger.Api
         /// Get listing engagement stats
         /// </summary>
         /// <remarks>
-        /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+        /// Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="propertyCode"></param>
@@ -1644,7 +1644,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get listing engagement stats Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+        /// Get listing engagement stats Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="propertyCode"></param>
@@ -1665,7 +1665,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get listing engagement stats Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+        /// Get listing engagement stats Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="propertyCode"></param>
@@ -1758,7 +1758,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get listing engagement stats Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+        /// Get listing engagement stats Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="propertyCode"></param>
@@ -1780,7 +1780,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get listing engagement stats Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+        /// Get listing engagement stats Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.  Idealista shows these counters only to the listing&#39;s own advertiser; for any other listing the answer is an unbilled 404.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="propertyCode"></param>

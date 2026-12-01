@@ -69,13 +69,14 @@ namespace ScrapeBadger.Api
         /// Get a user&#39;s products
         /// </summary>
         /// <remarks>
-        /// A user&#39;s active listings (cursor-paginated).
+        /// A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
         /// <param name="market">Market code (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage"> (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -84,19 +85,20 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object DepopGetAUserSProducts(string username, string market = default(string), int? perPage = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object DepopGetAUserSProducts(string username, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get a user&#39;s products
         /// </summary>
         /// <remarks>
-        /// A user&#39;s active listings (cursor-paginated).
+        /// A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
         /// <param name="market">Market code (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage"> (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -105,7 +107,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> DepopGetAUserSProductsWithHttpInfo(string username, string market = default(string), int? perPage = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> DepopGetAUserSProductsWithHttpInfo(string username, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get product detail
         /// </summary>
@@ -217,17 +219,18 @@ namespace ScrapeBadger.Api
         /// Search Depop products
         /// </summary>
         /// <remarks>
-        /// Search the Depop catalog with filters (cursor-paginated).
+        /// Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search text, e.g. &#39;nike vintage&#39;</param>
         /// <param name="market">Market code (us, gb, au, it, fr, ...) (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage">Results per page (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (from previous page) (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="priceMin">Minimum price (optional)</param>
         /// <param name="priceMax">Maximum price (optional)</param>
         /// <param name="brands">Comma-separated brand IDs (optional)</param>
-        /// <param name="categories">Comma-separated category IDs (optional)</param>
+        /// <param name="colours">Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)</param>
         /// <param name="sizes">Comma-separated size IDs (optional)</param>
         /// <param name="conditions">Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)</param>
         /// <param name="gender">male | female (optional)</param>
@@ -240,23 +243,24 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object DepopSearchDepopProducts(string query, string market = default(string), int? perPage = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string categories = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object DepopSearchDepopProducts(string query, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string colours = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Depop products
         /// </summary>
         /// <remarks>
-        /// Search the Depop catalog with filters (cursor-paginated).
+        /// Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search text, e.g. &#39;nike vintage&#39;</param>
         /// <param name="market">Market code (us, gb, au, it, fr, ...) (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage">Results per page (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (from previous page) (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="priceMin">Minimum price (optional)</param>
         /// <param name="priceMax">Maximum price (optional)</param>
         /// <param name="brands">Comma-separated brand IDs (optional)</param>
-        /// <param name="categories">Comma-separated category IDs (optional)</param>
+        /// <param name="colours">Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)</param>
         /// <param name="sizes">Comma-separated size IDs (optional)</param>
         /// <param name="conditions">Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)</param>
         /// <param name="gender">male | female (optional)</param>
@@ -269,7 +273,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> DepopSearchDepopProductsWithHttpInfo(string query, string market = default(string), int? perPage = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string categories = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> DepopSearchDepopProductsWithHttpInfo(string query, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string colours = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         #endregion Synchronous Operations
     }
 
@@ -325,13 +329,14 @@ namespace ScrapeBadger.Api
         /// Get a user&#39;s products
         /// </summary>
         /// <remarks>
-        /// A user&#39;s active listings (cursor-paginated).
+        /// A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
         /// <param name="market">Market code (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage"> (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -341,19 +346,20 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> DepopGetAUserSProductsAsync(string username, string market = default(string), int? perPage = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> DepopGetAUserSProductsAsync(string username, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get a user&#39;s products
         /// </summary>
         /// <remarks>
-        /// A user&#39;s active listings (cursor-paginated).
+        /// A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
         /// <param name="market">Market code (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage"> (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -363,7 +369,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DepopGetAUserSProductsWithHttpInfoAsync(string username, string market = default(string), int? perPage = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> DepopGetAUserSProductsWithHttpInfoAsync(string username, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get product detail
         /// </summary>
@@ -481,17 +487,18 @@ namespace ScrapeBadger.Api
         /// Search Depop products
         /// </summary>
         /// <remarks>
-        /// Search the Depop catalog with filters (cursor-paginated).
+        /// Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search text, e.g. &#39;nike vintage&#39;</param>
         /// <param name="market">Market code (us, gb, au, it, fr, ...) (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage">Results per page (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (from previous page) (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="priceMin">Minimum price (optional)</param>
         /// <param name="priceMax">Maximum price (optional)</param>
         /// <param name="brands">Comma-separated brand IDs (optional)</param>
-        /// <param name="categories">Comma-separated category IDs (optional)</param>
+        /// <param name="colours">Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)</param>
         /// <param name="sizes">Comma-separated size IDs (optional)</param>
         /// <param name="conditions">Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)</param>
         /// <param name="gender">male | female (optional)</param>
@@ -505,23 +512,24 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> DepopSearchDepopProductsAsync(string query, string market = default(string), int? perPage = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string categories = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> DepopSearchDepopProductsAsync(string query, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string colours = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Depop products
         /// </summary>
         /// <remarks>
-        /// Search the Depop catalog with filters (cursor-paginated).
+        /// Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search text, e.g. &#39;nike vintage&#39;</param>
         /// <param name="market">Market code (us, gb, au, it, fr, ...) (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage">Results per page (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (from previous page) (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="priceMin">Minimum price (optional)</param>
         /// <param name="priceMax">Maximum price (optional)</param>
         /// <param name="brands">Comma-separated brand IDs (optional)</param>
-        /// <param name="categories">Comma-separated category IDs (optional)</param>
+        /// <param name="colours">Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)</param>
         /// <param name="sizes">Comma-separated size IDs (optional)</param>
         /// <param name="conditions">Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)</param>
         /// <param name="gender">male | female (optional)</param>
@@ -535,7 +543,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> DepopSearchDepopProductsWithHttpInfoAsync(string query, string market = default(string), int? perPage = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string categories = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> DepopSearchDepopProductsWithHttpInfoAsync(string query, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string colours = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -972,13 +980,14 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get a user&#39;s products A user&#39;s active listings (cursor-paginated).
+        /// Get a user&#39;s products A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
         /// <param name="market">Market code (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage"> (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -987,20 +996,21 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object DepopGetAUserSProducts(string username, string market = default(string), int? perPage = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object DepopGetAUserSProducts(string username, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = DepopGetAUserSProductsWithHttpInfo(username, market, perPage, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = DepopGetAUserSProductsWithHttpInfo(username, market, perPage, page, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Get a user&#39;s products A user&#39;s active listings (cursor-paginated).
+        /// Get a user&#39;s products A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
         /// <param name="market">Market code (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage"> (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -1009,7 +1019,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> DepopGetAUserSProductsWithHttpInfo(string username, string market = default(string), int? perPage = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> DepopGetAUserSProductsWithHttpInfo(string username, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'username' is set
             if (username == null)
@@ -1039,6 +1049,10 @@ namespace ScrapeBadger.Api
             if (perPage != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "per_page", perPage));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "page", page));
             }
             if (cursor != null)
             {
@@ -1092,13 +1106,14 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get a user&#39;s products A user&#39;s active listings (cursor-paginated).
+        /// Get a user&#39;s products A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
         /// <param name="market">Market code (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage"> (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -1108,20 +1123,21 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> DepopGetAUserSProductsAsync(string username, string market = default(string), int? perPage = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> DepopGetAUserSProductsAsync(string username, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await DepopGetAUserSProductsWithHttpInfoAsync(username, market, perPage, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await DepopGetAUserSProductsWithHttpInfoAsync(username, market, perPage, page, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Get a user&#39;s products A user&#39;s active listings (cursor-paginated).
+        /// Get a user&#39;s products A user&#39;s active listings. Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;).
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="username"></param>
         /// <param name="market">Market code (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage"> (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -1131,7 +1147,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> DepopGetAUserSProductsWithHttpInfoAsync(string username, string market = default(string), int? perPage = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> DepopGetAUserSProductsWithHttpInfoAsync(string username, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'username' is set
             if (username == null)
@@ -1163,6 +1179,10 @@ namespace ScrapeBadger.Api
             if (perPage != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "per_page", perPage));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "page", page));
             }
             if (cursor != null)
             {
@@ -1854,17 +1874,18 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search Depop products Search the Depop catalog with filters (cursor-paginated).
+        /// Search Depop products Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search text, e.g. &#39;nike vintage&#39;</param>
         /// <param name="market">Market code (us, gb, au, it, fr, ...) (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage">Results per page (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (from previous page) (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="priceMin">Minimum price (optional)</param>
         /// <param name="priceMax">Maximum price (optional)</param>
         /// <param name="brands">Comma-separated brand IDs (optional)</param>
-        /// <param name="categories">Comma-separated category IDs (optional)</param>
+        /// <param name="colours">Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)</param>
         /// <param name="sizes">Comma-separated size IDs (optional)</param>
         /// <param name="conditions">Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)</param>
         /// <param name="gender">male | female (optional)</param>
@@ -1877,24 +1898,25 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object DepopSearchDepopProducts(string query, string market = default(string), int? perPage = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string categories = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object DepopSearchDepopProducts(string query, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string colours = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = DepopSearchDepopProductsWithHttpInfo(query, market, perPage, cursor, priceMin, priceMax, brands, categories, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = DepopSearchDepopProductsWithHttpInfo(query, market, perPage, page, cursor, priceMin, priceMax, brands, colours, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Search Depop products Search the Depop catalog with filters (cursor-paginated).
+        /// Search Depop products Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search text, e.g. &#39;nike vintage&#39;</param>
         /// <param name="market">Market code (us, gb, au, it, fr, ...) (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage">Results per page (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (from previous page) (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="priceMin">Minimum price (optional)</param>
         /// <param name="priceMax">Maximum price (optional)</param>
         /// <param name="brands">Comma-separated brand IDs (optional)</param>
-        /// <param name="categories">Comma-separated category IDs (optional)</param>
+        /// <param name="colours">Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)</param>
         /// <param name="sizes">Comma-separated size IDs (optional)</param>
         /// <param name="conditions">Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)</param>
         /// <param name="gender">male | female (optional)</param>
@@ -1907,7 +1929,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> DepopSearchDepopProductsWithHttpInfo(string query, string market = default(string), int? perPage = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string categories = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> DepopSearchDepopProductsWithHttpInfo(string query, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string colours = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'query' is set
             if (query == null)
@@ -1938,6 +1960,10 @@ namespace ScrapeBadger.Api
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "per_page", perPage));
             }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
             if (cursor != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
@@ -1954,9 +1980,9 @@ namespace ScrapeBadger.Api
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "brands", brands));
             }
-            if (categories != null)
+            if (colours != null)
             {
-                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "categories", categories));
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "colours", colours));
             }
             if (sizes != null)
             {
@@ -2022,17 +2048,18 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search Depop products Search the Depop catalog with filters (cursor-paginated).
+        /// Search Depop products Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search text, e.g. &#39;nike vintage&#39;</param>
         /// <param name="market">Market code (us, gb, au, it, fr, ...) (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage">Results per page (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (from previous page) (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="priceMin">Minimum price (optional)</param>
         /// <param name="priceMax">Maximum price (optional)</param>
         /// <param name="brands">Comma-separated brand IDs (optional)</param>
-        /// <param name="categories">Comma-separated category IDs (optional)</param>
+        /// <param name="colours">Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)</param>
         /// <param name="sizes">Comma-separated size IDs (optional)</param>
         /// <param name="conditions">Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)</param>
         /// <param name="gender">male | female (optional)</param>
@@ -2046,24 +2073,25 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> DepopSearchDepopProductsAsync(string query, string market = default(string), int? perPage = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string categories = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> DepopSearchDepopProductsAsync(string query, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string colours = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await DepopSearchDepopProductsWithHttpInfoAsync(query, market, perPage, cursor, priceMin, priceMax, brands, categories, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await DepopSearchDepopProductsWithHttpInfoAsync(query, market, perPage, page, cursor, priceMin, priceMax, brands, colours, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Search Depop products Search the Depop catalog with filters (cursor-paginated).
+        /// Search Depop products Search the Depop catalog with filters.  Page with &#x60;cursor&#x60; (the previous page&#39;s &#x60;meta.next_cursor&#x60;) while &#x60;meta.has_more&#x60; is true. Search results carry no seller: &#x60;seller_username&#x60; is null; get the seller from product detail.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="query">Search text, e.g. &#39;nike vintage&#39;</param>
         /// <param name="market">Market code (us, gb, au, it, fr, ...) (optional, default to &quot;us&quot;)</param>
-        /// <param name="perPage">Results per page (optional, default to 24)</param>
-        /// <param name="cursor">Pagination cursor (from previous page) (optional)</param>
+        /// <param name="perPage">Results per page (at most 24) (optional, default to 24)</param>
+        /// <param name="page">Page number; or page with &#x60;cursor&#x60; (optional, default to 1)</param>
+        /// <param name="cursor">&#x60;meta.next_cursor&#x60; of the previous page, to get the next one (optional)</param>
         /// <param name="priceMin">Minimum price (optional)</param>
         /// <param name="priceMax">Maximum price (optional)</param>
         /// <param name="brands">Comma-separated brand IDs (optional)</param>
-        /// <param name="categories">Comma-separated category IDs (optional)</param>
+        /// <param name="colours">Comma-separated colour slugs, e.g. &#39;black,red&#39; (optional)</param>
         /// <param name="sizes">Comma-separated size IDs (optional)</param>
         /// <param name="conditions">Comma-separated condition slugs (brand_new, used_excellent, ...) (optional)</param>
         /// <param name="gender">male | female (optional)</param>
@@ -2077,7 +2105,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> DepopSearchDepopProductsWithHttpInfoAsync(string query, string market = default(string), int? perPage = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string categories = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> DepopSearchDepopProductsWithHttpInfoAsync(string query, string market = default(string), int? perPage = default(int?), int? page = default(int?), string cursor = default(string), decimal? priceMin = default(decimal?), decimal? priceMax = default(decimal?), string brands = default(string), string colours = default(string), string sizes = default(string), string conditions = default(string), string gender = default(string), string sort = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'query' is set
             if (query == null)
@@ -2110,6 +2138,10 @@ namespace ScrapeBadger.Api
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "per_page", perPage));
             }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
             if (cursor != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
@@ -2126,9 +2158,9 @@ namespace ScrapeBadger.Api
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "brands", brands));
             }
-            if (categories != null)
+            if (colours != null)
             {
-                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "categories", categories));
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "colours", colours));
             }
             if (sizes != null)
             {

@@ -71,5 +71,14 @@ namespace ScrapeBadger.Test.Model
         {
             // TODO unit test for the property 'Link'
         }
+
+        /// <summary>
+        /// Test the property 'RepositoryCount'
+        /// </summary>
+        [Fact]
+        public void RepositoryCountTest()
+        {
+            // TODO unit test for the property 'RepositoryCount'
+        }
     }
 }

@@ -204,11 +204,11 @@ This endpoint does not need any parameter.
 
 <a id="depopgetausersproducts"></a>
 # **DepopGetAUserSProducts**
-> Object DepopGetAUserSProducts (string username, string market = null, int? perPage = null, string cursor = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, int? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
+> Object DepopGetAUserSProducts (string username, string market = null, int? perPage = null, int? page = null, string cursor = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, int? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
 
 Get a user's products
 
-A user's active listings (cursor-paginated).
+A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).
 
 ### Example
 ```csharp
@@ -238,8 +238,9 @@ namespace Example
             var apiInstance = new DepopApi(httpClient, config, httpClientHandler);
             var username = "username_example";  // string | 
             var market = "\"us\"";  // string | Market code (optional)  (default to "us")
-            var perPage = 24;  // int? |  (optional)  (default to 24)
-            var cursor = "cursor_example";  // string | Pagination cursor (optional) 
+            var perPage = 24;  // int? | Results per page (at most 24) (optional)  (default to 24)
+            var page = 1;  // int? | Page number; or page with `cursor` (optional)  (default to 1)
+            var cursor = "cursor_example";  // string | `meta.next_cursor` of the previous page, to get the next one (optional) 
             var prefer = respond-async, wait=25;  // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional) 
             var xCallbackURL = "xCallbackURL_example";  // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional) 
             var idempotencyKey = "idempotencyKey_example";  // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional) 
@@ -251,7 +252,7 @@ namespace Example
             try
             {
                 // Get a user's products
-                Object result = apiInstance.DepopGetAUserSProducts(username, market, perPage, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+                Object result = apiInstance.DepopGetAUserSProducts(username, market, perPage, page, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -272,7 +273,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get a user's products
-    ApiResponse<Object> response = apiInstance.DepopGetAUserSProductsWithHttpInfo(username, market, perPage, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+    ApiResponse<Object> response = apiInstance.DepopGetAUserSProductsWithHttpInfo(username, market, perPage, page, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -291,8 +292,9 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **username** | **string** |  |  |
 | **market** | **string** | Market code | [optional] [default to &quot;us&quot;] |
-| **perPage** | **int?** |  | [optional] [default to 24] |
-| **cursor** | **string** | Pagination cursor | [optional]  |
+| **perPage** | **int?** | Results per page (at most 24) | [optional] [default to 24] |
+| **page** | **int?** | Page number; or page with &#x60;cursor&#x60; | [optional] [default to 1] |
+| **cursor** | **string** | &#x60;meta.next_cursor&#x60; of the previous page, to get the next one | [optional]  |
 | **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional]  |
 | **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional]  |
 | **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | [optional]  |
@@ -675,11 +677,11 @@ catch (ApiException e)
 
 <a id="depopsearchdepopproducts"></a>
 # **DepopSearchDepopProducts**
-> Object DepopSearchDepopProducts (string query, string market = null, int? perPage = null, string cursor = null, decimal? priceMin = null, decimal? priceMax = null, string brands = null, string categories = null, string sizes = null, string conditions = null, string gender = null, string sort = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, int? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
+> Object DepopSearchDepopProducts (string query, string market = null, int? perPage = null, int? page = null, string cursor = null, decimal? priceMin = null, decimal? priceMax = null, string brands = null, string colours = null, string sizes = null, string conditions = null, string gender = null, string sort = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, int? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
 
 Search Depop products
 
-Search the Depop catalog with filters (cursor-paginated).
+Search the Depop catalog with filters.  Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true. Search results carry no seller: `seller_username` is null; get the seller from product detail.
 
 ### Example
 ```csharp
@@ -709,12 +711,13 @@ namespace Example
             var apiInstance = new DepopApi(httpClient, config, httpClientHandler);
             var query = "query_example";  // string | Search text, e.g. 'nike vintage'
             var market = "\"us\"";  // string | Market code (us, gb, au, it, fr, ...) (optional)  (default to "us")
-            var perPage = 24;  // int? | Results per page (optional)  (default to 24)
-            var cursor = "cursor_example";  // string | Pagination cursor (from previous page) (optional) 
+            var perPage = 24;  // int? | Results per page (at most 24) (optional)  (default to 24)
+            var page = 1;  // int? | Page number; or page with `cursor` (optional)  (default to 1)
+            var cursor = "cursor_example";  // string | `meta.next_cursor` of the previous page, to get the next one (optional) 
             var priceMin = 8.14D;  // decimal? | Minimum price (optional) 
             var priceMax = 8.14D;  // decimal? | Maximum price (optional) 
             var brands = "brands_example";  // string | Comma-separated brand IDs (optional) 
-            var categories = "categories_example";  // string | Comma-separated category IDs (optional) 
+            var colours = "colours_example";  // string | Comma-separated colour slugs, e.g. 'black,red' (optional) 
             var sizes = "sizes_example";  // string | Comma-separated size IDs (optional) 
             var conditions = "conditions_example";  // string | Comma-separated condition slugs (brand_new, used_excellent, ...) (optional) 
             var gender = "gender_example";  // string | male | female (optional) 
@@ -730,7 +733,7 @@ namespace Example
             try
             {
                 // Search Depop products
-                Object result = apiInstance.DepopSearchDepopProducts(query, market, perPage, cursor, priceMin, priceMax, brands, categories, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+                Object result = apiInstance.DepopSearchDepopProducts(query, market, perPage, page, cursor, priceMin, priceMax, brands, colours, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -751,7 +754,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Search Depop products
-    ApiResponse<Object> response = apiInstance.DepopSearchDepopProductsWithHttpInfo(query, market, perPage, cursor, priceMin, priceMax, brands, categories, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+    ApiResponse<Object> response = apiInstance.DepopSearchDepopProductsWithHttpInfo(query, market, perPage, page, cursor, priceMin, priceMax, brands, colours, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -770,12 +773,13 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **query** | **string** | Search text, e.g. &#39;nike vintage&#39; |  |
 | **market** | **string** | Market code (us, gb, au, it, fr, ...) | [optional] [default to &quot;us&quot;] |
-| **perPage** | **int?** | Results per page | [optional] [default to 24] |
-| **cursor** | **string** | Pagination cursor (from previous page) | [optional]  |
+| **perPage** | **int?** | Results per page (at most 24) | [optional] [default to 24] |
+| **page** | **int?** | Page number; or page with &#x60;cursor&#x60; | [optional] [default to 1] |
+| **cursor** | **string** | &#x60;meta.next_cursor&#x60; of the previous page, to get the next one | [optional]  |
 | **priceMin** | **decimal?** | Minimum price | [optional]  |
 | **priceMax** | **decimal?** | Maximum price | [optional]  |
 | **brands** | **string** | Comma-separated brand IDs | [optional]  |
-| **categories** | **string** | Comma-separated category IDs | [optional]  |
+| **colours** | **string** | Comma-separated colour slugs, e.g. &#39;black,red&#39; | [optional]  |
 | **sizes** | **string** | Comma-separated size IDs | [optional]  |
 | **conditions** | **string** | Comma-separated condition slugs (brand_new, used_excellent, ...) | [optional]  |
 | **gender** | **string** | male | female | [optional]  |

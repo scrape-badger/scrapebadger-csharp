@@ -1072,7 +1072,7 @@ namespace Example
             var query = "query_example";  // string | Search keywords, e.g. 'mountain bike' (optional) 
             var category = "\"all\"";  // string | uk: category slug, e.g. 'cars', 'for-sale', 'property-to-rent', 'jobs', 'bicycles'. au/za: numeric category id, e.g. '18320' (au cars) or '9077' (za cars). Use /categories to browse the tree. Default 'all'. (optional)  (default to "all")
             var location = "location_example";  // string | uk: location slug ('london'), town name or UK postcode ('SW1A 1AA'). au/za: numeric location id, e.g. '3003435' (au Sydney) or '3100003' (za Gauteng). Use /locations/autocomplete to resolve one. Default: the whole country. (optional) 
-            var distance = 8.14D;  // decimal? | Radius around `location`: miles (uk) or km (au). Not offered by za. (optional) 
+            var distance = 8.14D;  // decimal? | Radius around `location`. uk: miles from the location's centre; listings farther away are left out, and `total_results` is null unless `location` is a full postcode (which gives a true radius). au: km. Not offered by za. (optional) 
             var minPrice = 56;  // int? | Minimum price in the market's currency (uk: needs a category, not 'all') (optional) 
             var maxPrice = 56;  // int? | Maximum price in the market's currency (uk: needs a category, not 'all') (optional) 
             var sort = "relevance";  // string | Result ordering (default relevance). 'distance' needs uk, or au with a location. (optional) 
@@ -1134,7 +1134,7 @@ catch (ApiException e)
 | **query** | **string** | Search keywords, e.g. &#39;mountain bike&#39; | [optional]  |
 | **category** | **string** | uk: category slug, e.g. &#39;cars&#39;, &#39;for-sale&#39;, &#39;property-to-rent&#39;, &#39;jobs&#39;, &#39;bicycles&#39;. au/za: numeric category id, e.g. &#39;18320&#39; (au cars) or &#39;9077&#39; (za cars). Use /categories to browse the tree. Default &#39;all&#39;. | [optional] [default to &quot;all&quot;] |
 | **location** | **string** | uk: location slug (&#39;london&#39;), town name or UK postcode (&#39;SW1A 1AA&#39;). au/za: numeric location id, e.g. &#39;3003435&#39; (au Sydney) or &#39;3100003&#39; (za Gauteng). Use /locations/autocomplete to resolve one. Default: the whole country. | [optional]  |
-| **distance** | **decimal?** | Radius around &#x60;location&#x60;: miles (uk) or km (au). Not offered by za. | [optional]  |
+| **distance** | **decimal?** | Radius around &#x60;location&#x60;. uk: miles from the location&#39;s centre; listings farther away are left out, and &#x60;total_results&#x60; is null unless &#x60;location&#x60; is a full postcode (which gives a true radius). au: km. Not offered by za. | [optional]  |
 | **minPrice** | **int?** | Minimum price in the market&#39;s currency (uk: needs a category, not &#39;all&#39;) | [optional]  |
 | **maxPrice** | **int?** | Maximum price in the market&#39;s currency (uk: needs a category, not &#39;all&#39;) | [optional]  |
 | **sort** | **string** | Result ordering (default relevance). &#39;distance&#39; needs uk, or au with a location. | [optional]  |

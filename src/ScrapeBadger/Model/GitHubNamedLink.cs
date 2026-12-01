@@ -45,7 +45,8 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="name">name (required).</param>
         /// <param name="link">link (required).</param>
-        public GitHubNamedLink(string name = default(string), string link = default(string))
+        /// <param name="repositoryCount">repositoryCount.</param>
+        public GitHubNamedLink(string name = default(string), string link = default(string), int? repositoryCount = default(int?))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -59,6 +60,7 @@ namespace ScrapeBadger.Model
                 throw new ArgumentNullException("link is a required property for GitHubNamedLink and cannot be null");
             }
             this.Link = link;
+            this.RepositoryCount = repositoryCount;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -73,6 +75,12 @@ namespace ScrapeBadger.Model
         /// </summary>
         [DataMember(Name = "link", IsRequired = true, EmitDefaultValue = true)]
         public string Link { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RepositoryCount
+        /// </summary>
+        [DataMember(Name = "repository_count", EmitDefaultValue = true)]
+        public int? RepositoryCount { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -90,6 +98,7 @@ namespace ScrapeBadger.Model
             sb.Append("class GitHubNamedLink {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Link: ").Append(Link).Append("\n");
+            sb.Append("  RepositoryCount: ").Append(RepositoryCount).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -111,6 +120,12 @@ namespace ScrapeBadger.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // RepositoryCount (int?) minimum
+            if (this.RepositoryCount < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for RepositoryCount, must be a value greater than or equal to 0.", new [] { "RepositoryCount" });
+            }
+
             yield break;
         }
     }

@@ -596,7 +596,7 @@ namespace Example
             var sqftMin = 56;  // int? | US only (optional) 
             var sqftMax = 56;  // int? | US only (optional) 
             var propertyType = "propertyType_example";  // string | US only, CSV of property types (optional) 
-            var sort = "\"relevant\"";  // string | relevant | newest | price_low | price_high | photo_count (optional)  (default to "relevant")
+            var sort = "\"relevant\"";  // string | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and `newest` means) most recently sold first. (optional)  (default to "relevant")
             var page = 1;  // int? |  (optional)  (default to 1)
             var limit = 56;  // int? |  (optional) 
             var latMin = 8.14D;  // decimal? | CA bbox south (optional) 
@@ -662,7 +662,7 @@ catch (ApiException e)
 | **sqftMin** | **int?** | US only | [optional]  |
 | **sqftMax** | **int?** | US only | [optional]  |
 | **propertyType** | **string** | US only, CSV of property types | [optional]  |
-| **sort** | **string** | relevant | newest | price_low | price_high | photo_count | [optional] [default to &quot;relevant&quot;] |
+| **sort** | **string** | relevant | newest | price_low | price_high | photo_count | open_house. US sold searches default to (and &#x60;newest&#x60; means) most recently sold first. | [optional] [default to &quot;relevant&quot;] |
 | **page** | **int?** |  | [optional] [default to 1] |
 | **limit** | **int?** |  | [optional]  |
 | **latMin** | **decimal?** | CA bbox south | [optional]  |

@@ -85,6 +85,7 @@ namespace ScrapeBadger.Test.Api
             //string username = null;
             //string market = null;
             //int? perPage = null;
+            //int? page = null;
             //string cursor = null;
             //string prefer = null;
             //string xCallbackURL = null;
@@ -93,7 +94,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.DepopGetAUserSProducts(username, market, perPage, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.DepopGetAUserSProducts(username, market, perPage, page, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -165,11 +166,12 @@ namespace ScrapeBadger.Test.Api
             //string query = null;
             //string market = null;
             //int? perPage = null;
+            //int? page = null;
             //string cursor = null;
             //decimal? priceMin = null;
             //decimal? priceMax = null;
             //string brands = null;
-            //string categories = null;
+            //string colours = null;
             //string sizes = null;
             //string conditions = null;
             //string gender = null;
@@ -181,7 +183,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.DepopSearchDepopProducts(query, market, perPage, cursor, priceMin, priceMax, brands, categories, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.DepopSearchDepopProducts(query, market, perPage, page, cursor, priceMin, priceMax, brands, colours, sizes, conditions, gender, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
     }

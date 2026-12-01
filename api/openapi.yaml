@@ -4381,25 +4381,23 @@ paths:
       description: |-
         Customer reviews for an ASIN, filtered, sorted and paginated.
 
-        Reviews come from the product page's public featured block, which is the
-        only review surface Amazon serves anonymously — a subset of the full
-        history (``ratings_total`` reports the true total). ``pagination`` gives
-        the filtered count and the last page, so paging past it returns an empty
-        list. An unrecognised ``star`` or ``sort_by`` is rejected with 422 rather
-        than silently answered with unfiltered reviews.
+        ``mode=public`` (the default) returns the reviews shown on the product page:
+        a subset of the full history (``ratings_total`` reports the true total).
+        ``pagination`` gives the filtered count and the last page, so paging past it
+        returns an empty list. When Amazon hides a product's reviews from visitors the
+        answer is an unbilled 422 ``blocking_page_detected``, never an empty 200; on
+        amazon.com Amazon currently hides them for most products. An unrecognised
+        ``star`` or ``sort_by`` is rejected with 422 rather than silently answered
+        with unfiltered reviews.
 
-        ``mode=full`` serves the rest, pool first and woot second: one pool
-        account is leased and the authenticated review pages are walked until
-        Amazon stops returning new rows (a gate, the review-limit banner or an
-        expired session rotates the lease), then — when ``woot_offer`` names a
-        current woot.com offer page carrying the ASIN (.com only) — Amazon-owned
-        woot.com's anonymous reviews endpoint is fanned out as a bonus and merged
-        in, deduped by review id. The same filter / sort / pagination contract
-        applies to the collected set. When no source produced rows the answer is
-        503 (``pool_exhausted``, or ``reviews_unavailable`` when both paths ran)
-        — never an empty 200 that reads as "no reviews". Auth, max concurrency,
-        credits and usage logging are the gateway's, exactly as for every other
-        mode of this endpoint.
+        ``mode=full`` collects the deeper review history across Amazon's review
+        pages until Amazon shows no new reviews; ``max_pages``, ``per_star`` and
+        ``limit`` bound it. It is not available on every marketplace (an unsupported
+        one answers 503). With ``woot_offer`` (amazon.com only) the reviews on that
+        woot.com offer page are merged in, deduplicated by review id. The same
+        filter, sort and pagination contract applies to the collected set. When no
+        reviews could be read the answer is a 503 (not billed; retry later), never
+        an empty 200 that reads as "no reviews".
       operationId: amazon_get_product_reviews
       parameters:
       - explode: false
@@ -4470,16 +4468,18 @@ paths:
           title: Media Only
           type: boolean
         style: form
-      - description: public (anonymous featured block) | full (authenticated account
-          pool)
+      - description: "public: the reviews shown on the product page (fast; a subset)\
+          \ | full: the deeper review history, collected across Amazon's review pages\
+          \ (slower)"
         explode: true
         in: query
         name: mode
         required: false
         schema:
           default: public
-          description: public (anonymous featured block) | full (authenticated account
-            pool)
+          description: "public: the reviews shown on the product page (fast; a subset)\
+            \ | full: the deeper review history, collected across Amazon's review\
+            \ pages (slower)"
           title: Mode
           type: string
         style: form
@@ -4518,9 +4518,9 @@ paths:
           nullable: true
           type: integer
         style: form
-      - description: "full mode + .com: URL (or slug) of a CURRENT woot.com offer\
-          \ page carrying the ASIN — unlocks the anonymous woot reviews endpoint as\
-          \ a bonus transport after the account pool"
+      - description: "full mode, amazon.com only: URL (or slug) of a current woot.com\
+          \ offer page for the same product. Its reviews are merged in, deduplicated\
+          \ by review id."
         explode: true
         in: query
         name: woot_offer
@@ -8687,12 +8687,13 @@ paths:
         Full public vehicle specifications, equipment, photos, price and seller data.
 
         Exactly one of url or listing_id is required. Supported markets match
-        /markets. Successful detail costs 10 credits; removed or missing listings
-        return an unbilled 404. Invalid inputs return 422 and source failures 503.
+        /markets. Successful detail costs 10 credits; removed, sold or missing
+        listings return an unbilled 404. Invalid inputs return 422 and source
+        failures 503.
       operationId: autoscout24_get_listing
       parameters:
-      - description: "Full HTTPS listing URL from search results. Supply url or listing_id,\
-          \ not both."
+      - description: "Full HTTPS listing URL from search results, including online-purchase\
+          \ `/smyle/details/<uuid>/` URLs. Supply url or listing_id, not both."
         explode: true
         in: query
         name: url
@@ -9562,7 +9563,9 @@ paths:
       - Baidu
   /v1/baidu/images:
     get:
-      description: Baidu image search via the acjson JSON API.
+      description: |-
+        Baidu image search: title, full-size and thumbnail URLs, size and the source page of
+        each image.
       operationId: baidu_baidu_image_search
       parameters:
       - description: Search keywords
@@ -9748,6 +9751,20 @@ paths:
           title: Page
           type: integer
         style: form
+      - description: relevance (Baidu's order) | time (newest first)
+        explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          default: relevance
+          description: relevance (Baidu's order) | time (newest first)
+          enum:
+          - relevance
+          - time
+          title: Sort
+          type: string
+        style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
           \ it has not finished after `wait` seconds (0-120, default 25) the answer\
           \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
@@ -9922,6 +9939,46 @@ paths:
           maximum: 50
           minimum: 1
           title: Num
+          type: integer
+        style: form
+      - description: "Baidu's language filter: all, zh-cn (Simplified Chinese) or\
+          \ zh-tw (Traditional Chinese). Baidu treats it as a preference: results\
+          \ in the other script still appear."
+        explode: true
+        in: query
+        name: language
+        required: false
+        schema:
+          default: all
+          description: "Baidu's language filter: all, zh-cn (Simplified Chinese) or\
+            \ zh-tw (Traditional Chinese). Baidu treats it as a preference: results\
+            \ in the other script still appear."
+          enum:
+          - all
+          - zh-cn
+          - zh-tw
+          title: Language
+          type: string
+        style: form
+      - description: Only pages Baidu dates at or after this Unix time (seconds).
+        explode: true
+        in: query
+        name: time_from
+        required: false
+        schema:
+          minimum: 0
+          nullable: true
+          type: integer
+        style: form
+      - description: "Only pages Baidu dates at or before this Unix time (seconds).\
+          \ Default: now."
+        explode: true
+        in: query
+        name: time_to
+        required: false
+        schema:
+          minimum: 0
+          nullable: true
           type: integer
         style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
@@ -12332,8 +12389,11 @@ paths:
       - Bing
   /v1/bing/search:
     get:
-      description: "Bing web SERP — organic results, ads, related searches and total\
-        \ count."
+      description: |-
+        Bing web SERP — organic results, ads, related searches and total count.
+
+        Each ad carries its `block` on the page (top, middle, bottom or right). `total_results`
+        is null when Bing shows no result count.
       operationId: bing_web_search
       parameters:
       - description: "Search keywords, e.g. 'coffee machine'"
@@ -15410,7 +15470,7 @@ paths:
           title: Prompt
           type: string
         style: form
-      - description: "ISO-3166 alpha-2 egress country, e.g. 'US', 'GB', 'DE'."
+      - description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
         explode: true
         in: query
         name: country
@@ -15762,7 +15822,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: ISO-3166 alpha-2 egress country.
+      - description: ISO-3166 alpha-2 country to ask from.
         explode: true
         in: query
         name: country
@@ -16080,7 +16140,7 @@ paths:
       description: Models chatgpt.com currently serves to an anonymous visitor.
       operationId: chatgpt_list_chatgpt_models
       parameters:
-      - description: ISO-3166 alpha-2 egress country.
+      - description: ISO-3166 alpha-2 country to ask from.
         explode: true
         in: query
         name: country
@@ -16258,16 +16318,18 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Answer only from an exit in `country`, never another one; 503\
-          \ `country_unavailable` (not billed) when none answers. Requires `country`."
+      - description: "Answer only from `country`, never from another country; 503\
+          \ `country_unavailable` (not billed) when that country is unavailable right\
+          \ now. Requires `country`."
         explode: true
         in: query
         name: strict_country
         required: false
         schema:
           default: false
-          description: "Answer only from an exit in `country`, never another one;\
-            \ 503 `country_unavailable` (not billed) when none answers. Requires `country`."
+          description: "Answer only from `country`, never from another country; 503\
+            \ `country_unavailable` (not billed) when that country is unavailable\
+            \ right now. Requires `country`."
           title: Strict Country
           type: boolean
         style: form
@@ -16608,16 +16670,18 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Answer only from an exit in `country`, never another one; 503\
-          \ `country_unavailable` (not billed) when none answers. Requires `country`."
+      - description: "Answer only from `country`, never from another country; 503\
+          \ `country_unavailable` (not billed) when that country is unavailable right\
+          \ now. Requires `country`."
         explode: true
         in: query
         name: strict_country
         required: false
         schema:
           default: false
-          description: "Answer only from an exit in `country`, never another one;\
-            \ 503 `country_unavailable` (not billed) when none answers. Requires `country`."
+          description: "Answer only from `country`, never from another country; 503\
+            \ `country_unavailable` (not billed) when that country is unavailable\
+            \ right now. Requires `country`."
           title: Strict Country
           type: boolean
         style: form
@@ -17366,7 +17430,12 @@ paths:
       - Depop
   /v1/depop/search:
     get:
-      description: Search the Depop catalog with filters (cursor-paginated).
+      description: |-
+        Search the Depop catalog with filters.
+
+        Page with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true.
+        Search results carry no seller: `seller_username` is null; get the seller from product
+        detail.
       operationId: depop_search_depop_products
       parameters:
       - description: "Search text, e.g. 'nike vintage'"
@@ -17390,20 +17459,32 @@ paths:
           title: Market
           type: string
         style: form
-      - description: Results per page
+      - description: Results per page (at most 24)
         explode: true
         in: query
         name: per_page
         required: false
         schema:
           default: 24
-          description: Results per page
-          maximum: 100
+          description: Results per page (at most 24)
+          maximum: 24
           minimum: 1
           title: Per Page
           type: integer
         style: form
-      - description: Pagination cursor (from previous page)
+      - description: Page number; or page with `cursor`
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          description: Page number; or page with `cursor`
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - description: "`meta.next_cursor` of the previous page, to get the next one"
         explode: true
         in: query
         name: cursor
@@ -17441,10 +17522,10 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Comma-separated category IDs
+      - description: "Comma-separated colour slugs, e.g. 'black,red'"
         explode: true
         in: query
-        name: categories
+        name: colours
         required: false
         schema:
           nullable: true
@@ -17779,7 +17860,8 @@ paths:
       - Depop
   /v1/depop/users/{username}/products:
     get:
-      description: A user's active listings (cursor-paginated).
+      description: A user's active listings. Page with `cursor` (the previous page's
+        `meta.next_cursor`).
       operationId: depop_get_a_user_s_products
       parameters:
       - explode: false
@@ -17801,18 +17883,32 @@ paths:
           title: Market
           type: string
         style: form
-      - explode: true
+      - description: Results per page (at most 24)
+        explode: true
         in: query
         name: per_page
         required: false
         schema:
           default: 24
-          maximum: 100
+          description: Results per page (at most 24)
+          maximum: 24
           minimum: 1
           title: Per Page
           type: integer
         style: form
-      - description: Pagination cursor
+      - description: Page number; or page with `cursor`
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          description: Page number; or page with `cursor`
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - description: "`meta.next_cursor` of the previous page, to get the next one"
         explode: true
         in: query
         name: cursor
@@ -27034,7 +27130,7 @@ paths:
           title: Prompt
           type: string
         style: form
-      - description: "ISO-3166 alpha-2 egress country, e.g. 'US', 'GB', 'DE'."
+      - description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
         explode: true
         in: query
         name: country
@@ -27058,10 +27154,9 @@ paths:
           title: Web Search
           type: string
         style: form
-      - description: "UNAVAILABLE. Signed-out Gemini refuses image questions — it\
-          \ accepts the upload and then answers PERMISSION_DENIED to its own generate\
-          \ RPC, so this returns 422 immediately rather than charging for a render\
-          \ that cannot succeed. Use /v1/chatgpt/ask for image input."
+      - description: "UNAVAILABLE: Gemini does not answer image questions through\
+          \ this API, so this returns 422 immediately (not billed). Use /v1/chatgpt/ask\
+          \ for image input."
         explode: true
         in: query
         name: image_url
@@ -27387,7 +27482,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: ISO-3166 alpha-2 egress country.
+      - description: ISO-3166 alpha-2 country to ask from.
         explode: true
         in: query
         name: country
@@ -28069,6 +28164,11 @@ paths:
       description: |-
         Full app detail: ratings histogram, installs, pricing, IAP, developer,
         screenshots, version metadata and what's-new.
+
+        `developer.developer_id` is the id from the app's developer link: numeric where Play has
+        a custom developer page, otherwise the developer name (e.g. "Spotify AB"). Pass it as-is
+        to `/developers/{developer}`. `version` and `android_version_text` can be "Varies with
+        device"; `android_version` is then null.
       operationId: google-play_get_app_detail
       parameters:
       - description: "Android package id, e.g. 'com.whatsapp'."
@@ -28397,7 +28497,8 @@ paths:
       - Google-Play
   /v1/google-play/apps/{app_id}/reviews:
     get:
-      description: Paginated app reviews via the Play batchexecute RPC.
+      description: "Paginated app reviews: send `next_page_token` back as `page_token`\
+        \ for the next page."
       operationId: google-play_get_app_reviews
       parameters:
       - description: "Android package id, e.g. 'com.whatsapp'."
@@ -29269,13 +29370,15 @@ paths:
       description: A developer's published apps.
       operationId: google-play_get_developer_apps
       parameters:
-      - description: Developer name or numeric id
+      - description: "Developer name or numeric id: `developer.developer_id` from\
+          \ app detail"
         explode: false
         in: path
         name: developer
         required: true
         schema:
-          description: Developer name or numeric id
+          description: "Developer name or numeric id: `developer.developer_id` from\
+            \ app detail"
           title: Developer
           type: string
         style: simple
@@ -29584,8 +29687,8 @@ paths:
   /v1/google-play/search:
     get:
       description: |-
-        Search Google Play for apps and games (the ~30 server-rendered results;
-        Play exposes no page parameter).
+        Search Google Play for apps and games (Play's first ~30 results; Play has no
+        further pages).
       operationId: google-play_search_apps
       parameters:
       - description: "Search keywords, e.g. 'puzzle'"
@@ -29773,8 +29876,8 @@ paths:
         is false — the raw `answer_html` body.
 
         `location`, `uule` or `lat`/`lon` localise the answer ("near me", local
-        results) to that place, down to the city or district, wherever the
-        request exits from. Located answers echo a `location` object.
+        results) to that place, down to the city or district. Located answers
+        echo a `location` object.
       operationId: google_google_ai_mode_search
       parameters:
       - description: Search query for AI-generated response
@@ -29787,18 +29890,16 @@ paths:
           title: Q
           type: string
         style: form
-      - description: Google country (market) code. It shapes the answer; it does not
-          pick the exit IP's country. Defaults to the `location`'s country when `location`
-          is set.
+      - description: Google country (market) code. It shapes the answer. Defaults
+          to the `location`'s country when `location` is set.
         explode: true
         in: query
         name: gl
         required: false
         schema:
           default: us
-          description: Google country (market) code. It shapes the answer; it does
-            not pick the exit IP's country. Defaults to the `location`'s country when
-            `location` is set.
+          description: Google country (market) code. It shapes the answer. Defaults
+            to the `location`'s country when `location` is set.
           title: Gl
           type: string
         style: form
@@ -29814,8 +29915,8 @@ paths:
           type: string
         style: form
       - description: Include the raw `answer_html` (full answer body HTML) in the
-          response for maximum parity. It can be 100s of KB — set false when you only
-          need the structured `text_blocks` + `markdown`.
+          response. It can be 100s of KB — set false when you only need the structured
+          `text_blocks` + `markdown`.
         explode: true
         in: query
         name: include_html
@@ -29823,8 +29924,8 @@ paths:
         schema:
           default: true
           description: Include the raw `answer_html` (full answer body HTML) in the
-            response for maximum parity. It can be 100s of KB — set false when you
-            only need the structured `text_blocks` + `markdown`.
+            response. It can be 100s of KB — set false when you only need the structured
+            `text_blocks` + `markdown`.
           title: Include Html
           type: boolean
         style: form
@@ -30972,6 +31073,20 @@ paths:
           nullable: true
           type: integer
         style: form
+      - description: top (Google's order) | price (cheapest first)
+        explode: true
+        in: query
+        name: sort_by
+        required: false
+        schema:
+          default: top
+          description: top (Google's order) | price (cheapest first)
+          enum:
+          - top
+          - price
+          title: Sort By
+          type: string
+        style: form
       - description: A round-trip offer's departure_token; returns the return-leg
           flights for that selected outbound (round-trip only).
         explode: true
@@ -31186,6 +31301,48 @@ paths:
           title: Check Out
           type: string
         style: form
+      - explode: true
+        in: query
+        name: adults
+        required: false
+        schema:
+          default: 2
+          maximum: 10
+          minimum: 1
+          title: Adults
+          type: integer
+        style: form
+      - description: Accepted; rates are returned as Google shows them (no conversion)
+        explode: true
+        in: query
+        name: currency
+        required: false
+        schema:
+          default: USD
+          description: Accepted; rates are returned as Google shows them (no conversion)
+          title: Currency
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: gl
+        required: false
+        schema:
+          default: us
+          title: Gl
+          type: string
+        style: form
+      - description: Language code
+        explode: true
+        in: query
+        name: hl
+        required: false
+        schema:
+          default: en
+          description: Language code
+          title: Hl
+          type: string
+        style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
           \ it has not finished after `wait` seconds (0-120, default 25) the answer\
           \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
@@ -31321,6 +31478,9 @@ paths:
       - Google
   /v1/google/hotels/search:
     get:
+      description: |-
+        Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests
+        other dates. Price and star-class filters are not applied.
       operationId: google_search_hotels
       parameters:
       - description: Location or hotel name
@@ -31359,7 +31519,20 @@ paths:
         required: false
         schema:
           default: 2
+          maximum: 10
+          minimum: 1
           title: Adults
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: children
+        required: false
+        schema:
+          default: 0
+          maximum: 10
+          minimum: 0
+          title: Children
           type: integer
         style: form
       - explode: true
@@ -31378,6 +31551,17 @@ paths:
         schema:
           default: us
           title: Gl
+          type: string
+        style: form
+      - description: Language code
+        explode: true
+        in: query
+        name: hl
+        required: false
+        schema:
+          default: en
+          description: Language code
+          title: Hl
           type: string
         style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
@@ -31744,6 +31928,8 @@ paths:
       - Google
   /v1/google/jobs/search:
     get:
+      description: Search Google Jobs. Page with `next_page_token` until `pagination.next`
+        is null.
       operationId: google_search_google_jobs
       parameters:
       - description: "Job title, keywords"
@@ -31773,7 +31959,48 @@ paths:
           title: Gl
           type: string
         style: form
-      - explode: true
+      - description: "Language code, e.g. 'de'"
+        explode: true
+        in: query
+        name: hl
+        required: false
+        schema:
+          default: en
+          description: "Language code, e.g. 'de'"
+          title: Hl
+          type: string
+        style: form
+      - description: Result language; overrides `hl`
+        explode: true
+        in: query
+        name: language
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: Country code; overrides `gl`
+        explode: true
+        in: query
+        name: country
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: "Google domain, e.g. google.de"
+        explode: true
+        in: query
+        name: domain
+        required: false
+        schema:
+          default: google.com
+          description: "Google domain, e.g. google.de"
+          title: Domain
+          type: string
+        style: form
+      - description: FULLTIME | PARTTIME | CONTRACTOR | INTERN
+        explode: true
         in: query
         name: job_type
         required: false
@@ -31781,9 +32008,82 @@ paths:
           nullable: true
           type: string
         style: form
-      - explode: true
+      - description: today | 3days | week | month
+        explode: true
         in: query
         name: date_posted
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: "Work location: remote | work_from_home | hybrid | onsite"
+        explode: true
+        in: query
+        name: ltype
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: "Google Jobs filter chips, comma-separated"
+        explode: true
+        in: query
+        name: chips
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: A filter's `uds` token from the `filters` of a previous response
+        explode: true
+        in: query
+        name: uds
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: Google UULE location
+        explode: true
+        in: query
+        name: uule
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: Search radius around the location
+        explode: true
+        in: query
+        name: lrad
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
+      - description: "serp (default): Google Jobs, the listings from across the web\
+          \ that Google Search shows for the query and location. rpc: only job openings\
+          \ at Google itself (Google Careers)."
+        explode: true
+        in: query
+        name: mode
+        required: false
+        schema:
+          default: serp
+          description: "serp (default): Google Jobs, the listings from across the\
+            \ web that Google Search shows for the query and location. rpc: only job\
+            \ openings at Google itself (Google Careers)."
+          enum:
+          - serp
+          - rpc
+          title: Mode
+          type: string
+        style: form
+      - description: '`pagination.next` from the previous page'
+        explode: true
+        in: query
+        name: next_page_token
         required: false
         schema:
           nullable: true
@@ -31927,7 +32227,7 @@ paths:
       description: |-
         Google Lens visual search.
 
-        Response carries ``lens_results`` (Scrapingdog parity alias) with
+        Response carries ``lens_results`` with
         ``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` /
         ``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus
         ``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it
@@ -31941,13 +32241,12 @@ paths:
         the tiles Google marked buyable. ``visual_matches=false`` cannot be
         honoured: visual matches are the only grid served. Anything that could not
         be applied — including an exact-match lookup that came back empty — is
-        named in the ``warnings`` array rather than silently dropped (SCR-177,
-        SCR-180).
+        named in the ``warnings`` array rather than silently dropped.
 
         When Google has no matches for an image — it filters explicit images and
         matches removed under DMCA — the response is ``404`` with
         ``error: lens_no_visual_matches``. That is Google's final answer for the
-        image: it is not charged, and retrying will not change it (SCR-325).
+        image: it is not charged, and retrying will not change it.
       operationId: google_google_lens_visual_search
       parameters:
       - description: Public URL of the image to search visually
@@ -32323,18 +32622,20 @@ paths:
           title: Nfpr
           type: integer
         style: form
-      - description: "Require direct organic result URLs and resolve Google redirects\
-          \ in returned result links. JSON only. The handler returns HTTP 503 on a\
-          \ budget miss (2 s fast, 2.5 s full)."
+      - description: "Require direct organic result URLs: Google redirect links are\
+          \ resolved before the response is sent. JSON only. Returns HTTP 503 (not\
+          \ billed) when the links cannot all be resolved in time; retry, or leave\
+          \ it off and resolve them later with `POST /v1/google/resolve`."
         explode: true
         in: query
         name: require_resolved_links
         required: false
         schema:
           default: false
-          description: "Require direct organic result URLs and resolve Google redirects\
-            \ in returned result links. JSON only. The handler returns HTTP 503 on\
-            \ a budget miss (2 s fast, 2.5 s full)."
+          description: "Require direct organic result URLs: Google redirect links\
+            \ are resolved before the response is sent. JSON only. Returns HTTP 503\
+            \ (not billed) when the links cannot all be resolved in time; retry, or\
+            \ leave it off and resolve them later with `POST /v1/google/resolve`."
           title: Require Resolved Links
           type: boolean
         style: form
@@ -34318,6 +34619,7 @@ paths:
       - Google
   /v1/google/patents/search:
     get:
+      description: Search Google Patents. A malformed `before`/`after` date is a 422.
       operationId: google_search_patents
       parameters:
       - description: Search query (Boolean logic supported)
@@ -34360,7 +34662,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Inventor name(s)
+      - description: "Inventor name(s), comma-separated"
         explode: true
         in: query
         name: inventor
@@ -34369,7 +34671,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Assignee / company name(s)
+      - description: "Assignee / company name(s), comma-separated"
         explode: true
         in: query
         name: assignee
@@ -34378,7 +34680,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Country code (US, EP, WO, …)"
+      - description: "Country code(s), comma-separated (US, EP, WO, …)"
         explode: true
         in: query
         name: country
@@ -34415,7 +34717,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Before date YYYYMMDD
+      - description: "Before date: YYYYMMDD (the priority date), or prefixed with\
+          \ priority:, filing: or publication:, e.g. publication:20200101"
         explode: true
         in: query
         name: before
@@ -34424,7 +34727,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: After date YYYYMMDD
+      - description: "After date: YYYYMMDD (the priority date), or prefixed with priority:,\
+          \ filing: or publication:, e.g. publication:20200101"
         explode: true
         in: query
         name: after
@@ -34571,28 +34875,35 @@ paths:
       description: Get deep product details from Google's immersive product page.
       operationId: google_immersive_product_detail
       parameters:
+      - description: "The ``page_token`` of a ``/shopping/search`` result (also in\
+          \ its ``scrapebadger_product_detail_link``). Carries the product, query\
+          \ and market, so ``product_id`` and ``q`` are not needed with it."
+        explode: true
+        in: query
+        name: page_token
+        required: false
+        schema:
+          nullable: true
+          type: string
+        style: form
       - description: Google Shopping ``gpcid`` — the product_id returned on ``/shopping/search``
-          tiles. Scrapingdog-compatible.
+          tiles. Required unless ``page_token`` is given.
         explode: true
         in: query
         name: product_id
-        required: true
+        required: false
         schema:
-          description: Google Shopping ``gpcid`` — the product_id returned on ``/shopping/search``
-            tiles. Scrapingdog-compatible.
-          title: Product Id
+          nullable: true
           type: string
         style: form
-      - description: Original search query that surfaced the product. Required by
-          Google's ``/async/oapv`` RPC.
+      - description: Original search query that surfaced the product. Required with
+          ``product_id``.
         explode: true
         in: query
         name: q
-        required: true
+        required: false
         schema:
-          description: Original search query that surfaced the product. Required by
-            Google's ``/async/oapv`` RPC.
-          title: Q
+          nullable: true
           type: string
         style: form
       - description: Country code (ISO 3166 alpha-2)
@@ -34617,7 +34928,8 @@ paths:
           title: Hl
           type: string
         style: form
-      - description: Optional ``catalogid`` from the Shopping tile (improves parity).
+      - description: Optional ``catalogid`` from the Shopping tile (more complete
+          results).
         explode: true
         in: query
         name: catalog_id
@@ -34653,29 +34965,27 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "When true, fetch the full merchant-offer list via a secondary\
-          \ RPC (``/async/piu_ps``). Adds ~1 s."
+      - description: "When true, also return the full merchant-offer list. Adds ~1\
+          \ s."
         explode: true
         in: query
         name: include_offers
         required: false
         schema:
           default: false
-          description: "When true, fetch the full merchant-offer list via a secondary\
-            \ RPC (``/async/piu_ps``). Adds ~1 s."
+          description: "When true, also return the full merchant-offer list. Adds\
+            \ ~1 s."
           title: Include Offers
           type: boolean
         style: form
-      - description: "When true, fetch size/colour variants via a secondary RPC (``/async/toy_v``).\
-          \ Adds ~1 s."
+      - description: "When true, also return size/colour variants. Adds ~1 s."
         explode: true
         in: query
         name: include_variants
         required: false
         schema:
           default: false
-          description: "When true, fetch size/colour variants via a secondary RPC\
-            \ (``/async/toy_v``). Adds ~1 s."
+          description: "When true, also return size/colour variants. Adds ~1 s."
           title: Include Variants
           type: boolean
         style: form
@@ -35218,13 +35528,15 @@ paths:
         \ for a paper."
       operationId: google_get_citation_formats_for_a_scholar_paper
       parameters:
-      - description: Cluster ID from a search result
+      - description: "The `id` of a `/scholar/search` result, e.g. 'QEhbjTxy5DIJ'\
+          \ (not `inline_links.versions.cluster_id`)"
         explode: true
         in: query
         name: q
         required: true
         schema:
-          description: Cluster ID from a search result
+          description: "The `id` of a `/scholar/search` result, e.g. 'QEhbjTxy5DIJ'\
+            \ (not `inline_links.versions.cluster_id`)"
           title: Q
           type: string
         style: form
@@ -35374,7 +35686,8 @@ paths:
       - Google
   /v1/google/scholar/profiles:
     get:
-      description: Search Google Scholar for author profiles by name.
+      description: Search Google Scholar for author profiles by name. No matching
+        profile is a 404.
       operationId: google_search_scholar_author_profiles
       parameters:
       - description: Author name query (e.g. 'Geoffrey Hinton')
@@ -35398,7 +35711,7 @@ paths:
           title: Hl
           type: string
         style: form
-      - description: Pagination token (next page)
+      - description: Next-page token from a previous response
         explode: true
         in: query
         name: after_author
@@ -35407,7 +35720,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Pagination token (previous page)
+      - description: Previous-page token from a previous response
         explode: true
         in: query
         name: before_author
@@ -35558,9 +35871,9 @@ paths:
         ([BOOK]/[PDF]/...), wrapped ``inline_links`` (versions + cited_by +
         related), PDF ``resources`` list, and structured ``authors`` (with
         ``author_id`` for profiled authors — pipe straight into
-        ``/scholar/author``). Envelope carries ``scholar_results`` alias
-        (Scrapingdog parity), ``related_searches``, and matched
-        ``profiles`` cards.
+        ``/scholar/author``). The envelope also carries the same list as
+        ``scholar_results``, plus ``related_searches`` and matched ``profiles``
+        cards.
       operationId: google_search_google_scholar
       parameters:
       - description: Search query for scholarly articles
@@ -35871,18 +36184,20 @@ paths:
           pattern: "^[^\\r\\n]*$"
           type: string
         style: form
-      - description: "Require direct organic result URLs and resolve Google redirects\
-          \ in returned result links. JSON only. The handler returns HTTP 503 on a\
-          \ budget miss (2 s fast, 2.5 s full)."
+      - description: "Require direct organic result URLs: Google redirect links are\
+          \ resolved before the response is sent. JSON only. Returns HTTP 503 (not\
+          \ billed) when the links cannot all be resolved in time; retry, or leave\
+          \ it off and resolve them later with `POST /v1/google/resolve`."
         explode: true
         in: query
         name: require_resolved_links
         required: false
         schema:
           default: false
-          description: "Require direct organic result URLs and resolve Google redirects\
-            \ in returned result links. JSON only. The handler returns HTTP 503 on\
-            \ a budget miss (2 s fast, 2.5 s full)."
+          description: "Require direct organic result URLs: Google redirect links\
+            \ are resolved before the response is sent. JSON only. Returns HTTP 503\
+            \ (not billed) when the links cannot all be resolved in time; retry, or\
+            \ leave it off and resolve them later with `POST /v1/google/resolve`."
           title: Require Resolved Links
           type: boolean
         style: form
@@ -36428,9 +36743,8 @@ paths:
     get:
       description: |-
         Google Shopping seller offers (source + price + link per merchant) for a
-        product identified either by ``barcode`` (resolved via Google web search) or
-        by its Google Shopping ``catalog_id`` (read straight off Google's product
-        page, all seller pages fetched in parallel).
+        product identified either by ``barcode`` or by its Google Shopping ``catalog_id``.
+        A ``barcode`` that matches no product is a 404.
       operationId: google_multi_seller_offers_by_barcode
       parameters:
       - description: Product barcode — GTIN-8 / UPC-A / EAN-13 / GTIN-14
@@ -36640,7 +36954,8 @@ paths:
           title: Gl
           type: string
         style: form
-      - explode: true
+      - description: Minimum price
+        explode: true
         in: query
         name: min_price
         required: false
@@ -36648,7 +36963,8 @@ paths:
           nullable: true
           type: integer
         style: form
-      - explode: true
+      - description: Maximum price; below `min_price` is a 422
+        explode: true
         in: query
         name: max_price
         required: false
@@ -36656,7 +36972,8 @@ paths:
           nullable: true
           type: integer
         style: form
-      - explode: true
+      - description: price_low | price_high | rating
+        explode: true
         in: query
         name: sort_by
         required: false
@@ -37498,6 +37815,7 @@ paths:
       - Google
   /v1/google/trends/related:
     get:
+      description: Related queries for a search term. Related topics are not available.
       operationId: google_related_topics_queries
       parameters:
       - description: Search term
@@ -38016,7 +38334,8 @@ paths:
           title: Prompt
           type: string
         style: form
-      - description: Existing Grok conversation to continue.
+      - description: "The `conversation_id` of an earlier answer, to continue that\
+          \ conversation."
         explode: true
         in: query
         name: conversation_id
@@ -38025,14 +38344,16 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Assistant mode: auto, fast, or expert."
+      - description: "Assistant mode: auto (answers in fast mode), fast, or expert.\
+          \ expert can answer 503 (not billed) asking you to retry with mode=fast."
         explode: true
         in: query
         name: mode
         required: false
         schema:
           default: auto
-          description: "Assistant mode: auto, fast, or expert."
+          description: "Assistant mode: auto (answers in fast mode), fast, or expert.\
+            \ expert can answer 503 (not billed) asking you to retry with mode=fast."
           title: Mode
           type: string
         style: form
@@ -38356,14 +38677,16 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Assistant mode: auto, fast, or expert."
+      - description: "Assistant mode: auto (answers in fast mode), fast, or expert.\
+          \ expert can answer 503 (not billed) asking you to retry with mode=fast."
         explode: true
         in: query
         name: mode
         required: false
         schema:
           default: auto
-          description: "Assistant mode: auto, fast, or expert."
+          description: "Assistant mode: auto (answers in fast mode), fast, or expert.\
+            \ expert can answer 503 (not billed) asking you to retry with mode=fast."
           title: Mode
           type: string
         style: form
@@ -40181,8 +40504,10 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Radius around `location`: miles (uk) or km (au). Not offered\
-          \ by za."
+      - description: "Radius around `location`. uk: miles from the location's centre;\
+          \ listings farther away are left out, and `total_results` is null unless\
+          \ `location` is a full postcode (which gives a true radius). au: km. Not\
+          \ offered by za."
         explode: true
         in: query
         name: distance
@@ -41393,8 +41718,11 @@ paths:
       - Idealista
   /v1/idealista/properties/{property_code}/stats:
     get:
-      description: "Engagement counters for a listing: views, email contacts, sent-to-friend,\
-        \ favourites."
+      description: |-
+        Engagement counters for a listing: views, email contacts, sent-to-friend, favourites.
+
+        Idealista shows these counters only to the listing's own advertiser; for any other
+        listing the answer is an unbilled 404.
       operationId: idealista_get_listing_engagement_stats
       parameters:
       - explode: false
@@ -44006,6 +44334,9 @@ paths:
       - Instagram
   /v1/instagram/hashtags/{tag}/recent:
     get:
+      description: |-
+        Recent posts for a hashtag. An unbilled 503 means they can't be read right now;
+        retry later.
       operationId: instagram_recent_hashtag_posts
       parameters:
       - explode: false
@@ -44170,6 +44501,9 @@ paths:
       - Instagram
   /v1/instagram/hashtags/{tag}/top:
     get:
+      description: |-
+        Top posts for a hashtag. An unbilled 503 means they can't be read right now;
+        retry later.
       operationId: instagram_top_hashtag_posts
       parameters:
       - explode: false
@@ -45692,7 +46026,7 @@ paths:
       - Instagram
   /v1/instagram/users/{username}/followers:
     get:
-      description: "Followers list, paginated (account pool)."
+      description: "Followers list, paginated."
       operationId: instagram_get_followers
       parameters:
       - explode: false
@@ -46649,7 +46983,7 @@ paths:
       - Instagram
   /v1/instagram/users/{username}/stories:
     get:
-      description: Active stories (account pool only).
+      description: Active stories.
       operationId: instagram_get_active_stories
       parameters:
       - explode: false
@@ -48551,7 +48885,9 @@ paths:
       - Leboncoin
   /v1/linkedin/articles/{article_slug}:
     get:
-      description: "A public Pulse article — title, body, author, reactions (JSON-LD)."
+      description: |-
+        A public Pulse article — title, body, author, reactions. `comments` holds the
+        comments shown publicly, not all `comment_count` of them.
       operationId: linkedin_get_a_public_article
       parameters:
       - explode: false
@@ -48562,14 +48898,14 @@ paths:
           title: Article Slug
           type: string
         style: simple
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -48720,26 +49056,28 @@ paths:
           title: Company Id
           type: string
         style: simple
-      - description: "Pagination offset (0, 25, 50, ...)"
+      - description: "Result offset: LinkedIn returns pages of 10; the next page is\
+          \ `start` + `result_count` while `has_more` is true"
         explode: true
         in: query
         name: start
         required: false
         schema:
           default: 0
-          description: "Pagination offset (0, 25, 50, ...)"
+          description: "Result offset: LinkedIn returns pages of 10; the next page\
+            \ is `start` + `result_count` while `has_more` is true"
           minimum: 0
           title: Start
           type: integer
         style: form
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -48878,8 +49216,7 @@ paths:
       - LinkedIn
   /v1/linkedin/companies/{universal_name}:
     get:
-      description: "Public company page — industry, size, HQ, followers, specialties\
-        \ (JSON-LD + SSR)."
+      description: "Public company page — industry, size, HQ, followers, specialties."
       operationId: linkedin_get_company
       parameters:
       - explode: false
@@ -48890,14 +49227,14 @@ paths:
           title: Universal Name
           type: string
         style: simple
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -49225,7 +49562,7 @@ paths:
       - LinkedIn
   /v1/linkedin/jobs/search:
     get:
-      description: "Search public LinkedIn job postings (guest API, no login)."
+      description: Search public LinkedIn job postings.
       operationId: linkedin_search_linkedin_jobs
       parameters:
       - description: Job title / keywords
@@ -49309,26 +49646,28 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Pagination offset (0, 25, 50, ...)"
+      - description: "Result offset: LinkedIn returns pages of 10; the next page is\
+          \ `start` + `result_count` while `has_more` is true"
         explode: true
         in: query
         name: start
         required: false
         schema:
           default: 0
-          description: "Pagination offset (0, 25, 50, ...)"
+          description: "Result offset: LinkedIn returns pages of 10; the next page\
+            \ is `start` + `result_count` while `has_more` is true"
           minimum: 0
           title: Start
           type: integer
         style: form
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -49467,7 +49806,9 @@ paths:
       - LinkedIn
   /v1/linkedin/jobs/{job_id}:
     get:
-      description: "Full detail for one job posting (guest API, no login)."
+      description: |-
+        Full detail for one public job posting. `apply_url` is null when the posting's
+        external apply link is not public.
       operationId: linkedin_get_job_detail
       parameters:
       - explode: false
@@ -49478,14 +49819,14 @@ paths:
           title: Job Id
           type: string
         style: simple
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -49636,14 +49977,14 @@ paths:
           title: Course Slug
           type: string
         style: simple
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -49782,7 +50123,7 @@ paths:
       - LinkedIn
   /v1/linkedin/posts/{post_slug}:
     get:
-      description: "A public activity share — text, author, reactions, comments (JSON-LD)."
+      description: "A public activity share — text, author, reactions, comments."
       operationId: linkedin_get_a_public_post
       parameters:
       - explode: false
@@ -49793,14 +50134,14 @@ paths:
           title: Post Slug
           type: string
         style: simple
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -49941,7 +50282,7 @@ paths:
     get:
       description: |-
         Public profile by vanity id (the ``/in/{public_id}`` slug) — name, headline,
-        location, about, experience, education (public JSON-LD + SSR subset).
+        location, about, experience, education (what the public profile shows).
       operationId: linkedin_get_public_profile
       parameters:
       - explode: false
@@ -49952,14 +50293,14 @@ paths:
           title: Public Id
           type: string
         style: simple
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -50098,7 +50439,9 @@ paths:
       - LinkedIn
   /v1/linkedin/profiles/{public_id}/full:
     get:
-      description: Full profile using the server-owned authenticated LinkedIn session.
+      description: |-
+        Full member profile: paginated positions and the richer sections a public profile
+        does not show. A separate, higher tier than the public profile, never a fallback for it.
       operationId: linkedin_get_full_profile_through_the_authenticated_projection
       parameters:
       - explode: false
@@ -50109,14 +50452,14 @@ paths:
           title: Public Id
           type: string
         style: simple
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -50250,7 +50593,7 @@ paths:
               style: simple
       security:
       - ApiKeyAuth: []
-      summary: Get full profile through the authenticated projection
+      summary: Get full profile
       tags:
       - LinkedIn
   /v1/linkedin/schools/{universal_name}:
@@ -50267,14 +50610,14 @@ paths:
           title: Universal Name
           type: string
         style: simple
-      - description: Residential proxy country
+      - description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
         explode: true
         in: query
         name: country
         required: false
         schema:
           default: us
-          description: Residential proxy country
+          description: "Country to view LinkedIn from (ISO alpha-2), e.g. 'us', 'gb'"
           title: Country
           type: string
         style: form
@@ -51278,7 +51621,7 @@ paths:
           title: Prompt
           type: string
         style: form
-      - description: "ISO-3166 alpha-2 egress country, e.g. 'US', 'GB', 'DE'."
+      - description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
         explode: true
         in: query
         name: country
@@ -51585,7 +51928,7 @@ paths:
       description: Assistant modes meta.ai currently serves to an anonymous visitor.
       operationId: meta-ai_list_meta_ai_assistant_modes
       parameters:
-      - description: ISO-3166 alpha-2 egress country.
+      - description: ISO-3166 alpha-2 country to ask from.
         explode: true
         in: query
         name: country
@@ -61007,7 +61350,7 @@ paths:
           title: Prompt
           type: string
         style: form
-      - description: "ISO-3166 alpha-2 egress country, e.g. 'US', 'GB', 'DE'."
+      - description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
         explode: true
         in: query
         name: country
@@ -61016,23 +61359,25 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Answer only from an exit in `country`, never another one; 503\
-          \ `country_unavailable` (not billed) when none answers. Requires `country`."
+      - description: "Answer only from `country`, never from another country; 503\
+          \ `country_unavailable` (not billed) when that country is unavailable right\
+          \ now. Requires `country`."
         explode: true
         in: query
         name: strict_country
         required: false
         schema:
           default: false
-          description: "Answer only from an exit in `country`, never another one;\
-            \ 503 `country_unavailable` (not billed) when none answers. Requires `country`."
+          description: "Answer only from `country`, never from another country; 503\
+            \ `country_unavailable` (not billed) when that country is unavailable\
+            \ right now. Requires `country`."
           title: Strict Country
           type: boolean
         style: form
       - description: "Where the asker is: a city (tokyo, osaka, seoul, new-york, london,\
           \ ...) or 'lat,lng' in decimal degrees. Perplexity answers a local-sounding\
-          \ question for it instead of the exit IP's city. It does not pick the egress:\
-          \ `country` does."
+          \ question for that place. It does not change the country the question is\
+          \ asked from: `country` does."
         explode: true
         in: query
         name: location
@@ -61394,7 +61739,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: ISO-3166 alpha-2 egress country.
+      - description: ISO-3166 alpha-2 country to ask from.
         explode: true
         in: query
         name: country
@@ -61403,23 +61748,25 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Answer only from an exit in `country`, never another one; 503\
-          \ `country_unavailable` (not billed) when none answers. Requires `country`."
+      - description: "Answer only from `country`, never from another country; 503\
+          \ `country_unavailable` (not billed) when that country is unavailable right\
+          \ now. Requires `country`."
         explode: true
         in: query
         name: strict_country
         required: false
         schema:
           default: false
-          description: "Answer only from an exit in `country`, never another one;\
-            \ 503 `country_unavailable` (not billed) when none answers. Requires `country`."
+          description: "Answer only from `country`, never from another country; 503\
+            \ `country_unavailable` (not billed) when that country is unavailable\
+            \ right now. Requires `country`."
           title: Strict Country
           type: boolean
         style: form
       - description: "Where the asker is: a city (tokyo, osaka, seoul, new-york, london,\
           \ ...) or 'lat,lng' in decimal degrees. Perplexity answers a local-sounding\
-          \ question for it instead of the exit IP's city. It does not pick the egress:\
-          \ `country` does."
+          \ question for that place. It does not change the country the question is\
+          \ asked from: `country` does."
         explode: true
         in: query
         name: location
@@ -62340,14 +62687,17 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: relevant | newest | price_low | price_high | photo_count
+      - description: relevant | newest | price_low | price_high | photo_count | open_house.
+          US sold searches default to (and `newest` means) most recently sold first.
         explode: true
         in: query
         name: sort
         required: false
         schema:
           default: relevant
-          description: relevant | newest | price_low | price_high | photo_count
+          description: relevant | newest | price_low | price_high | photo_count |
+            open_house. US sold searches default to (and `newest` means) most recently
+            sold first.
           title: Sort
           type: string
         style: form
@@ -66629,7 +66979,10 @@ paths:
       - Redfin
   /v1/redfin/search:
     get:
-      description: Search Redfin for for-sale / for-rent / recently-sold properties.
+      description: |-
+        Search Redfin homes for sale: active and coming-soon listings.
+
+        There is no status filter: rentals and sold homes are not returned.
       operationId: redfin_search_properties
       parameters:
       - description: "City/state, ZIP, address or neighborhood"
@@ -72990,8 +73343,8 @@ paths:
       description: |-
         Native category/theme ranking. ID, PH, TH and VN are locally verified.
 
-        Types: 1 high seller, 2 trending, 3 ratings. Coverage depends on the configured
-        guest profile; a category recommendation feed is not used as a substitute.
+        Types: 1 high seller, 2 trending, 3 ratings. Coverage varies by region and
+        category; a category recommendation feed is not used as a substitute.
       operationId: tiktok_tiktok_shop_theme_ranking
       parameters:
       - explode: false
@@ -82528,8 +82881,8 @@ paths:
       description: |-
         Read catalog, listing, seller, review, sold-comparable, pricing, reference,
         shipping-reference, homepage or help data. No Vinted account is required.
-        This is an allowlisted read API, including read-only upstream POST queries.
-        Returns operation, market, and the upstream JSON under data. One credit.
+        Read-only: only the listed operations run.
+        Returns operation, market, and Vinted's own JSON under data. One credit.
         Sold comparable prices are not guaranteed final negotiated sale prices.
       operationId: vinted_read_vinted_mobile_data
       parameters:
@@ -82977,12 +83330,14 @@ paths:
   /v1/vinted/search_by_image:
     post:
       description: |-
-        Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and
-        market envelope. Visual ranking. Each item carries `similarity_score` on the calls where Vinted returns
-        a ranking, and null on the ones where it does not -- a null says nothing about the item. The score sits on
-        an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with
-        the other items in the SAME response, never to a fixed cut-off. Resend the same image
-        and pagination time for subsequent pages. Structured brand data may be null.
+        Find active Vinted listings from a photo, ranked by visual similarity.
+
+        10 credits per successful request. Returns the usual items, pagination and market
+        envelope. Each item carries a `similarity_score` when Vinted ranks the call, null when it
+        does not (a null says nothing about the item). The score is on Vinted's own scale, which
+        has no fixed range and can change without notice: compare it only with the other items in
+        the same response, never with a fixed cut-off. For the next pages, send the same image
+        with the `pagination.time` of the first page. Structured brand data may be null.
       operationId: vinted_search_by_image
       parameters:
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
@@ -86679,8 +87034,8 @@ paths:
       description: |-
         Marketplace seller profile — contact details, address, rating, policies.
 
-        No `page`: adding one makes Walmart's own SSR throw. Use
-        `/sellers/{id}/products` for the catalogue.
+        Takes no `page` parameter: use `/sellers/{id}/products` for the
+        catalogue.
       operationId: walmart_get_seller_profile
       parameters:
       - description: "Numeric catalog seller id, e.g. '101040442' — the `catalog_seller_id`\
@@ -87160,7 +87515,7 @@ paths:
       description: |-
         Detect which anti-bot and CAPTCHA systems are present on a URL.
 
-        Uses rnet to fetch the page and identify DataDome, Cloudflare, Akamai, Kasada,
+        Fetches the page and identifies DataDome, Cloudflare, Akamai, Kasada,
         Amazon WAF, reCAPTCHA, hCaptcha, GeeTest, and more.
         Cost: 1 credit.
       operationId: web_detect_anti_bot_and_captcha_systems
@@ -87447,9 +87802,6 @@ paths:
       description: |-
         Check health of the web scraper service.
 
-        Bypasses the proxy abstraction because web-scraper exposes ``/health``
-        at the root (no ``/api/v1`` prefix, unlike the other scraper services).
-
         Accepts ``HEAD`` so external uptime checkers (UptimeRobot uses HEAD
         by default for HTTP monitors) don't get a 405 Method Not Allowed.
       operationId: web_web_scraper_health_check
@@ -87467,9 +87819,6 @@ paths:
     head:
       description: |-
         Check health of the web scraper service.
-
-        Bypasses the proxy abstraction because web-scraper exposes ``/health``
-        at the root (no ``/api/v1`` prefix, unlike the other scraper services).
 
         Accepts ``HEAD`` so external uptime checkers (UptimeRobot uses HEAD
         by default for HTTP monitors) don't get a 405 Method Not Allowed.
@@ -87502,18 +87851,12 @@ paths:
         as ``unblock`` / ``X-Unblock`` (``discovering`` | ``cooldown`` | ``none``);
         once found it applies to later requests automatically.
 
-        Repeated identical upstream failures can return 429 with Retry-After under
-        the gateway's existing failure-backoff thresholds. Other URLs and changed
-        request options (including credentials) remain independent; validation
-        errors do not fund or trip this protection.
+        The same request failing again and again can return 429 with Retry-After.
+        Other URLs and changed request options (including credentials) are not
+        affected, and validation errors do not count.
 
-        One exception, added for SB-001083/SCR-64: a plain ``google.com/search``
-        web-SERP fetch is served by the dedicated Google scraper, whose rotation
-        loop is built for SearchGuard. Same request shape, same response shape,
-        billed at what it actually cost — the caller sees only a better hit rate.
-        ``serp_adapter`` fails closed, so any request carrying a parameter it does
-        not recognise as route-or-cost takes the generic path unchanged, and the
-        user-driven contract above still holds.
+        A plain ``google.com/search`` URL is answered by the Google Search API:
+        same request shape, same response shape, billed at what it actually cost.
       operationId: web_scrape_a_url
       parameters:
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
@@ -88866,8 +89209,11 @@ paths:
       - Yandex
   /v1/yandex/images/reverse:
     get:
-      description: "Reverse image search by URL — hosting pages, similar images, tags,\
-        \ other sizes."
+      description: |-
+        Reverse image search by URL — hosting pages, similar images, tags, other sizes.
+
+        An image Yandex cannot download answers an unbilled 422; check that the URL is public
+        and points at an image.
       operationId: yandex_reverse_image_search
       parameters:
       - description: Public URL of the image to reverse-search
@@ -88880,18 +89226,18 @@ paths:
           title: Image Url
           type: string
         style: form
-      - description: "Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that\
-          \ reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have\
-          \ a lower success rate."
+      - description: "Yandex market: 'tr' (yandex.com.tr, the default and the most\
+          \ reliable), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success\
+          \ rate."
         explode: true
         in: query
         name: domain
         required: false
         schema:
           default: tr
-          description: "Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that\
-            \ reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru'\
-            \ have a lower success rate."
+          description: "Yandex market: 'tr' (yandex.com.tr, the default and the most\
+            \ reliable), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success\
+            \ rate."
           title: Domain
           type: string
         style: form
@@ -89044,18 +89390,18 @@ paths:
           title: Query
           type: string
         style: form
-      - description: "Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that\
-          \ reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have\
-          \ a lower success rate."
+      - description: "Yandex market: 'tr' (yandex.com.tr, the default and the most\
+          \ reliable), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success\
+          \ rate."
         explode: true
         in: query
         name: domain
         required: false
         schema:
           default: tr
-          description: "Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that\
-            \ reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru'\
-            \ have a lower success rate."
+          description: "Yandex market: 'tr' (yandex.com.tr, the default and the most\
+            \ reliable), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have a lower success\
+            \ rate."
           title: Domain
           type: string
         style: form
@@ -89337,8 +89683,9 @@ paths:
       - Yandex
   /v1/yandex/search:
     get:
-      description: "Search Yandex web results — organic results, ads, displayed URLs,\
-        \ snippets."
+      description: |-
+        Search Yandex web results — organic results with title, site name, displayed URL,
+        snippet and favicon, plus ads.
       operationId: yandex_web_search
       parameters:
       - description: "Search query, e.g. 'coffee machine'"
@@ -89351,18 +89698,18 @@ paths:
           title: Query
           type: string
         style: form
-      - description: "Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that\
-          \ reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru' have\
-          \ a lower success rate."
+      - description: "Yandex market: 'tr' (yandex.com.tr, the default), 'com', 'ru',\
+          \ 'by', 'kz', 'uz'. com, ru, by, kz and uz return that market's results\
+          \ from yandex.com.tr: the response `domain` says yandex.com.tr."
         explode: true
         in: query
         name: domain
         required: false
         schema:
           default: tr
-          description: "Yandex market: 'tr' (yandex.com.tr, DEFAULT — the domain that\
-            \ reliably clears anti-bot), 'com', 'ru', 'by', 'kz', 'uz'. 'com'/'ru'\
-            \ have a lower success rate."
+          description: "Yandex market: 'tr' (yandex.com.tr, the default), 'com', 'ru',\
+            \ 'by', 'kz', 'uz'. com, ru, by, kz and uz return that market's results\
+            \ from yandex.com.tr: the response `domain` says yandex.com.tr."
           title: Domain
           type: string
         style: form
@@ -89386,7 +89733,8 @@ paths:
           nullable: true
           type: integer
         style: form
-      - description: "UI language: ru, en, tr, be, kk, uk"
+      - description: "Only results in this language: ru, en, tr, be, kk, uk. Not a\
+          \ UI language; omit it (the default) for results in any language."
         explode: true
         in: query
         name: lang
@@ -95297,8 +95645,9 @@ paths:
       - YouTube
   /v1/youtube/videos/{video_id}/streams:
     get:
-      description: Stream/format metadata (best-effort; media URLs may be PO-token
-        gated).
+      description: |-
+        Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media
+        URLs).
       operationId: youtube_stream_formats
       parameters:
       - explode: false
@@ -98581,10 +98930,12 @@ components:
           title: Results
         query_info:
           additionalProperties: true
+          description: "How Brave read the query (original and altered query, spellcheck,\
+            \ related queries, operators, safesearch) and the `applied_preferences`."
           title: Query Info
         source_url:
+          description: The Brave Search results page for the same request.
           title: Source Url
-          type: string
         fetched_at:
           title: Fetched At
         fetched_utc:
@@ -98774,10 +99125,12 @@ components:
           title: Results
         query_info:
           additionalProperties: true
+          description: "How Brave read the query (original and altered query, spellcheck,\
+            \ related queries, operators, safesearch) and the `applied_preferences`."
           title: Query Info
         source_url:
+          description: The Brave Search results page for the same request.
           title: Source Url
-          type: string
         fetched_at:
           title: Fetched At
         fetched_utc:
@@ -99667,10 +100020,12 @@ components:
           title: Results
         query_info:
           additionalProperties: true
+          description: "How Brave read the query (original and altered query, spellcheck,\
+            \ related queries, operators, safesearch) and the `applied_preferences`."
           title: Query Info
         source_url:
+          description: The Brave Search results page for the same request.
           title: Source Url
-          type: string
         fetched_at:
           title: Fetched At
         fetched_utc:
@@ -100199,11 +100554,11 @@ components:
       additionalProperties: true
       example:
         summary: summary
-        count: 7
+        count: 0
         type: type
         rows:
         - repository_link: repository_link
-          count: 0
+          count: 7
           link: link
           created_at: created_at
           links:
@@ -100214,9 +100569,9 @@ components:
           text: text
           title: title
           repository: repository
-          created_utc: 7.058770351582356
+          created_utc: 6.519180951018382
         - repository_link: repository_link
-          count: 0
+          count: 7
           link: link
           created_at: created_at
           links:
@@ -100227,7 +100582,7 @@ components:
           text: text
           title: title
           repository: repository
-          created_utc: 7.058770351582356
+          created_utc: 6.519180951018382
       properties:
         type:
           title: Type
@@ -100252,14 +100607,16 @@ components:
       example:
         summary: summary
         pull_requests_percentage: 3
-        commits_percentage: 5
-        issues_percentage: 3
+        commits_percentage: 6
+        issues_percentage: 7
         repositories:
         - name: name
           link: link
+          repository_count: 0
         - name: name
           link: link
-        code_review_percentage: 6
+          repository_count: 0
+        code_review_percentage: 3
         description: description
       properties:
         summary:
@@ -100290,7 +100647,7 @@ components:
       additionalProperties: true
       example:
         repository_link: repository_link
-        count: 0
+        count: 7
         link: link
         created_at: created_at
         links:
@@ -100301,7 +100658,7 @@ components:
         text: text
         title: title
         repository: repository
-        created_utc: 7.058770351582356
+        created_utc: 6.519180951018382
       properties:
         text:
           title: Text
@@ -100448,11 +100805,11 @@ components:
         total: 2
         activity:
         - summary: summary
-          count: 7
+          count: 0
           type: type
           rows:
           - repository_link: repository_link
-            count: 0
+            count: 7
             link: link
             created_at: created_at
             links:
@@ -100463,9 +100820,9 @@ components:
             text: text
             title: title
             repository: repository
-            created_utc: 7.058770351582356
+            created_utc: 6.519180951018382
           - repository_link: repository_link
-            count: 0
+            count: 7
             link: link
             created_at: created_at
             links:
@@ -100476,13 +100833,13 @@ components:
             text: text
             title: title
             repository: repository
-            created_utc: 7.058770351582356
+            created_utc: 6.519180951018382
         - summary: summary
-          count: 7
+          count: 0
           type: type
           rows:
           - repository_link: repository_link
-            count: 0
+            count: 7
             link: link
             created_at: created_at
             links:
@@ -100493,9 +100850,9 @@ components:
             text: text
             title: title
             repository: repository
-            created_utc: 7.058770351582356
+            created_utc: 6.519180951018382
           - repository_link: repository_link
-            count: 0
+            count: 7
             link: link
             created_at: created_at
             links:
@@ -100506,28 +100863,30 @@ components:
             text: text
             title: title
             repository: repository
-            created_utc: 7.058770351582356
-        private_contributions: 6
+            created_utc: 6.519180951018382
+        private_contributions: 0
         previous_activity_url: previous_activity_url
         activity_overview:
           summary: summary
           pull_requests_percentage: 3
-          commits_percentage: 5
-          issues_percentage: 3
+          commits_percentage: 6
+          issues_percentage: 7
           repositories:
           - name: name
             link: link
+            repository_count: 0
           - name: name
             link: link
-          code_review_percentage: 6
+            repository_count: 0
+          code_review_percentage: 3
           description: description
         activity_to: activity_to
         from: 2000-01-23
         to: 2000-01-23
         activity_from: activity_from
         years:
-        - 0
-        - 0
+        - 4
+        - 4
       properties:
         total:
           title: Total
@@ -100749,6 +101108,7 @@ components:
       example:
         name: name
         link: link
+        repository_count: 0
       properties:
         name:
           title: Name
@@ -100756,6 +101116,10 @@ components:
         link:
           title: Link
           type: string
+        repository_count:
+          minimum: 0.0
+          nullable: true
+          type: integer
       required:
       - link
       - name
@@ -100763,11 +101127,11 @@ components:
     GitHubPagination:
       additionalProperties: true
       example:
-        next_page: 8
-        total: 7
+        next_page: 7
+        total: 3
         next_page_token: next_page_token
         has_next: true
-        page: 4
+        page: 8
         page_count: 3
       properties:
         has_next:
@@ -101036,11 +101400,11 @@ components:
           link: link
           count: 1
         pagination:
-          next_page: 8
-          total: 7
+          next_page: 7
+          total: 3
           next_page_token: next_page_token
           has_next: true
-          page: 4
+          page: 8
           page_count: 3
         sponsoring:
         - avatar_url: avatar_url
@@ -101204,8 +101568,10 @@ components:
         star_lists:
         - name: name
           link: link
+          repository_count: 0
         - name: name
           link: link
+          repository_count: 0
         highlights:
         - link: link
           text: text
@@ -101222,11 +101588,11 @@ components:
           total: 2
           activity:
           - summary: summary
-            count: 7
+            count: 0
             type: type
             rows:
             - repository_link: repository_link
-              count: 0
+              count: 7
               link: link
               created_at: created_at
               links:
@@ -101237,9 +101603,9 @@ components:
               text: text
               title: title
               repository: repository
-              created_utc: 7.058770351582356
+              created_utc: 6.519180951018382
             - repository_link: repository_link
-              count: 0
+              count: 7
               link: link
               created_at: created_at
               links:
@@ -101250,13 +101616,13 @@ components:
               text: text
               title: title
               repository: repository
-              created_utc: 7.058770351582356
+              created_utc: 6.519180951018382
           - summary: summary
-            count: 7
+            count: 0
             type: type
             rows:
             - repository_link: repository_link
-              count: 0
+              count: 7
               link: link
               created_at: created_at
               links:
@@ -101267,9 +101633,9 @@ components:
               text: text
               title: title
               repository: repository
-              created_utc: 7.058770351582356
+              created_utc: 6.519180951018382
             - repository_link: repository_link
-              count: 0
+              count: 7
               link: link
               created_at: created_at
               links:
@@ -101280,28 +101646,30 @@ components:
               text: text
               title: title
               repository: repository
-              created_utc: 7.058770351582356
-          private_contributions: 6
+              created_utc: 6.519180951018382
+          private_contributions: 0
           previous_activity_url: previous_activity_url
           activity_overview:
             summary: summary
             pull_requests_percentage: 3
-            commits_percentage: 5
-            issues_percentage: 3
+            commits_percentage: 6
+            issues_percentage: 7
             repositories:
             - name: name
               link: link
+              repository_count: 0
             - name: name
               link: link
-            code_review_percentage: 6
+              repository_count: 0
+            code_review_percentage: 3
             description: description
           activity_to: activity_to
           from: 2000-01-23
           to: 2000-01-23
           activity_from: activity_from
           years:
-          - 0
-          - 0
+          - 4
+          - 4
         pinned_repositories:
         - owner:
             avatar_url: avatar_url
@@ -103487,6 +103855,9 @@ components:
           enum:
           - GET
           - POST
+          - PUT
+          - PATCH
+          - DELETE
           title: Method
           type: string
         path:

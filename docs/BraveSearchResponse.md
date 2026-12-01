@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **SafeSearch** | **string** |  | 
 **ResultCount** | **int** |  | 
 **Results** | [**List&lt;BraveResult&gt;**](BraveResult.md) |  | 
-**QueryInfo** | **Dictionary&lt;string, Object&gt;** |  | 
-**SourceUrl** | **string** |  | 
+**QueryInfo** | **Dictionary&lt;string, Object&gt;** | How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the &#x60;applied_preferences&#x60;. | 
+**SourceUrl** | **string** | The Brave Search results page for the same request. | 
 **FetchedAt** | **string** |  | 
 **FetchedUtc** | **decimal** |  | 
 **Page** | **int** |  | 

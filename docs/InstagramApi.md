@@ -264,7 +264,7 @@ catch (ApiException e)
 
 Get active stories
 
-Active stories (account pool only).
+Active stories.
 
 ### Example
 ```csharp
@@ -612,7 +612,7 @@ catch (ApiException e)
 
 Get followers
 
-Followers list, paginated (account pool).
+Followers list, paginated.
 
 ### Example
 ```csharp
@@ -2082,6 +2082,8 @@ This endpoint does not need any parameter.
 
 Recent hashtag posts
 
+Recent posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
+
 ### Example
 ```csharp
 using System.Collections.Generic;
@@ -2541,6 +2543,8 @@ catch (ApiException e)
 > Object InstagramTopHashtagPosts (string tag, int? amount = null, string cursor = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, int? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
 
 Top hashtag posts
+
+Top posts for a hashtag. An unbilled 503 means they can't be read right now; retry later.
 
 ### Example
 ```csharp

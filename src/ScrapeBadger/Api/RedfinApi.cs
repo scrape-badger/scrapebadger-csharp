@@ -244,7 +244,7 @@ namespace ScrapeBadger.Api
         /// Search properties
         /// </summary>
         /// <remarks>
-        /// Search Redfin for for-sale / for-rent / recently-sold properties.
+        /// Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="location">City/state, ZIP, address or neighborhood</param>
@@ -280,7 +280,7 @@ namespace ScrapeBadger.Api
         /// Search properties
         /// </summary>
         /// <remarks>
-        /// Search Redfin for for-sale / for-rent / recently-sold properties.
+        /// Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="location">City/state, ZIP, address or neighborhood</param>
@@ -551,7 +551,7 @@ namespace ScrapeBadger.Api
         /// Search properties
         /// </summary>
         /// <remarks>
-        /// Search Redfin for for-sale / for-rent / recently-sold properties.
+        /// Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="location">City/state, ZIP, address or neighborhood</param>
@@ -588,7 +588,7 @@ namespace ScrapeBadger.Api
         /// Search properties
         /// </summary>
         /// <remarks>
-        /// Search Redfin for for-sale / for-rent / recently-sold properties.
+        /// Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="location">City/state, ZIP, address or neighborhood</param>
@@ -2097,7 +2097,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search properties Search Redfin for for-sale / for-rent / recently-sold properties.
+        /// Search properties Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="location">City/state, ZIP, address or neighborhood</param>
@@ -2134,7 +2134,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search properties Search Redfin for for-sale / for-rent / recently-sold properties.
+        /// Search properties Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="location">City/state, ZIP, address or neighborhood</param>
@@ -2307,7 +2307,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search properties Search Redfin for for-sale / for-rent / recently-sold properties.
+        /// Search properties Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="location">City/state, ZIP, address or neighborhood</param>
@@ -2345,7 +2345,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search properties Search Redfin for for-sale / for-rent / recently-sold properties.
+        /// Search properties Search Redfin homes for sale: active and coming-soon listings.  There is no status filter: rentals and sold homes are not returned.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="location">City/state, ZIP, address or neighborhood</param>

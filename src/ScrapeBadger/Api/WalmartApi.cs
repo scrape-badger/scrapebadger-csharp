@@ -228,7 +228,7 @@ namespace ScrapeBadger.Api
         /// Get seller profile
         /// </summary>
         /// <remarks>
-        /// Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+        /// Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sellerId">Numeric catalog seller id, e.g. &#39;101040442&#39; — the &#x60;catalog_seller_id&#x60; on a product, NOT the 32-char hex &#x60;seller_id&#x60; (which 404s).</param>
@@ -246,7 +246,7 @@ namespace ScrapeBadger.Api
         /// Get seller profile
         /// </summary>
         /// <remarks>
-        /// Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+        /// Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sellerId">Numeric catalog seller id, e.g. &#39;101040442&#39; — the &#x60;catalog_seller_id&#x60; on a product, NOT the 32-char hex &#x60;seller_id&#x60; (which 404s).</param>
@@ -665,7 +665,7 @@ namespace ScrapeBadger.Api
         /// Get seller profile
         /// </summary>
         /// <remarks>
-        /// Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+        /// Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sellerId">Numeric catalog seller id, e.g. &#39;101040442&#39; — the &#x60;catalog_seller_id&#x60; on a product, NOT the 32-char hex &#x60;seller_id&#x60; (which 404s).</param>
@@ -684,7 +684,7 @@ namespace ScrapeBadger.Api
         /// Get seller profile
         /// </summary>
         /// <remarks>
-        /// Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+        /// Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sellerId">Numeric catalog seller id, e.g. &#39;101040442&#39; — the &#x60;catalog_seller_id&#x60; on a product, NOT the 32-char hex &#x60;seller_id&#x60; (which 404s).</param>
@@ -2287,7 +2287,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get seller profile Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+        /// Get seller profile Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sellerId">Numeric catalog seller id, e.g. &#39;101040442&#39; — the &#x60;catalog_seller_id&#x60; on a product, NOT the 32-char hex &#x60;seller_id&#x60; (which 404s).</param>
@@ -2306,7 +2306,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get seller profile Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+        /// Get seller profile Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sellerId">Numeric catalog seller id, e.g. &#39;101040442&#39; — the &#x60;catalog_seller_id&#x60; on a product, NOT the 32-char hex &#x60;seller_id&#x60; (which 404s).</param>
@@ -2389,7 +2389,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get seller profile Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+        /// Get seller profile Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sellerId">Numeric catalog seller id, e.g. &#39;101040442&#39; — the &#x60;catalog_seller_id&#x60; on a product, NOT the 32-char hex &#x60;seller_id&#x60; (which 404s).</param>
@@ -2409,7 +2409,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Get seller profile Marketplace seller profile — contact details, address, rating, policies.  No &#x60;page&#x60;: adding one makes Walmart&#39;s own SSR throw. Use &#x60;/sellers/{id}/products&#x60; for the catalogue.
+        /// Get seller profile Marketplace seller profile — contact details, address, rating, policies.  Takes no &#x60;page&#x60; parameter: use &#x60;/sellers/{id}/products&#x60; for the catalogue.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sellerId">Numeric catalog seller id, e.g. &#39;101040442&#39; — the &#x60;catalog_seller_id&#x60; on a product, NOT the 32-char hex &#x60;seller_id&#x60; (which 404s).</param>

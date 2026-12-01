@@ -282,7 +282,7 @@ namespace ScrapeBadger.Api
         /// Read Vinted mobile data
         /// </summary>
         /// <remarks>
-        /// Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. This is an allowlisted read API, including read-only upstream POST queries. Returns operation, market, and the upstream JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+        /// Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operation"></param>
@@ -301,7 +301,7 @@ namespace ScrapeBadger.Api
         /// Read Vinted mobile data
         /// </summary>
         /// <remarks>
-        /// Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. This is an allowlisted read API, including read-only upstream POST queries. Returns operation, market, and the upstream JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+        /// Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operation"></param>
@@ -356,7 +356,7 @@ namespace ScrapeBadger.Api
         /// Search by image
         /// </summary>
         /// <remarks>
-        /// Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and market envelope. Visual ranking. Each item carries &#x60;similarity_score&#x60; on the calls where Vinted returns a ranking, and null on the ones where it does not - - a null says nothing about the item. The score sits on an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with the other items in the SAME response, never to a fixed cut-off. Resend the same image and pagination time for subsequent pages. Structured brand data may be null.
+        /// Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a &#x60;similarity_score&#x60; when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted&#39;s own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the &#x60;pagination.time&#x60; of the first page. Structured brand data may be null.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vintedImageSearchRequest"></param>
@@ -374,7 +374,7 @@ namespace ScrapeBadger.Api
         /// Search by image
         /// </summary>
         /// <remarks>
-        /// Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and market envelope. Visual ranking. Each item carries &#x60;similarity_score&#x60; on the calls where Vinted returns a ranking, and null on the ones where it does not - - a null says nothing about the item. The score sits on an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with the other items in the SAME response, never to a fixed cut-off. Resend the same image and pagination time for subsequent pages. Structured brand data may be null.
+        /// Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a &#x60;similarity_score&#x60; when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted&#39;s own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the &#x60;pagination.time&#x60; of the first page. Structured brand data may be null.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vintedImageSearchRequest"></param>
@@ -768,7 +768,7 @@ namespace ScrapeBadger.Api
         /// Read Vinted mobile data
         /// </summary>
         /// <remarks>
-        /// Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. This is an allowlisted read API, including read-only upstream POST queries. Returns operation, market, and the upstream JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+        /// Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operation"></param>
@@ -788,7 +788,7 @@ namespace ScrapeBadger.Api
         /// Read Vinted mobile data
         /// </summary>
         /// <remarks>
-        /// Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. This is an allowlisted read API, including read-only upstream POST queries. Returns operation, market, and the upstream JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+        /// Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operation"></param>
@@ -846,7 +846,7 @@ namespace ScrapeBadger.Api
         /// Search by image
         /// </summary>
         /// <remarks>
-        /// Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and market envelope. Visual ranking. Each item carries &#x60;similarity_score&#x60; on the calls where Vinted returns a ranking, and null on the ones where it does not - - a null says nothing about the item. The score sits on an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with the other items in the SAME response, never to a fixed cut-off. Resend the same image and pagination time for subsequent pages. Structured brand data may be null.
+        /// Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a &#x60;similarity_score&#x60; when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted&#39;s own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the &#x60;pagination.time&#x60; of the first page. Structured brand data may be null.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vintedImageSearchRequest"></param>
@@ -865,7 +865,7 @@ namespace ScrapeBadger.Api
         /// Search by image
         /// </summary>
         /// <remarks>
-        /// Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and market envelope. Visual ranking. Each item carries &#x60;similarity_score&#x60; on the calls where Vinted returns a ranking, and null on the ones where it does not - - a null says nothing about the item. The score sits on an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with the other items in the SAME response, never to a fixed cut-off. Resend the same image and pagination time for subsequent pages. Structured brand data may be null.
+        /// Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a &#x60;similarity_score&#x60; when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted&#39;s own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the &#x60;pagination.time&#x60; of the first page. Structured brand data may be null.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vintedImageSearchRequest"></param>
@@ -2669,7 +2669,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Read Vinted mobile data Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. This is an allowlisted read API, including read-only upstream POST queries. Returns operation, market, and the upstream JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+        /// Read Vinted mobile data Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operation"></param>
@@ -2689,7 +2689,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Read Vinted mobile data Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. This is an allowlisted read API, including read-only upstream POST queries. Returns operation, market, and the upstream JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+        /// Read Vinted mobile data Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operation"></param>
@@ -2779,7 +2779,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Read Vinted mobile data Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. This is an allowlisted read API, including read-only upstream POST queries. Returns operation, market, and the upstream JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+        /// Read Vinted mobile data Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operation"></param>
@@ -2800,7 +2800,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Read Vinted mobile data Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. This is an allowlisted read API, including read-only upstream POST queries. Returns operation, market, and the upstream JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
+        /// Read Vinted mobile data Read catalog, listing, seller, review, sold-comparable, pricing, reference, shipping-reference, homepage or help data. No Vinted account is required. Read-only: only the listed operations run. Returns operation, market, and Vinted&#39;s own JSON under data. One credit. Sold comparable prices are not guaranteed final negotiated sale prices.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="operation"></param>
@@ -3115,7 +3115,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search by image Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and market envelope. Visual ranking. Each item carries &#x60;similarity_score&#x60; on the calls where Vinted returns a ranking, and null on the ones where it does not - - a null says nothing about the item. The score sits on an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with the other items in the SAME response, never to a fixed cut-off. Resend the same image and pagination time for subsequent pages. Structured brand data may be null.
+        /// Search by image Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a &#x60;similarity_score&#x60; when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted&#39;s own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the &#x60;pagination.time&#x60; of the first page. Structured brand data may be null.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vintedImageSearchRequest"></param>
@@ -3134,7 +3134,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search by image Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and market envelope. Visual ranking. Each item carries &#x60;similarity_score&#x60; on the calls where Vinted returns a ranking, and null on the ones where it does not - - a null says nothing about the item. The score sits on an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with the other items in the SAME response, never to a fixed cut-off. Resend the same image and pagination time for subsequent pages. Structured brand data may be null.
+        /// Search by image Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a &#x60;similarity_score&#x60; when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted&#39;s own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the &#x60;pagination.time&#x60; of the first page. Structured brand data may be null.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vintedImageSearchRequest"></param>
@@ -3218,7 +3218,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search by image Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and market envelope. Visual ranking. Each item carries &#x60;similarity_score&#x60; on the calls where Vinted returns a ranking, and null on the ones where it does not - - a null says nothing about the item. The score sits on an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with the other items in the SAME response, never to a fixed cut-off. Resend the same image and pagination time for subsequent pages. Structured brand data may be null.
+        /// Search by image Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a &#x60;similarity_score&#x60; when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted&#39;s own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the &#x60;pagination.time&#x60; of the first page. Structured brand data may be null.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vintedImageSearchRequest"></param>
@@ -3238,7 +3238,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search by image Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and market envelope. Visual ranking. Each item carries &#x60;similarity_score&#x60; on the calls where Vinted returns a ranking, and null on the ones where it does not - - a null says nothing about the item. The score sits on an unbounded scale that Vinted changes without notice (0-1 in Sep 2026, ~36-44 since): compare it only with the other items in the SAME response, never to a fixed cut-off. Resend the same image and pagination time for subsequent pages. Structured brand data may be null.
+        /// Search by image Find active Vinted listings from a photo, ranked by visual similarity.  10 credits per successful request. Returns the usual items, pagination and market envelope. Each item carries a &#x60;similarity_score&#x60; when Vinted ranks the call, null when it does not (a null says nothing about the item). The score is on Vinted&#39;s own scale, which has no fixed range and can change without notice: compare it only with the other items in the same response, never with a fixed cut-off. For the next pages, send the same image with the &#x60;pagination.time&#x60; of the first page. Structured brand data may be null.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="vintedImageSearchRequest"></param>
