@@ -373,9 +373,9 @@ namespace ScrapeBadger.Api
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="text">Free-text query (optional)</param>
-        /// <param name="category">Category id (see /categories) (optional)</param>
-        /// <param name="regionId">Region id (see /regions) (optional)</param>
-        /// <param name="departmentId">Department id, e.g. 75 (optional)</param>
+        /// <param name="category">Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)</param>
+        /// <param name="regionId">Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)</param>
+        /// <param name="departmentId">Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)</param>
         /// <param name="city"> (optional)</param>
         /// <param name="zipcode"> (optional)</param>
         /// <param name="priceMin"> (optional)</param>
@@ -403,9 +403,9 @@ namespace ScrapeBadger.Api
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="text">Free-text query (optional)</param>
-        /// <param name="category">Category id (see /categories) (optional)</param>
-        /// <param name="regionId">Region id (see /regions) (optional)</param>
-        /// <param name="departmentId">Department id, e.g. 75 (optional)</param>
+        /// <param name="category">Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)</param>
+        /// <param name="regionId">Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)</param>
+        /// <param name="departmentId">Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)</param>
         /// <param name="city"> (optional)</param>
         /// <param name="zipcode"> (optional)</param>
         /// <param name="priceMin"> (optional)</param>
@@ -816,9 +816,9 @@ namespace ScrapeBadger.Api
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="text">Free-text query (optional)</param>
-        /// <param name="category">Category id (see /categories) (optional)</param>
-        /// <param name="regionId">Region id (see /regions) (optional)</param>
-        /// <param name="departmentId">Department id, e.g. 75 (optional)</param>
+        /// <param name="category">Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)</param>
+        /// <param name="regionId">Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)</param>
+        /// <param name="departmentId">Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)</param>
         /// <param name="city"> (optional)</param>
         /// <param name="zipcode"> (optional)</param>
         /// <param name="priceMin"> (optional)</param>
@@ -847,9 +847,9 @@ namespace ScrapeBadger.Api
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="text">Free-text query (optional)</param>
-        /// <param name="category">Category id (see /categories) (optional)</param>
-        /// <param name="regionId">Region id (see /regions) (optional)</param>
-        /// <param name="departmentId">Department id, e.g. 75 (optional)</param>
+        /// <param name="category">Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)</param>
+        /// <param name="regionId">Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)</param>
+        /// <param name="departmentId">Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)</param>
         /// <param name="city"> (optional)</param>
         /// <param name="zipcode"> (optional)</param>
         /// <param name="priceMin"> (optional)</param>
@@ -3166,9 +3166,9 @@ namespace ScrapeBadger.Api
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="text">Free-text query (optional)</param>
-        /// <param name="category">Category id (see /categories) (optional)</param>
-        /// <param name="regionId">Region id (see /regions) (optional)</param>
-        /// <param name="departmentId">Department id, e.g. 75 (optional)</param>
+        /// <param name="category">Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)</param>
+        /// <param name="regionId">Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)</param>
+        /// <param name="departmentId">Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)</param>
         /// <param name="city"> (optional)</param>
         /// <param name="zipcode"> (optional)</param>
         /// <param name="priceMin"> (optional)</param>
@@ -3197,9 +3197,9 @@ namespace ScrapeBadger.Api
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="text">Free-text query (optional)</param>
-        /// <param name="category">Category id (see /categories) (optional)</param>
-        /// <param name="regionId">Region id (see /regions) (optional)</param>
-        /// <param name="departmentId">Department id, e.g. 75 (optional)</param>
+        /// <param name="category">Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)</param>
+        /// <param name="regionId">Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)</param>
+        /// <param name="departmentId">Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)</param>
         /// <param name="city"> (optional)</param>
         /// <param name="zipcode"> (optional)</param>
         /// <param name="priceMin"> (optional)</param>
@@ -3339,9 +3339,9 @@ namespace ScrapeBadger.Api
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="text">Free-text query (optional)</param>
-        /// <param name="category">Category id (see /categories) (optional)</param>
-        /// <param name="regionId">Region id (see /regions) (optional)</param>
-        /// <param name="departmentId">Department id, e.g. 75 (optional)</param>
+        /// <param name="category">Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)</param>
+        /// <param name="regionId">Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)</param>
+        /// <param name="departmentId">Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)</param>
         /// <param name="city"> (optional)</param>
         /// <param name="zipcode"> (optional)</param>
         /// <param name="priceMin"> (optional)</param>
@@ -3371,9 +3371,9 @@ namespace ScrapeBadger.Api
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="text">Free-text query (optional)</param>
-        /// <param name="category">Category id (see /categories) (optional)</param>
-        /// <param name="regionId">Region id (see /regions) (optional)</param>
-        /// <param name="departmentId">Department id, e.g. 75 (optional)</param>
+        /// <param name="category">Category id, key or label from /categories, e.g. 2 or voitures (cars). A value Leboncoin cannot filter by is a 422. (optional)</param>
+        /// <param name="regionId">Region id, key or name from /regions, e.g. 12 or Ile-de-France (optional)</param>
+        /// <param name="departmentId">Department id or name from /departments, e.g. 75 or Paris. An overseas department searches its region; Leboncoin has no departments in Corsica (use region_id&#x3D;9). (optional)</param>
         /// <param name="city"> (optional)</param>
         /// <param name="zipcode"> (optional)</param>
         /// <param name="priceMin"> (optional)</param>

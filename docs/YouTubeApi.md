@@ -2955,7 +2955,7 @@ namespace Example
             var apiInstance = new YouTubeApi(httpClient, config, httpClientHandler);
             var query = "query_example";  // string | Search keywords
             var type = "type_example";  // string | video|channel|playlist|movie|all (optional) 
-            var sortBy = "sortBy_example";  // string | relevance|date|views|rating (optional) 
+            var sortBy = "sortBy_example";  // string | relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads (optional) 
             var uploadDate = "uploadDate_example";  // string | hour|today|week|month|year (optional) 
             var duration = "duration_example";  // string | short|medium|long (optional) 
             var features = "features_example";  // string | hd,4k,360,vr180,3d,hdr,cc,subtitles,live (optional) 
@@ -3013,7 +3013,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **query** | **string** | Search keywords |  |
 | **type** | **string** | video|channel|playlist|movie|all | [optional]  |
-| **sortBy** | **string** | relevance|date|views|rating | [optional]  |
+| **sortBy** | **string** | relevance|views (YouTube&#39;s Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads | [optional]  |
 | **uploadDate** | **string** | hour|today|week|month|year | [optional]  |
 | **duration** | **string** | short|medium|long | [optional]  |
 | **features** | **string** | hd,4k,360,vr180,3d,hdr,cc,subtitles,live | [optional]  |

@@ -4384,9 +4384,10 @@ paths:
         ``mode=public`` (the default) returns the reviews shown on the product page:
         a subset of the full history (``ratings_total`` reports the true total).
         ``pagination`` gives the filtered count and the last page, so paging past it
-        returns an empty list. When Amazon hides a product's reviews from visitors the
-        answer is an unbilled 422 ``blocking_page_detected``, never an empty 200; on
-        amazon.com Amazon currently hides them for most products. An unrecognised
+        returns an empty list. When Amazon shows a product's reviews only to signed-in
+        visitors the answer is an unbilled 422 ``reviews_require_sign_in`` (not a
+        temporary block: retrying will not help), never an empty 200; on amazon.com
+        Amazon currently does this for most products. An unrecognised
         ``star`` or ``sort_by`` is rejected with 422 rather than silently answered
         with unfiltered reviews.
 
@@ -31312,14 +31313,16 @@ paths:
           title: Adults
           type: integer
         style: form
-      - description: Accepted; rates are returned as Google shows them (no conversion)
+      - description: "ISO 4217 code the rates are given in, any currency Google Hotels\
+          \ offers (USD, EUR, GBP, JPY, ...); another code is a 422"
         explode: true
         in: query
         name: currency
         required: false
         schema:
           default: USD
-          description: Accepted; rates are returned as Google shows them (no conversion)
+          description: "ISO 4217 code the rates are given in, any currency Google\
+            \ Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422"
           title: Currency
           type: string
         style: form
@@ -31480,7 +31483,9 @@ paths:
     get:
       description: |-
         Hotels for a place or hotel name and dates, with `suggested_stay` when Google suggests
-        other dates. Price and star-class filters are not applied.
+        other dates. `sort_by`, `min_price`/`max_price` and `hotel_class` filter and order the list
+        the way Google Hotels' own filters do; rates come in `currency`. A value Google cannot
+        apply is a 422.
       operationId: google_search_hotels
       parameters:
       - description: Location or hotel name
@@ -31535,12 +31540,16 @@ paths:
           title: Children
           type: integer
         style: form
-      - explode: true
+      - description: "ISO 4217 code the rates are given in, any currency Google Hotels\
+          \ offers (USD, EUR, GBP, JPY, ...); another code is a 422"
+        explode: true
         in: query
         name: currency
         required: false
         schema:
           default: USD
+          description: "ISO 4217 code the rates are given in, any currency Google\
+            \ Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422"
           title: Currency
           type: string
         style: form
@@ -31562,6 +31571,55 @@ paths:
           default: en
           description: Language code
           title: Hl
+          type: string
+        style: form
+      - description: "Order of the results, as Google Hotels' Sort by menu: relevance\
+          \ (default), lowest price, highest rating, most reviewed"
+        explode: true
+        in: query
+        name: sort_by
+        required: false
+        schema:
+          enum:
+          - relevance
+          - price_low
+          - rating_high
+          - most_reviewed
+          nullable: true
+          type: string
+        style: form
+      - description: "Lowest nightly rate to keep, in whole units of `currency`"
+        explode: true
+        in: query
+        name: min_price
+        required: false
+        schema:
+          maximum: 100000000
+          minimum: 0
+          nullable: true
+          type: integer
+        style: form
+      - description: "Highest nightly rate to keep, in whole units of `currency`;\
+          \ not below min_price"
+        explode: true
+        in: query
+        name: max_price
+        required: false
+        schema:
+          maximum: 100000000
+          minimum: 0
+          nullable: true
+          type: integer
+        style: form
+      - description: "Star classes to keep, 2 to 5: one (`4`) or a comma-separated\
+          \ list (`4,5`)"
+        explode: true
+        in: query
+        name: hotel_class
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[2-5](,[2-5])*$"
           type: string
         style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
@@ -32483,9 +32541,32 @@ paths:
   /v1/google/light/search:
     get:
       description: |-
-        Organic results and related searches only. Costs 10 credits per successful
-        uncached request, compared with 20 credits for regular Google Search.
-        Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        Google web results only: organic results, each with the result's own URL.
+
+        Costs 10 credits per successful request, compared with 20 credits for Google
+        Search. Failed requests are not billed. A typical response takes about 1 second.
+
+        The JSON has `search_parameters`, `search_metadata`, `search_information`
+        (`query_displayed`, `url`), `organic_results` and `pagination` (`current`). Each
+        organic result has `position`, `title`, `link`, `displayed_link`, `snippet`, `rank`
+        and `page_rank`. Fields without a value are left out, never null, so a result can
+        lack `displayed_link` or `snippet`. `organic_results` is `[]` when Google has no
+        results for the query.
+
+        `link` is always the result's own URL. Light results have no `link_token`, so they
+        never need `POST /v1/google/resolve`.
+
+        `num` (1-100), `start`, `site:` and `inurl:`, location (`location`, `uule`, or
+        `lat`/`lon`/`radius`), `gl`, `hl`, `safe`, `tbs`, `lr`, `cr`, `nfpr`, `filter` and
+        the `as_*` parameters all apply. `device` and `user_agent` are echoed in
+        `search_metadata` but do not change the results. `output=html` returns Google's
+        results page HTML instead of JSON.
+
+        Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results,
+        news, videos or related searches: use `GET /v1/google/search` for those. `tbm`,
+        `udm` other than `14` or `web`, `ludocid`, `lsig`, `kgmid`, `ibp` and `uds` answer
+        422. A 503 with `Retry-After: 1` means the results could not be fetched this time.
+        It is not billed, so retry.
       operationId: google_google_light_web_search
       parameters:
       - description: Search query (supports Google operators)
@@ -32622,20 +32703,16 @@ paths:
           title: Nfpr
           type: integer
         style: form
-      - description: "Require direct organic result URLs: Google redirect links are\
-          \ resolved before the response is sent. JSON only. Returns HTTP 503 (not\
-          \ billed) when the links cannot all be resolved in time; retry, or leave\
-          \ it off and resolve them later with `POST /v1/google/resolve`."
+      - description: "Accepted for compatibility with `GET /v1/google/search`. It\
+          \ changes nothing here: Light links are always the result's own URL."
         explode: true
         in: query
         name: require_resolved_links
         required: false
         schema:
           default: false
-          description: "Require direct organic result URLs: Google redirect links\
-            \ are resolved before the response is sent. JSON only. Returns HTTP 503\
-            \ (not billed) when the links cannot all be resolved in time; retry, or\
-            \ leave it off and resolve them later with `POST /v1/google/resolve`."
+          description: "Accepted for compatibility with `GET /v1/google/search`. It\
+            \ changes nothing here: Light links are always the result's own URL."
           title: Require Resolved Links
           type: boolean
         style: form
@@ -32737,8 +32814,9 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Google search type. Use output=html for verticals; dedicated
-          APIs provide parsed vertical results.
+      - description: "Not supported on Light: any value answers 422. Light returns\
+          \ web results only; use `GET /v1/google/search` or a dedicated API for other\
+          \ search types."
         explode: true
         in: query
         name: tbm
@@ -32755,8 +32833,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Google result filter: web or 14 for web, 18 for forums. Other\
-          \ verticals require output=html."
+      - description: Only 14 or web (web results) is accepted; any other value answers
+          422.
         explode: true
         in: query
         name: udm
@@ -32877,7 +32955,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Device target.
+      - description: Accepted and echoed in `search_metadata.requested_device`. Does
+          not change Light results.
         explode: true
         in: query
         name: device
@@ -32886,7 +32965,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Custom User-Agent.
+      - description: Accepted; `search_metadata.custom_user_agent` says whether it
+          was sent. Does not change Light results.
         explode: true
         in: query
         name: user_agent
@@ -32904,7 +32984,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Place CID.
+      - description: "Place CID. Not supported on Light: answers 422."
         explode: true
         in: query
         name: ludocid
@@ -32913,7 +32993,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Map view ID.
+      - description: "Map view ID. Not supported on Light: answers 422."
         explode: true
         in: query
         name: lsig
@@ -32922,7 +33002,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Knowledge Graph entity ID.
+      - description: "Knowledge Graph entity ID. Not supported on Light: answers 422."
         explode: true
         in: query
         name: kgmid
@@ -32940,7 +33020,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Layout control.
+      - description: "Layout control. Not supported on Light: answers 422."
         explode: true
         in: query
         name: ibp
@@ -32949,7 +33029,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Google filter string.
+      - description: "Google filter string. Not supported on Light: answers 422."
         explode: true
         in: query
         name: uds
@@ -33817,6 +33897,17 @@ paths:
           default: 0
           minimum: 0
           title: Start
+          type: integer
+        style: form
+      - description: "1-based page of 20 places (page 2 is start=20); wins over start.\
+          \ pagination.next is the next page's number, null on the last page."
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          minimum: 1
+          nullable: true
           type: integer
         style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
@@ -35128,11 +35219,12 @@ paths:
         Get the URLs of search results whose `link` is still a Google redirect. Costs 0 credits.
 
         Google hides a result's URL behind a redirect (`https://www.google.com/goto?url=...`)
-        and paces how fast a result page's links can be followed. `GET /v1/google/search` and
-        `GET /v1/google/light/search` give every organic result whose `link` is still such a
-        redirect a `link_token` and `retry_after_seconds` (0 means it can be resolved right
-        away). Both are null on a result whose `link` is already the real URL. Send the
-        results that have a `link_token` here, 1 to 25 per call.
+        and paces how fast a result page's links can be followed. `GET /v1/google/search`
+        gives every organic result whose `link` is still such a redirect a `link_token` and
+        `retry_after_seconds` (0 means it can be resolved right away). Both are null on a
+        result whose `link` is already the real URL. Send the results that have a
+        `link_token` here, 1 to 25 per call. `GET /v1/google/light/search` results always
+        carry their own URL and never need this endpoint.
 
         Each row comes back in the order sent, in one of three states:
 
@@ -44335,8 +44427,10 @@ paths:
   /v1/instagram/hashtags/{tag}/recent:
     get:
       description: |-
-        Recent posts for a hashtag. An unbilled 503 means they can't be read right now;
-        retry later.
+        Posts for a hashtag, newest first. Instagram no longer lists a hashtag's posts
+        by date: this returns the posts Instagram shows for `#tag` (as `top` does), each
+        page ordered by `taken_at`, newest first. An unbilled 503 means they can't be
+        read right now; retry later.
       operationId: instagram_recent_hashtag_posts
       parameters:
       - explode: false
@@ -44502,8 +44596,8 @@ paths:
   /v1/instagram/hashtags/{tag}/top:
     get:
       description: |-
-        Top posts for a hashtag. An unbilled 503 means they can't be read right now;
-        retry later.
+        Top posts for a hashtag: the posts Instagram shows for `#tag`, in its order.
+        An unbilled 503 means they can't be read right now; retry later.
       operationId: instagram_top_hashtag_posts
       parameters:
       - explode: false
@@ -45441,6 +45535,11 @@ paths:
       - Instagram
   /v1/instagram/search/top:
     get:
+      description: |-
+        Top results for a keyword: the posts Instagram's search shows for it, under
+        `media_grid.sections[].layout_content.fill_items[].media`. Pass `next_cursor`
+        back as `cursor` for the next page. An unbilled 503 means no results could be
+        read right now; retry later.
       operationId: instagram_blended_top_search
       parameters:
       - explode: true
@@ -45450,6 +45549,14 @@ paths:
         schema:
           minLength: 1
           title: Query
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          nullable: true
           type: string
         style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
@@ -48322,7 +48429,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Category id (see /categories)
+      - description: "Category id, key or label from /categories, e.g. 2 or voitures\
+          \ (cars). A value Leboncoin cannot filter by is a 422."
         explode: true
         in: query
         name: category
@@ -48331,7 +48439,7 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: Region id (see /regions)
+      - description: "Region id, key or name from /regions, e.g. 12 or Ile-de-France"
         explode: true
         in: query
         name: region_id
@@ -48340,7 +48448,9 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Department id, e.g. 75"
+      - description: "Department id or name from /departments, e.g. 75 or Paris. An\
+          \ overseas department searches its region; Leboncoin has no departments\
+          \ in Corsica (use region_id=9)."
         explode: true
         in: query
         name: department_id
@@ -87994,7 +88104,7 @@ paths:
         ``screenshot`` is the PNG, base64-encoded. ``width``/``height`` set the
         viewport; ``full_page`` captures the whole scrollable page. Billed as a
         browser scrape (plus the proxy tier); a page that loads without a
-        screenshot is a 502 and costs nothing.
+        screenshot is a 503 (``X-Upstream-Status: 502``) and costs nothing.
       operationId: web_take_a_screenshot
       parameters:
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
@@ -93783,7 +93893,9 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: relevance|date|views|rating
+      - description: "relevance|views (YouTube's Popularity order). YouTube no longer\
+          \ sorts search by upload date or rating: date and rating return the relevance\
+          \ order; use upload_date for recent uploads"
         explode: true
         in: query
         name: sort_by
@@ -103318,7 +103430,7 @@ components:
       properties:
         link_token:
           description: "The `link_token` of an organic result, from a Google Search\
-            \ or Light Search response or from an earlier resolve response."
+            \ response or from an earlier resolve response."
           maxLength: 12000
           minLength: 1
           title: Link Token

@@ -602,7 +602,7 @@ namespace ScrapeBadger.Api
         /// Google Light web search
         /// </summary>
         /// <remarks>
-        /// Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        /// Google web results only: organic results, each with the result&#39;s own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has &#x60;search_parameters&#x60;, &#x60;search_metadata&#x60;, &#x60;search_information&#x60; (&#x60;query_displayed&#x60;, &#x60;url&#x60;), &#x60;organic_results&#x60; and &#x60;pagination&#x60; (&#x60;current&#x60;). Each organic result has &#x60;position&#x60;, &#x60;title&#x60;, &#x60;link&#x60;, &#x60;displayed_link&#x60;, &#x60;snippet&#x60;, &#x60;rank&#x60; and &#x60;page_rank&#x60;. Fields without a value are left out, never null, so a result can lack &#x60;displayed_link&#x60; or &#x60;snippet&#x60;. &#x60;organic_results&#x60; is &#x60;[]&#x60; when Google has no results for the query.  &#x60;link&#x60; is always the result&#39;s own URL. Light results have no &#x60;link_token&#x60;, so they never need &#x60;POST /v1/google/resolve&#x60;.  &#x60;num&#x60; (1-100), &#x60;start&#x60;, &#x60;site:&#x60; and &#x60;inurl:&#x60;, location (&#x60;location&#x60;, &#x60;uule&#x60;, or &#x60;lat&#x60;/&#x60;lon&#x60;/&#x60;radius&#x60;), &#x60;gl&#x60;, &#x60;hl&#x60;, &#x60;safe&#x60;, &#x60;tbs&#x60;, &#x60;lr&#x60;, &#x60;cr&#x60;, &#x60;nfpr&#x60;, &#x60;filter&#x60; and the &#x60;as_*&#x60; parameters all apply. &#x60;device&#x60; and &#x60;user_agent&#x60; are echoed in &#x60;search_metadata&#x60; but do not change the results. &#x60;output&#x3D;html&#x60; returns Google&#39;s results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use &#x60;GET /v1/google/search&#x60; for those. &#x60;tbm&#x60;, &#x60;udm&#x60; other than &#x60;14&#x60; or &#x60;web&#x60;, &#x60;ludocid&#x60;, &#x60;lsig&#x60;, &#x60;kgmid&#x60;, &#x60;ibp&#x60; and &#x60;uds&#x60; answer 422. A 503 with &#x60;Retry-After: 1&#x60; means the results could not be fetched this time. It is not billed, so retry.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Search query (supports Google operators)</param>
@@ -618,7 +618,7 @@ namespace ScrapeBadger.Api
         /// <param name="safe">Safe search: off or active (optional, default to &quot;off&quot;)</param>
         /// <param name="filter"> (optional)</param>
         /// <param name="nfpr">Disable auto-correction (optional, default to 0)</param>
-        /// <param name="requireResolvedLinks">Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
+        /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
         /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
@@ -628,8 +628,8 @@ namespace ScrapeBadger.Api
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
         /// <param name="radius">Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)</param>
         /// <param name="colorScheme">Google color scheme. (optional)</param>
-        /// <param name="tbm">Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)</param>
-        /// <param name="udm">Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)</param>
+        /// <param name="tbm">Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)</param>
+        /// <param name="udm">Only 14 or web (web results) is accepted; any other value answers 422. (optional)</param>
         /// <param name="noCache">Ignored: responses are never cached. (optional, default to false)</param>
         /// <param name="asDt">Site restriction mode: i includes, e excludes as_sitesearch. (optional)</param>
         /// <param name="asEpq">Exact phrase. (optional)</param>
@@ -642,15 +642,15 @@ namespace ScrapeBadger.Api
         /// <param name="asQdr">Time range, such as d, w, m or y1. (optional)</param>
         /// <param name="asRq">Related URL; availability depends on Google. (optional)</param>
         /// <param name="asSitesearch">Restrict results to a site. (optional)</param>
-        /// <param name="device">Device target. (optional)</param>
-        /// <param name="userAgent">Custom User-Agent. (optional)</param>
+        /// <param name="device">Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)</param>
+        /// <param name="userAgent">Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)</param>
         /// <param name="cr">Country restrict. (optional)</param>
-        /// <param name="ludocid">Place CID. (optional)</param>
-        /// <param name="lsig">Map view ID. (optional)</param>
-        /// <param name="kgmid">Knowledge Graph entity ID. (optional)</param>
+        /// <param name="ludocid">Place CID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="lsig">Map view ID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="kgmid">Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)</param>
         /// <param name="si">Cached Google parameters. (optional)</param>
-        /// <param name="ibp">Layout control. (optional)</param>
-        /// <param name="uds">Google filter string. (optional)</param>
+        /// <param name="ibp">Layout control. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="uds">Google filter string. Not supported on Light: answers 422. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -665,7 +665,7 @@ namespace ScrapeBadger.Api
         /// Google Light web search
         /// </summary>
         /// <remarks>
-        /// Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        /// Google web results only: organic results, each with the result&#39;s own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has &#x60;search_parameters&#x60;, &#x60;search_metadata&#x60;, &#x60;search_information&#x60; (&#x60;query_displayed&#x60;, &#x60;url&#x60;), &#x60;organic_results&#x60; and &#x60;pagination&#x60; (&#x60;current&#x60;). Each organic result has &#x60;position&#x60;, &#x60;title&#x60;, &#x60;link&#x60;, &#x60;displayed_link&#x60;, &#x60;snippet&#x60;, &#x60;rank&#x60; and &#x60;page_rank&#x60;. Fields without a value are left out, never null, so a result can lack &#x60;displayed_link&#x60; or &#x60;snippet&#x60;. &#x60;organic_results&#x60; is &#x60;[]&#x60; when Google has no results for the query.  &#x60;link&#x60; is always the result&#39;s own URL. Light results have no &#x60;link_token&#x60;, so they never need &#x60;POST /v1/google/resolve&#x60;.  &#x60;num&#x60; (1-100), &#x60;start&#x60;, &#x60;site:&#x60; and &#x60;inurl:&#x60;, location (&#x60;location&#x60;, &#x60;uule&#x60;, or &#x60;lat&#x60;/&#x60;lon&#x60;/&#x60;radius&#x60;), &#x60;gl&#x60;, &#x60;hl&#x60;, &#x60;safe&#x60;, &#x60;tbs&#x60;, &#x60;lr&#x60;, &#x60;cr&#x60;, &#x60;nfpr&#x60;, &#x60;filter&#x60; and the &#x60;as_*&#x60; parameters all apply. &#x60;device&#x60; and &#x60;user_agent&#x60; are echoed in &#x60;search_metadata&#x60; but do not change the results. &#x60;output&#x3D;html&#x60; returns Google&#39;s results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use &#x60;GET /v1/google/search&#x60; for those. &#x60;tbm&#x60;, &#x60;udm&#x60; other than &#x60;14&#x60; or &#x60;web&#x60;, &#x60;ludocid&#x60;, &#x60;lsig&#x60;, &#x60;kgmid&#x60;, &#x60;ibp&#x60; and &#x60;uds&#x60; answer 422. A 503 with &#x60;Retry-After: 1&#x60; means the results could not be fetched this time. It is not billed, so retry.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Search query (supports Google operators)</param>
@@ -681,7 +681,7 @@ namespace ScrapeBadger.Api
         /// <param name="safe">Safe search: off or active (optional, default to &quot;off&quot;)</param>
         /// <param name="filter"> (optional)</param>
         /// <param name="nfpr">Disable auto-correction (optional, default to 0)</param>
-        /// <param name="requireResolvedLinks">Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
+        /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
         /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
@@ -691,8 +691,8 @@ namespace ScrapeBadger.Api
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
         /// <param name="radius">Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)</param>
         /// <param name="colorScheme">Google color scheme. (optional)</param>
-        /// <param name="tbm">Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)</param>
-        /// <param name="udm">Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)</param>
+        /// <param name="tbm">Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)</param>
+        /// <param name="udm">Only 14 or web (web results) is accepted; any other value answers 422. (optional)</param>
         /// <param name="noCache">Ignored: responses are never cached. (optional, default to false)</param>
         /// <param name="asDt">Site restriction mode: i includes, e excludes as_sitesearch. (optional)</param>
         /// <param name="asEpq">Exact phrase. (optional)</param>
@@ -705,15 +705,15 @@ namespace ScrapeBadger.Api
         /// <param name="asQdr">Time range, such as d, w, m or y1. (optional)</param>
         /// <param name="asRq">Related URL; availability depends on Google. (optional)</param>
         /// <param name="asSitesearch">Restrict results to a site. (optional)</param>
-        /// <param name="device">Device target. (optional)</param>
-        /// <param name="userAgent">Custom User-Agent. (optional)</param>
+        /// <param name="device">Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)</param>
+        /// <param name="userAgent">Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)</param>
         /// <param name="cr">Country restrict. (optional)</param>
-        /// <param name="ludocid">Place CID. (optional)</param>
-        /// <param name="lsig">Map view ID. (optional)</param>
-        /// <param name="kgmid">Knowledge Graph entity ID. (optional)</param>
+        /// <param name="ludocid">Place CID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="lsig">Map view ID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="kgmid">Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)</param>
         /// <param name="si">Cached Google parameters. (optional)</param>
-        /// <param name="ibp">Layout control. (optional)</param>
-        /// <param name="uds">Google filter string. (optional)</param>
+        /// <param name="ibp">Layout control. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="uds">Google filter string. Not supported on Light: answers 422. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -984,7 +984,7 @@ namespace ScrapeBadger.Api
         /// <param name="checkIn">YYYY-MM-DD</param>
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
-        /// <param name="currency">Accepted; rates are returned as Google shows them (no conversion) (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
@@ -1008,7 +1008,7 @@ namespace ScrapeBadger.Api
         /// <param name="checkIn">YYYY-MM-DD</param>
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
-        /// <param name="currency">Accepted; rates are returned as Google shows them (no conversion) (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
@@ -1299,7 +1299,7 @@ namespace ScrapeBadger.Api
         /// Resolve
         /// </summary>
         /// <remarks>
-        /// Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; and &#x60;GET /v1/google/light/search&#x60; give every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+        /// Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; gives every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call. &#x60;GET /v1/google/light/search&#x60; results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="googleResolveRequest"></param>
@@ -1310,7 +1310,7 @@ namespace ScrapeBadger.Api
         /// Resolve
         /// </summary>
         /// <remarks>
-        /// Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; and &#x60;GET /v1/google/light/search&#x60; give every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+        /// Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; gives every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call. &#x60;GET /v1/google/light/search&#x60; results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="googleResolveRequest"></param>
@@ -1441,6 +1441,7 @@ namespace ScrapeBadger.Api
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl"> (optional, default to &quot;en&quot;)</param>
         /// <param name="start"> (optional, default to 0)</param>
+        /// <param name="page">1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -1449,7 +1450,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchGoogleMapsPlaces(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchGoogleMapsPlaces(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Google Maps places
@@ -1463,6 +1464,7 @@ namespace ScrapeBadger.Api
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl"> (optional, default to &quot;en&quot;)</param>
         /// <param name="start"> (optional, default to 0)</param>
+        /// <param name="page">1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -1471,7 +1473,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchGoogleMapsPlacesWithHttpInfo(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchGoogleMapsPlacesWithHttpInfo(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search Google News
         /// </summary>
@@ -1606,7 +1608,7 @@ namespace ScrapeBadger.Api
         /// Search hotels
         /// </summary>
         /// <remarks>
-        /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
+        /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. &#x60;sort_by&#x60;, &#x60;min_price&#x60;/&#x60;max_price&#x60; and &#x60;hotel_class&#x60; filter and order the list the way Google Hotels&#39; own filters do; rates come in &#x60;currency&#x60;. A value Google cannot apply is a 422.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Location or hotel name</param>
@@ -1614,9 +1616,13 @@ namespace ScrapeBadger.Api
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
         /// <param name="children"> (optional, default to 0)</param>
-        /// <param name="currency"> (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
+        /// <param name="sortBy">Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)</param>
+        /// <param name="minPrice">Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)</param>
+        /// <param name="maxPrice">Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)</param>
+        /// <param name="hotelClass">Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -1625,13 +1631,13 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchHotels(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchHotels(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search hotels
         /// </summary>
         /// <remarks>
-        /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
+        /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. &#x60;sort_by&#x60;, &#x60;min_price&#x60;/&#x60;max_price&#x60; and &#x60;hotel_class&#x60; filter and order the list the way Google Hotels&#39; own filters do; rates come in &#x60;currency&#x60;. A value Google cannot apply is a 422.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Location or hotel name</param>
@@ -1639,9 +1645,13 @@ namespace ScrapeBadger.Api
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
         /// <param name="children"> (optional, default to 0)</param>
-        /// <param name="currency"> (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
+        /// <param name="sortBy">Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)</param>
+        /// <param name="minPrice">Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)</param>
+        /// <param name="maxPrice">Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)</param>
+        /// <param name="hotelClass">Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -1650,7 +1660,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchHotelsWithHttpInfo(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchHotelsWithHttpInfo(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search patents
         /// </summary>
@@ -2518,7 +2528,7 @@ namespace ScrapeBadger.Api
         /// Google Light web search
         /// </summary>
         /// <remarks>
-        /// Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        /// Google web results only: organic results, each with the result&#39;s own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has &#x60;search_parameters&#x60;, &#x60;search_metadata&#x60;, &#x60;search_information&#x60; (&#x60;query_displayed&#x60;, &#x60;url&#x60;), &#x60;organic_results&#x60; and &#x60;pagination&#x60; (&#x60;current&#x60;). Each organic result has &#x60;position&#x60;, &#x60;title&#x60;, &#x60;link&#x60;, &#x60;displayed_link&#x60;, &#x60;snippet&#x60;, &#x60;rank&#x60; and &#x60;page_rank&#x60;. Fields without a value are left out, never null, so a result can lack &#x60;displayed_link&#x60; or &#x60;snippet&#x60;. &#x60;organic_results&#x60; is &#x60;[]&#x60; when Google has no results for the query.  &#x60;link&#x60; is always the result&#39;s own URL. Light results have no &#x60;link_token&#x60;, so they never need &#x60;POST /v1/google/resolve&#x60;.  &#x60;num&#x60; (1-100), &#x60;start&#x60;, &#x60;site:&#x60; and &#x60;inurl:&#x60;, location (&#x60;location&#x60;, &#x60;uule&#x60;, or &#x60;lat&#x60;/&#x60;lon&#x60;/&#x60;radius&#x60;), &#x60;gl&#x60;, &#x60;hl&#x60;, &#x60;safe&#x60;, &#x60;tbs&#x60;, &#x60;lr&#x60;, &#x60;cr&#x60;, &#x60;nfpr&#x60;, &#x60;filter&#x60; and the &#x60;as_*&#x60; parameters all apply. &#x60;device&#x60; and &#x60;user_agent&#x60; are echoed in &#x60;search_metadata&#x60; but do not change the results. &#x60;output&#x3D;html&#x60; returns Google&#39;s results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use &#x60;GET /v1/google/search&#x60; for those. &#x60;tbm&#x60;, &#x60;udm&#x60; other than &#x60;14&#x60; or &#x60;web&#x60;, &#x60;ludocid&#x60;, &#x60;lsig&#x60;, &#x60;kgmid&#x60;, &#x60;ibp&#x60; and &#x60;uds&#x60; answer 422. A 503 with &#x60;Retry-After: 1&#x60; means the results could not be fetched this time. It is not billed, so retry.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Search query (supports Google operators)</param>
@@ -2534,7 +2544,7 @@ namespace ScrapeBadger.Api
         /// <param name="safe">Safe search: off or active (optional, default to &quot;off&quot;)</param>
         /// <param name="filter"> (optional)</param>
         /// <param name="nfpr">Disable auto-correction (optional, default to 0)</param>
-        /// <param name="requireResolvedLinks">Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
+        /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
         /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
@@ -2544,8 +2554,8 @@ namespace ScrapeBadger.Api
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
         /// <param name="radius">Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)</param>
         /// <param name="colorScheme">Google color scheme. (optional)</param>
-        /// <param name="tbm">Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)</param>
-        /// <param name="udm">Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)</param>
+        /// <param name="tbm">Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)</param>
+        /// <param name="udm">Only 14 or web (web results) is accepted; any other value answers 422. (optional)</param>
         /// <param name="noCache">Ignored: responses are never cached. (optional, default to false)</param>
         /// <param name="asDt">Site restriction mode: i includes, e excludes as_sitesearch. (optional)</param>
         /// <param name="asEpq">Exact phrase. (optional)</param>
@@ -2558,15 +2568,15 @@ namespace ScrapeBadger.Api
         /// <param name="asQdr">Time range, such as d, w, m or y1. (optional)</param>
         /// <param name="asRq">Related URL; availability depends on Google. (optional)</param>
         /// <param name="asSitesearch">Restrict results to a site. (optional)</param>
-        /// <param name="device">Device target. (optional)</param>
-        /// <param name="userAgent">Custom User-Agent. (optional)</param>
+        /// <param name="device">Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)</param>
+        /// <param name="userAgent">Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)</param>
         /// <param name="cr">Country restrict. (optional)</param>
-        /// <param name="ludocid">Place CID. (optional)</param>
-        /// <param name="lsig">Map view ID. (optional)</param>
-        /// <param name="kgmid">Knowledge Graph entity ID. (optional)</param>
+        /// <param name="ludocid">Place CID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="lsig">Map view ID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="kgmid">Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)</param>
         /// <param name="si">Cached Google parameters. (optional)</param>
-        /// <param name="ibp">Layout control. (optional)</param>
-        /// <param name="uds">Google filter string. (optional)</param>
+        /// <param name="ibp">Layout control. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="uds">Google filter string. Not supported on Light: answers 422. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -2582,7 +2592,7 @@ namespace ScrapeBadger.Api
         /// Google Light web search
         /// </summary>
         /// <remarks>
-        /// Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        /// Google web results only: organic results, each with the result&#39;s own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has &#x60;search_parameters&#x60;, &#x60;search_metadata&#x60;, &#x60;search_information&#x60; (&#x60;query_displayed&#x60;, &#x60;url&#x60;), &#x60;organic_results&#x60; and &#x60;pagination&#x60; (&#x60;current&#x60;). Each organic result has &#x60;position&#x60;, &#x60;title&#x60;, &#x60;link&#x60;, &#x60;displayed_link&#x60;, &#x60;snippet&#x60;, &#x60;rank&#x60; and &#x60;page_rank&#x60;. Fields without a value are left out, never null, so a result can lack &#x60;displayed_link&#x60; or &#x60;snippet&#x60;. &#x60;organic_results&#x60; is &#x60;[]&#x60; when Google has no results for the query.  &#x60;link&#x60; is always the result&#39;s own URL. Light results have no &#x60;link_token&#x60;, so they never need &#x60;POST /v1/google/resolve&#x60;.  &#x60;num&#x60; (1-100), &#x60;start&#x60;, &#x60;site:&#x60; and &#x60;inurl:&#x60;, location (&#x60;location&#x60;, &#x60;uule&#x60;, or &#x60;lat&#x60;/&#x60;lon&#x60;/&#x60;radius&#x60;), &#x60;gl&#x60;, &#x60;hl&#x60;, &#x60;safe&#x60;, &#x60;tbs&#x60;, &#x60;lr&#x60;, &#x60;cr&#x60;, &#x60;nfpr&#x60;, &#x60;filter&#x60; and the &#x60;as_*&#x60; parameters all apply. &#x60;device&#x60; and &#x60;user_agent&#x60; are echoed in &#x60;search_metadata&#x60; but do not change the results. &#x60;output&#x3D;html&#x60; returns Google&#39;s results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use &#x60;GET /v1/google/search&#x60; for those. &#x60;tbm&#x60;, &#x60;udm&#x60; other than &#x60;14&#x60; or &#x60;web&#x60;, &#x60;ludocid&#x60;, &#x60;lsig&#x60;, &#x60;kgmid&#x60;, &#x60;ibp&#x60; and &#x60;uds&#x60; answer 422. A 503 with &#x60;Retry-After: 1&#x60; means the results could not be fetched this time. It is not billed, so retry.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Search query (supports Google operators)</param>
@@ -2598,7 +2608,7 @@ namespace ScrapeBadger.Api
         /// <param name="safe">Safe search: off or active (optional, default to &quot;off&quot;)</param>
         /// <param name="filter"> (optional)</param>
         /// <param name="nfpr">Disable auto-correction (optional, default to 0)</param>
-        /// <param name="requireResolvedLinks">Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
+        /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
         /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
@@ -2608,8 +2618,8 @@ namespace ScrapeBadger.Api
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
         /// <param name="radius">Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)</param>
         /// <param name="colorScheme">Google color scheme. (optional)</param>
-        /// <param name="tbm">Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)</param>
-        /// <param name="udm">Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)</param>
+        /// <param name="tbm">Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)</param>
+        /// <param name="udm">Only 14 or web (web results) is accepted; any other value answers 422. (optional)</param>
         /// <param name="noCache">Ignored: responses are never cached. (optional, default to false)</param>
         /// <param name="asDt">Site restriction mode: i includes, e excludes as_sitesearch. (optional)</param>
         /// <param name="asEpq">Exact phrase. (optional)</param>
@@ -2622,15 +2632,15 @@ namespace ScrapeBadger.Api
         /// <param name="asQdr">Time range, such as d, w, m or y1. (optional)</param>
         /// <param name="asRq">Related URL; availability depends on Google. (optional)</param>
         /// <param name="asSitesearch">Restrict results to a site. (optional)</param>
-        /// <param name="device">Device target. (optional)</param>
-        /// <param name="userAgent">Custom User-Agent. (optional)</param>
+        /// <param name="device">Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)</param>
+        /// <param name="userAgent">Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)</param>
         /// <param name="cr">Country restrict. (optional)</param>
-        /// <param name="ludocid">Place CID. (optional)</param>
-        /// <param name="lsig">Map view ID. (optional)</param>
-        /// <param name="kgmid">Knowledge Graph entity ID. (optional)</param>
+        /// <param name="ludocid">Place CID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="lsig">Map view ID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="kgmid">Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)</param>
         /// <param name="si">Cached Google parameters. (optional)</param>
-        /// <param name="ibp">Layout control. (optional)</param>
-        /// <param name="uds">Google filter string. (optional)</param>
+        /// <param name="ibp">Layout control. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="uds">Google filter string. Not supported on Light: answers 422. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -2915,7 +2925,7 @@ namespace ScrapeBadger.Api
         /// <param name="checkIn">YYYY-MM-DD</param>
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
-        /// <param name="currency">Accepted; rates are returned as Google shows them (no conversion) (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
@@ -2940,7 +2950,7 @@ namespace ScrapeBadger.Api
         /// <param name="checkIn">YYYY-MM-DD</param>
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
-        /// <param name="currency">Accepted; rates are returned as Google shows them (no conversion) (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
@@ -3258,7 +3268,7 @@ namespace ScrapeBadger.Api
         /// Resolve
         /// </summary>
         /// <remarks>
-        /// Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; and &#x60;GET /v1/google/light/search&#x60; give every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+        /// Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; gives every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call. &#x60;GET /v1/google/light/search&#x60; results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="googleResolveRequest"></param>
@@ -3270,7 +3280,7 @@ namespace ScrapeBadger.Api
         /// Resolve
         /// </summary>
         /// <remarks>
-        /// Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; and &#x60;GET /v1/google/light/search&#x60; give every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+        /// Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; gives every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call. &#x60;GET /v1/google/light/search&#x60; results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="googleResolveRequest"></param>
@@ -3409,6 +3419,7 @@ namespace ScrapeBadger.Api
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl"> (optional, default to &quot;en&quot;)</param>
         /// <param name="start"> (optional, default to 0)</param>
+        /// <param name="page">1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -3418,7 +3429,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchGoogleMapsPlacesAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchGoogleMapsPlacesAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Google Maps places
@@ -3432,6 +3443,7 @@ namespace ScrapeBadger.Api
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl"> (optional, default to &quot;en&quot;)</param>
         /// <param name="start"> (optional, default to 0)</param>
+        /// <param name="page">1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -3441,7 +3453,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search Google News
         /// </summary>
@@ -3585,7 +3597,7 @@ namespace ScrapeBadger.Api
         /// Search hotels
         /// </summary>
         /// <remarks>
-        /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
+        /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. &#x60;sort_by&#x60;, &#x60;min_price&#x60;/&#x60;max_price&#x60; and &#x60;hotel_class&#x60; filter and order the list the way Google Hotels&#39; own filters do; rates come in &#x60;currency&#x60;. A value Google cannot apply is a 422.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Location or hotel name</param>
@@ -3593,9 +3605,13 @@ namespace ScrapeBadger.Api
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
         /// <param name="children"> (optional, default to 0)</param>
-        /// <param name="currency"> (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
+        /// <param name="sortBy">Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)</param>
+        /// <param name="minPrice">Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)</param>
+        /// <param name="maxPrice">Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)</param>
+        /// <param name="hotelClass">Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -3605,13 +3621,13 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchHotelsAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchHotelsAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search hotels
         /// </summary>
         /// <remarks>
-        /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
+        /// Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. &#x60;sort_by&#x60;, &#x60;min_price&#x60;/&#x60;max_price&#x60; and &#x60;hotel_class&#x60; filter and order the list the way Google Hotels&#39; own filters do; rates come in &#x60;currency&#x60;. A value Google cannot apply is a 422.
         /// </remarks>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Location or hotel name</param>
@@ -3619,9 +3635,13 @@ namespace ScrapeBadger.Api
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
         /// <param name="children"> (optional, default to 0)</param>
-        /// <param name="currency"> (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
+        /// <param name="sortBy">Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)</param>
+        /// <param name="minPrice">Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)</param>
+        /// <param name="maxPrice">Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)</param>
+        /// <param name="hotelClass">Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -3631,7 +3651,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchHotelsWithHttpInfoAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchHotelsWithHttpInfoAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search patents
         /// </summary>
@@ -7605,7 +7625,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Google Light web search Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        /// Google Light web search Google web results only: organic results, each with the result&#39;s own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has &#x60;search_parameters&#x60;, &#x60;search_metadata&#x60;, &#x60;search_information&#x60; (&#x60;query_displayed&#x60;, &#x60;url&#x60;), &#x60;organic_results&#x60; and &#x60;pagination&#x60; (&#x60;current&#x60;). Each organic result has &#x60;position&#x60;, &#x60;title&#x60;, &#x60;link&#x60;, &#x60;displayed_link&#x60;, &#x60;snippet&#x60;, &#x60;rank&#x60; and &#x60;page_rank&#x60;. Fields without a value are left out, never null, so a result can lack &#x60;displayed_link&#x60; or &#x60;snippet&#x60;. &#x60;organic_results&#x60; is &#x60;[]&#x60; when Google has no results for the query.  &#x60;link&#x60; is always the result&#39;s own URL. Light results have no &#x60;link_token&#x60;, so they never need &#x60;POST /v1/google/resolve&#x60;.  &#x60;num&#x60; (1-100), &#x60;start&#x60;, &#x60;site:&#x60; and &#x60;inurl:&#x60;, location (&#x60;location&#x60;, &#x60;uule&#x60;, or &#x60;lat&#x60;/&#x60;lon&#x60;/&#x60;radius&#x60;), &#x60;gl&#x60;, &#x60;hl&#x60;, &#x60;safe&#x60;, &#x60;tbs&#x60;, &#x60;lr&#x60;, &#x60;cr&#x60;, &#x60;nfpr&#x60;, &#x60;filter&#x60; and the &#x60;as_*&#x60; parameters all apply. &#x60;device&#x60; and &#x60;user_agent&#x60; are echoed in &#x60;search_metadata&#x60; but do not change the results. &#x60;output&#x3D;html&#x60; returns Google&#39;s results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use &#x60;GET /v1/google/search&#x60; for those. &#x60;tbm&#x60;, &#x60;udm&#x60; other than &#x60;14&#x60; or &#x60;web&#x60;, &#x60;ludocid&#x60;, &#x60;lsig&#x60;, &#x60;kgmid&#x60;, &#x60;ibp&#x60; and &#x60;uds&#x60; answer 422. A 503 with &#x60;Retry-After: 1&#x60; means the results could not be fetched this time. It is not billed, so retry.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Search query (supports Google operators)</param>
@@ -7621,7 +7641,7 @@ namespace ScrapeBadger.Api
         /// <param name="safe">Safe search: off or active (optional, default to &quot;off&quot;)</param>
         /// <param name="filter"> (optional)</param>
         /// <param name="nfpr">Disable auto-correction (optional, default to 0)</param>
-        /// <param name="requireResolvedLinks">Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
+        /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
         /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
@@ -7631,8 +7651,8 @@ namespace ScrapeBadger.Api
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
         /// <param name="radius">Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)</param>
         /// <param name="colorScheme">Google color scheme. (optional)</param>
-        /// <param name="tbm">Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)</param>
-        /// <param name="udm">Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)</param>
+        /// <param name="tbm">Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)</param>
+        /// <param name="udm">Only 14 or web (web results) is accepted; any other value answers 422. (optional)</param>
         /// <param name="noCache">Ignored: responses are never cached. (optional, default to false)</param>
         /// <param name="asDt">Site restriction mode: i includes, e excludes as_sitesearch. (optional)</param>
         /// <param name="asEpq">Exact phrase. (optional)</param>
@@ -7645,15 +7665,15 @@ namespace ScrapeBadger.Api
         /// <param name="asQdr">Time range, such as d, w, m or y1. (optional)</param>
         /// <param name="asRq">Related URL; availability depends on Google. (optional)</param>
         /// <param name="asSitesearch">Restrict results to a site. (optional)</param>
-        /// <param name="device">Device target. (optional)</param>
-        /// <param name="userAgent">Custom User-Agent. (optional)</param>
+        /// <param name="device">Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)</param>
+        /// <param name="userAgent">Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)</param>
         /// <param name="cr">Country restrict. (optional)</param>
-        /// <param name="ludocid">Place CID. (optional)</param>
-        /// <param name="lsig">Map view ID. (optional)</param>
-        /// <param name="kgmid">Knowledge Graph entity ID. (optional)</param>
+        /// <param name="ludocid">Place CID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="lsig">Map view ID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="kgmid">Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)</param>
         /// <param name="si">Cached Google parameters. (optional)</param>
-        /// <param name="ibp">Layout control. (optional)</param>
-        /// <param name="uds">Google filter string. (optional)</param>
+        /// <param name="ibp">Layout control. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="uds">Google filter string. Not supported on Light: answers 422. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -7669,7 +7689,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Google Light web search Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        /// Google Light web search Google web results only: organic results, each with the result&#39;s own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has &#x60;search_parameters&#x60;, &#x60;search_metadata&#x60;, &#x60;search_information&#x60; (&#x60;query_displayed&#x60;, &#x60;url&#x60;), &#x60;organic_results&#x60; and &#x60;pagination&#x60; (&#x60;current&#x60;). Each organic result has &#x60;position&#x60;, &#x60;title&#x60;, &#x60;link&#x60;, &#x60;displayed_link&#x60;, &#x60;snippet&#x60;, &#x60;rank&#x60; and &#x60;page_rank&#x60;. Fields without a value are left out, never null, so a result can lack &#x60;displayed_link&#x60; or &#x60;snippet&#x60;. &#x60;organic_results&#x60; is &#x60;[]&#x60; when Google has no results for the query.  &#x60;link&#x60; is always the result&#39;s own URL. Light results have no &#x60;link_token&#x60;, so they never need &#x60;POST /v1/google/resolve&#x60;.  &#x60;num&#x60; (1-100), &#x60;start&#x60;, &#x60;site:&#x60; and &#x60;inurl:&#x60;, location (&#x60;location&#x60;, &#x60;uule&#x60;, or &#x60;lat&#x60;/&#x60;lon&#x60;/&#x60;radius&#x60;), &#x60;gl&#x60;, &#x60;hl&#x60;, &#x60;safe&#x60;, &#x60;tbs&#x60;, &#x60;lr&#x60;, &#x60;cr&#x60;, &#x60;nfpr&#x60;, &#x60;filter&#x60; and the &#x60;as_*&#x60; parameters all apply. &#x60;device&#x60; and &#x60;user_agent&#x60; are echoed in &#x60;search_metadata&#x60; but do not change the results. &#x60;output&#x3D;html&#x60; returns Google&#39;s results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use &#x60;GET /v1/google/search&#x60; for those. &#x60;tbm&#x60;, &#x60;udm&#x60; other than &#x60;14&#x60; or &#x60;web&#x60;, &#x60;ludocid&#x60;, &#x60;lsig&#x60;, &#x60;kgmid&#x60;, &#x60;ibp&#x60; and &#x60;uds&#x60; answer 422. A 503 with &#x60;Retry-After: 1&#x60; means the results could not be fetched this time. It is not billed, so retry.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Search query (supports Google operators)</param>
@@ -7685,7 +7705,7 @@ namespace ScrapeBadger.Api
         /// <param name="safe">Safe search: off or active (optional, default to &quot;off&quot;)</param>
         /// <param name="filter"> (optional)</param>
         /// <param name="nfpr">Disable auto-correction (optional, default to 0)</param>
-        /// <param name="requireResolvedLinks">Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
+        /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
         /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
@@ -7695,8 +7715,8 @@ namespace ScrapeBadger.Api
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
         /// <param name="radius">Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)</param>
         /// <param name="colorScheme">Google color scheme. (optional)</param>
-        /// <param name="tbm">Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)</param>
-        /// <param name="udm">Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)</param>
+        /// <param name="tbm">Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)</param>
+        /// <param name="udm">Only 14 or web (web results) is accepted; any other value answers 422. (optional)</param>
         /// <param name="noCache">Ignored: responses are never cached. (optional, default to false)</param>
         /// <param name="asDt">Site restriction mode: i includes, e excludes as_sitesearch. (optional)</param>
         /// <param name="asEpq">Exact phrase. (optional)</param>
@@ -7709,15 +7729,15 @@ namespace ScrapeBadger.Api
         /// <param name="asQdr">Time range, such as d, w, m or y1. (optional)</param>
         /// <param name="asRq">Related URL; availability depends on Google. (optional)</param>
         /// <param name="asSitesearch">Restrict results to a site. (optional)</param>
-        /// <param name="device">Device target. (optional)</param>
-        /// <param name="userAgent">Custom User-Agent. (optional)</param>
+        /// <param name="device">Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)</param>
+        /// <param name="userAgent">Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)</param>
         /// <param name="cr">Country restrict. (optional)</param>
-        /// <param name="ludocid">Place CID. (optional)</param>
-        /// <param name="lsig">Map view ID. (optional)</param>
-        /// <param name="kgmid">Knowledge Graph entity ID. (optional)</param>
+        /// <param name="ludocid">Place CID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="lsig">Map view ID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="kgmid">Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)</param>
         /// <param name="si">Cached Google parameters. (optional)</param>
-        /// <param name="ibp">Layout control. (optional)</param>
-        /// <param name="uds">Google filter string. (optional)</param>
+        /// <param name="ibp">Layout control. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="uds">Google filter string. Not supported on Light: answers 422. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -7977,7 +7997,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Google Light web search Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        /// Google Light web search Google web results only: organic results, each with the result&#39;s own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has &#x60;search_parameters&#x60;, &#x60;search_metadata&#x60;, &#x60;search_information&#x60; (&#x60;query_displayed&#x60;, &#x60;url&#x60;), &#x60;organic_results&#x60; and &#x60;pagination&#x60; (&#x60;current&#x60;). Each organic result has &#x60;position&#x60;, &#x60;title&#x60;, &#x60;link&#x60;, &#x60;displayed_link&#x60;, &#x60;snippet&#x60;, &#x60;rank&#x60; and &#x60;page_rank&#x60;. Fields without a value are left out, never null, so a result can lack &#x60;displayed_link&#x60; or &#x60;snippet&#x60;. &#x60;organic_results&#x60; is &#x60;[]&#x60; when Google has no results for the query.  &#x60;link&#x60; is always the result&#39;s own URL. Light results have no &#x60;link_token&#x60;, so they never need &#x60;POST /v1/google/resolve&#x60;.  &#x60;num&#x60; (1-100), &#x60;start&#x60;, &#x60;site:&#x60; and &#x60;inurl:&#x60;, location (&#x60;location&#x60;, &#x60;uule&#x60;, or &#x60;lat&#x60;/&#x60;lon&#x60;/&#x60;radius&#x60;), &#x60;gl&#x60;, &#x60;hl&#x60;, &#x60;safe&#x60;, &#x60;tbs&#x60;, &#x60;lr&#x60;, &#x60;cr&#x60;, &#x60;nfpr&#x60;, &#x60;filter&#x60; and the &#x60;as_*&#x60; parameters all apply. &#x60;device&#x60; and &#x60;user_agent&#x60; are echoed in &#x60;search_metadata&#x60; but do not change the results. &#x60;output&#x3D;html&#x60; returns Google&#39;s results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use &#x60;GET /v1/google/search&#x60; for those. &#x60;tbm&#x60;, &#x60;udm&#x60; other than &#x60;14&#x60; or &#x60;web&#x60;, &#x60;ludocid&#x60;, &#x60;lsig&#x60;, &#x60;kgmid&#x60;, &#x60;ibp&#x60; and &#x60;uds&#x60; answer 422. A 503 with &#x60;Retry-After: 1&#x60; means the results could not be fetched this time. It is not billed, so retry.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Search query (supports Google operators)</param>
@@ -7993,7 +8013,7 @@ namespace ScrapeBadger.Api
         /// <param name="safe">Safe search: off or active (optional, default to &quot;off&quot;)</param>
         /// <param name="filter"> (optional)</param>
         /// <param name="nfpr">Disable auto-correction (optional, default to 0)</param>
-        /// <param name="requireResolvedLinks">Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
+        /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
         /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
@@ -8003,8 +8023,8 @@ namespace ScrapeBadger.Api
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
         /// <param name="radius">Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)</param>
         /// <param name="colorScheme">Google color scheme. (optional)</param>
-        /// <param name="tbm">Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)</param>
-        /// <param name="udm">Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)</param>
+        /// <param name="tbm">Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)</param>
+        /// <param name="udm">Only 14 or web (web results) is accepted; any other value answers 422. (optional)</param>
         /// <param name="noCache">Ignored: responses are never cached. (optional, default to false)</param>
         /// <param name="asDt">Site restriction mode: i includes, e excludes as_sitesearch. (optional)</param>
         /// <param name="asEpq">Exact phrase. (optional)</param>
@@ -8017,15 +8037,15 @@ namespace ScrapeBadger.Api
         /// <param name="asQdr">Time range, such as d, w, m or y1. (optional)</param>
         /// <param name="asRq">Related URL; availability depends on Google. (optional)</param>
         /// <param name="asSitesearch">Restrict results to a site. (optional)</param>
-        /// <param name="device">Device target. (optional)</param>
-        /// <param name="userAgent">Custom User-Agent. (optional)</param>
+        /// <param name="device">Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)</param>
+        /// <param name="userAgent">Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)</param>
         /// <param name="cr">Country restrict. (optional)</param>
-        /// <param name="ludocid">Place CID. (optional)</param>
-        /// <param name="lsig">Map view ID. (optional)</param>
-        /// <param name="kgmid">Knowledge Graph entity ID. (optional)</param>
+        /// <param name="ludocid">Place CID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="lsig">Map view ID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="kgmid">Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)</param>
         /// <param name="si">Cached Google parameters. (optional)</param>
-        /// <param name="ibp">Layout control. (optional)</param>
-        /// <param name="uds">Google filter string. (optional)</param>
+        /// <param name="ibp">Layout control. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="uds">Google filter string. Not supported on Light: answers 422. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -8042,7 +8062,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Google Light web search Organic results and related searches only. Costs 10 credits per successful uncached request, compared with 20 credits for regular Google Search. Light always skips rich SERP blocks; mode and ai_overview cannot enable them.
+        /// Google Light web search Google web results only: organic results, each with the result&#39;s own URL.  Costs 10 credits per successful request, compared with 20 credits for Google Search. Failed requests are not billed. A typical response takes about 1 second.  The JSON has &#x60;search_parameters&#x60;, &#x60;search_metadata&#x60;, &#x60;search_information&#x60; (&#x60;query_displayed&#x60;, &#x60;url&#x60;), &#x60;organic_results&#x60; and &#x60;pagination&#x60; (&#x60;current&#x60;). Each organic result has &#x60;position&#x60;, &#x60;title&#x60;, &#x60;link&#x60;, &#x60;displayed_link&#x60;, &#x60;snippet&#x60;, &#x60;rank&#x60; and &#x60;page_rank&#x60;. Fields without a value are left out, never null, so a result can lack &#x60;displayed_link&#x60; or &#x60;snippet&#x60;. &#x60;organic_results&#x60; is &#x60;[]&#x60; when Google has no results for the query.  &#x60;link&#x60; is always the result&#39;s own URL. Light results have no &#x60;link_token&#x60;, so they never need &#x60;POST /v1/google/resolve&#x60;.  &#x60;num&#x60; (1-100), &#x60;start&#x60;, &#x60;site:&#x60; and &#x60;inurl:&#x60;, location (&#x60;location&#x60;, &#x60;uule&#x60;, or &#x60;lat&#x60;/&#x60;lon&#x60;/&#x60;radius&#x60;), &#x60;gl&#x60;, &#x60;hl&#x60;, &#x60;safe&#x60;, &#x60;tbs&#x60;, &#x60;lr&#x60;, &#x60;cr&#x60;, &#x60;nfpr&#x60;, &#x60;filter&#x60; and the &#x60;as_*&#x60; parameters all apply. &#x60;device&#x60; and &#x60;user_agent&#x60; are echoed in &#x60;search_metadata&#x60; but do not change the results. &#x60;output&#x3D;html&#x60; returns Google&#39;s results page HTML instead of JSON.  Light has no ads, Knowledge Graph, AI Overview, People Also Ask, local results, news, videos or related searches: use &#x60;GET /v1/google/search&#x60; for those. &#x60;tbm&#x60;, &#x60;udm&#x60; other than &#x60;14&#x60; or &#x60;web&#x60;, &#x60;ludocid&#x60;, &#x60;lsig&#x60;, &#x60;kgmid&#x60;, &#x60;ibp&#x60; and &#x60;uds&#x60; answer 422. A 503 with &#x60;Retry-After: 1&#x60; means the results could not be fetched this time. It is not billed, so retry.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Search query (supports Google operators)</param>
@@ -8058,7 +8078,7 @@ namespace ScrapeBadger.Api
         /// <param name="safe">Safe search: off or active (optional, default to &quot;off&quot;)</param>
         /// <param name="filter"> (optional)</param>
         /// <param name="nfpr">Disable auto-correction (optional, default to 0)</param>
-        /// <param name="requireResolvedLinks">Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
+        /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It changes nothing here: Light links are always the result&#39;s own URL. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
         /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
@@ -8068,8 +8088,8 @@ namespace ScrapeBadger.Api
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
         /// <param name="radius">Location accuracy in meters; requires lat/lon or a named city with a known center. (optional)</param>
         /// <param name="colorScheme">Google color scheme. (optional)</param>
-        /// <param name="tbm">Google search type. Use output&#x3D;html for verticals; dedicated APIs provide parsed vertical results. (optional)</param>
-        /// <param name="udm">Google result filter: web or 14 for web, 18 for forums. Other verticals require output&#x3D;html. (optional)</param>
+        /// <param name="tbm">Not supported on Light: any value answers 422. Light returns web results only; use &#x60;GET /v1/google/search&#x60; or a dedicated API for other search types. (optional)</param>
+        /// <param name="udm">Only 14 or web (web results) is accepted; any other value answers 422. (optional)</param>
         /// <param name="noCache">Ignored: responses are never cached. (optional, default to false)</param>
         /// <param name="asDt">Site restriction mode: i includes, e excludes as_sitesearch. (optional)</param>
         /// <param name="asEpq">Exact phrase. (optional)</param>
@@ -8082,15 +8102,15 @@ namespace ScrapeBadger.Api
         /// <param name="asQdr">Time range, such as d, w, m or y1. (optional)</param>
         /// <param name="asRq">Related URL; availability depends on Google. (optional)</param>
         /// <param name="asSitesearch">Restrict results to a site. (optional)</param>
-        /// <param name="device">Device target. (optional)</param>
-        /// <param name="userAgent">Custom User-Agent. (optional)</param>
+        /// <param name="device">Accepted and echoed in &#x60;search_metadata.requested_device&#x60;. Does not change Light results. (optional)</param>
+        /// <param name="userAgent">Accepted; &#x60;search_metadata.custom_user_agent&#x60; says whether it was sent. Does not change Light results. (optional)</param>
         /// <param name="cr">Country restrict. (optional)</param>
-        /// <param name="ludocid">Place CID. (optional)</param>
-        /// <param name="lsig">Map view ID. (optional)</param>
-        /// <param name="kgmid">Knowledge Graph entity ID. (optional)</param>
+        /// <param name="ludocid">Place CID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="lsig">Map view ID. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="kgmid">Knowledge Graph entity ID. Not supported on Light: answers 422. (optional)</param>
         /// <param name="si">Cached Google parameters. (optional)</param>
-        /// <param name="ibp">Layout control. (optional)</param>
-        /// <param name="uds">Google filter string. (optional)</param>
+        /// <param name="ibp">Layout control. Not supported on Light: answers 422. (optional)</param>
+        /// <param name="uds">Google filter string. Not supported on Light: answers 422. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -9870,7 +9890,7 @@ namespace ScrapeBadger.Api
         /// <param name="checkIn">YYYY-MM-DD</param>
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
-        /// <param name="currency">Accepted; rates are returned as Google shows them (no conversion) (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
@@ -9895,7 +9915,7 @@ namespace ScrapeBadger.Api
         /// <param name="checkIn">YYYY-MM-DD</param>
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
-        /// <param name="currency">Accepted; rates are returned as Google shows them (no conversion) (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
@@ -10010,7 +10030,7 @@ namespace ScrapeBadger.Api
         /// <param name="checkIn">YYYY-MM-DD</param>
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
-        /// <param name="currency">Accepted; rates are returned as Google shows them (no conversion) (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
@@ -10036,7 +10056,7 @@ namespace ScrapeBadger.Api
         /// <param name="checkIn">YYYY-MM-DD</param>
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
-        /// <param name="currency">Accepted; rates are returned as Google shows them (no conversion) (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
@@ -11859,7 +11879,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Resolve Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; and &#x60;GET /v1/google/light/search&#x60; give every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+        /// Resolve Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; gives every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call. &#x60;GET /v1/google/light/search&#x60; results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="googleResolveRequest"></param>
@@ -11871,7 +11891,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Resolve Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; and &#x60;GET /v1/google/light/search&#x60; give every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+        /// Resolve Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; gives every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call. &#x60;GET /v1/google/light/search&#x60; results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="googleResolveRequest"></param>
@@ -11920,7 +11940,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Resolve Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; and &#x60;GET /v1/google/light/search&#x60; give every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+        /// Resolve Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; gives every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call. &#x60;GET /v1/google/light/search&#x60; results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="googleResolveRequest"></param>
@@ -11933,7 +11953,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Resolve Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; and &#x60;GET /v1/google/light/search&#x60; give every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
+        /// Resolve Get the URLs of search results whose &#x60;link&#x60; is still a Google redirect. Costs 0 credits.  Google hides a result&#39;s URL behind a redirect (&#x60;https://www.google.com/goto?url&#x3D;...&#x60;) and paces how fast a result page&#39;s links can be followed. &#x60;GET /v1/google/search&#x60; gives every organic result whose &#x60;link&#x60; is still such a redirect a &#x60;link_token&#x60; and &#x60;retry_after_seconds&#x60; (0 means it can be resolved right away). Both are null on a result whose &#x60;link&#x60; is already the real URL. Send the results that have a &#x60;link_token&#x60; here, 1 to 25 per call. &#x60;GET /v1/google/light/search&#x60; results always carry their own URL and never need this endpoint.  Each row comes back in the order sent, in one of three states:  - Resolved: &#x60;link&#x60; is the result&#39;s own URL and there is no &#x60;link_token&#x60;. - Not ready: &#x60;link_token&#x60; is the token to send next time (it can differ from the one   sent) and &#x60;retry_after_seconds&#x60; is how long to wait, at least 1. - Failed: &#x60;link_token&#x60; and &#x60;error&#x60;. Do not send this token again.  The top-level &#x60;retry_after_seconds&#x60; is the smallest wait among the rows that are not ready, or null. Wait that long, then send the rows that are not ready again. A token sent early is not an error: its row comes back not ready with the wait that is left.  Typical timing: calling again after each &#x60;retry_after_seconds&#x60;, all ten links of a result page are known 45 to 70 seconds after the search. Once the result page is about 160 seconds old, one call returns every remaining link.  An invalid body answers 422. The async request forms do not apply to this endpoint.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="googleResolveRequest"></param>
@@ -12688,6 +12708,7 @@ namespace ScrapeBadger.Api
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl"> (optional, default to &quot;en&quot;)</param>
         /// <param name="start"> (optional, default to 0)</param>
+        /// <param name="page">1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -12696,9 +12717,9 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchGoogleMapsPlaces(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchGoogleMapsPlaces(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchGoogleMapsPlacesWithHttpInfo(q, ll, gl, hl, start, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchGoogleMapsPlacesWithHttpInfo(q, ll, gl, hl, start, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
         }
 
@@ -12711,6 +12732,7 @@ namespace ScrapeBadger.Api
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl"> (optional, default to &quot;en&quot;)</param>
         /// <param name="start"> (optional, default to 0)</param>
+        /// <param name="page">1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -12719,7 +12741,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleMapsPlacesWithHttpInfo(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleMapsPlacesWithHttpInfo(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12757,6 +12779,10 @@ namespace ScrapeBadger.Api
             if (start != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "start", start));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "page", page));
             }
             if (async != null)
             {
@@ -12814,6 +12840,7 @@ namespace ScrapeBadger.Api
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl"> (optional, default to &quot;en&quot;)</param>
         /// <param name="start"> (optional, default to 0)</param>
+        /// <param name="page">1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -12823,9 +12850,9 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleMapsPlacesAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleMapsPlacesAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(q, ll, gl, hl, start, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(q, ll, gl, hl, start, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -12838,6 +12865,7 @@ namespace ScrapeBadger.Api
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl"> (optional, default to &quot;en&quot;)</param>
         /// <param name="start"> (optional, default to 0)</param>
+        /// <param name="page">1-based page of 20 places (page 2 is start&#x3D;20); wins over start. pagination.next is the next page&#39;s number, null on the last page. (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -12847,7 +12875,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12887,6 +12915,10 @@ namespace ScrapeBadger.Api
             if (start != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "start", start));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "page", page));
             }
             if (async != null)
             {
@@ -13732,7 +13764,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search hotels Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
+        /// Search hotels Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. &#x60;sort_by&#x60;, &#x60;min_price&#x60;/&#x60;max_price&#x60; and &#x60;hotel_class&#x60; filter and order the list the way Google Hotels&#39; own filters do; rates come in &#x60;currency&#x60;. A value Google cannot apply is a 422.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Location or hotel name</param>
@@ -13740,9 +13772,13 @@ namespace ScrapeBadger.Api
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
         /// <param name="children"> (optional, default to 0)</param>
-        /// <param name="currency"> (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
+        /// <param name="sortBy">Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)</param>
+        /// <param name="minPrice">Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)</param>
+        /// <param name="maxPrice">Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)</param>
+        /// <param name="hotelClass">Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -13751,14 +13787,14 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchHotels(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchHotels(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchHotelsWithHttpInfo(q, checkIn, checkOut, adults, children, currency, gl, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchHotelsWithHttpInfo(q, checkIn, checkOut, adults, children, currency, gl, hl, sortBy, minPrice, maxPrice, hotelClass, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Search hotels Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
+        /// Search hotels Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. &#x60;sort_by&#x60;, &#x60;min_price&#x60;/&#x60;max_price&#x60; and &#x60;hotel_class&#x60; filter and order the list the way Google Hotels&#39; own filters do; rates come in &#x60;currency&#x60;. A value Google cannot apply is a 422.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Location or hotel name</param>
@@ -13766,9 +13802,13 @@ namespace ScrapeBadger.Api
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
         /// <param name="children"> (optional, default to 0)</param>
-        /// <param name="currency"> (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
+        /// <param name="sortBy">Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)</param>
+        /// <param name="minPrice">Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)</param>
+        /// <param name="maxPrice">Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)</param>
+        /// <param name="hotelClass">Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -13777,7 +13817,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchHotelsWithHttpInfo(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchHotelsWithHttpInfo(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13829,6 +13869,22 @@ namespace ScrapeBadger.Api
             if (hl != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "hl", hl));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "sort_by", sortBy));
+            }
+            if (minPrice != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "min_price", minPrice));
+            }
+            if (maxPrice != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "max_price", maxPrice));
+            }
+            if (hotelClass != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "hotel_class", hotelClass));
             }
             if (async != null)
             {
@@ -13878,7 +13934,7 @@ namespace ScrapeBadger.Api
         }
 
         /// <summary>
-        /// Search hotels Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
+        /// Search hotels Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. &#x60;sort_by&#x60;, &#x60;min_price&#x60;/&#x60;max_price&#x60; and &#x60;hotel_class&#x60; filter and order the list the way Google Hotels&#39; own filters do; rates come in &#x60;currency&#x60;. A value Google cannot apply is a 422.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Location or hotel name</param>
@@ -13886,9 +13942,13 @@ namespace ScrapeBadger.Api
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
         /// <param name="children"> (optional, default to 0)</param>
-        /// <param name="currency"> (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
+        /// <param name="sortBy">Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)</param>
+        /// <param name="minPrice">Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)</param>
+        /// <param name="maxPrice">Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)</param>
+        /// <param name="hotelClass">Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -13898,14 +13958,14 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchHotelsAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchHotelsAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchHotelsWithHttpInfoAsync(q, checkIn, checkOut, adults, children, currency, gl, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchHotelsWithHttpInfoAsync(q, checkIn, checkOut, adults, children, currency, gl, hl, sortBy, minPrice, maxPrice, hotelClass, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Search hotels Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. Price and star-class filters are not applied.
+        /// Search hotels Hotels for a place or hotel name and dates, with &#x60;suggested_stay&#x60; when Google suggests other dates. &#x60;sort_by&#x60;, &#x60;min_price&#x60;/&#x60;max_price&#x60; and &#x60;hotel_class&#x60; filter and order the list the way Google Hotels&#39; own filters do; rates come in &#x60;currency&#x60;. A value Google cannot apply is a 422.
         /// </summary>
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="q">Location or hotel name</param>
@@ -13913,9 +13973,13 @@ namespace ScrapeBadger.Api
         /// <param name="checkOut">YYYY-MM-DD</param>
         /// <param name="adults"> (optional, default to 2)</param>
         /// <param name="children"> (optional, default to 0)</param>
-        /// <param name="currency"> (optional, default to &quot;USD&quot;)</param>
+        /// <param name="currency">ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422 (optional, default to &quot;USD&quot;)</param>
         /// <param name="gl"> (optional, default to &quot;us&quot;)</param>
         /// <param name="hl">Language code (optional, default to &quot;en&quot;)</param>
+        /// <param name="sortBy">Order of the results, as Google Hotels&#39; Sort by menu: relevance (default), lowest price, highest rating, most reviewed (optional)</param>
+        /// <param name="minPrice">Lowest nightly rate to keep, in whole units of &#x60;currency&#x60; (optional)</param>
+        /// <param name="maxPrice">Highest nightly rate to keep, in whole units of &#x60;currency&#x60;; not below min_price (optional)</param>
+        /// <param name="hotelClass">Star classes to keep, 2 to 5: one (&#x60;4&#x60;) or a comma-separated list (&#x60;4,5&#x60;) (optional)</param>
         /// <param name="prefer">&#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. (optional)</param>
         /// <param name="xCallbackURL">An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. (optional)</param>
         /// <param name="idempotencyKey">1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. (optional)</param>
@@ -13925,7 +13989,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchHotelsWithHttpInfoAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchHotelsWithHttpInfoAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13979,6 +14043,22 @@ namespace ScrapeBadger.Api
             if (hl != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "hl", hl));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "sort_by", sortBy));
+            }
+            if (minPrice != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "min_price", minPrice));
+            }
+            if (maxPrice != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "max_price", maxPrice));
+            }
+            if (hotelClass != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "hotel_class", hotelClass));
             }
             if (async != null)
             {

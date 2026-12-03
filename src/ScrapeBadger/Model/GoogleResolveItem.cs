@@ -43,7 +43,7 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GoogleResolveItem" /> class.
         /// </summary>
-        /// <param name="linkToken">The &#x60;link_token&#x60; of an organic result, from a Google Search or Light Search response or from an earlier resolve response. (required).</param>
+        /// <param name="linkToken">The &#x60;link_token&#x60; of an organic result, from a Google Search response or from an earlier resolve response. (required).</param>
         public GoogleResolveItem(string linkToken = default(string))
         {
             // to ensure "linkToken" is required (not null)
@@ -56,9 +56,9 @@ namespace ScrapeBadger.Model
         }
 
         /// <summary>
-        /// The &#x60;link_token&#x60; of an organic result, from a Google Search or Light Search response or from an earlier resolve response.
+        /// The &#x60;link_token&#x60; of an organic result, from a Google Search response or from an earlier resolve response.
         /// </summary>
-        /// <value>The &#x60;link_token&#x60; of an organic result, from a Google Search or Light Search response or from an earlier resolve response.</value>
+        /// <value>The &#x60;link_token&#x60; of an organic result, from a Google Search response or from an earlier resolve response.</value>
         [DataMember(Name = "link_token", IsRequired = true, EmitDefaultValue = true)]
         public string LinkToken { get; set; }
 
