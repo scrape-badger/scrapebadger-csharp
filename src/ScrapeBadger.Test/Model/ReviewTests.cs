@@ -53,5 +53,149 @@ namespace ScrapeBadger.Test.Model
             // TODO uncomment below to test "IsType" Review
             //Assert.IsType<Review>(instance);
         }
+
+        /// <summary>
+        /// Test the property 'Id'
+        /// </summary>
+        [Fact]
+        public void IdTest()
+        {
+            // TODO unit test for the property 'Id'
+        }
+
+        /// <summary>
+        /// Test the property 'Url'
+        /// </summary>
+        [Fact]
+        public void UrlTest()
+        {
+            // TODO unit test for the property 'Url'
+        }
+
+        /// <summary>
+        /// Test the property 'Title'
+        /// </summary>
+        [Fact]
+        public void TitleTest()
+        {
+            // TODO unit test for the property 'Title'
+        }
+
+        /// <summary>
+        /// Test the property 'Text'
+        /// </summary>
+        [Fact]
+        public void TextTest()
+        {
+            // TODO unit test for the property 'Text'
+        }
+
+        /// <summary>
+        /// Test the property 'Rating'
+        /// </summary>
+        [Fact]
+        public void RatingTest()
+        {
+            // TODO unit test for the property 'Rating'
+        }
+
+        /// <summary>
+        /// Test the property 'Language'
+        /// </summary>
+        [Fact]
+        public void LanguageTest()
+        {
+            // TODO unit test for the property 'Language'
+        }
+
+        /// <summary>
+        /// Test the property 'PublishedAt'
+        /// </summary>
+        [Fact]
+        public void PublishedAtTest()
+        {
+            // TODO unit test for the property 'PublishedAt'
+        }
+
+        /// <summary>
+        /// Test the property 'ExperiencedAt'
+        /// </summary>
+        [Fact]
+        public void ExperiencedAtTest()
+        {
+            // TODO unit test for the property 'ExperiencedAt'
+        }
+
+        /// <summary>
+        /// Test the property 'UpdatedAt'
+        /// </summary>
+        [Fact]
+        public void UpdatedAtTest()
+        {
+            // TODO unit test for the property 'UpdatedAt'
+        }
+
+        /// <summary>
+        /// Test the property 'Likes'
+        /// </summary>
+        [Fact]
+        public void LikesTest()
+        {
+            // TODO unit test for the property 'Likes'
+        }
+
+        /// <summary>
+        /// Test the property 'Source'
+        /// </summary>
+        [Fact]
+        public void SourceTest()
+        {
+            // TODO unit test for the property 'Source'
+        }
+
+        /// <summary>
+        /// Test the property 'IsVerified'
+        /// </summary>
+        [Fact]
+        public void IsVerifiedTest()
+        {
+            // TODO unit test for the property 'IsVerified'
+        }
+
+        /// <summary>
+        /// Test the property 'VerificationLevel'
+        /// </summary>
+        [Fact]
+        public void VerificationLevelTest()
+        {
+            // TODO unit test for the property 'VerificationLevel'
+        }
+
+        /// <summary>
+        /// Test the property 'VerificationSource'
+        /// </summary>
+        [Fact]
+        public void VerificationSourceTest()
+        {
+            // TODO unit test for the property 'VerificationSource'
+        }
+
+        /// <summary>
+        /// Test the property 'Consumer'
+        /// </summary>
+        [Fact]
+        public void ConsumerTest()
+        {
+            // TODO unit test for the property 'Consumer'
+        }
+
+        /// <summary>
+        /// Test the property 'Reply'
+        /// </summary>
+        [Fact]
+        public void ReplyTest()
+        {
+            // TODO unit test for the property 'Reply'
+        }
     }
 }

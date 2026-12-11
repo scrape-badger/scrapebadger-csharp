@@ -53,5 +53,32 @@ namespace ScrapeBadger.Test.Model
             // TODO uncomment below to test "IsType" Language
             //Assert.IsType<Language>(instance);
         }
+
+        /// <summary>
+        /// Test the property 'Code'
+        /// </summary>
+        [Fact]
+        public void CodeTest()
+        {
+            // TODO unit test for the property 'Code'
+        }
+
+        /// <summary>
+        /// Test the property 'Name'
+        /// </summary>
+        [Fact]
+        public void NameTest()
+        {
+            // TODO unit test for the property 'Name'
+        }
+
+        /// <summary>
+        /// Test the property 'ReviewCount'
+        /// </summary>
+        [Fact]
+        public void ReviewCountTest()
+        {
+            // TODO unit test for the property 'ReviewCount'
+        }
     }
 }

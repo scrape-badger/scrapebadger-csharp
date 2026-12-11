@@ -54,6 +54,7 @@ tags:
 - name: Rufus
 - name: Target
 - name: TikTok
+- name: Trustpilot
 - name: Twitter
 - name: Vinted
 - name: Wallapop
@@ -76209,6 +76210,1109 @@ paths:
       summary: Get transcript
       tags:
       - TikTok
+  /v1/trustpilot/businesses/{domain}:
+    get:
+      description: "A business's Trustpilot profile: TrustScore, star distribution,\
+        \ categories, contact details, reply behaviour, AI review summary and topics,\
+        \ review languages and similar businesses. 10 credits."
+      operationId: trustpilot_get_business
+      parameters:
+      - description: "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>:\
+          \ www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works."
+        explode: false
+        in: path
+        name: domain
+        required: true
+        schema:
+          description: "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>:\
+            \ www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works."
+          title: Domain
+          type: string
+        style: simple
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessResponse'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get business
+      tags:
+      - Trustpilot
+  /v1/trustpilot/businesses/{domain}/reviews:
+    get:
+      description: |-
+        A business's reviews, 20 per page, newest first, with the business's replies. 10 credits; empty pages free.
+
+        Filter by stars, language, period, verified, replied-to, text or topic. Trustpilot shows
+        10 pages of each list to visitors, so narrow the filters to reach older reviews.
+      operationId: trustpilot_get_business_reviews
+      parameters:
+      - description: "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>:\
+          \ www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works."
+        explode: false
+        in: path
+        name: domain
+        required: true
+        schema:
+          description: "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>:\
+            \ www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works."
+          title: Domain
+          type: string
+        style: simple
+      - description: "1-based page of 20 reviews. Trustpilot shows 10 pages of each\
+          \ list; narrow it with stars, languages or date to reach older reviews."
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          description: "1-based page of 20 reviews. Trustpilot shows 10 pages of each\
+            \ list; narrow it with stars, languages or date to reach older reviews."
+          maximum: 10
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - description: "Comma-separated star ratings to keep, e.g. 1,2."
+        explode: true
+        in: query
+        name: stars
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[1-5](,[1-5]){0,4}$"
+          type: string
+        style: form
+      - description: "all, or a two-letter language code (see review_languages in\
+          \ the business)."
+        explode: true
+        in: query
+        name: languages
+        required: false
+        schema:
+          default: all
+          description: "all, or a two-letter language code (see review_languages in\
+            \ the business)."
+          pattern: "^(all|[a-z]{2})$"
+          title: Languages
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          default: recency
+          enum:
+          - recency
+          - relevance
+          title: Sort
+          type: string
+        style: form
+      - description: Only reviews published in this period.
+        explode: true
+        in: query
+        name: date
+        required: false
+        schema:
+          enum:
+          - last30days
+          - last3months
+          - last6months
+          - last12months
+          nullable: true
+          type: string
+        style: form
+      - description: Only verified reviews.
+        explode: true
+        in: query
+        name: verified
+        required: false
+        schema:
+          default: false
+          description: Only verified reviews.
+          title: Verified
+          type: boolean
+        style: form
+      - description: Only reviews the business replied to.
+        explode: true
+        in: query
+        name: replies
+        required: false
+        schema:
+          default: false
+          description: Only reviews the business replied to.
+          title: Replies
+          type: boolean
+        style: form
+      - description: Only reviews containing this text.
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          maxLength: 100
+          nullable: true
+          type: string
+        style: form
+      - description: "Comma-separated topic ids (see topics in the business), e.g.\
+          \ delivery_service."
+        explode: true
+        in: query
+        name: topics
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[a-z0-9_]{1,80}(,[a-z0-9_]{1,80}){0,4}$"
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewsResponse'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get business reviews
+      tags:
+      - Trustpilot
+  /v1/trustpilot/categories:
+    get:
+      description: "Trustpilot's category tree: 22 top-level categories and their\
+        \ subcategories. 2 credits."
+      operationId: trustpilot_list_categories
+      parameters:
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriesResponse'
+          description: Successful Response
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: List categories
+      tags:
+      - Trustpilot
+  /v1/trustpilot/categories/{category_id}:
+    get:
+      description: "Businesses in a category and country, 20 per page, with their\
+        \ latest reviews. Sort by relevance, review count or latest review; filter\
+        \ by star rating and claimed profiles. 10 credits; empty pages free."
+      operationId: trustpilot_get_category_businesses
+      parameters:
+      - description: "Category id from /categories, e.g. bank, electronics_technology."
+        explode: false
+        in: path
+        name: category_id
+        required: true
+        schema:
+          description: "Category id from /categories, e.g. bank, electronics_technology."
+          pattern: "^[a-z0-9_]{1,80}$"
+          title: Category Id
+          type: string
+        style: simple
+      - description: "Two-letter country code: the businesses listed are in this country."
+        explode: true
+        in: query
+        name: country
+        required: false
+        schema:
+          default: US
+          description: "Two-letter country code: the businesses listed are in this\
+            \ country."
+          pattern: "^[A-Za-z]{2}$"
+          title: Country
+          type: string
+        style: form
+      - description: 1-based page of 20 businesses.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          description: 1-based page of 20 businesses.
+          maximum: 100
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          default: most_relevant
+          enum:
+          - most_relevant
+          - reviews_count
+          - latest_review
+          title: Sort
+          type: string
+        style: form
+      - description: Only businesses whose star rating (TrustScore rounded to half
+          a star) is at least this.
+        explode: true
+        in: query
+        name: min_stars
+        required: false
+        schema:
+          enum:
+          - "3"
+          - "4"
+          - "4.5"
+          nullable: true
+          type: string
+        style: form
+      - description: Only businesses that claimed their profile.
+        explode: true
+        in: query
+        name: claimed
+        required: false
+        schema:
+          default: false
+          description: Only businesses that claimed their profile.
+          title: Claimed
+          type: boolean
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryResponse'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get category businesses
+      tags:
+      - Trustpilot
+  /v1/trustpilot/reviews/{review_id}:
+    get:
+      description: "One review with its reviewer, the business's reply and the business\
+        \ it is about. 10 credits."
+      operationId: trustpilot_get_review
+      parameters:
+      - description: "Trustpilot review id, as in trustpilot.com/reviews/<id>."
+        explode: false
+        in: path
+        name: review_id
+        required: true
+        schema:
+          description: "Trustpilot review id, as in trustpilot.com/reviews/<id>."
+          pattern: "^[0-9a-fA-F]{24}$"
+          title: Review Id
+          type: string
+        style: simple
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewResponse'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get review
+      tags:
+      - Trustpilot
+  /v1/trustpilot/search:
+    get:
+      description: "Businesses on Trustpilot matching a name or website, with TrustScore,\
+        \ review count, categories and address. 5 credits; empty results free."
+      operationId: trustpilot_search_businesses
+      parameters:
+      - description: Business name or website to look for.
+        explode: true
+        in: query
+        name: query
+        required: true
+        schema:
+          description: Business name or website to look for.
+          maxLength: 100
+          minLength: 1
+          title: Query
+          type: string
+        style: form
+      - description: Two-letter country code that ranks local businesses first.
+        explode: true
+        in: query
+        name: country
+        required: false
+        schema:
+          default: US
+          description: Two-letter country code that ranks local businesses first.
+          pattern: "^[A-Za-z]{2}$"
+          title: Country
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          maximum: 100
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: page_size
+        required: false
+        schema:
+          default: 20
+          maximum: 50
+          minimum: 1
+          title: Page Size
+          type: integer
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/portal_api__routers__v1_trustpilot__SearchResponse'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Search businesses
+      tags:
+      - Trustpilot
   /v1/twitter/communities/search:
     get:
       description: Search for communities by query.
@@ -97325,6 +98429,17 @@ paths:
       - Zillow
 components:
   schemas:
+    AISummary:
+      additionalProperties: true
+      example:
+        text: text
+      properties:
+        text:
+          title: Text
+          type: string
+      required:
+      - text
+      title: AISummary
     AccountInfo:
       description: "Account information response: credit balances and max concurrency."
       example:
@@ -97377,6 +98492,35 @@ components:
       - subscription_credits_balance
       - total_credits_balance
       title: AccountInfo
+    Address:
+      additionalProperties: true
+      example:
+        country: country
+        city: city
+        street: street
+        latitude: 7.061401241503109
+        zip_code: zip_code
+        longitude: 9.301444243932576
+      properties:
+        street:
+          nullable: true
+          type: string
+        city:
+          nullable: true
+          type: string
+        zip_code:
+          nullable: true
+          type: string
+        country:
+          nullable: true
+          type: string
+        latitude:
+          nullable: true
+          type: number
+        longitude:
+          nullable: true
+          type: number
+      title: Address
     AgentTrialInfo:
       description: Present only for an unclaimed agent trial key (services/agent_trial.py).
       example:
@@ -97398,6 +98542,56 @@ components:
       - claim_url
       - credits_remaining
       title: AgentTrialInfo
+    AppliedFilters:
+      additionalProperties: true
+      example:
+        date: date
+        search: search
+        languages: languages
+        replies: true
+        topics:
+        - topics
+        - topics
+        verified: true
+        stars:
+        - 2
+        - 2
+        sort: sort
+      properties:
+        languages:
+          title: Languages
+          type: string
+        stars:
+          items:
+            type: integer
+          type: array
+        date:
+          nullable: true
+          type: string
+        sort:
+          title: Sort
+          type: string
+        verified:
+          title: Verified
+          type: boolean
+        replies:
+          title: Replies
+          type: boolean
+        search:
+          nullable: true
+          type: string
+        topics:
+          items:
+            type: string
+          type: array
+      required:
+      - languages
+      - replies
+      - sort
+      - stars
+      - topics
+      - verified
+      title: AppliedFilters
     AsyncAccepted:
       description: The call is still running. Poll `next_action.url` (free) until
         it answers with the call's own status and body; do not re-submit the call
@@ -98915,7 +100109,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -98981,7 +100175,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99108,7 +100302,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99174,7 +100368,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99286,7 +100480,7 @@ components:
         recipe:
           key: ""
         description: Description
-        language: Language
+        language: Language_1
         page_fetched: Page_Fetched
         video:
           key: ""
@@ -99352,7 +100546,7 @@ components:
         site_name:
           $ref: '#/components/schemas/Site_Name'
         language:
-          $ref: '#/components/schemas/Language'
+          $ref: '#/components/schemas/Language_1'
         type:
           $ref: '#/components/schemas/Type'
         subtype:
@@ -99392,7 +100586,7 @@ components:
         organization:
           $ref: '#/components/schemas/Organization'
         location:
-          $ref: '#/components/schemas/Location'
+          $ref: '#/components/schemas/Location_1'
         product:
           $ref: '#/components/schemas/Product_1'
         product_cluster:
@@ -99402,7 +100596,7 @@ components:
         recipe:
           $ref: '#/components/schemas/Recipe'
         review:
-          $ref: '#/components/schemas/Review'
+          $ref: '#/components/schemas/Review_1'
         software:
           $ref: '#/components/schemas/Software'
         faq:
@@ -99453,7 +100647,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99519,7 +100713,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99588,7 +100782,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99654,7 +100848,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99722,7 +100916,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99788,7 +100982,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99858,7 +101052,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -99924,7 +101118,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -100005,7 +101199,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -100071,7 +101265,7 @@ components:
           recipe:
             key: ""
           description: Description
-          language: Language
+          language: Language_1
           page_fetched: Page_Fetched
           video:
             key: ""
@@ -100238,6 +101432,620 @@ components:
       - query
       - type
       title: BraveSuggestion
+    Business:
+      additionalProperties: true
+      example:
+        trustpilot_url: trustpilot_url
+        review_count_last_12_months: 5
+        logo_url: logo_url
+        review_count: 1
+        stars: 6.027456183070403
+        is_collecting_reviews: true
+        is_claimed: true
+        country_code: country_code
+        is_temporarily_closed: true
+        claimed_at: claimed_at
+        website_url: website_url
+        reply_behavior:
+          negative_reviews_count: 7
+          last_reply_to_negative_review_at: last_reply_to_negative_review_at
+          reply_percentage: 2.027123023002322
+          average_days_to_reply: 4.145608029883936
+          negative_reviews_with_replies_count: 1
+        category_path:
+        - name: name
+          id: id
+        - name: name
+          id: id
+        domain: domain
+        contact:
+          country: country
+          address: address
+          phone: phone
+          city: city
+          email: email
+          zip_code: zip_code
+        name: name
+        rating_distribution:
+          four: 9
+          one: 5
+          two: 2
+          three: 7
+          five: 3
+        id: id
+        categories:
+        - is_primary: true
+          name: name
+          id: id
+        - is_primary: true
+          name: name
+          id: id
+        trust_score: 0.8008281904610115
+        verification:
+          verified_user_identity: true
+          verified_payment_method: true
+          verified_by_google: true
+        is_closed: true
+      properties:
+        id:
+          description: Trustpilot business unit id.
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        domain:
+          description: The name to pass to the other endpoints.
+          title: Domain
+          type: string
+        trustpilot_url:
+          title: Trustpilot Url
+          type: string
+        website_url:
+          nullable: true
+          type: string
+        logo_url:
+          nullable: true
+          type: string
+        trust_score:
+          nullable: true
+          type: number
+        stars:
+          nullable: true
+          type: number
+        review_count:
+          title: Review Count
+          type: integer
+        review_count_last_12_months:
+          nullable: true
+          type: integer
+        rating_distribution:
+          $ref: '#/components/schemas/RatingDistribution'
+        categories:
+          items:
+            $ref: '#/components/schemas/Category'
+          type: array
+        category_path:
+          description: "The primary category's path, top level first."
+          items:
+            $ref: '#/components/schemas/CategoryLevel'
+          type: array
+        country_code:
+          nullable: true
+          type: string
+        is_claimed:
+          title: Is Claimed
+          type: boolean
+        claimed_at:
+          nullable: true
+          type: string
+        is_closed:
+          title: Is Closed
+          type: boolean
+        is_temporarily_closed:
+          title: Is Temporarily Closed
+          type: boolean
+        is_collecting_reviews:
+          title: Is Collecting Reviews
+          type: boolean
+        verification:
+          $ref: '#/components/schemas/Verification'
+        reply_behavior:
+          $ref: '#/components/schemas/ReplyBehavior'
+        contact:
+          $ref: '#/components/schemas/Contact'
+      required:
+      - categories
+      - category_path
+      - contact
+      - domain
+      - id
+      - is_claimed
+      - is_closed
+      - is_collecting_reviews
+      - is_temporarily_closed
+      - name
+      - review_count
+      - trustpilot_url
+      - verification
+      title: Business
+    BusinessRef:
+      additionalProperties: true
+      example:
+        trustpilot_url: trustpilot_url
+        domain: domain
+        name: name
+        review_count: 1
+        id: id
+        stars: 6.027456183070403
+        trust_score: 0.8008281904610115
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        domain:
+          title: Domain
+          type: string
+        trustpilot_url:
+          title: Trustpilot Url
+          type: string
+        trust_score:
+          nullable: true
+          type: number
+        stars:
+          nullable: true
+          type: number
+        review_count:
+          nullable: true
+          type: integer
+      required:
+      - domain
+      - id
+      - name
+      - trustpilot_url
+      title: BusinessRef
+    BusinessResponse:
+      additionalProperties: true
+      example:
+        review_languages:
+        - code: code
+          name: name
+          review_count: 1
+        - code: code
+          name: name
+          review_count: 1
+        similar_businesses:
+        - logo_url: logo_url
+          domain: domain
+          name: name
+          review_count: 7
+          id: id
+          stars: 6.84685269835264
+          trust_score: 1.4894159098541704
+        - logo_url: logo_url
+          domain: domain
+          name: name
+          review_count: 7
+          id: id
+          stars: 6.84685269835264
+          trust_score: 1.4894159098541704
+        business:
+          trustpilot_url: trustpilot_url
+          review_count_last_12_months: 5
+          logo_url: logo_url
+          review_count: 1
+          stars: 6.027456183070403
+          is_collecting_reviews: true
+          is_claimed: true
+          country_code: country_code
+          is_temporarily_closed: true
+          claimed_at: claimed_at
+          website_url: website_url
+          reply_behavior:
+            negative_reviews_count: 7
+            last_reply_to_negative_review_at: last_reply_to_negative_review_at
+            reply_percentage: 2.027123023002322
+            average_days_to_reply: 4.145608029883936
+            negative_reviews_with_replies_count: 1
+          category_path:
+          - name: name
+            id: id
+          - name: name
+            id: id
+          domain: domain
+          contact:
+            country: country
+            address: address
+            phone: phone
+            city: city
+            email: email
+            zip_code: zip_code
+          name: name
+          rating_distribution:
+            four: 9
+            one: 5
+            two: 2
+            three: 7
+            five: 3
+          id: id
+          categories:
+          - is_primary: true
+            name: name
+            id: id
+          - is_primary: true
+            name: name
+            id: id
+          trust_score: 0.8008281904610115
+          verification:
+            verified_user_identity: true
+            verified_payment_method: true
+            verified_by_google: true
+          is_closed: true
+        ai_summary:
+          text: text
+        topics:
+        - summary: summary
+          id: id
+        - summary: summary
+          id: id
+      properties:
+        business:
+          $ref: '#/components/schemas/Business'
+        ai_summary:
+          $ref: '#/components/schemas/AISummary'
+        topics:
+          items:
+            $ref: '#/components/schemas/Topic'
+          type: array
+        review_languages:
+          items:
+            $ref: '#/components/schemas/Language'
+          type: array
+        similar_businesses:
+          items:
+            $ref: '#/components/schemas/SimilarBusiness'
+          type: array
+      required:
+      - business
+      - review_languages
+      - similar_businesses
+      - topics
+      title: BusinessResponse
+    CategoriesResponse:
+      additionalProperties: true
+      example:
+        categories:
+        - name: name
+          id: id
+          subcategories:
+          - name: name
+            id: id
+          - name: name
+            id: id
+        - name: name
+          id: id
+          subcategories:
+          - name: name
+            id: id
+          - name: name
+            id: id
+      properties:
+        categories:
+          items:
+            $ref: '#/components/schemas/CategoryNode'
+          type: array
+      required:
+      - categories
+      title: CategoriesResponse
+    Category:
+      additionalProperties: true
+      example:
+        is_primary: true
+        name: name
+        id: id
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        is_primary:
+          title: Is Primary
+          type: boolean
+      required:
+      - id
+      - is_primary
+      - name
+      title: Category
+    CategoryBusiness:
+      additionalProperties: true
+      example:
+        trustpilot_url: trustpilot_url
+        recent_reviews:
+        - consumer_name: consumer_name
+          rating: 9
+          id: id
+          text: text
+          published_at: published_at
+        - consumer_name: consumer_name
+          rating: 9
+          id: id
+          text: text
+          published_at: published_at
+        logo_url: logo_url
+        review_count: 7
+        stars: 2.3021358869347655
+        website_url: website_url
+        phone: phone
+        domain: domain
+        name: name
+        location:
+          country: country
+          address: address
+          city: city
+          zip_code: zip_code
+        id: id
+        categories:
+        - is_primary: true
+          name: name
+          id: id
+        - is_primary: true
+          name: name
+          id: id
+        trust_score: 5.637376656633329
+        email: email
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        domain:
+          title: Domain
+          type: string
+        trustpilot_url:
+          title: Trustpilot Url
+          type: string
+        website_url:
+          nullable: true
+          type: string
+        logo_url:
+          nullable: true
+          type: string
+        trust_score:
+          nullable: true
+          type: number
+        stars:
+          nullable: true
+          type: number
+        review_count:
+          title: Review Count
+          type: integer
+        location:
+          $ref: '#/components/schemas/Location'
+        phone:
+          nullable: true
+          type: string
+        email:
+          nullable: true
+          type: string
+        categories:
+          items:
+            $ref: '#/components/schemas/Category'
+          type: array
+        recent_reviews:
+          items:
+            $ref: '#/components/schemas/RecentReview'
+          type: array
+      required:
+      - categories
+      - domain
+      - id
+      - location
+      - name
+      - recent_reviews
+      - review_count
+      - trustpilot_url
+      title: CategoryBusiness
+    CategoryInfo:
+      additionalProperties: true
+      example:
+        parent_id: parent_id
+        name: name
+        business_count: 0
+        id: id
+        subcategories:
+        - name: name
+          id: id
+        - name: name
+          id: id
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        parent_id:
+          nullable: true
+          type: string
+        business_count:
+          nullable: true
+          type: integer
+        subcategories:
+          items:
+            $ref: '#/components/schemas/CategoryLevel'
+          type: array
+      required:
+      - id
+      - name
+      - subcategories
+      title: CategoryInfo
+    CategoryLevel:
+      additionalProperties: true
+      example:
+        name: name
+        id: id
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+      required:
+      - id
+      - name
+      title: CategoryLevel
+    CategoryNode:
+      additionalProperties: true
+      example:
+        name: name
+        id: id
+        subcategories:
+        - name: name
+          id: id
+        - name: name
+          id: id
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        subcategories:
+          items:
+            $ref: '#/components/schemas/CategoryLevel'
+          type: array
+      required:
+      - id
+      - name
+      - subcategories
+      title: CategoryNode
+    CategoryResponse:
+      additionalProperties: true
+      example:
+        country: country
+        page: 6
+        total_pages: 1
+        has_more: true
+        category:
+          parent_id: parent_id
+          name: name
+          business_count: 0
+          id: id
+          subcategories:
+          - name: name
+            id: id
+          - name: name
+            id: id
+        businesses:
+        - trustpilot_url: trustpilot_url
+          recent_reviews:
+          - consumer_name: consumer_name
+            rating: 9
+            id: id
+            text: text
+            published_at: published_at
+          - consumer_name: consumer_name
+            rating: 9
+            id: id
+            text: text
+            published_at: published_at
+          logo_url: logo_url
+          review_count: 7
+          stars: 2.3021358869347655
+          website_url: website_url
+          phone: phone
+          domain: domain
+          name: name
+          location:
+            country: country
+            address: address
+            city: city
+            zip_code: zip_code
+          id: id
+          categories:
+          - is_primary: true
+            name: name
+            id: id
+          - is_primary: true
+            name: name
+            id: id
+          trust_score: 5.637376656633329
+          email: email
+        - trustpilot_url: trustpilot_url
+          recent_reviews:
+          - consumer_name: consumer_name
+            rating: 9
+            id: id
+            text: text
+            published_at: published_at
+          - consumer_name: consumer_name
+            rating: 9
+            id: id
+            text: text
+            published_at: published_at
+          logo_url: logo_url
+          review_count: 7
+          stars: 2.3021358869347655
+          website_url: website_url
+          phone: phone
+          domain: domain
+          name: name
+          location:
+            country: country
+            address: address
+            city: city
+            zip_code: zip_code
+          id: id
+          categories:
+          - is_primary: true
+            name: name
+            id: id
+          - is_primary: true
+            name: name
+            id: id
+          trust_score: 5.637376656633329
+          email: email
+        total_results: 5
+      properties:
+        category:
+          $ref: '#/components/schemas/CategoryInfo'
+        country:
+          title: Country
+          type: string
+        page:
+          title: Page
+          type: integer
+        total_pages:
+          title: Total Pages
+          type: integer
+        total_results:
+          title: Total Results
+          type: integer
+        has_more:
+          title: Has More
+          type: boolean
+        businesses:
+          items:
+            $ref: '#/components/schemas/CategoryBusiness'
+          type: array
+      required:
+      - businesses
+      - category
+      - country
+      - has_more
+      - page
+      - total_pages
+      - total_results
+      title: CategoryResponse
     ColorsResponse:
       description: Envelope returned by the colour reference endpoint.
       example:
@@ -100258,6 +102066,73 @@ components:
       required:
       - colors
       title: ColorsResponse
+    Consumer:
+      additionalProperties: true
+      example:
+        country_code: country_code
+        profile_url: profile_url
+        image_url: image_url
+        name: name
+        review_count: 2
+        id: id
+        is_verified: true
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        country_code:
+          nullable: true
+          type: string
+        review_count:
+          nullable: true
+          type: integer
+        image_url:
+          nullable: true
+          type: string
+        is_verified:
+          title: Is Verified
+          type: boolean
+        profile_url:
+          title: Profile Url
+          type: string
+      required:
+      - id
+      - is_verified
+      - name
+      - profile_url
+      title: Consumer
+    Contact:
+      additionalProperties: true
+      example:
+        country: country
+        address: address
+        phone: phone
+        city: city
+        email: email
+        zip_code: zip_code
+      properties:
+        email:
+          nullable: true
+          type: string
+        phone:
+          nullable: true
+          type: string
+        address:
+          nullable: true
+          type: string
+        city:
+          nullable: true
+          type: string
+        zip_code:
+          nullable: true
+          type: string
+        country:
+          nullable: true
+          type: string
+      title: Contact
     ExtractRequest:
       additionalProperties: true
       example:
@@ -103629,6 +105504,48 @@ components:
       - item
       - market
       title: ItemDetailResponse
+    Language:
+      additionalProperties: true
+      example:
+        code: code
+        name: name
+        review_count: 1
+      properties:
+        code:
+          title: Code
+          type: string
+        name:
+          title: Name
+          type: string
+        review_count:
+          title: Review Count
+          type: integer
+      required:
+      - code
+      - name
+      - review_count
+      title: Language
+    Location:
+      additionalProperties: true
+      example:
+        country: country
+        address: address
+        city: city
+        zip_code: zip_code
+      properties:
+        address:
+          nullable: true
+          type: string
+        city:
+          nullable: true
+          type: string
+        zip_code:
+          nullable: true
+          type: string
+        country:
+          nullable: true
+          type: string
+      title: Location
     MarketsResponse:
       description: Envelope returned by the market reference endpoint.
       example:
@@ -103992,6 +105909,364 @@ components:
       required:
       - path
       title: QuoteRequest
+    RatingDistribution:
+      additionalProperties: true
+      example:
+        four: 9
+        one: 5
+        two: 2
+        three: 7
+        five: 3
+      properties:
+        one:
+          title: One
+          type: integer
+        two:
+          title: Two
+          type: integer
+        three:
+          title: Three
+          type: integer
+        four:
+          title: Four
+          type: integer
+        five:
+          title: Five
+          type: integer
+      required:
+      - five
+      - four
+      - one
+      - three
+      - two
+      title: RatingDistribution
+    RecentReview:
+      additionalProperties: true
+      example:
+        consumer_name: consumer_name
+        rating: 9
+        id: id
+        text: text
+        published_at: published_at
+      properties:
+        id:
+          title: Id
+          type: string
+        rating:
+          title: Rating
+          type: integer
+        text:
+          title: Text
+          type: string
+        published_at:
+          nullable: true
+          type: string
+        consumer_name:
+          title: Consumer Name
+          type: string
+      required:
+      - consumer_name
+      - id
+      - rating
+      - text
+      title: RecentReview
+    Reply:
+      additionalProperties: true
+      example:
+        updated_at: updated_at
+        text: text
+        published_at: published_at
+      properties:
+        text:
+          title: Text
+          type: string
+        published_at:
+          nullable: true
+          type: string
+        updated_at:
+          nullable: true
+          type: string
+      required:
+      - text
+      title: Reply
+    ReplyBehavior:
+      additionalProperties: true
+      example:
+        negative_reviews_count: 7
+        last_reply_to_negative_review_at: last_reply_to_negative_review_at
+        reply_percentage: 2.027123023002322
+        average_days_to_reply: 4.145608029883936
+        negative_reviews_with_replies_count: 1
+      properties:
+        reply_percentage:
+          description: "Share of negative reviews replied to, 0-100."
+          title: Reply Percentage
+          type: number
+        average_days_to_reply:
+          title: Average Days To Reply
+          type: number
+        negative_reviews_count:
+          title: Negative Reviews Count
+          type: integer
+        negative_reviews_with_replies_count:
+          title: Negative Reviews With Replies Count
+          type: integer
+        last_reply_to_negative_review_at:
+          nullable: true
+          type: string
+      required:
+      - average_days_to_reply
+      - negative_reviews_count
+      - negative_reviews_with_replies_count
+      - reply_percentage
+      title: ReplyBehavior
+    Review:
+      additionalProperties: true
+      example:
+        verification_source: verification_source
+        rating: 3
+        language: language
+        source: source
+        title: title
+        is_verified: true
+        url: url
+        experienced_at: experienced_at
+        verification_level: verification_level
+        updated_at: updated_at
+        id: id
+        text: text
+        published_at: published_at
+        reply:
+          updated_at: updated_at
+          text: text
+          published_at: published_at
+        consumer:
+          country_code: country_code
+          profile_url: profile_url
+          image_url: image_url
+          name: name
+          review_count: 2
+          id: id
+          is_verified: true
+        likes: 5
+      properties:
+        id:
+          title: Id
+          type: string
+        url:
+          title: Url
+          type: string
+        title:
+          nullable: true
+          type: string
+        text:
+          title: Text
+          type: string
+        rating:
+          maximum: 5.0
+          minimum: 1.0
+          title: Rating
+          type: integer
+        language:
+          nullable: true
+          type: string
+        published_at:
+          nullable: true
+          type: string
+        experienced_at:
+          nullable: true
+          type: string
+        updated_at:
+          nullable: true
+          type: string
+        likes:
+          title: Likes
+          type: integer
+        source:
+          nullable: true
+          type: string
+        is_verified:
+          title: Is Verified
+          type: boolean
+        verification_level:
+          nullable: true
+          type: string
+        verification_source:
+          nullable: true
+          type: string
+        consumer:
+          $ref: '#/components/schemas/Consumer'
+        reply:
+          $ref: '#/components/schemas/Reply'
+      required:
+      - consumer
+      - id
+      - is_verified
+      - likes
+      - rating
+      - text
+      - url
+      title: Review
+    ReviewResponse:
+      additionalProperties: true
+      example:
+        business:
+          trustpilot_url: trustpilot_url
+          domain: domain
+          name: name
+          review_count: 1
+          id: id
+          stars: 6.027456183070403
+          trust_score: 0.8008281904610115
+        review:
+          verification_source: verification_source
+          rating: 3
+          language: language
+          source: source
+          title: title
+          is_verified: true
+          url: url
+          experienced_at: experienced_at
+          verification_level: verification_level
+          updated_at: updated_at
+          id: id
+          text: text
+          published_at: published_at
+          reply:
+            updated_at: updated_at
+            text: text
+            published_at: published_at
+          consumer:
+            country_code: country_code
+            profile_url: profile_url
+            image_url: image_url
+            name: name
+            review_count: 2
+            id: id
+            is_verified: true
+          likes: 5
+      properties:
+        business:
+          $ref: '#/components/schemas/BusinessRef'
+        review:
+          $ref: '#/components/schemas/Review'
+      required:
+      - business
+      - review
+      title: ReviewResponse
+    ReviewsResponse:
+      additionalProperties: true
+      example:
+        business:
+          trustpilot_url: trustpilot_url
+          domain: domain
+          name: name
+          review_count: 1
+          id: id
+          stars: 6.027456183070403
+          trust_score: 0.8008281904610115
+        reviews:
+        - verification_source: verification_source
+          rating: 3
+          language: language
+          source: source
+          title: title
+          is_verified: true
+          url: url
+          experienced_at: experienced_at
+          verification_level: verification_level
+          updated_at: updated_at
+          id: id
+          text: text
+          published_at: published_at
+          reply:
+            updated_at: updated_at
+            text: text
+            published_at: published_at
+          consumer:
+            country_code: country_code
+            profile_url: profile_url
+            image_url: image_url
+            name: name
+            review_count: 2
+            id: id
+            is_verified: true
+          likes: 5
+        - verification_source: verification_source
+          rating: 3
+          language: language
+          source: source
+          title: title
+          is_verified: true
+          url: url
+          experienced_at: experienced_at
+          verification_level: verification_level
+          updated_at: updated_at
+          id: id
+          text: text
+          published_at: published_at
+          reply:
+            updated_at: updated_at
+            text: text
+            published_at: published_at
+          consumer:
+            country_code: country_code
+            profile_url: profile_url
+            image_url: image_url
+            name: name
+            review_count: 2
+            id: id
+            is_verified: true
+          likes: 5
+        total_reviews: 3
+        page: 7
+        total_pages: 9
+        has_more: true
+        filters:
+          date: date
+          search: search
+          languages: languages
+          replies: true
+          topics:
+          - topics
+          - topics
+          verified: true
+          stars:
+          - 2
+          - 2
+          sort: sort
+      properties:
+        business:
+          $ref: '#/components/schemas/BusinessRef'
+        reviews:
+          items:
+            $ref: '#/components/schemas/Review'
+          type: array
+        page:
+          title: Page
+          type: integer
+        total_pages:
+          description: "Pages reachable, at most 10."
+          title: Total Pages
+          type: integer
+        total_reviews:
+          description: Reviews matching the filters.
+          title: Total Reviews
+          type: integer
+        has_more:
+          title: Has More
+          type: boolean
+        filters:
+          $ref: '#/components/schemas/AppliedFilters'
+      required:
+      - business
+      - filters
+      - has_more
+      - page
+      - reviews
+      - total_pages
+      - total_reviews
+      title: ReviewsResponse
     RufusAskRequest:
       example:
         asin: asin
@@ -104057,6 +106332,130 @@ components:
       required:
       - url
       title: ScreenshotRequest
+    SearchBusiness:
+      additionalProperties: true
+      example:
+        trustpilot_url: trustpilot_url
+        address:
+          country: country
+          city: city
+          street: street
+          latitude: 7.061401241503109
+          zip_code: zip_code
+          longitude: 9.301444243932576
+        logo_url: logo_url
+        review_count: 2
+        stars: 5.637376656633329
+        is_verified: true
+        country_code: country_code
+        website_url: website_url
+        phone: phone
+        domain: domain
+        name: name
+        id: id
+        categories:
+        - is_primary: true
+          name: name
+          id: id
+        - is_primary: true
+          name: name
+          id: id
+        trust_score: 5.962133916683182
+        email: email
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        domain:
+          title: Domain
+          type: string
+        trustpilot_url:
+          title: Trustpilot Url
+          type: string
+        website_url:
+          nullable: true
+          type: string
+        logo_url:
+          nullable: true
+          type: string
+        trust_score:
+          nullable: true
+          type: number
+        stars:
+          nullable: true
+          type: number
+        review_count:
+          title: Review Count
+          type: integer
+        country_code:
+          nullable: true
+          type: string
+        is_verified:
+          title: Is Verified
+          type: boolean
+        categories:
+          items:
+            $ref: '#/components/schemas/Category'
+          type: array
+        address:
+          $ref: '#/components/schemas/Address'
+        phone:
+          nullable: true
+          type: string
+        email:
+          nullable: true
+          type: string
+      required:
+      - address
+      - categories
+      - domain
+      - id
+      - is_verified
+      - name
+      - review_count
+      - trustpilot_url
+      title: SearchBusiness
+    SimilarBusiness:
+      additionalProperties: true
+      example:
+        logo_url: logo_url
+        domain: domain
+        name: name
+        review_count: 7
+        id: id
+        stars: 6.84685269835264
+        trust_score: 1.4894159098541704
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        domain:
+          title: Domain
+          type: string
+        logo_url:
+          nullable: true
+          type: string
+        trust_score:
+          nullable: true
+          type: number
+        stars:
+          nullable: true
+          type: number
+        review_count:
+          title: Review Count
+          type: integer
+      required:
+      - domain
+      - id
+      - name
+      - review_count
+      title: SimilarBusiness
     StatusesResponse:
       description: Envelope returned by the condition reference endpoint.
       example:
@@ -104621,6 +107020,23 @@ components:
       - plan_title
       - status
       title: SubscriptionInfo
+    Topic:
+      additionalProperties: true
+      example:
+        summary: summary
+        id: id
+      properties:
+        id:
+          description: Pass to the reviews endpoint's topics filter.
+          title: Id
+          type: string
+        summary:
+          title: Summary
+          type: string
+      required:
+      - id
+      - summary
+      title: Topic
     UserItemsResponse:
       description: Envelope returned by a seller's wardrobe listing.
       example:
@@ -104872,6 +107288,27 @@ components:
         price:
           $ref: '#/components/schemas/Price'
       title: Variant
+    Verification:
+      additionalProperties: true
+      example:
+        verified_user_identity: true
+        verified_payment_method: true
+        verified_by_google: true
+      properties:
+        verified_user_identity:
+          title: Verified User Identity
+          type: boolean
+        verified_payment_method:
+          title: Verified Payment Method
+          type: boolean
+        verified_by_google:
+          title: Verified By Google
+          type: boolean
+      required:
+      - verified_by_google
+      - verified_payment_method
+      - verified_user_identity
+      title: Verification
     VintedBrand:
       description: "A brand, as the brand search returns it."
       example:
@@ -107011,6 +109448,102 @@ components:
       - products
       - total_results
       title: SearchResponse
+    portal_api__routers__v1_trustpilot__SearchResponse:
+      additionalProperties: true
+      example:
+        country: country
+        query: query
+        page: 0
+        total_pages: 6
+        has_more: true
+        businesses:
+        - trustpilot_url: trustpilot_url
+          address:
+            country: country
+            city: city
+            street: street
+            latitude: 7.061401241503109
+            zip_code: zip_code
+            longitude: 9.301444243932576
+          logo_url: logo_url
+          review_count: 2
+          stars: 5.637376656633329
+          is_verified: true
+          country_code: country_code
+          website_url: website_url
+          phone: phone
+          domain: domain
+          name: name
+          id: id
+          categories:
+          - is_primary: true
+            name: name
+            id: id
+          - is_primary: true
+            name: name
+            id: id
+          trust_score: 5.962133916683182
+          email: email
+        - trustpilot_url: trustpilot_url
+          address:
+            country: country
+            city: city
+            street: street
+            latitude: 7.061401241503109
+            zip_code: zip_code
+            longitude: 9.301444243932576
+          logo_url: logo_url
+          review_count: 2
+          stars: 5.637376656633329
+          is_verified: true
+          country_code: country_code
+          website_url: website_url
+          phone: phone
+          domain: domain
+          name: name
+          id: id
+          categories:
+          - is_primary: true
+            name: name
+            id: id
+          - is_primary: true
+            name: name
+            id: id
+          trust_score: 5.962133916683182
+          email: email
+        total_results: 1
+      properties:
+        query:
+          title: Query
+          type: string
+        country:
+          title: Country
+          type: string
+        page:
+          title: Page
+          type: integer
+        total_pages:
+          title: Total Pages
+          type: integer
+        total_results:
+          title: Total Results
+          type: integer
+        has_more:
+          title: Has More
+          type: boolean
+        businesses:
+          items:
+            $ref: '#/components/schemas/SearchBusiness'
+          type: array
+      required:
+      - businesses
+      - country
+      - has_more
+      - page
+      - query
+      - total_pages
+      - total_results
+      title: SearchResponse
     portal_api__routers__v1_twitter_filter_rules__FilterRulePricingResponse:
       description: Per-poll rates for filter rules (no tiers — usage-based).
       example:
@@ -107098,7 +109631,7 @@ components:
       - {}
       - {}
       title: Site Name
-    Language:
+    Language_1:
       anyOf:
       - {}
       - {}
@@ -107195,7 +109728,7 @@ components:
         type: object
       - nullable: true
       title: Organization
-    Location:
+    Location_1:
       anyOf:
       - additionalProperties: true
         nullable: true
@@ -107231,7 +109764,7 @@ components:
         type: object
       - nullable: true
       title: Recipe
-    Review:
+    Review_1:
       anyOf:
       - additionalProperties: true
         nullable: true

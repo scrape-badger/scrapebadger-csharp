@@ -689,6 +689,12 @@ Class | Method | HTTP request | Description
 *TikTokApi* | [**TiktokTrendingHashtags**](docs/TikTokApi.md#tiktoktrendinghashtags) | **GET** /v1/tiktok/trending/hashtags | Trending hashtags
 *TikTokApi* | [**TiktokTrendingSongs**](docs/TikTokApi.md#tiktoktrendingsongs) | **GET** /v1/tiktok/trending/songs | Trending songs
 *TikTokApi* | [**TiktokTrendingVideos**](docs/TikTokApi.md#tiktoktrendingvideos) | **GET** /v1/tiktok/trending/videos | Trending videos
+*TrustpilotApi* | [**TrustpilotGetBusiness**](docs/TrustpilotApi.md#trustpilotgetbusiness) | **GET** /v1/trustpilot/businesses/{domain} | Get business
+*TrustpilotApi* | [**TrustpilotGetBusinessReviews**](docs/TrustpilotApi.md#trustpilotgetbusinessreviews) | **GET** /v1/trustpilot/businesses/{domain}/reviews | Get business reviews
+*TrustpilotApi* | [**TrustpilotGetCategoryBusinesses**](docs/TrustpilotApi.md#trustpilotgetcategorybusinesses) | **GET** /v1/trustpilot/categories/{category_id} | Get category businesses
+*TrustpilotApi* | [**TrustpilotGetReview**](docs/TrustpilotApi.md#trustpilotgetreview) | **GET** /v1/trustpilot/reviews/{review_id} | Get review
+*TrustpilotApi* | [**TrustpilotListCategories**](docs/TrustpilotApi.md#trustpilotlistcategories) | **GET** /v1/trustpilot/categories | List categories
+*TrustpilotApi* | [**TrustpilotSearchBusinesses**](docs/TrustpilotApi.md#trustpilotsearchbusinesses) | **GET** /v1/trustpilot/search | Search businesses
 *TwitterApi* | [**TwitterAdvancedTweetSearch**](docs/TwitterApi.md#twitteradvancedtweetsearch) | **GET** /v1/twitter/tweets/advanced_search | Advanced tweet search
 *TwitterApi* | [**TwitterBatchGetUsersByIds**](docs/TwitterApi.md#twitterbatchgetusersbyids) | **GET** /v1/twitter/users/batch_by_ids | Batch get users by IDs
 *TwitterApi* | [**TwitterBatchGetUsersByUsernames**](docs/TwitterApi.md#twitterbatchgetusersbyusernames) | **GET** /v1/twitter/users/batch_by_usernames | Batch get users by usernames
@@ -859,10 +865,13 @@ Class | Method | HTTP request | Description
 <a id="documentation-for-models"></a>
 ## Documentation for Models
 
+ - [Model.AISummary](docs/AISummary.md)
  - [Model.AccountInfo](docs/AccountInfo.md)
  - [Model.AccountWebhookDeliveries403Response](docs/AccountWebhookDeliveries403Response.md)
+ - [Model.Address](docs/Address.md)
  - [Model.Age](docs/Age.md)
  - [Model.AgentTrialInfo](docs/AgentTrialInfo.md)
+ - [Model.AppliedFilters](docs/AppliedFilters.md)
  - [Model.Article](docs/Article.md)
  - [Model.AsyncAccepted](docs/AsyncAccepted.md)
  - [Model.AsyncAcceptedNextAction](docs/AsyncAcceptedNextAction.md)
@@ -892,12 +901,24 @@ Class | Method | HTTP request | Description
  - [Model.BraveResult](docs/BraveResult.md)
  - [Model.BraveSearchResponse](docs/BraveSearchResponse.md)
  - [Model.BraveSuggestion](docs/BraveSuggestion.md)
+ - [Model.Business](docs/Business.md)
+ - [Model.BusinessRef](docs/BusinessRef.md)
+ - [Model.BusinessResponse](docs/BusinessResponse.md)
+ - [Model.CategoriesResponse](docs/CategoriesResponse.md)
+ - [Model.Category](docs/Category.md)
+ - [Model.CategoryBusiness](docs/CategoryBusiness.md)
+ - [Model.CategoryInfo](docs/CategoryInfo.md)
+ - [Model.CategoryLevel](docs/CategoryLevel.md)
+ - [Model.CategoryNode](docs/CategoryNode.md)
+ - [Model.CategoryResponse](docs/CategoryResponse.md)
  - [Model.Categoryname](docs/Categoryname.md)
  - [Model.Cluster](docs/Cluster.md)
  - [Model.ColorsResponse](docs/ColorsResponse.md)
  - [Model.Colour](docs/Colour.md)
  - [Model.Colourwayid](docs/Colourwayid.md)
  - [Model.Confidence](docs/Confidence.md)
+ - [Model.Consumer](docs/Consumer.md)
+ - [Model.Contact](docs/Contact.md)
  - [Model.Data](docs/Data.md)
  - [Model.DeepResults](docs/DeepResults.md)
  - [Model.Description](docs/Description.md)
@@ -962,7 +983,9 @@ Class | Method | HTTP request | Description
  - [Model.Issellingfast](docs/Issellingfast.md)
  - [Model.ItemDetailResponse](docs/ItemDetailResponse.md)
  - [Model.Language](docs/Language.md)
+ - [Model.Language1](docs/Language1.md)
  - [Model.Location](docs/Location.md)
+ - [Model.Location1](docs/Location1.md)
  - [Model.MarketsResponse](docs/MarketsResponse.md)
  - [Model.MetaUrl](docs/MetaUrl.md)
  - [Model.NextOffset](docs/NextOffset.md)
@@ -973,6 +996,7 @@ Class | Method | HTTP request | Description
  - [Model.PageFetchedAt](docs/PageFetchedAt.md)
  - [Model.PageFetchedUtc](docs/PageFetchedUtc.md)
  - [Model.PortalApiRoutersV1AsosSearchResponse](docs/PortalApiRoutersV1AsosSearchResponse.md)
+ - [Model.PortalApiRoutersV1TrustpilotSearchResponse](docs/PortalApiRoutersV1TrustpilotSearchResponse.md)
  - [Model.PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse](docs/PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse.md)
  - [Model.PortalApiRoutersVintedSchemasSearchResponse](docs/PortalApiRoutersVintedSchemasSearchResponse.md)
  - [Model.Price](docs/Price.md)
@@ -990,12 +1014,21 @@ Class | Method | HTTP request | Description
  - [Model.Qa](docs/Qa.md)
  - [Model.QuoteRequest](docs/QuoteRequest.md)
  - [Model.Rating](docs/Rating.md)
+ - [Model.RatingDistribution](docs/RatingDistribution.md)
  - [Model.Ratings](docs/Ratings.md)
+ - [Model.RecentReview](docs/RecentReview.md)
  - [Model.Recipe](docs/Recipe.md)
+ - [Model.Reply](docs/Reply.md)
+ - [Model.ReplyBehavior](docs/ReplyBehavior.md)
  - [Model.Review](docs/Review.md)
+ - [Model.Review1](docs/Review1.md)
+ - [Model.ReviewResponse](docs/ReviewResponse.md)
+ - [Model.ReviewsResponse](docs/ReviewsResponse.md)
  - [Model.RufusAskRequest](docs/RufusAskRequest.md)
  - [Model.ScreenshotRequest](docs/ScreenshotRequest.md)
+ - [Model.SearchBusiness](docs/SearchBusiness.md)
  - [Model.Searchterm](docs/Searchterm.md)
+ - [Model.SimilarBusiness](docs/SimilarBusiness.md)
  - [Model.SiteName](docs/SiteName.md)
  - [Model.Snippet](docs/Snippet.md)
  - [Model.Software](docs/Software.md)
@@ -1010,6 +1043,7 @@ Class | Method | HTTP request | Description
  - [Model.SubscriptionInfo](docs/SubscriptionInfo.md)
  - [Model.Subtype](docs/Subtype.md)
  - [Model.Thumbnail](docs/Thumbnail.md)
+ - [Model.Topic](docs/Topic.md)
  - [Model.Type](docs/Type.md)
  - [Model.Url](docs/Url.md)
  - [Model.UserItemsResponse](docs/UserItemsResponse.md)
@@ -1017,6 +1051,7 @@ Class | Method | HTTP request | Description
  - [Model.ValidationError](docs/ValidationError.md)
  - [Model.ValidationErrorLocInner](docs/ValidationErrorLocInner.md)
  - [Model.Variant](docs/Variant.md)
+ - [Model.Verification](docs/Verification.md)
  - [Model.Video](docs/Video.md)
  - [Model.VintedBrand](docs/VintedBrand.md)
  - [Model.VintedColor](docs/VintedColor.md)

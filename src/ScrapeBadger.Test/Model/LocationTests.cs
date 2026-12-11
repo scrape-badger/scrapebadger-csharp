@@ -53,5 +53,41 @@ namespace ScrapeBadger.Test.Model
             // TODO uncomment below to test "IsType" Location
             //Assert.IsType<Location>(instance);
         }
+
+        /// <summary>
+        /// Test the property 'Address'
+        /// </summary>
+        [Fact]
+        public void AddressTest()
+        {
+            // TODO unit test for the property 'Address'
+        }
+
+        /// <summary>
+        /// Test the property 'City'
+        /// </summary>
+        [Fact]
+        public void CityTest()
+        {
+            // TODO unit test for the property 'City'
+        }
+
+        /// <summary>
+        /// Test the property 'ZipCode'
+        /// </summary>
+        [Fact]
+        public void ZipCodeTest()
+        {
+            // TODO unit test for the property 'ZipCode'
+        }
+
+        /// <summary>
+        /// Test the property 'Country'
+        /// </summary>
+        [Fact]
+        public void CountryTest()
+        {
+            // TODO unit test for the property 'Country'
+        }
     }
 }

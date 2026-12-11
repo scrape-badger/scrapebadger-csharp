@@ -23,89 +23,184 @@ using Newtonsoft.Json.Linq;
 using System.ComponentModel.DataAnnotations;
 using FileParameter = ScrapeBadger.Client.FileParameter;
 using OpenAPIDateConverter = ScrapeBadger.Client.OpenAPIDateConverter;
-using System.Reflection;
 
 namespace ScrapeBadger.Model
 {
     /// <summary>
     /// Review
     /// </summary>
-    [JsonConverter(typeof(ReviewJsonConverter))]
     [DataContract(Name = "Review")]
-    public partial class Review : AbstractOpenAPISchema, IValidatableObject
+    public partial class Review : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="Review" /> class
-        /// with the <see cref="Dictionary{string, Object}" /> class
+        /// Initializes a new instance of the <see cref="Review" /> class.
         /// </summary>
-        /// <param name="actualInstance">An instance of Dictionary&lt;string, Object&gt;.</param>
-        public Review(Dictionary<string, Object> actualInstance)
+        [JsonConstructorAttribute]
+        protected Review()
         {
-            IsNullable = false;
-            SchemaType= "anyOf";
-            ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+            this.AdditionalProperties = new Dictionary<string, object>();
         }
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="Review" /> class
-        /// with the <see cref="Object" /> class
+        /// Initializes a new instance of the <see cref="Review" /> class.
         /// </summary>
-        /// <param name="actualInstance">An instance of Object.</param>
-        public Review(Object actualInstance)
+        /// <param name="id">id (required).</param>
+        /// <param name="url">url (required).</param>
+        /// <param name="title">title.</param>
+        /// <param name="text">text (required).</param>
+        /// <param name="rating">rating (required).</param>
+        /// <param name="language">language.</param>
+        /// <param name="publishedAt">publishedAt.</param>
+        /// <param name="experiencedAt">experiencedAt.</param>
+        /// <param name="updatedAt">updatedAt.</param>
+        /// <param name="likes">likes (required).</param>
+        /// <param name="source">source.</param>
+        /// <param name="isVerified">isVerified (required).</param>
+        /// <param name="verificationLevel">verificationLevel.</param>
+        /// <param name="verificationSource">verificationSource.</param>
+        /// <param name="consumer">consumer (required).</param>
+        /// <param name="reply">reply.</param>
+        public Review(string id = default(string), string url = default(string), string title = default(string), string text = default(string), int rating = default(int), string language = default(string), string publishedAt = default(string), string experiencedAt = default(string), string updatedAt = default(string), int likes = default(int), string source = default(string), bool isVerified = default(bool), string verificationLevel = default(string), string verificationSource = default(string), Consumer consumer = default(Consumer), Reply reply = default(Reply))
         {
-            IsNullable = false;
-            SchemaType= "anyOf";
-            ActualInstance = actualInstance;
-        }
-
-
-        private Object _actualInstance;
-
-        /// <summary>
-        /// Gets or Sets ActualInstance
-        /// </summary>
-        public override Object ActualInstance
-        {
-            get
+            // to ensure "id" is required (not null)
+            if (id == null)
             {
-                return _actualInstance;
+                throw new ArgumentNullException("id is a required property for Review and cannot be null");
             }
-            set
+            this.Id = id;
+            // to ensure "url" is required (not null)
+            if (url == null)
             {
-                if (value.GetType() == typeof(Dictionary<string, Object>))
-                {
-                    _actualInstance = value;
-                }
-                else if (value.GetType() == typeof(Object))
-                {
-                    _actualInstance = value;
-                }
-                else
-                {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: Dictionary<string, Object>, Object");
-                }
+                throw new ArgumentNullException("url is a required property for Review and cannot be null");
             }
+            this.Url = url;
+            // to ensure "text" is required (not null)
+            if (text == null)
+            {
+                throw new ArgumentNullException("text is a required property for Review and cannot be null");
+            }
+            this.Text = text;
+            this.Rating = rating;
+            this.Likes = likes;
+            this.IsVerified = isVerified;
+            // to ensure "consumer" is required (not null)
+            if (consumer == null)
+            {
+                throw new ArgumentNullException("consumer is a required property for Review and cannot be null");
+            }
+            this.Consumer = consumer;
+            this.Title = title;
+            this.Language = language;
+            this.PublishedAt = publishedAt;
+            this.ExperiencedAt = experiencedAt;
+            this.UpdatedAt = updatedAt;
+            this.Source = source;
+            this.VerificationLevel = verificationLevel;
+            this.VerificationSource = verificationSource;
+            this.Reply = reply;
+            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
-        /// Get the actual instance of `Dictionary&lt;string, Object&gt;`. If the actual instance is not `Dictionary&lt;string, Object&gt;`,
-        /// the InvalidClassException will be thrown
+        /// Gets or Sets Id
         /// </summary>
-        /// <returns>An instance of Dictionary&lt;string, Object&gt;</returns>
-        public Dictionary<string, Object> GetDictionary()
-        {
-            return (Dictionary<string, Object>)ActualInstance;
-        }
+        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
+        public string Id { get; set; }
 
         /// <summary>
-        /// Get the actual instance of `Object`. If the actual instance is not `Object`,
-        /// the InvalidClassException will be thrown
+        /// Gets or Sets Url
         /// </summary>
-        /// <returns>An instance of Object</returns>
-        public Object GetObject()
-        {
-            return (Object)ActualInstance;
-        }
+        [DataMember(Name = "url", IsRequired = true, EmitDefaultValue = true)]
+        public string Url { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Title
+        /// </summary>
+        [DataMember(Name = "title", EmitDefaultValue = true)]
+        public string Title { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Text
+        /// </summary>
+        [DataMember(Name = "text", IsRequired = true, EmitDefaultValue = true)]
+        public string Text { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Rating
+        /// </summary>
+        [DataMember(Name = "rating", IsRequired = true, EmitDefaultValue = true)]
+        public int Rating { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Language
+        /// </summary>
+        [DataMember(Name = "language", EmitDefaultValue = true)]
+        public string Language { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PublishedAt
+        /// </summary>
+        [DataMember(Name = "published_at", EmitDefaultValue = true)]
+        public string PublishedAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ExperiencedAt
+        /// </summary>
+        [DataMember(Name = "experienced_at", EmitDefaultValue = true)]
+        public string ExperiencedAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets UpdatedAt
+        /// </summary>
+        [DataMember(Name = "updated_at", EmitDefaultValue = true)]
+        public string UpdatedAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Likes
+        /// </summary>
+        [DataMember(Name = "likes", IsRequired = true, EmitDefaultValue = true)]
+        public int Likes { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Source
+        /// </summary>
+        [DataMember(Name = "source", EmitDefaultValue = true)]
+        public string Source { get; set; }
+
+        /// <summary>
+        /// Gets or Sets IsVerified
+        /// </summary>
+        [DataMember(Name = "is_verified", IsRequired = true, EmitDefaultValue = true)]
+        public bool IsVerified { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VerificationLevel
+        /// </summary>
+        [DataMember(Name = "verification_level", EmitDefaultValue = true)]
+        public string VerificationLevel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VerificationSource
+        /// </summary>
+        [DataMember(Name = "verification_source", EmitDefaultValue = true)]
+        public string VerificationSource { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Consumer
+        /// </summary>
+        [DataMember(Name = "consumer", IsRequired = true, EmitDefaultValue = true)]
+        public Consumer Consumer { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Reply
+        /// </summary>
+        [DataMember(Name = "reply", EmitDefaultValue = true)]
+        public Reply Reply { get; set; }
+
+        /// <summary>
+        /// Gets or Sets additional properties
+        /// </summary>
+        [JsonExtensionData]
+        public IDictionary<string, object> AdditionalProperties { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -113,9 +208,25 @@ namespace ScrapeBadger.Model
         /// <returns>String presentation of the object</returns>
         public override string ToString()
         {
-            var sb = new StringBuilder();
+            StringBuilder sb = new StringBuilder();
             sb.Append("class Review {\n");
-            sb.Append("  ActualInstance: ").Append(ActualInstance).Append("\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("  Title: ").Append(Title).Append("\n");
+            sb.Append("  Text: ").Append(Text).Append("\n");
+            sb.Append("  Rating: ").Append(Rating).Append("\n");
+            sb.Append("  Language: ").Append(Language).Append("\n");
+            sb.Append("  PublishedAt: ").Append(PublishedAt).Append("\n");
+            sb.Append("  ExperiencedAt: ").Append(ExperiencedAt).Append("\n");
+            sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  Likes: ").Append(Likes).Append("\n");
+            sb.Append("  Source: ").Append(Source).Append("\n");
+            sb.Append("  IsVerified: ").Append(IsVerified).Append("\n");
+            sb.Append("  VerificationLevel: ").Append(VerificationLevel).Append("\n");
+            sb.Append("  VerificationSource: ").Append(VerificationSource).Append("\n");
+            sb.Append("  Consumer: ").Append(Consumer).Append("\n");
+            sb.Append("  Reply: ").Append(Reply).Append("\n");
+            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -124,51 +235,9 @@ namespace ScrapeBadger.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public override string ToJson()
+        public virtual string ToJson()
         {
-            return JsonConvert.SerializeObject(ActualInstance, Review.SerializerSettings);
-        }
-
-        /// <summary>
-        /// Converts the JSON string into an instance of Review
-        /// </summary>
-        /// <param name="jsonString">JSON string</param>
-        /// <returns>An instance of Review</returns>
-        public static Review FromJson(string jsonString)
-        {
-            Review newReview = null;
-
-            if (string.IsNullOrEmpty(jsonString))
-            {
-                return newReview;
-            }
-
-            try
-            {
-                newReview = new Review(JsonConvert.DeserializeObject<Dictionary<string, Object>>(jsonString, Review.SerializerSettings));
-                // deserialization is considered successful at this point if no exception has been thrown.
-                return newReview;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into Dictionary<string, Object>: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                newReview = new Review(JsonConvert.DeserializeObject<Object>(jsonString, Review.SerializerSettings));
-                // deserialization is considered successful at this point if no exception has been thrown.
-                return newReview;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into Object: {1}", jsonString, exception.ToString()));
-            }
-
-            // no match found, throw an exception
-            throw new InvalidDataException("The JSON string `" + jsonString + "` cannot be deserialized into any schema defined.");
+            return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
 
         /// <summary>
@@ -176,57 +245,21 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            yield break;
-        }
-    }
-
-    /// <summary>
-    /// Custom JSON converter for Review
-    /// </summary>
-    public class ReviewJsonConverter : JsonConverter
-    {
-        /// <summary>
-        /// To write the JSON string
-        /// </summary>
-        /// <param name="writer">JSON writer</param>
-        /// <param name="value">Object to be converted into a JSON string</param>
-        /// <param name="serializer">JSON Serializer</param>
-        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
-        {
-            writer.WriteRawValue((string)(typeof(Review).GetMethod("ToJson").Invoke(value, null)));
-        }
-
-        /// <summary>
-        /// To convert a JSON string into an object
-        /// </summary>
-        /// <param name="reader">JSON reader</param>
-        /// <param name="objectType">Object type</param>
-        /// <param name="existingValue">Existing value</param>
-        /// <param name="serializer">JSON Serializer</param>
-        /// <returns>The object converted from the JSON string</returns>
-        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
-        {
-            switch(reader.TokenType) 
+            // Rating (int) maximum
+            if (this.Rating > (int)5)
             {
-                case JsonToken.StartObject:
-                    return Review.FromJson(JObject.Load(reader).ToString(Formatting.None));
-                case JsonToken.StartArray:
-                    return Review.FromJson(JArray.Load(reader).ToString(Formatting.None));
-                default:
-                    return null;
+                yield return new ValidationResult("Invalid value for Rating, must be a value less than or equal to 5.", new [] { "Rating" });
             }
-        }
 
-        /// <summary>
-        /// Check if the object can be converted
-        /// </summary>
-        /// <param name="objectType">Object type</param>
-        /// <returns>True if the object can be converted</returns>
-        public override bool CanConvert(Type objectType)
-        {
-            return false;
+            // Rating (int) minimum
+            if (this.Rating < (int)1)
+            {
+                yield return new ValidationResult("Invalid value for Rating, must be a value greater than or equal to 1.", new [] { "Rating" });
+            }
+
+            yield break;
         }
     }
 

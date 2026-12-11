@@ -23,89 +23,60 @@ using Newtonsoft.Json.Linq;
 using System.ComponentModel.DataAnnotations;
 using FileParameter = ScrapeBadger.Client.FileParameter;
 using OpenAPIDateConverter = ScrapeBadger.Client.OpenAPIDateConverter;
-using System.Reflection;
 
 namespace ScrapeBadger.Model
 {
     /// <summary>
     /// Location
     /// </summary>
-    [JsonConverter(typeof(LocationJsonConverter))]
     [DataContract(Name = "Location")]
-    public partial class Location : AbstractOpenAPISchema, IValidatableObject
+    public partial class Location : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="Location" /> class
-        /// with the <see cref="Dictionary{string, Object}" /> class
+        /// Initializes a new instance of the <see cref="Location" /> class.
         /// </summary>
-        /// <param name="actualInstance">An instance of Dictionary&lt;string, Object&gt;.</param>
-        public Location(Dictionary<string, Object> actualInstance)
+        /// <param name="address">address.</param>
+        /// <param name="city">city.</param>
+        /// <param name="zipCode">zipCode.</param>
+        /// <param name="country">country.</param>
+        public Location(string address = default(string), string city = default(string), string zipCode = default(string), string country = default(string))
         {
-            IsNullable = false;
-            SchemaType= "anyOf";
-            ActualInstance = actualInstance ?? throw new ArgumentException("Invalid instance found. Must not be null.");
+            this.Address = address;
+            this.City = city;
+            this.ZipCode = zipCode;
+            this.Country = country;
+            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Location" /> class
-        /// with the <see cref="Object" /> class
+        /// Gets or Sets Address
         /// </summary>
-        /// <param name="actualInstance">An instance of Object.</param>
-        public Location(Object actualInstance)
-        {
-            IsNullable = false;
-            SchemaType= "anyOf";
-            ActualInstance = actualInstance;
-        }
-
-
-        private Object _actualInstance;
+        [DataMember(Name = "address", EmitDefaultValue = true)]
+        public string Address { get; set; }
 
         /// <summary>
-        /// Gets or Sets ActualInstance
+        /// Gets or Sets City
         /// </summary>
-        public override Object ActualInstance
-        {
-            get
-            {
-                return _actualInstance;
-            }
-            set
-            {
-                if (value.GetType() == typeof(Dictionary<string, Object>))
-                {
-                    _actualInstance = value;
-                }
-                else if (value.GetType() == typeof(Object))
-                {
-                    _actualInstance = value;
-                }
-                else
-                {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: Dictionary<string, Object>, Object");
-                }
-            }
-        }
+        [DataMember(Name = "city", EmitDefaultValue = true)]
+        public string City { get; set; }
 
         /// <summary>
-        /// Get the actual instance of `Dictionary&lt;string, Object&gt;`. If the actual instance is not `Dictionary&lt;string, Object&gt;`,
-        /// the InvalidClassException will be thrown
+        /// Gets or Sets ZipCode
         /// </summary>
-        /// <returns>An instance of Dictionary&lt;string, Object&gt;</returns>
-        public Dictionary<string, Object> GetDictionary()
-        {
-            return (Dictionary<string, Object>)ActualInstance;
-        }
+        [DataMember(Name = "zip_code", EmitDefaultValue = true)]
+        public string ZipCode { get; set; }
 
         /// <summary>
-        /// Get the actual instance of `Object`. If the actual instance is not `Object`,
-        /// the InvalidClassException will be thrown
+        /// Gets or Sets Country
         /// </summary>
-        /// <returns>An instance of Object</returns>
-        public Object GetObject()
-        {
-            return (Object)ActualInstance;
-        }
+        [DataMember(Name = "country", EmitDefaultValue = true)]
+        public string Country { get; set; }
+
+        /// <summary>
+        /// Gets or Sets additional properties
+        /// </summary>
+        [JsonExtensionData]
+        public IDictionary<string, object> AdditionalProperties { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -113,9 +84,13 @@ namespace ScrapeBadger.Model
         /// <returns>String presentation of the object</returns>
         public override string ToString()
         {
-            var sb = new StringBuilder();
+            StringBuilder sb = new StringBuilder();
             sb.Append("class Location {\n");
-            sb.Append("  ActualInstance: ").Append(ActualInstance).Append("\n");
+            sb.Append("  Address: ").Append(Address).Append("\n");
+            sb.Append("  City: ").Append(City).Append("\n");
+            sb.Append("  ZipCode: ").Append(ZipCode).Append("\n");
+            sb.Append("  Country: ").Append(Country).Append("\n");
+            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -124,51 +99,9 @@ namespace ScrapeBadger.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public override string ToJson()
+        public virtual string ToJson()
         {
-            return JsonConvert.SerializeObject(ActualInstance, Location.SerializerSettings);
-        }
-
-        /// <summary>
-        /// Converts the JSON string into an instance of Location
-        /// </summary>
-        /// <param name="jsonString">JSON string</param>
-        /// <returns>An instance of Location</returns>
-        public static Location FromJson(string jsonString)
-        {
-            Location newLocation = null;
-
-            if (string.IsNullOrEmpty(jsonString))
-            {
-                return newLocation;
-            }
-
-            try
-            {
-                newLocation = new Location(JsonConvert.DeserializeObject<Dictionary<string, Object>>(jsonString, Location.SerializerSettings));
-                // deserialization is considered successful at this point if no exception has been thrown.
-                return newLocation;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into Dictionary<string, Object>: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                newLocation = new Location(JsonConvert.DeserializeObject<Object>(jsonString, Location.SerializerSettings));
-                // deserialization is considered successful at this point if no exception has been thrown.
-                return newLocation;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into Object: {1}", jsonString, exception.ToString()));
-            }
-
-            // no match found, throw an exception
-            throw new InvalidDataException("The JSON string `" + jsonString + "` cannot be deserialized into any schema defined.");
+            return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
 
         /// <summary>
@@ -176,57 +109,9 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
-        }
-    }
-
-    /// <summary>
-    /// Custom JSON converter for Location
-    /// </summary>
-    public class LocationJsonConverter : JsonConverter
-    {
-        /// <summary>
-        /// To write the JSON string
-        /// </summary>
-        /// <param name="writer">JSON writer</param>
-        /// <param name="value">Object to be converted into a JSON string</param>
-        /// <param name="serializer">JSON Serializer</param>
-        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
-        {
-            writer.WriteRawValue((string)(typeof(Location).GetMethod("ToJson").Invoke(value, null)));
-        }
-
-        /// <summary>
-        /// To convert a JSON string into an object
-        /// </summary>
-        /// <param name="reader">JSON reader</param>
-        /// <param name="objectType">Object type</param>
-        /// <param name="existingValue">Existing value</param>
-        /// <param name="serializer">JSON Serializer</param>
-        /// <returns>The object converted from the JSON string</returns>
-        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
-        {
-            switch(reader.TokenType) 
-            {
-                case JsonToken.StartObject:
-                    return Location.FromJson(JObject.Load(reader).ToString(Formatting.None));
-                case JsonToken.StartArray:
-                    return Location.FromJson(JArray.Load(reader).ToString(Formatting.None));
-                default:
-                    return null;
-            }
-        }
-
-        /// <summary>
-        /// Check if the object can be converted
-        /// </summary>
-        /// <param name="objectType">Object type</param>
-        /// <returns>True if the object can be converted</returns>
-        public override bool CanConvert(Type objectType)
-        {
-            return false;
         }
     }
 

@@ -23,72 +23,70 @@ using Newtonsoft.Json.Linq;
 using System.ComponentModel.DataAnnotations;
 using FileParameter = ScrapeBadger.Client.FileParameter;
 using OpenAPIDateConverter = ScrapeBadger.Client.OpenAPIDateConverter;
-using System.Reflection;
 
 namespace ScrapeBadger.Model
 {
     /// <summary>
     /// Language
     /// </summary>
-    [JsonConverter(typeof(LanguageJsonConverter))]
     [DataContract(Name = "Language")]
-    public partial class Language : AbstractOpenAPISchema, IValidatableObject
+    public partial class Language : IValidatableObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Language" /> class.
         /// </summary>
-        public Language()
+        [JsonConstructorAttribute]
+        protected Language()
         {
-            IsNullable = true;
-            SchemaType= "anyOf";
+            this.AdditionalProperties = new Dictionary<string, object>();
         }
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="Language" /> class
-        /// with the <see cref="string" /> class
+        /// Initializes a new instance of the <see cref="Language" /> class.
         /// </summary>
-        /// <param name="actualInstance">An instance of string.</param>
-        public Language(string actualInstance)
+        /// <param name="code">code (required).</param>
+        /// <param name="name">name (required).</param>
+        /// <param name="reviewCount">reviewCount (required).</param>
+        public Language(string code = default(string), string name = default(string), int reviewCount = default(int))
         {
-            IsNullable = true;
-            SchemaType= "anyOf";
-            ActualInstance = actualInstance;
-        }
-
-
-        private Object _actualInstance;
-
-        /// <summary>
-        /// Gets or Sets ActualInstance
-        /// </summary>
-        public override Object ActualInstance
-        {
-            get
+            // to ensure "code" is required (not null)
+            if (code == null)
             {
-                return _actualInstance;
+                throw new ArgumentNullException("code is a required property for Language and cannot be null");
             }
-            set
+            this.Code = code;
+            // to ensure "name" is required (not null)
+            if (name == null)
             {
-                if (value.GetType() == typeof(string))
-                {
-                    _actualInstance = value;
-                }
-                else
-                {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: string");
-                }
+                throw new ArgumentNullException("name is a required property for Language and cannot be null");
             }
+            this.Name = name;
+            this.ReviewCount = reviewCount;
+            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
-        /// Get the actual instance of `string`. If the actual instance is not `string`,
-        /// the InvalidClassException will be thrown
+        /// Gets or Sets Code
         /// </summary>
-        /// <returns>An instance of string</returns>
-        public string GetString()
-        {
-            return (string)ActualInstance;
-        }
+        [DataMember(Name = "code", IsRequired = true, EmitDefaultValue = true)]
+        public string Code { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Name
+        /// </summary>
+        [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ReviewCount
+        /// </summary>
+        [DataMember(Name = "review_count", IsRequired = true, EmitDefaultValue = true)]
+        public int ReviewCount { get; set; }
+
+        /// <summary>
+        /// Gets or Sets additional properties
+        /// </summary>
+        [JsonExtensionData]
+        public IDictionary<string, object> AdditionalProperties { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -96,9 +94,12 @@ namespace ScrapeBadger.Model
         /// <returns>String presentation of the object</returns>
         public override string ToString()
         {
-            var sb = new StringBuilder();
+            StringBuilder sb = new StringBuilder();
             sb.Append("class Language {\n");
-            sb.Append("  ActualInstance: ").Append(ActualInstance).Append("\n");
+            sb.Append("  Code: ").Append(Code).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  ReviewCount: ").Append(ReviewCount).Append("\n");
+            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -107,39 +108,9 @@ namespace ScrapeBadger.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public override string ToJson()
+        public virtual string ToJson()
         {
-            return JsonConvert.SerializeObject(ActualInstance, Language.SerializerSettings);
-        }
-
-        /// <summary>
-        /// Converts the JSON string into an instance of Language
-        /// </summary>
-        /// <param name="jsonString">JSON string</param>
-        /// <returns>An instance of Language</returns>
-        public static Language FromJson(string jsonString)
-        {
-            Language newLanguage = null;
-
-            if (string.IsNullOrEmpty(jsonString))
-            {
-                return newLanguage;
-            }
-
-            try
-            {
-                newLanguage = new Language(JsonConvert.DeserializeObject<string>(jsonString, Language.SerializerSettings));
-                // deserialization is considered successful at this point if no exception has been thrown.
-                return newLanguage;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into string: {1}", jsonString, exception.ToString()));
-            }
-
-            // no match found, throw an exception
-            throw new InvalidDataException("The JSON string `" + jsonString + "` cannot be deserialized into any schema defined.");
+            return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
 
         /// <summary>
@@ -147,59 +118,9 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
-        }
-    }
-
-    /// <summary>
-    /// Custom JSON converter for Language
-    /// </summary>
-    public class LanguageJsonConverter : JsonConverter
-    {
-        /// <summary>
-        /// To write the JSON string
-        /// </summary>
-        /// <param name="writer">JSON writer</param>
-        /// <param name="value">Object to be converted into a JSON string</param>
-        /// <param name="serializer">JSON Serializer</param>
-        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
-        {
-            writer.WriteRawValue((string)(typeof(Language).GetMethod("ToJson").Invoke(value, null)));
-        }
-
-        /// <summary>
-        /// To convert a JSON string into an object
-        /// </summary>
-        /// <param name="reader">JSON reader</param>
-        /// <param name="objectType">Object type</param>
-        /// <param name="existingValue">Existing value</param>
-        /// <param name="serializer">JSON Serializer</param>
-        /// <returns>The object converted from the JSON string</returns>
-        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
-        {
-            switch(reader.TokenType) 
-            {
-                case JsonToken.String: 
-                    return new Language(Convert.ToString(reader.Value));
-                case JsonToken.StartObject:
-                    return Language.FromJson(JObject.Load(reader).ToString(Formatting.None));
-                case JsonToken.StartArray:
-                    return Language.FromJson(JArray.Load(reader).ToString(Formatting.None));
-                default:
-                    return null;
-            }
-        }
-
-        /// <summary>
-        /// Check if the object can be converted
-        /// </summary>
-        /// <param name="objectType">Object type</param>
-        /// <returns>True if the object can be converted</returns>
-        public override bool CanConvert(Type objectType)
-        {
-            return false;
         }
     }
 

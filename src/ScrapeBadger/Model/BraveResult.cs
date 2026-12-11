@@ -85,7 +85,7 @@ namespace ScrapeBadger.Model
         /// <param name="familyFriendly">familyFriendly.</param>
         /// <param name="confidence">confidence.</param>
         /// <param name="source">source.</param>
-        public BraveResult(int position = default(int), string title = default(string), string url = default(string), Snippet snippet = default(Snippet), Description description = default(Description), DisplayUrl displayUrl = default(DisplayUrl), SiteName siteName = default(SiteName), Language language = default(Language), Type type = default(Type), Subtype subtype = default(Subtype), IsLive isLive = default(IsLive), Profile profile = default(Profile), MetaUrl metaUrl = default(MetaUrl), Thumbnail thumbnail = default(Thumbnail), Age age = default(Age), PageAge pageAge = default(PageAge), PublishedAt publishedAt = default(PublishedAt), PublishedUtc publishedUtc = default(PublishedUtc), PageFetched pageFetched = default(PageFetched), PageFetchedAt pageFetchedAt = default(PageFetchedAt), PageFetchedUtc pageFetchedUtc = default(PageFetchedUtc), List<Dictionary<string, Object>> sitelinks = default(List<Dictionary<string, Object>>), Article article = default(Article), Book book = default(Book), Organization organization = default(Organization), Location location = default(Location), Product1 product = default(Product1), ProductCluster productCluster = default(ProductCluster), Rating rating = default(Rating), Recipe recipe = default(Recipe), Review review = default(Review), Software software = default(Software), Faq faq = default(Faq), Qa qa = default(Qa), DeepResults deepResults = default(DeepResults), Cluster cluster = default(Cluster), Video video = default(Video), Properties properties = default(Properties), Data data = default(Data), FamilyFriendly familyFriendly = default(FamilyFriendly), Confidence confidence = default(Confidence), Source source = default(Source))
+        public BraveResult(int position = default(int), string title = default(string), string url = default(string), Snippet snippet = default(Snippet), Description description = default(Description), DisplayUrl displayUrl = default(DisplayUrl), SiteName siteName = default(SiteName), Language1 language = default(Language1), Type type = default(Type), Subtype subtype = default(Subtype), IsLive isLive = default(IsLive), Profile profile = default(Profile), MetaUrl metaUrl = default(MetaUrl), Thumbnail thumbnail = default(Thumbnail), Age age = default(Age), PageAge pageAge = default(PageAge), PublishedAt publishedAt = default(PublishedAt), PublishedUtc publishedUtc = default(PublishedUtc), PageFetched pageFetched = default(PageFetched), PageFetchedAt pageFetchedAt = default(PageFetchedAt), PageFetchedUtc pageFetchedUtc = default(PageFetchedUtc), List<Dictionary<string, Object>> sitelinks = default(List<Dictionary<string, Object>>), Article article = default(Article), Book book = default(Book), Organization organization = default(Organization), Location1 location = default(Location1), Product1 product = default(Product1), ProductCluster productCluster = default(ProductCluster), Rating rating = default(Rating), Recipe recipe = default(Recipe), Review1 review = default(Review1), Software software = default(Software), Faq faq = default(Faq), Qa qa = default(Qa), DeepResults deepResults = default(DeepResults), Cluster cluster = default(Cluster), Video video = default(Video), Properties properties = default(Properties), Data data = default(Data), FamilyFriendly familyFriendly = default(FamilyFriendly), Confidence confidence = default(Confidence), Source source = default(Source))
         {
             this.Position = position;
             // to ensure "title" is required (not null)
@@ -188,7 +188,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Language
         /// </summary>
         [DataMember(Name = "language", EmitDefaultValue = false)]
-        public Language Language { get; set; }
+        public Language1 Language { get; set; }
 
         /// <summary>
         /// Gets or Sets Type
@@ -296,7 +296,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Location
         /// </summary>
         [DataMember(Name = "location", EmitDefaultValue = false)]
-        public Location Location { get; set; }
+        public Location1 Location { get; set; }
 
         /// <summary>
         /// Gets or Sets Product
@@ -326,7 +326,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Review
         /// </summary>
         [DataMember(Name = "review", EmitDefaultValue = false)]
-        public Review Review { get; set; }
+        public Review1 Review { get; set; }
 
         /// <summary>
         /// Gets or Sets Software
