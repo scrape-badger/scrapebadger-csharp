@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
 VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScrapeBadger", "src\ScrapeBadger\ScrapeBadger.csproj", "{AC41AB0F-C208-4630-ABD6-77913D25E0A3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScrapeBadger", "src\ScrapeBadger\ScrapeBadger.csproj", "{0F01AA49-8E4E-4ABF-AE5B-55D409AFFC5C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScrapeBadger.Test", "src\ScrapeBadger.Test\ScrapeBadger.Test.csproj", "{19F1DEBC-DE5E-4517-8062-F000CD499087}"
 EndProject
@@ -12,10 +12,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{AC41AB0F-C208-4630-ABD6-77913D25E0A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{AC41AB0F-C208-4630-ABD6-77913D25E0A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{AC41AB0F-C208-4630-ABD6-77913D25E0A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{AC41AB0F-C208-4630-ABD6-77913D25E0A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F01AA49-8E4E-4ABF-AE5B-55D409AFFC5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F01AA49-8E4E-4ABF-AE5B-55D409AFFC5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F01AA49-8E4E-4ABF-AE5B-55D409AFFC5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F01AA49-8E4E-4ABF-AE5B-55D409AFFC5C}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU

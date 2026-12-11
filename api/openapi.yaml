@@ -76218,14 +76218,16 @@ paths:
       operationId: trustpilot_get_business
       parameters:
       - description: "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>:\
-          \ www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works."
+          \ www.amazon.com, paypal.com/uk. A Trustpilot review page address also works,\
+          \ written without https://, such as www.trustpilot.com/review/www.amazon.com."
         explode: false
         in: path
         name: domain
         required: true
         schema:
           description: "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>:\
-            \ www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works."
+            \ www.amazon.com, paypal.com/uk. A Trustpilot review page address also\
+            \ works, written without https://, such as www.trustpilot.com/review/www.amazon.com."
           title: Domain
           type: string
         style: simple
@@ -76373,14 +76375,16 @@ paths:
       operationId: trustpilot_get_business_reviews
       parameters:
       - description: "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>:\
-          \ www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works."
+          \ www.amazon.com, paypal.com/uk. A Trustpilot review page address also works,\
+          \ written without https://, such as www.trustpilot.com/review/www.amazon.com."
         explode: false
         in: path
         name: domain
         required: true
         schema:
           description: "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>:\
-            \ www.amazon.com, paypal.com/uk. A Trustpilot review page URL also works."
+            \ www.amazon.com, paypal.com/uk. A Trustpilot review page address also\
+            \ works, written without https://, such as www.trustpilot.com/review/www.amazon.com."
           title: Domain
           type: string
         style: simple
