@@ -155,26 +155,6 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
-        /// Test LinkedinGetFullProfileThroughTheAuthenticatedProjection
-        /// </summary>
-        [Fact]
-        public void LinkedinGetFullProfileThroughTheAuthenticatedProjectionTest()
-        {
-            // TODO uncomment below to test the method and replace null with proper value
-            //string publicId = null;
-            //string country = null;
-            //string prefer = null;
-            //string xCallbackURL = null;
-            //string idempotencyKey = null;
-            //bool? async = null;
-            //int? asyncWait = null;
-            //string callbackUrl = null;
-            //string idempotencyKey2 = null;
-            //var response = instance.LinkedinGetFullProfileThroughTheAuthenticatedProjection(publicId, country, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
-            //Assert.IsType<Object>(response);
-        }
-
-        /// <summary>
         /// Test LinkedinGetJobDetail
         /// </summary>
         [Fact]
