@@ -4,6 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CompletionText** | **string** |  | [optional] [default to ""]
+**ImageSize** | **string** |  | [optional] [default to ""]
+**ImageAspect** | **decimal?** |  | [optional] 
 **GroupType** | **string** |  | 
 **DisplayType** | **string** |  | 
 **Query** | **string** |  | 

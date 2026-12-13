@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **Body** | **string** |  | 
 **PublishedAt** | **string** |  | 
 **PublishedUtc** | **decimal** |  | 
+**HelpfulPercent** | **decimal?** |  | [optional] 
+**UnhelpfulPercent** | **decimal?** |  | [optional] 
 **Flags** | **List&lt;string&gt;** |  | 
 **TranslatedBody** | **string** |  | 
 **TranslatedPros** | **string** |  | 

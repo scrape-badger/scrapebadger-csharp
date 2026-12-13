@@ -55,6 +55,15 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'SuggestedCategoryPath'
+        /// </summary>
+        [Fact]
+        public void SuggestedCategoryPathTest()
+        {
+            // TODO unit test for the property 'SuggestedCategoryPath'
+        }
+
+        /// <summary>
         /// Test the property 'SearchPhrase'
         /// </summary>
         [Fact]

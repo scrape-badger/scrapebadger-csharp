@@ -163,6 +163,78 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ProductName'
+        /// </summary>
+        [Fact]
+        public void ProductNameTest()
+        {
+            // TODO unit test for the property 'ProductName'
+        }
+
+        /// <summary>
+        /// Test the property 'SellerLogo'
+        /// </summary>
+        [Fact]
+        public void SellerLogoTest()
+        {
+            // TODO unit test for the property 'SellerLogo'
+        }
+
+        /// <summary>
+        /// Test the property 'Pharmacy'
+        /// </summary>
+        [Fact]
+        public void PharmacyTest()
+        {
+            // TODO unit test for the property 'Pharmacy'
+        }
+
+        /// <summary>
+        /// Test the property 'Auction'
+        /// </summary>
+        [Fact]
+        public void AuctionTest()
+        {
+            // TODO unit test for the property 'Auction'
+        }
+
+        /// <summary>
+        /// Test the property 'CategoryId'
+        /// </summary>
+        [Fact]
+        public void CategoryIdTest()
+        {
+            // TODO unit test for the property 'CategoryId'
+        }
+
+        /// <summary>
+        /// Test the property 'CategoryName'
+        /// </summary>
+        [Fact]
+        public void CategoryNameTest()
+        {
+            // TODO unit test for the property 'CategoryName'
+        }
+
+        /// <summary>
+        /// Test the property 'ShippingCountry'
+        /// </summary>
+        [Fact]
+        public void ShippingCountryTest()
+        {
+            // TODO unit test for the property 'ShippingCountry'
+        }
+
+        /// <summary>
+        /// Test the property 'Gallery'
+        /// </summary>
+        [Fact]
+        public void GalleryTest()
+        {
+            // TODO unit test for the property 'Gallery'
+        }
+
+        /// <summary>
         /// Test the property 'ShippingOptions'
         /// </summary>
         [Fact]

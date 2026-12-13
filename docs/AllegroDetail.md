@@ -16,6 +16,14 @@ Name | Type | Description | Notes
 **Rating** | **decimal?** |  | 
 **RatingCount** | **int?** |  | 
 **Parameters** | **Dictionary&lt;string, List&lt;string&gt;&gt;** |  | 
+**ProductName** | **string** |  | [optional] [default to ""]
+**SellerLogo** | **string** |  | [optional] [default to ""]
+**Pharmacy** | **bool?** |  | [optional] 
+**Auction** | **bool?** |  | [optional] 
+**CategoryId** | **string** |  | [optional] [default to ""]
+**CategoryName** | **string** |  | [optional] [default to ""]
+**ShippingCountry** | **string** |  | [optional] [default to ""]
+**Gallery** | [**List&lt;AllegroGalleryImage&gt;**](AllegroGalleryImage.md) |  | [optional] 
 **ShippingOptions** | [**List&lt;AllegroShippingOption&gt;**](AllegroShippingOption.md) |  | 
 **ReturnPolicyUrl** | **string** |  | 
 **ReturnPolicyCategory** | **string** |  | 

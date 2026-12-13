@@ -40,6 +40,9 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AllegroSuggestion" /> class.
         /// </summary>
+        /// <param name="completionText">completionText (default to &quot;&quot;).</param>
+        /// <param name="imageSize">imageSize (default to &quot;&quot;).</param>
+        /// <param name="imageAspect">imageAspect.</param>
         /// <param name="groupType">groupType (required).</param>
         /// <param name="displayType">displayType (required).</param>
         /// <param name="query">query (required).</param>
@@ -47,7 +50,7 @@ namespace ScrapeBadger.Model
         /// <param name="image">image (required).</param>
         /// <param name="type">type (required).</param>
         /// <param name="url">url (required).</param>
-        public AllegroSuggestion(string groupType = default(string), string displayType = default(string), string query = default(string), string label = default(string), string image = default(string), string type = default(string), string url = default(string))
+        public AllegroSuggestion(string completionText = @"", string imageSize = @"", decimal? imageAspect = default(decimal?), string groupType = default(string), string displayType = default(string), string query = default(string), string label = default(string), string image = default(string), string type = default(string), string url = default(string))
         {
             // to ensure "groupType" is required (not null)
             if (groupType == null)
@@ -91,7 +94,30 @@ namespace ScrapeBadger.Model
                 throw new ArgumentNullException("url is a required property for AllegroSuggestion and cannot be null");
             }
             this.Url = url;
+            // use default value if no "completionText" provided
+            this.CompletionText = completionText ?? @"";
+            // use default value if no "imageSize" provided
+            this.ImageSize = imageSize ?? @"";
+            this.ImageAspect = imageAspect;
         }
+
+        /// <summary>
+        /// Gets or Sets CompletionText
+        /// </summary>
+        [DataMember(Name = "completion_text", EmitDefaultValue = false)]
+        public string CompletionText { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ImageSize
+        /// </summary>
+        [DataMember(Name = "image_size", EmitDefaultValue = false)]
+        public string ImageSize { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ImageAspect
+        /// </summary>
+        [DataMember(Name = "image_aspect", EmitDefaultValue = true)]
+        public decimal? ImageAspect { get; set; }
 
         /// <summary>
         /// Gets or Sets GroupType
@@ -143,6 +169,9 @@ namespace ScrapeBadger.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AllegroSuggestion {\n");
+            sb.Append("  CompletionText: ").Append(CompletionText).Append("\n");
+            sb.Append("  ImageSize: ").Append(ImageSize).Append("\n");
+            sb.Append("  ImageAspect: ").Append(ImageAspect).Append("\n");
             sb.Append("  GroupType: ").Append(GroupType).Append("\n");
             sb.Append("  DisplayType: ").Append(DisplayType).Append("\n");
             sb.Append("  Query: ").Append(Query).Append("\n");

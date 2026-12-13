@@ -55,6 +55,33 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'CompletionText'
+        /// </summary>
+        [Fact]
+        public void CompletionTextTest()
+        {
+            // TODO unit test for the property 'CompletionText'
+        }
+
+        /// <summary>
+        /// Test the property 'ImageSize'
+        /// </summary>
+        [Fact]
+        public void ImageSizeTest()
+        {
+            // TODO unit test for the property 'ImageSize'
+        }
+
+        /// <summary>
+        /// Test the property 'ImageAspect'
+        /// </summary>
+        [Fact]
+        public void ImageAspectTest()
+        {
+            // TODO unit test for the property 'ImageAspect'
+        }
+
+        /// <summary>
         /// Test the property 'GroupType'
         /// </summary>
         [Fact]

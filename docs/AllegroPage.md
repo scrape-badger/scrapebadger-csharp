@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**SuggestedCategoryPath** | [**List&lt;AllegroCategoryNode&gt;**](AllegroCategoryNode.md) | Localized suggested category hierarchy, from root to leaf. | [optional] 
 **SearchPhrase** | **string** |  | 
 **Order** | **string** |  | 
 **AvailableCount** | **int?** |  | 

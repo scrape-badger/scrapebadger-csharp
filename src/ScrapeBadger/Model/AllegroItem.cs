@@ -52,6 +52,13 @@ namespace ScrapeBadger.Model
         /// <param name="rating">rating (required).</param>
         /// <param name="ratingCount">ratingCount (required).</param>
         /// <param name="parameters">parameters (required).</param>
+        /// <param name="largeImage">largeImage (default to &quot;&quot;).</param>
+        /// <param name="bundleLabel">bundleLabel (default to &quot;&quot;).</param>
+        /// <param name="variantsLabel">variantsLabel (default to &quot;&quot;).</param>
+        /// <param name="dispatchLabels">dispatchLabels.</param>
+        /// <param name="smartLabels">smartLabels.</param>
+        /// <param name="energyLabelIcon">energyLabelIcon (default to &quot;&quot;).</param>
+        /// <param name="promotionEmphasized">promotionEmphasized.</param>
         /// <param name="productName">productName (required).</param>
         /// <param name="representativeOfferId">representativeOfferId (required).</param>
         /// <param name="productUrl">productUrl (required).</param>
@@ -83,7 +90,7 @@ namespace ScrapeBadger.Model
         /// <param name="offerCount">offerCount (required).</param>
         /// <param name="sponsored">sponsored (required).</param>
         /// <param name="promoted">promoted (required).</param>
-        public AllegroItem(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), decimal? rating = default(decimal?), int? ratingCount = default(int?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string productName = default(string), string representativeOfferId = default(string), string productUrl = default(string), string productSlug = default(string), string sellerTitle = default(string), string sellerBrand = default(string), string sellerLogo = default(string), string navigationTree = default(string), List<string> unitPrices = default(List<string>), Dictionary<string, List<string>> badges = default(Dictionary<string, List<string>>), string popularityTooltip = default(string), int position = default(int), List<string> images = default(List<string>), bool? company = default(bool?), string sellerUrl = default(string), decimal? positiveFeedbackPercent = default(decimal?), string categoryId = default(string), List<string> categoryPath = default(List<string>), string navigationCategoryId = default(string), bool? freeDelivery = default(bool?), bool? freeReturn = default(bool?), bool? bestPriceGuarantee = default(bool?), bool? featured = default(bool?), string image = default(string), string shipping = default(string), string priceWithDelivery = default(string), string delivery = default(string), string popularity = default(string), int? offerCount = default(int?), bool sponsored = default(bool), bool promoted = default(bool))
+        public AllegroItem(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), decimal? rating = default(decimal?), int? ratingCount = default(int?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string largeImage = @"", string bundleLabel = @"", string variantsLabel = @"", List<string> dispatchLabels = default(List<string>), List<string> smartLabels = default(List<string>), string energyLabelIcon = @"", bool? promotionEmphasized = default(bool?), string productName = default(string), string representativeOfferId = default(string), string productUrl = default(string), string productSlug = default(string), string sellerTitle = default(string), string sellerBrand = default(string), string sellerLogo = default(string), string navigationTree = default(string), List<string> unitPrices = default(List<string>), Dictionary<string, List<string>> badges = default(Dictionary<string, List<string>>), string popularityTooltip = default(string), int position = default(int), List<string> images = default(List<string>), bool? company = default(bool?), string sellerUrl = default(string), decimal? positiveFeedbackPercent = default(decimal?), string categoryId = default(string), List<string> categoryPath = default(List<string>), string navigationCategoryId = default(string), bool? freeDelivery = default(bool?), bool? freeReturn = default(bool?), bool? bestPriceGuarantee = default(bool?), bool? featured = default(bool?), string image = default(string), string shipping = default(string), string priceWithDelivery = default(string), string delivery = default(string), string popularity = default(string), int? offerCount = default(int?), bool sponsored = default(bool), bool promoted = default(bool))
         {
             // to ensure "offerId" is required (not null)
             if (offerId == null)
@@ -328,6 +335,17 @@ namespace ScrapeBadger.Model
             this.OfferCount = offerCount;
             this.Sponsored = sponsored;
             this.Promoted = promoted;
+            // use default value if no "largeImage" provided
+            this.LargeImage = largeImage ?? @"";
+            // use default value if no "bundleLabel" provided
+            this.BundleLabel = bundleLabel ?? @"";
+            // use default value if no "variantsLabel" provided
+            this.VariantsLabel = variantsLabel ?? @"";
+            this.DispatchLabels = dispatchLabels;
+            this.SmartLabels = smartLabels;
+            // use default value if no "energyLabelIcon" provided
+            this.EnergyLabelIcon = energyLabelIcon ?? @"";
+            this.PromotionEmphasized = promotionEmphasized;
         }
 
         /// <summary>
@@ -401,6 +419,48 @@ namespace ScrapeBadger.Model
         /// </summary>
         [DataMember(Name = "parameters", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, List<string>> Parameters { get; set; }
+
+        /// <summary>
+        /// Gets or Sets LargeImage
+        /// </summary>
+        [DataMember(Name = "large_image", EmitDefaultValue = false)]
+        public string LargeImage { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BundleLabel
+        /// </summary>
+        [DataMember(Name = "bundle_label", EmitDefaultValue = false)]
+        public string BundleLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VariantsLabel
+        /// </summary>
+        [DataMember(Name = "variants_label", EmitDefaultValue = false)]
+        public string VariantsLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets DispatchLabels
+        /// </summary>
+        [DataMember(Name = "dispatch_labels", EmitDefaultValue = false)]
+        public List<string> DispatchLabels { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SmartLabels
+        /// </summary>
+        [DataMember(Name = "smart_labels", EmitDefaultValue = false)]
+        public List<string> SmartLabels { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EnergyLabelIcon
+        /// </summary>
+        [DataMember(Name = "energy_label_icon", EmitDefaultValue = false)]
+        public string EnergyLabelIcon { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PromotionEmphasized
+        /// </summary>
+        [DataMember(Name = "promotion_emphasized", EmitDefaultValue = true)]
+        public bool? PromotionEmphasized { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductName
@@ -608,6 +668,13 @@ namespace ScrapeBadger.Model
             sb.Append("  Rating: ").Append(Rating).Append("\n");
             sb.Append("  RatingCount: ").Append(RatingCount).Append("\n");
             sb.Append("  Parameters: ").Append(Parameters).Append("\n");
+            sb.Append("  LargeImage: ").Append(LargeImage).Append("\n");
+            sb.Append("  BundleLabel: ").Append(BundleLabel).Append("\n");
+            sb.Append("  VariantsLabel: ").Append(VariantsLabel).Append("\n");
+            sb.Append("  DispatchLabels: ").Append(DispatchLabels).Append("\n");
+            sb.Append("  SmartLabels: ").Append(SmartLabels).Append("\n");
+            sb.Append("  EnergyLabelIcon: ").Append(EnergyLabelIcon).Append("\n");
+            sb.Append("  PromotionEmphasized: ").Append(PromotionEmphasized).Append("\n");
             sb.Append("  ProductName: ").Append(ProductName).Append("\n");
             sb.Append("  RepresentativeOfferId: ").Append(RepresentativeOfferId).Append("\n");
             sb.Append("  ProductUrl: ").Append(ProductUrl).Append("\n");

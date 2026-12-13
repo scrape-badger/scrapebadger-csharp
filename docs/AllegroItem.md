@@ -16,6 +16,13 @@ Name | Type | Description | Notes
 **Rating** | **decimal?** |  | 
 **RatingCount** | **int?** |  | 
 **Parameters** | **Dictionary&lt;string, List&lt;string&gt;&gt;** |  | 
+**LargeImage** | **string** |  | [optional] [default to ""]
+**BundleLabel** | **string** |  | [optional] [default to ""]
+**VariantsLabel** | **string** |  | [optional] [default to ""]
+**DispatchLabels** | **List&lt;string&gt;** |  | [optional] 
+**SmartLabels** | **List&lt;string&gt;** |  | [optional] 
+**EnergyLabelIcon** | **string** |  | [optional] [default to ""]
+**PromotionEmphasized** | **bool?** |  | [optional] 
 **ProductName** | **string** |  | 
 **RepresentativeOfferId** | **string** |  | 
 **ProductUrl** | **string** |  | 

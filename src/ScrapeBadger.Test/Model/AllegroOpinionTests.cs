@@ -91,6 +91,24 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'HelpfulPercent'
+        /// </summary>
+        [Fact]
+        public void HelpfulPercentTest()
+        {
+            // TODO unit test for the property 'HelpfulPercent'
+        }
+
+        /// <summary>
+        /// Test the property 'UnhelpfulPercent'
+        /// </summary>
+        [Fact]
+        public void UnhelpfulPercentTest()
+        {
+            // TODO unit test for the property 'UnhelpfulPercent'
+        }
+
+        /// <summary>
         /// Test the property 'Flags'
         /// </summary>
         [Fact]

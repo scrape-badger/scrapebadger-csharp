@@ -40,6 +40,7 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AllegroPage" /> class.
         /// </summary>
+        /// <param name="suggestedCategoryPath">Localized suggested category hierarchy, from root to leaf..</param>
         /// <param name="searchPhrase">searchPhrase (required).</param>
         /// <param name="order">order (required).</param>
         /// <param name="availableCount">availableCount (required).</param>
@@ -53,7 +54,7 @@ namespace ScrapeBadger.Model
         /// <param name="totalPages">totalPages (required).</param>
         /// <param name="nextPage">nextPage (required).</param>
         /// <param name="items">items (required).</param>
-        public AllegroPage(string searchPhrase = default(string), string order = default(string), int? availableCount = default(int?), int? productsCount = default(int?), int? appliedFiltersCount = default(int?), bool? productsListing = default(bool?), bool? resultSetTooLarge = default(bool?), string market = default(string), int page = default(int), int totalResults = default(int), int totalPages = default(int), int? nextPage = default(int?), List<AllegroItem> items = default(List<AllegroItem>))
+        public AllegroPage(List<AllegroCategoryNode> suggestedCategoryPath = default(List<AllegroCategoryNode>), string searchPhrase = default(string), string order = default(string), int? availableCount = default(int?), int? productsCount = default(int?), int? appliedFiltersCount = default(int?), bool? productsListing = default(bool?), bool? resultSetTooLarge = default(bool?), string market = default(string), int page = default(int), int totalResults = default(int), int totalPages = default(int), int? nextPage = default(int?), List<AllegroItem> items = default(List<AllegroItem>))
         {
             // to ensure "searchPhrase" is required (not null)
             if (searchPhrase == null)
@@ -118,7 +119,15 @@ namespace ScrapeBadger.Model
                 throw new ArgumentNullException("items is a required property for AllegroPage and cannot be null");
             }
             this.Items = items;
+            this.SuggestedCategoryPath = suggestedCategoryPath;
         }
+
+        /// <summary>
+        /// Localized suggested category hierarchy, from root to leaf.
+        /// </summary>
+        /// <value>Localized suggested category hierarchy, from root to leaf.</value>
+        [DataMember(Name = "suggested_category_path", EmitDefaultValue = false)]
+        public List<AllegroCategoryNode> SuggestedCategoryPath { get; set; }
 
         /// <summary>
         /// Gets or Sets SearchPhrase
@@ -206,6 +215,7 @@ namespace ScrapeBadger.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AllegroPage {\n");
+            sb.Append("  SuggestedCategoryPath: ").Append(SuggestedCategoryPath).Append("\n");
             sb.Append("  SearchPhrase: ").Append(SearchPhrase).Append("\n");
             sb.Append("  Order: ").Append(Order).Append("\n");
             sb.Append("  AvailableCount: ").Append(AvailableCount).Append("\n");

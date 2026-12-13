@@ -52,6 +52,14 @@ namespace ScrapeBadger.Model
         /// <param name="rating">rating (required).</param>
         /// <param name="ratingCount">ratingCount (required).</param>
         /// <param name="parameters">parameters (required).</param>
+        /// <param name="productName">productName (default to &quot;&quot;).</param>
+        /// <param name="sellerLogo">sellerLogo (default to &quot;&quot;).</param>
+        /// <param name="pharmacy">pharmacy.</param>
+        /// <param name="auction">auction.</param>
+        /// <param name="categoryId">categoryId (default to &quot;&quot;).</param>
+        /// <param name="categoryName">categoryName (default to &quot;&quot;).</param>
+        /// <param name="shippingCountry">shippingCountry (default to &quot;&quot;).</param>
+        /// <param name="gallery">gallery.</param>
         /// <param name="shippingOptions">shippingOptions (required).</param>
         /// <param name="returnPolicyUrl">returnPolicyUrl (required).</param>
         /// <param name="returnPolicyCategory">returnPolicyCategory (required).</param>
@@ -83,7 +91,7 @@ namespace ScrapeBadger.Model
         /// <param name="returnDays">returnDays (required).</param>
         /// <param name="sellerRating">sellerRating (required).</param>
         /// <param name="reviews">reviews (required).</param>
-        public AllegroDetail(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), decimal? rating = default(decimal?), int? ratingCount = default(int?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), List<AllegroShippingOption> shippingOptions = default(List<AllegroShippingOption>), string returnPolicyUrl = default(string), string returnPolicyCategory = default(string), List<string> returnMethods = default(List<string>), string popularity = default(string), string popularityTooltip = default(string), string stockLabel = default(string), string stockType = default(string), bool? stockHidden = default(bool?), int? purchaseLimit = default(int?), bool? verifiedInternationalSeller = default(bool?), string ratingLabel = default(string), int? reviewCount = default(int?), int? deletedRatingCount = default(int?), Dictionary<string, AllegroRatingBucket> ratingDistribution = default(Dictionary<string, AllegroRatingBucket>), List<AllegroFeature> features = default(List<AllegroFeature>), List<AllegroBreadcrumb> breadcrumbs = default(List<AllegroBreadcrumb>), string deliveryCostLabel = default(string), string sellerUrl = default(string), bool? privateSeller = default(bool?), string market = default(string), string gtin = default(string), string brand = default(string), string description = default(string), List<string> images = default(List<string>), string condition = default(string), string availability = default(string), int? stock = default(int?), int? returnDays = default(int?), string sellerRating = default(string), List<AllegroReview> reviews = default(List<AllegroReview>))
+        public AllegroDetail(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), decimal? rating = default(decimal?), int? ratingCount = default(int?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string productName = @"", string sellerLogo = @"", bool? pharmacy = default(bool?), bool? auction = default(bool?), string categoryId = @"", string categoryName = @"", string shippingCountry = @"", List<AllegroGalleryImage> gallery = default(List<AllegroGalleryImage>), List<AllegroShippingOption> shippingOptions = default(List<AllegroShippingOption>), string returnPolicyUrl = default(string), string returnPolicyCategory = default(string), List<string> returnMethods = default(List<string>), string popularity = default(string), string popularityTooltip = default(string), string stockLabel = default(string), string stockType = default(string), bool? stockHidden = default(bool?), int? purchaseLimit = default(int?), bool? verifiedInternationalSeller = default(bool?), string ratingLabel = default(string), int? reviewCount = default(int?), int? deletedRatingCount = default(int?), Dictionary<string, AllegroRatingBucket> ratingDistribution = default(Dictionary<string, AllegroRatingBucket>), List<AllegroFeature> features = default(List<AllegroFeature>), List<AllegroBreadcrumb> breadcrumbs = default(List<AllegroBreadcrumb>), string deliveryCostLabel = default(string), string sellerUrl = default(string), bool? privateSeller = default(bool?), string market = default(string), string gtin = default(string), string brand = default(string), string description = default(string), List<string> images = default(List<string>), string condition = default(string), string availability = default(string), int? stock = default(int?), int? returnDays = default(int?), string sellerRating = default(string), List<AllegroReview> reviews = default(List<AllegroReview>))
         {
             // to ensure "offerId" is required (not null)
             if (offerId == null)
@@ -343,6 +351,19 @@ namespace ScrapeBadger.Model
                 throw new ArgumentNullException("reviews is a required property for AllegroDetail and cannot be null");
             }
             this.Reviews = reviews;
+            // use default value if no "productName" provided
+            this.ProductName = productName ?? @"";
+            // use default value if no "sellerLogo" provided
+            this.SellerLogo = sellerLogo ?? @"";
+            this.Pharmacy = pharmacy;
+            this.Auction = auction;
+            // use default value if no "categoryId" provided
+            this.CategoryId = categoryId ?? @"";
+            // use default value if no "categoryName" provided
+            this.CategoryName = categoryName ?? @"";
+            // use default value if no "shippingCountry" provided
+            this.ShippingCountry = shippingCountry ?? @"";
+            this.Gallery = gallery;
         }
 
         /// <summary>
@@ -416,6 +437,54 @@ namespace ScrapeBadger.Model
         /// </summary>
         [DataMember(Name = "parameters", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, List<string>> Parameters { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ProductName
+        /// </summary>
+        [DataMember(Name = "product_name", EmitDefaultValue = false)]
+        public string ProductName { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SellerLogo
+        /// </summary>
+        [DataMember(Name = "seller_logo", EmitDefaultValue = false)]
+        public string SellerLogo { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Pharmacy
+        /// </summary>
+        [DataMember(Name = "pharmacy", EmitDefaultValue = true)]
+        public bool? Pharmacy { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Auction
+        /// </summary>
+        [DataMember(Name = "auction", EmitDefaultValue = true)]
+        public bool? Auction { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CategoryId
+        /// </summary>
+        [DataMember(Name = "category_id", EmitDefaultValue = false)]
+        public string CategoryId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CategoryName
+        /// </summary>
+        [DataMember(Name = "category_name", EmitDefaultValue = false)]
+        public string CategoryName { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ShippingCountry
+        /// </summary>
+        [DataMember(Name = "shipping_country", EmitDefaultValue = false)]
+        public string ShippingCountry { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Gallery
+        /// </summary>
+        [DataMember(Name = "gallery", EmitDefaultValue = false)]
+        public List<AllegroGalleryImage> Gallery { get; set; }
 
         /// <summary>
         /// Gets or Sets ShippingOptions
@@ -623,6 +692,14 @@ namespace ScrapeBadger.Model
             sb.Append("  Rating: ").Append(Rating).Append("\n");
             sb.Append("  RatingCount: ").Append(RatingCount).Append("\n");
             sb.Append("  Parameters: ").Append(Parameters).Append("\n");
+            sb.Append("  ProductName: ").Append(ProductName).Append("\n");
+            sb.Append("  SellerLogo: ").Append(SellerLogo).Append("\n");
+            sb.Append("  Pharmacy: ").Append(Pharmacy).Append("\n");
+            sb.Append("  Auction: ").Append(Auction).Append("\n");
+            sb.Append("  CategoryId: ").Append(CategoryId).Append("\n");
+            sb.Append("  CategoryName: ").Append(CategoryName).Append("\n");
+            sb.Append("  ShippingCountry: ").Append(ShippingCountry).Append("\n");
+            sb.Append("  Gallery: ").Append(Gallery).Append("\n");
             sb.Append("  ShippingOptions: ").Append(ShippingOptions).Append("\n");
             sb.Append("  ReturnPolicyUrl: ").Append(ReturnPolicyUrl).Append("\n");
             sb.Append("  ReturnPolicyCategory: ").Append(ReturnPolicyCategory).Append("\n");

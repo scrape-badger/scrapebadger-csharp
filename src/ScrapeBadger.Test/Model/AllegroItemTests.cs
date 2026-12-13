@@ -163,6 +163,69 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'LargeImage'
+        /// </summary>
+        [Fact]
+        public void LargeImageTest()
+        {
+            // TODO unit test for the property 'LargeImage'
+        }
+
+        /// <summary>
+        /// Test the property 'BundleLabel'
+        /// </summary>
+        [Fact]
+        public void BundleLabelTest()
+        {
+            // TODO unit test for the property 'BundleLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'VariantsLabel'
+        /// </summary>
+        [Fact]
+        public void VariantsLabelTest()
+        {
+            // TODO unit test for the property 'VariantsLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'DispatchLabels'
+        /// </summary>
+        [Fact]
+        public void DispatchLabelsTest()
+        {
+            // TODO unit test for the property 'DispatchLabels'
+        }
+
+        /// <summary>
+        /// Test the property 'SmartLabels'
+        /// </summary>
+        [Fact]
+        public void SmartLabelsTest()
+        {
+            // TODO unit test for the property 'SmartLabels'
+        }
+
+        /// <summary>
+        /// Test the property 'EnergyLabelIcon'
+        /// </summary>
+        [Fact]
+        public void EnergyLabelIconTest()
+        {
+            // TODO unit test for the property 'EnergyLabelIcon'
+        }
+
+        /// <summary>
+        /// Test the property 'PromotionEmphasized'
+        /// </summary>
+        [Fact]
+        public void PromotionEmphasizedTest()
+        {
+            // TODO unit test for the property 'PromotionEmphasized'
+        }
+
+        /// <summary>
         /// Test the property 'ProductName'
         /// </summary>
         [Fact]

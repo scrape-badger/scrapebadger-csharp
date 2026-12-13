@@ -16,8 +16,10 @@ docs/AirbnbApi.md
 docs/AliExpressApi.md
 docs/AllegroApi.md
 docs/AllegroBreadcrumb.md
+docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
 docs/AllegroOpinions.md
@@ -368,8 +370,10 @@ src/ScrapeBadger.Test/Model/AddressTests.cs
 src/ScrapeBadger.Test/Model/AgeTests.cs
 src/ScrapeBadger.Test/Model/AgentTrialInfoTests.cs
 src/ScrapeBadger.Test/Model/AllegroBreadcrumbTests.cs
+src/ScrapeBadger.Test/Model/AllegroCategoryNodeTests.cs
 src/ScrapeBadger.Test/Model/AllegroDetailTests.cs
 src/ScrapeBadger.Test/Model/AllegroFeatureTests.cs
+src/ScrapeBadger.Test/Model/AllegroGalleryImageTests.cs
 src/ScrapeBadger.Test/Model/AllegroItemTests.cs
 src/ScrapeBadger.Test/Model/AllegroOpinionTests.cs
 src/ScrapeBadger.Test/Model/AllegroOpinionsTests.cs
@@ -685,8 +689,10 @@ src/ScrapeBadger/Model/Address.cs
 src/ScrapeBadger/Model/Age.cs
 src/ScrapeBadger/Model/AgentTrialInfo.cs
 src/ScrapeBadger/Model/AllegroBreadcrumb.cs
+src/ScrapeBadger/Model/AllegroCategoryNode.cs
 src/ScrapeBadger/Model/AllegroDetail.cs
 src/ScrapeBadger/Model/AllegroFeature.cs
+src/ScrapeBadger/Model/AllegroGalleryImage.cs
 src/ScrapeBadger/Model/AllegroItem.cs
 src/ScrapeBadger/Model/AllegroOpinion.cs
 src/ScrapeBadger/Model/AllegroOpinions.cs

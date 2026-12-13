@@ -100447,17 +100447,33 @@ components:
       - type
       - url
       title: AllegroBreadcrumb
+    AllegroCategoryNode:
+      example:
+        name: name
+        alias: alias
+        id: id
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        alias:
+          title: Alias
+          type: string
+      required:
+      - alias
+      - id
+      - name
+      title: AllegroCategoryNode
     AllegroDetail:
       example:
         seller: seller
-        seller_url: seller_url
+        category_name: ""
         rating: 0.8008281904610115
         review_count: 5
-        description: description
-        stock_hidden: true
         purchase_limit: 1
-        availability: availability
-        title: title
         features:
         - sentiment: sentiment
           negative: 2
@@ -100504,24 +100520,24 @@ components:
           published_at: published_at
           cons: cons
         price: price
-        return_policy_url: return_policy_url
         product_id: product_id
-        return_policy_category: return_policy_category
-        popularity: popularity
         delivery_cost_label: delivery_cost_label
-        currency: currency
         stock: 7
         brand: brand
         seller_id: seller_id
+        gallery:
+        - preview: preview
+          thumbnail: thumbnail
+          original: original
+          alt: alt
+        - preview: preview
+          thumbnail: thumbnail
+          original: original
+          alt: alt
         verified_international_seller: true
-        gtin: gtin
         images:
         - images
         - images
-        return_days: 1
-        rating_label: rating_label
-        seller_rating: seller_rating
-        super_seller: true
         shipping_options:
         - country: country
           price: price
@@ -100531,13 +100547,13 @@ components:
           price: price
           currency: currency
           label: label
-        offer_id: offer_id
-        url: url
+        product_name: ""
         rating_count: 6
-        stock_type: stock_type
         market: market
         stock_label: stock_label
         condition: condition
+        seller_logo: ""
+        pharmacy: true
         rating_distribution:
           key:
             count: 2
@@ -100549,7 +100565,7 @@ components:
           key:
           - parameters
           - parameters
-        deleted_rating_count: 5
+        shipping_country: ""
         breadcrumbs:
         - name: name
           id: id
@@ -100559,6 +100575,26 @@ components:
           id: id
           type: type
           url: url
+        seller_url: seller_url
+        description: description
+        stock_hidden: true
+        availability: availability
+        title: title
+        auction: true
+        category_id: ""
+        return_policy_url: return_policy_url
+        return_policy_category: return_policy_category
+        popularity: popularity
+        currency: currency
+        gtin: gtin
+        return_days: 1
+        rating_label: rating_label
+        seller_rating: seller_rating
+        super_seller: true
+        offer_id: offer_id
+        url: url
+        stock_type: stock_type
+        deleted_rating_count: 5
         private_seller: true
       properties:
         offer_id:
@@ -100599,6 +100635,36 @@ components:
             items:
               type: string
           title: Parameters
+        product_name:
+          default: ""
+          title: Product Name
+          type: string
+        seller_logo:
+          default: ""
+          title: Seller Logo
+          type: string
+        pharmacy:
+          nullable: true
+          type: boolean
+        auction:
+          nullable: true
+          type: boolean
+        category_id:
+          default: ""
+          title: Category Id
+          type: string
+        category_name:
+          default: ""
+          title: Category Name
+          type: string
+        shipping_country:
+          default: ""
+          title: Shipping Country
+          type: string
+        gallery:
+          items:
+            $ref: '#/components/schemas/AllegroGalleryImage'
+          type: array
         shipping_options:
           items:
             $ref: '#/components/schemas/AllegroShippingOption'
@@ -100784,63 +100850,99 @@ components:
       - positive
       - sentiment
       title: AllegroFeature
+    AllegroGalleryImage:
+      example:
+        preview: preview
+        thumbnail: thumbnail
+        original: original
+        alt: alt
+      properties:
+        original:
+          title: Original
+          type: string
+        thumbnail:
+          title: Thumbnail
+          type: string
+        preview:
+          title: Preview
+          type: string
+        alt:
+          title: Alt
+          type: string
+      required:
+      - alt
+      - original
+      - preview
+      - thumbnail
+      title: AllegroGalleryImage
     AllegroItem:
       example:
         seller: seller
         featured: true
         product_url: product_url
         product_slug: product_slug
-        seller_url: seller_url
+        dispatch_labels:
+        - dispatch_labels
+        - dispatch_labels
         rating: 9.301444243932576
         best_price_guarantee: true
-        navigation_category_id: navigation_category_id
         free_return: true
-        title: title
         promoted: true
-        unit_prices:
-        - unit_prices
-        - unit_prices
         popularity_tooltip: popularity_tooltip
-        category_id: category_id
         shipping: shipping
         price: price
+        bundle_label: ""
         product_id: product_id
-        popularity: popularity
+        large_image: ""
         free_delivery: true
-        currency: currency
-        company: true
         seller_id: seller_id
         image: image
-        delivery: delivery
         images:
         - images
         - images
-        super_seller: true
-        sponsored: true
         navigation_tree: navigation_tree
         product_name: product_name
-        offer_id: offer_id
-        url: url
         rating_count: 3
-        badges:
-          key:
-          - badges
-          - badges
-        positive_feedback_percent: 4.145608029883936
         seller_brand: seller_brand
         representative_offer_id: representative_offer_id
         seller_logo: seller_logo
-        category_path:
-        - category_path
-        - category_path
-        seller_title: seller_title
+        variants_label: ""
         position: 2
-        price_with_delivery: price_with_delivery
         parameters:
           key:
           - parameters
           - parameters
         offer_count: 7
+        seller_url: seller_url
+        energy_label_icon: ""
+        navigation_category_id: navigation_category_id
+        title: title
+        unit_prices:
+        - unit_prices
+        - unit_prices
+        category_id: category_id
+        popularity: popularity
+        currency: currency
+        company: true
+        delivery: delivery
+        promotion_emphasized: true
+        super_seller: true
+        sponsored: true
+        offer_id: offer_id
+        url: url
+        badges:
+          key:
+          - badges
+          - badges
+        positive_feedback_percent: 4.145608029883936
+        smart_labels:
+        - smart_labels
+        - smart_labels
+        category_path:
+        - category_path
+        - category_path
+        seller_title: seller_title
+        price_with_delivery: price_with_delivery
       properties:
         offer_id:
           title: Offer Id
@@ -100880,6 +100982,33 @@ components:
             items:
               type: string
           title: Parameters
+        large_image:
+          default: ""
+          title: Large Image
+          type: string
+        bundle_label:
+          default: ""
+          title: Bundle Label
+          type: string
+        variants_label:
+          default: ""
+          title: Variants Label
+          type: string
+        dispatch_labels:
+          items:
+            type: string
+          type: array
+        smart_labels:
+          items:
+            type: string
+          type: array
+        energy_label_icon:
+          default: ""
+          title: Energy Label Icon
+          type: string
+        promotion_emphasized:
+          nullable: true
+          type: boolean
         product_name:
           title: Product Name
           type: string
@@ -101028,20 +101157,22 @@ components:
         published_utc: 2.3021358869347655
         seller: seller
         translated_cons: translated_cons
-        rating_percent: 7
+        rating_percent: 3
         rating: 5.637376656633329
         flags:
         - flags
         - flags
         language: language
+        helpful_percent: 7.061401241503109
         source: source
         body: body
-        unhelpful: 3
+        unhelpful: 4
         translated_pros: translated_pros
+        unhelpful_percent: 9.301444243932576
         translated_body: translated_body
         pros: pros
         id: id
-        helpful: 9
+        helpful: 2
         published_at: published_at
         cons: cons
       properties:
@@ -101056,6 +101187,12 @@ components:
           type: string
         published_utc:
           title: Published Utc
+          type: number
+        helpful_percent:
+          nullable: true
+          type: number
+        unhelpful_percent:
+          nullable: true
           type: number
         flags:
           items:
@@ -101139,39 +101276,43 @@ components:
         - published_utc: 2.3021358869347655
           seller: seller
           translated_cons: translated_cons
-          rating_percent: 7
+          rating_percent: 3
           rating: 5.637376656633329
           flags:
           - flags
           - flags
           language: language
+          helpful_percent: 7.061401241503109
           source: source
           body: body
-          unhelpful: 3
+          unhelpful: 4
           translated_pros: translated_pros
+          unhelpful_percent: 9.301444243932576
           translated_body: translated_body
           pros: pros
           id: id
-          helpful: 9
+          helpful: 2
           published_at: published_at
           cons: cons
         - published_utc: 2.3021358869347655
           seller: seller
           translated_cons: translated_cons
-          rating_percent: 7
+          rating_percent: 3
           rating: 5.637376656633329
           flags:
           - flags
           - flags
           language: language
+          helpful_percent: 7.061401241503109
           source: source
           body: body
-          unhelpful: 3
+          unhelpful: 4
           translated_pros: translated_pros
+          unhelpful_percent: 9.301444243932576
           translated_body: translated_body
           pros: pros
           id: id
-          helpful: 9
+          helpful: 2
           published_at: published_at
           cons: cons
         product_id: product_id
@@ -101217,6 +101358,13 @@ components:
       title: AllegroOpinions
     AllegroPage:
       example:
+        suggested_category_path:
+        - name: name
+          alias: alias
+          id: id
+        - name: name
+          alias: alias
+          id: id
         available_count: 0
         products_listing: true
         products_count: 6
@@ -101233,114 +101381,141 @@ components:
           featured: true
           product_url: product_url
           product_slug: product_slug
-          seller_url: seller_url
+          dispatch_labels:
+          - dispatch_labels
+          - dispatch_labels
           rating: 9.301444243932576
           best_price_guarantee: true
-          navigation_category_id: navigation_category_id
           free_return: true
-          title: title
           promoted: true
-          unit_prices:
-          - unit_prices
-          - unit_prices
           popularity_tooltip: popularity_tooltip
-          category_id: category_id
           shipping: shipping
           price: price
+          bundle_label: ""
           product_id: product_id
-          popularity: popularity
+          large_image: ""
           free_delivery: true
-          currency: currency
-          company: true
           seller_id: seller_id
           image: image
-          delivery: delivery
           images:
           - images
           - images
-          super_seller: true
-          sponsored: true
           navigation_tree: navigation_tree
           product_name: product_name
-          offer_id: offer_id
-          url: url
           rating_count: 3
-          badges:
-            key:
-            - badges
-            - badges
-          positive_feedback_percent: 4.145608029883936
           seller_brand: seller_brand
           representative_offer_id: representative_offer_id
           seller_logo: seller_logo
-          category_path:
-          - category_path
-          - category_path
-          seller_title: seller_title
+          variants_label: ""
           position: 2
-          price_with_delivery: price_with_delivery
           parameters:
             key:
             - parameters
             - parameters
           offer_count: 7
+          seller_url: seller_url
+          energy_label_icon: ""
+          navigation_category_id: navigation_category_id
+          title: title
+          unit_prices:
+          - unit_prices
+          - unit_prices
+          category_id: category_id
+          popularity: popularity
+          currency: currency
+          company: true
+          delivery: delivery
+          promotion_emphasized: true
+          super_seller: true
+          sponsored: true
+          offer_id: offer_id
+          url: url
+          badges:
+            key:
+            - badges
+            - badges
+          positive_feedback_percent: 4.145608029883936
+          smart_labels:
+          - smart_labels
+          - smart_labels
+          category_path:
+          - category_path
+          - category_path
+          seller_title: seller_title
+          price_with_delivery: price_with_delivery
         - seller: seller
           featured: true
           product_url: product_url
           product_slug: product_slug
-          seller_url: seller_url
+          dispatch_labels:
+          - dispatch_labels
+          - dispatch_labels
           rating: 9.301444243932576
           best_price_guarantee: true
-          navigation_category_id: navigation_category_id
           free_return: true
-          title: title
           promoted: true
-          unit_prices:
-          - unit_prices
-          - unit_prices
           popularity_tooltip: popularity_tooltip
-          category_id: category_id
           shipping: shipping
           price: price
+          bundle_label: ""
           product_id: product_id
-          popularity: popularity
+          large_image: ""
           free_delivery: true
-          currency: currency
-          company: true
           seller_id: seller_id
           image: image
-          delivery: delivery
           images:
           - images
           - images
-          super_seller: true
-          sponsored: true
           navigation_tree: navigation_tree
           product_name: product_name
-          offer_id: offer_id
-          url: url
           rating_count: 3
-          badges:
-            key:
-            - badges
-            - badges
-          positive_feedback_percent: 4.145608029883936
           seller_brand: seller_brand
           representative_offer_id: representative_offer_id
           seller_logo: seller_logo
-          category_path:
-          - category_path
-          - category_path
-          seller_title: seller_title
+          variants_label: ""
           position: 2
-          price_with_delivery: price_with_delivery
           parameters:
             key:
             - parameters
             - parameters
           offer_count: 7
+          seller_url: seller_url
+          energy_label_icon: ""
+          navigation_category_id: navigation_category_id
+          title: title
+          unit_prices:
+          - unit_prices
+          - unit_prices
+          category_id: category_id
+          popularity: popularity
+          currency: currency
+          company: true
+          delivery: delivery
+          promotion_emphasized: true
+          super_seller: true
+          sponsored: true
+          offer_id: offer_id
+          url: url
+          badges:
+            key:
+            - badges
+            - badges
+          positive_feedback_percent: 4.145608029883936
+          smart_labels:
+          - smart_labels
+          - smart_labels
+          category_path:
+          - category_path
+          - category_path
+          seller_title: seller_title
+          price_with_delivery: price_with_delivery
         order: order
       properties:
+        suggested_category_path:
+          description: "Localized suggested category hierarchy, from root to leaf."
+          items:
+            $ref: '#/components/schemas/AllegroCategoryNode'
+          type: array
         search_phrase:
           title: Search Phrase
           type: string
@@ -101892,12 +102067,26 @@ components:
       example:
         display_type: display_type
         image: image
+        completion_text: ""
+        image_aspect: 0.8008281904610115
+        image_size: ""
         query: query
         group_type: group_type
         label: label
         type: type
         url: url
       properties:
+        completion_text:
+          default: ""
+          title: Completion Text
+          type: string
+        image_size:
+          default: ""
+          title: Image Size
+          type: string
+        image_aspect:
+          nullable: true
+          type: number
         group_type:
           title: Group Type
           type: string
@@ -101935,6 +102124,9 @@ components:
         suggestions:
         - display_type: display_type
           image: image
+          completion_text: ""
+          image_aspect: 0.8008281904610115
+          image_size: ""
           query: query
           group_type: group_type
           label: label
@@ -101942,6 +102134,9 @@ components:
           url: url
         - display_type: display_type
           image: image
+          completion_text: ""
+          image_aspect: 0.8008281904610115
+          image_size: ""
           query: query
           group_type: group_type
           label: label
