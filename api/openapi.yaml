@@ -11,6 +11,7 @@ tags:
 - name: Account
 - name: Airbnb
 - name: AliExpress
+- name: Allegro
 - name: Amazon
 - name: Apartments
 - name: App-Store
@@ -2890,6 +2891,2040 @@ paths:
       summary: Get store products
       tags:
       - AliExpress
+  /v1/allegro/categories/{category}:
+    get:
+      description: List offers using the category slug from an Allegro category URL.
+        5 credits. Empty lists are free.
+      operationId: allegro_browse_category
+      parameters:
+      - explode: false
+        in: path
+        name: category
+        required: true
+        schema:
+          pattern: "^[a-zA-Z0-9_-]{1,250}$"
+          title: Category
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          maximum: 100
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - relevance
+          - price_asc
+          - price_desc
+          - newest
+          - popularity
+          nullable: true
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: min_price
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: max_price
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroPage'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Browse category
+      tags:
+      - Allegro
+  /v1/allegro/offers/{offer_id}:
+    get:
+      description: "Look up a numeric offer ID for specifications, stock, price, images\
+        \ and seller information. 10 credits."
+      operationId: allegro_get_offer
+      parameters:
+      - explode: false
+        in: path
+        name: offer_id
+        required: true
+        schema:
+          pattern: "^[0-9]{5,20}$"
+          title: Offer Id
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroDetail'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get offer
+      tags:
+      - Allegro
+  /v1/allegro/offers/{offer_id}/reviews:
+    get:
+      description: Read the sample of product reviews shown on an offer page. This
+        is not a full review history. 5 credits. Empty lists are free.
+      operationId: allegro_get_product_reviews
+      parameters:
+      - explode: false
+        in: path
+        name: offer_id
+        required: true
+        schema:
+          pattern: "^[0-9]{5,20}$"
+          title: Offer Id
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroReviews'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get product reviews
+      tags:
+      - Allegro
+  /v1/allegro/products/{product_id}/reviews:
+    get:
+      description: "Page through product reviews by UUID with star filters, pros,\
+        \ cons and feature sentiment. 5 credits. Empty lists are free."
+      operationId: allegro_list_product_reviews
+      parameters:
+      - explode: false
+        in: path
+        name: product_id
+        required: true
+        schema:
+          pattern: "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+          title: Product Id
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          maximum: 100
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: rating
+        required: false
+        schema:
+          maximum: 5
+          minimum: 1
+          nullable: true
+          type: integer
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroOpinions'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: List product reviews
+      tags:
+      - Allegro
+  /v1/allegro/products/{product}/offers:
+    get:
+      description: Compare competing offers using the complete product slug ending
+        in its UUID. 5 credits. Empty lists are free.
+      operationId: allegro_get_product_offers
+      parameters:
+      - explode: false
+        in: path
+        name: product
+        required: true
+        schema:
+          pattern: "^[a-zA-Z0-9_-]{1,250}$"
+          title: Product
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          maximum: 100
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - relevance
+          - price_asc
+          - price_desc
+          - newest
+          - popularity
+          nullable: true
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: min_price
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: max_price
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroPage'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get product offers
+      tags:
+      - Allegro
+  /v1/allegro/search:
+    get:
+      description: "Search by keyword or EAN and compare prices, delivery, ratings\
+        \ and sellers. 5 credits. Empty lists are free."
+      operationId: allegro_search_offers
+      parameters:
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          maximum: 100
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - relevance
+          - price_asc
+          - price_desc
+          - newest
+          - popularity
+          nullable: true
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: min_price
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: max_price
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
+          type: string
+        style: form
+      - description: Keywords or EAN
+        explode: true
+        in: query
+        name: query
+        required: true
+        schema:
+          description: Keywords or EAN
+          maxLength: 200
+          minLength: 1
+          title: Query
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroPage'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Search offers
+      tags:
+      - Allegro
+  /v1/allegro/sellers/{login}/offers:
+    get:
+      description: Browse the inventory of a seller by their Allegro login. 5 credits.
+        Empty lists are free.
+      operationId: allegro_get_seller_offers
+      parameters:
+      - explode: false
+        in: path
+        name: login
+        required: true
+        schema:
+          pattern: "^[a-zA-Z0-9_-]{1,250}$"
+          title: Login
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          maximum: 100
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - relevance
+          - price_asc
+          - price_desc
+          - newest
+          - popularity
+          nullable: true
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: min_price
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: max_price
+        required: false
+        schema:
+          nullable: true
+          pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroPage'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get seller offers
+      tags:
+      - Allegro
+  /v1/allegro/sellers/{login}/shop:
+    get:
+      description: "Get the public shop name, numeric seller ID and localized navigation\
+        \ tabs by seller login. 5 credits."
+      operationId: allegro_get_seller_shop
+      parameters:
+      - explode: false
+        in: path
+        name: login
+        required: true
+        schema:
+          pattern: "^[a-zA-Z0-9_-]{1,250}$"
+          title: Login
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroShop'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get seller shop
+      tags:
+      - Allegro
+  /v1/allegro/sellers/{login}/summary:
+    get:
+      description: "Get a seller's numeric ID, feedback totals and account creation\
+        \ date by login. 5 credits."
+      operationId: allegro_get_seller_summary
+      parameters:
+      - explode: false
+        in: path
+        name: login
+        required: true
+        schema:
+          pattern: "^[a-zA-Z0-9_-]{1,250}$"
+          title: Login
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroSellerSummary'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get seller summary
+      tags:
+      - Allegro
+  /v1/allegro/sellers/{seller_id}/ratings:
+    get:
+      description: "Read seller feedback by numeric seller ID, including comments,\
+        \ reasons and rated offers. 5 credits. Empty lists are free."
+      operationId: allegro_list_seller_ratings
+      parameters:
+      - explode: false
+        in: path
+        name: seller_id
+        required: true
+        schema:
+          pattern: "^[0-9]{1,20}$"
+          title: Seller Id
+          type: string
+        style: simple
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          maximum: 100
+          minimum: 1
+          title: Page
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: recommend
+        required: false
+        schema:
+          enum:
+          - "true"
+          - "false"
+          nullable: true
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroRatings'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: List seller ratings
+      tags:
+      - Allegro
+  /v1/allegro/suggestions:
+    get:
+      description: "Complete a search phrase with suggested queries, labels and images.\
+        \ 2 credits. Empty lists are free."
+      operationId: allegro_get_suggestions
+      parameters:
+      - description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+        explode: true
+        in: query
+        name: market
+        required: false
+        schema:
+          default: pl
+          description: "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          enum:
+          - pl
+          - cz
+          - sk
+          - hu
+          title: Market
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: query
+        required: true
+        schema:
+          maxLength: 200
+          minLength: 1
+          title: Query
+          type: string
+        style: form
+      - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
+          \ it has not finished after `wait` seconds (0-120, default 25) the answer\
+          \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
+          \ `wait=` wins over `async_wait`; without one, `async_wait` sets the wait."
+        explode: false
+        in: header
+        name: Prefer
+        required: false
+        schema:
+          example: "respond-async, wait=25"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "An `https` URL that receives the signed `request.completed`\
+          \ webhook when the call finishes. Implies async: on its own (no `Prefer`,\
+          \ `async` or `async_wait`) the answer is an immediate `202`; with `Prefer:\
+          \ respond-async` or `async=true` the call still waits 25 s unless a wait\
+          \ is given. Wins over `callback_url`."
+        explode: false
+        in: header
+        name: X-Callback-URL
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "1-200 visible ASCII characters, per account, kept as long as\
+          \ the result (about 15 minutes). The same key on the same call returns that\
+          \ call's current state (`Idempotent-Replayed: true`) without running or\
+          \ billing it again; on a different call it is `409 idempotency_key_reused`.\
+          \ Applies to async calls only; on a synchronous call it is ignored. Wins\
+          \ over `idempotency_key`."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[!-~]{1,200}$"
+          type: string
+        style: simple
+        x-scrapebadger-async: true
+      - description: "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`,\
+          \ `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25\
+          \ s unless `async_wait` is given. Not sent to the scraper."
+        explode: true
+        in: query
+        name: async
+        required: false
+        schema:
+          type: boolean
+        style: form
+        x-scrapebadger-async: true
+      - description: Seconds (0-120; values outside are clamped) to wait for the result
+          before answering `202`. Implies async. Not sent to the scraper.
+        explode: true
+        in: query
+        name: async_wait
+        required: false
+        schema:
+          type: integer
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `X-Callback-URL` (URL-encode it). Implies async;
+          on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.
+        explode: true
+        in: query
+        name: callback_url
+        required: false
+        schema:
+          format: uri
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      - description: Query form of `Idempotency-Key`. Not sent to the scraper.
+        explode: true
+        in: query
+        name: idempotency_key
+        required: false
+        schema:
+          maxLength: 200
+          minLength: 1
+          type: string
+        style: form
+        x-scrapebadger-async: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AllegroSuggestions'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncAccepted'
+          description: "Accepted: the async call is still running (it outlived its\
+            \ wait, or a callback was given with no wait). Poll `next_action.url`.\
+            \ A repeat with the same `Idempotency-Key` answers what that poll answers,\
+            \ with `Idempotent-Replayed: true`."
+          headers:
+            Location:
+              description: "`/v1/requests/{request_id}`."
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Seconds until the next poll.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+            Idempotent-Replayed:
+              description: '`true` when this answers an earlier call with the same
+                key.'
+              explode: false
+              schema:
+                type: string
+              style: simple
+      security:
+      - ApiKeyAuth: []
+      summary: Get suggestions
+      tags:
+      - Allegro
   /v1/amazon/autocomplete:
     get:
       description: Get Amazon search autocomplete suggestions for keyword research.
@@ -98387,6 +100422,1547 @@ components:
       - claim_url
       - credits_remaining
       title: AgentTrialInfo
+    AllegroBreadcrumb:
+      example:
+        name: name
+        id: id
+        type: type
+        url: url
+      properties:
+        id:
+          title: Id
+          type: string
+        name:
+          title: Name
+          type: string
+        url:
+          title: Url
+          type: string
+        type:
+          title: Type
+          type: string
+      required:
+      - id
+      - name
+      - type
+      - url
+      title: AllegroBreadcrumb
+    AllegroDetail:
+      example:
+        seller: seller
+        seller_url: seller_url
+        rating: 0.8008281904610115
+        review_count: 5
+        description: description
+        stock_hidden: true
+        purchase_limit: 1
+        availability: availability
+        title: title
+        features:
+        - sentiment: sentiment
+          negative: 2
+          mentions: 9
+          neutral: 4
+          id: id
+          label: label
+          positive: 3
+        - sentiment: sentiment
+          negative: 2
+          mentions: 9
+          neutral: 4
+          id: id
+          label: label
+          positive: 3
+        popularity_tooltip: popularity_tooltip
+        reviews:
+        - published_utc: 1.4894159098541704
+          seller: seller
+          pros: pros
+          rating: 1.0246457001441578
+          flags:
+          - flags
+          - flags
+          language: language
+          id: id
+          source: source
+          helpful: 6
+          body: body
+          published_at: published_at
+          cons: cons
+        - published_utc: 1.4894159098541704
+          seller: seller
+          pros: pros
+          rating: 1.0246457001441578
+          flags:
+          - flags
+          - flags
+          language: language
+          id: id
+          source: source
+          helpful: 6
+          body: body
+          published_at: published_at
+          cons: cons
+        price: price
+        return_policy_url: return_policy_url
+        product_id: product_id
+        return_policy_category: return_policy_category
+        popularity: popularity
+        delivery_cost_label: delivery_cost_label
+        currency: currency
+        stock: 7
+        brand: brand
+        seller_id: seller_id
+        verified_international_seller: true
+        gtin: gtin
+        images:
+        - images
+        - images
+        return_days: 1
+        rating_label: rating_label
+        seller_rating: seller_rating
+        super_seller: true
+        shipping_options:
+        - country: country
+          price: price
+          currency: currency
+          label: label
+        - country: country
+          price: price
+          currency: currency
+          label: label
+        offer_id: offer_id
+        url: url
+        rating_count: 6
+        stock_type: stock_type
+        market: market
+        stock_label: stock_label
+        condition: condition
+        rating_distribution:
+          key:
+            count: 2
+            percent: 7
+        return_methods:
+        - return_methods
+        - return_methods
+        parameters:
+          key:
+          - parameters
+          - parameters
+        deleted_rating_count: 5
+        breadcrumbs:
+        - name: name
+          id: id
+          type: type
+          url: url
+        - name: name
+          id: id
+          type: type
+          url: url
+        private_seller: true
+      properties:
+        offer_id:
+          title: Offer Id
+          type: string
+        product_id:
+          title: Product Id
+          type: string
+        title:
+          title: Title
+          type: string
+        url:
+          title: Url
+          type: string
+        price:
+          title: Price
+          type: string
+        currency:
+          title: Currency
+          type: string
+        seller:
+          title: Seller
+          type: string
+        seller_id:
+          title: Seller Id
+          type: string
+        super_seller:
+          nullable: true
+          type: boolean
+        rating:
+          nullable: true
+          type: number
+        rating_count:
+          nullable: true
+          type: integer
+        parameters:
+          additionalProperties:
+            items:
+              type: string
+          title: Parameters
+        shipping_options:
+          items:
+            $ref: '#/components/schemas/AllegroShippingOption'
+          type: array
+        return_policy_url:
+          title: Return Policy Url
+          type: string
+        return_policy_category:
+          title: Return Policy Category
+          type: string
+        return_methods:
+          items:
+            type: string
+          type: array
+        popularity:
+          title: Popularity
+          type: string
+        popularity_tooltip:
+          title: Popularity Tooltip
+          type: string
+        stock_label:
+          title: Stock Label
+          type: string
+        stock_type:
+          title: Stock Type
+          type: string
+        stock_hidden:
+          nullable: true
+          type: boolean
+        purchase_limit:
+          nullable: true
+          type: integer
+        verified_international_seller:
+          nullable: true
+          type: boolean
+        rating_label:
+          title: Rating Label
+          type: string
+        review_count:
+          nullable: true
+          type: integer
+        deleted_rating_count:
+          nullable: true
+          type: integer
+        rating_distribution:
+          additionalProperties:
+            $ref: '#/components/schemas/AllegroRatingBucket'
+          title: Rating Distribution
+        features:
+          items:
+            $ref: '#/components/schemas/AllegroFeature'
+          type: array
+        breadcrumbs:
+          items:
+            $ref: '#/components/schemas/AllegroBreadcrumb'
+          type: array
+        delivery_cost_label:
+          title: Delivery Cost Label
+          type: string
+        seller_url:
+          title: Seller Url
+          type: string
+        private_seller:
+          nullable: true
+          type: boolean
+        market:
+          title: Market
+          type: string
+        gtin:
+          title: Gtin
+          type: string
+        brand:
+          title: Brand
+          type: string
+        description:
+          title: Description
+          type: string
+        images:
+          items:
+            type: string
+          type: array
+        condition:
+          title: Condition
+          type: string
+        availability:
+          title: Availability
+          type: string
+        stock:
+          nullable: true
+          type: integer
+        return_days:
+          nullable: true
+          type: integer
+        seller_rating:
+          title: Seller Rating
+          type: string
+        reviews:
+          items:
+            $ref: '#/components/schemas/AllegroReview'
+          type: array
+      required:
+      - availability
+      - brand
+      - breadcrumbs
+      - condition
+      - currency
+      - deleted_rating_count
+      - delivery_cost_label
+      - description
+      - features
+      - gtin
+      - images
+      - market
+      - offer_id
+      - parameters
+      - popularity
+      - popularity_tooltip
+      - price
+      - private_seller
+      - product_id
+      - purchase_limit
+      - rating
+      - rating_count
+      - rating_distribution
+      - rating_label
+      - return_days
+      - return_methods
+      - return_policy_category
+      - return_policy_url
+      - review_count
+      - reviews
+      - seller
+      - seller_id
+      - seller_rating
+      - seller_url
+      - shipping_options
+      - stock
+      - stock_hidden
+      - stock_label
+      - stock_type
+      - super_seller
+      - title
+      - url
+      - verified_international_seller
+      title: AllegroDetail
+    AllegroFeature:
+      example:
+        sentiment: sentiment
+        negative: 2
+        mentions: 9
+        neutral: 4
+        id: id
+        label: label
+        positive: 3
+      properties:
+        id:
+          title: Id
+          type: string
+        label:
+          title: Label
+          type: string
+        sentiment:
+          title: Sentiment
+          type: string
+        mentions:
+          title: Mentions
+          type: integer
+        positive:
+          title: Positive
+          type: integer
+        negative:
+          title: Negative
+          type: integer
+        neutral:
+          title: Neutral
+          type: integer
+      required:
+      - id
+      - label
+      - mentions
+      - negative
+      - neutral
+      - positive
+      - sentiment
+      title: AllegroFeature
+    AllegroItem:
+      example:
+        seller: seller
+        featured: true
+        product_url: product_url
+        product_slug: product_slug
+        seller_url: seller_url
+        rating: 9.301444243932576
+        best_price_guarantee: true
+        navigation_category_id: navigation_category_id
+        free_return: true
+        title: title
+        promoted: true
+        unit_prices:
+        - unit_prices
+        - unit_prices
+        popularity_tooltip: popularity_tooltip
+        category_id: category_id
+        shipping: shipping
+        price: price
+        product_id: product_id
+        popularity: popularity
+        free_delivery: true
+        currency: currency
+        company: true
+        seller_id: seller_id
+        image: image
+        delivery: delivery
+        images:
+        - images
+        - images
+        super_seller: true
+        sponsored: true
+        navigation_tree: navigation_tree
+        product_name: product_name
+        offer_id: offer_id
+        url: url
+        rating_count: 3
+        badges:
+          key:
+          - badges
+          - badges
+        positive_feedback_percent: 4.145608029883936
+        seller_brand: seller_brand
+        representative_offer_id: representative_offer_id
+        seller_logo: seller_logo
+        category_path:
+        - category_path
+        - category_path
+        seller_title: seller_title
+        position: 2
+        price_with_delivery: price_with_delivery
+        parameters:
+          key:
+          - parameters
+          - parameters
+        offer_count: 7
+      properties:
+        offer_id:
+          title: Offer Id
+          type: string
+        product_id:
+          title: Product Id
+          type: string
+        title:
+          title: Title
+          type: string
+        url:
+          title: Url
+          type: string
+        price:
+          title: Price
+          type: string
+        currency:
+          title: Currency
+          type: string
+        seller:
+          title: Seller
+          type: string
+        seller_id:
+          title: Seller Id
+          type: string
+        super_seller:
+          nullable: true
+          type: boolean
+        rating:
+          nullable: true
+          type: number
+        rating_count:
+          nullable: true
+          type: integer
+        parameters:
+          additionalProperties:
+            items:
+              type: string
+          title: Parameters
+        product_name:
+          title: Product Name
+          type: string
+        representative_offer_id:
+          title: Representative Offer Id
+          type: string
+        product_url:
+          title: Product Url
+          type: string
+        product_slug:
+          title: Product Slug
+          type: string
+        seller_title:
+          title: Seller Title
+          type: string
+        seller_brand:
+          title: Seller Brand
+          type: string
+        seller_logo:
+          title: Seller Logo
+          type: string
+        navigation_tree:
+          title: Navigation Tree
+          type: string
+        unit_prices:
+          items:
+            type: string
+          type: array
+        badges:
+          additionalProperties:
+            items:
+              type: string
+          title: Badges
+        popularity_tooltip:
+          title: Popularity Tooltip
+          type: string
+        position:
+          title: Position
+          type: integer
+        images:
+          items:
+            type: string
+          type: array
+        company:
+          nullable: true
+          type: boolean
+        seller_url:
+          title: Seller Url
+          type: string
+        positive_feedback_percent:
+          nullable: true
+          type: number
+        category_id:
+          title: Category Id
+          type: string
+        category_path:
+          items:
+            type: string
+          type: array
+        navigation_category_id:
+          title: Navigation Category Id
+          type: string
+        free_delivery:
+          nullable: true
+          type: boolean
+        free_return:
+          nullable: true
+          type: boolean
+        best_price_guarantee:
+          nullable: true
+          type: boolean
+        featured:
+          nullable: true
+          type: boolean
+        image:
+          title: Image
+          type: string
+        shipping:
+          nullable: true
+          type: string
+        price_with_delivery:
+          nullable: true
+          type: string
+        delivery:
+          title: Delivery
+          type: string
+        popularity:
+          title: Popularity
+          type: string
+        offer_count:
+          nullable: true
+          type: integer
+        sponsored:
+          title: Sponsored
+          type: boolean
+        promoted:
+          title: Promoted
+          type: boolean
+      required:
+      - badges
+      - best_price_guarantee
+      - category_id
+      - category_path
+      - company
+      - currency
+      - delivery
+      - featured
+      - free_delivery
+      - free_return
+      - image
+      - images
+      - navigation_category_id
+      - navigation_tree
+      - offer_count
+      - offer_id
+      - parameters
+      - popularity
+      - popularity_tooltip
+      - position
+      - positive_feedback_percent
+      - price
+      - price_with_delivery
+      - product_id
+      - product_name
+      - product_slug
+      - product_url
+      - promoted
+      - rating
+      - rating_count
+      - representative_offer_id
+      - seller
+      - seller_brand
+      - seller_id
+      - seller_logo
+      - seller_title
+      - seller_url
+      - shipping
+      - sponsored
+      - super_seller
+      - title
+      - unit_prices
+      - url
+      title: AllegroItem
+    AllegroOpinion:
+      example:
+        published_utc: 2.3021358869347655
+        seller: seller
+        translated_cons: translated_cons
+        rating_percent: 7
+        rating: 5.637376656633329
+        flags:
+        - flags
+        - flags
+        language: language
+        source: source
+        body: body
+        unhelpful: 3
+        translated_pros: translated_pros
+        translated_body: translated_body
+        pros: pros
+        id: id
+        helpful: 9
+        published_at: published_at
+        cons: cons
+      properties:
+        rating:
+          title: Rating
+          type: number
+        body:
+          title: Body
+          type: string
+        published_at:
+          title: Published At
+          type: string
+        published_utc:
+          title: Published Utc
+          type: number
+        flags:
+          items:
+            type: string
+          type: array
+        translated_body:
+          title: Translated Body
+          type: string
+        translated_pros:
+          title: Translated Pros
+          type: string
+        translated_cons:
+          title: Translated Cons
+          type: string
+        id:
+          title: Id
+          type: string
+        rating_percent:
+          title: Rating Percent
+          type: integer
+        pros:
+          title: Pros
+          type: string
+        cons:
+          title: Cons
+          type: string
+        language:
+          title: Language
+          type: string
+        source:
+          title: Source
+          type: string
+        seller:
+          title: Seller
+          type: string
+        helpful:
+          title: Helpful
+          type: integer
+        unhelpful:
+          title: Unhelpful
+          type: integer
+      required:
+      - body
+      - cons
+      - flags
+      - helpful
+      - id
+      - language
+      - pros
+      - published_at
+      - published_utc
+      - rating
+      - rating_percent
+      - seller
+      - source
+      - translated_body
+      - translated_cons
+      - translated_pros
+      - unhelpful
+      title: AllegroOpinion
+    AllegroOpinions:
+      example:
+        market: market
+        next_page: 5
+        features:
+        - sentiment: sentiment
+          negative: 2
+          mentions: 9
+          neutral: 4
+          id: id
+          label: label
+          positive: 3
+        - sentiment: sentiment
+          negative: 2
+          mentions: 9
+          neutral: 4
+          id: id
+          label: label
+          positive: 3
+        reviews:
+        - published_utc: 2.3021358869347655
+          seller: seller
+          translated_cons: translated_cons
+          rating_percent: 7
+          rating: 5.637376656633329
+          flags:
+          - flags
+          - flags
+          language: language
+          source: source
+          body: body
+          unhelpful: 3
+          translated_pros: translated_pros
+          translated_body: translated_body
+          pros: pros
+          id: id
+          helpful: 9
+          published_at: published_at
+          cons: cons
+        - published_utc: 2.3021358869347655
+          seller: seller
+          translated_cons: translated_cons
+          rating_percent: 7
+          rating: 5.637376656633329
+          flags:
+          - flags
+          - flags
+          language: language
+          source: source
+          body: body
+          unhelpful: 3
+          translated_pros: translated_pros
+          translated_body: translated_body
+          pros: pros
+          id: id
+          helpful: 9
+          published_at: published_at
+          cons: cons
+        product_id: product_id
+        total_pages: 6
+        page: 1
+        total_results: 0
+      properties:
+        market:
+          title: Market
+          type: string
+        total_results:
+          title: Total Results
+          type: integer
+        total_pages:
+          title: Total Pages
+          type: integer
+        page:
+          title: Page
+          type: integer
+        next_page:
+          nullable: true
+          type: integer
+        product_id:
+          title: Product Id
+          type: string
+        reviews:
+          items:
+            $ref: '#/components/schemas/AllegroOpinion'
+          type: array
+        features:
+          items:
+            $ref: '#/components/schemas/AllegroFeature'
+          type: array
+      required:
+      - features
+      - market
+      - next_page
+      - page
+      - product_id
+      - reviews
+      - total_pages
+      - total_results
+      title: AllegroOpinions
+    AllegroPage:
+      example:
+        available_count: 0
+        products_listing: true
+        products_count: 6
+        total_pages: 2
+        search_phrase: search_phrase
+        total_results: 5
+        result_set_too_large: true
+        market: market
+        next_page: 7
+        applied_filters_count: 1
+        page: 5
+        items:
+        - seller: seller
+          featured: true
+          product_url: product_url
+          product_slug: product_slug
+          seller_url: seller_url
+          rating: 9.301444243932576
+          best_price_guarantee: true
+          navigation_category_id: navigation_category_id
+          free_return: true
+          title: title
+          promoted: true
+          unit_prices:
+          - unit_prices
+          - unit_prices
+          popularity_tooltip: popularity_tooltip
+          category_id: category_id
+          shipping: shipping
+          price: price
+          product_id: product_id
+          popularity: popularity
+          free_delivery: true
+          currency: currency
+          company: true
+          seller_id: seller_id
+          image: image
+          delivery: delivery
+          images:
+          - images
+          - images
+          super_seller: true
+          sponsored: true
+          navigation_tree: navigation_tree
+          product_name: product_name
+          offer_id: offer_id
+          url: url
+          rating_count: 3
+          badges:
+            key:
+            - badges
+            - badges
+          positive_feedback_percent: 4.145608029883936
+          seller_brand: seller_brand
+          representative_offer_id: representative_offer_id
+          seller_logo: seller_logo
+          category_path:
+          - category_path
+          - category_path
+          seller_title: seller_title
+          position: 2
+          price_with_delivery: price_with_delivery
+          parameters:
+            key:
+            - parameters
+            - parameters
+          offer_count: 7
+        - seller: seller
+          featured: true
+          product_url: product_url
+          product_slug: product_slug
+          seller_url: seller_url
+          rating: 9.301444243932576
+          best_price_guarantee: true
+          navigation_category_id: navigation_category_id
+          free_return: true
+          title: title
+          promoted: true
+          unit_prices:
+          - unit_prices
+          - unit_prices
+          popularity_tooltip: popularity_tooltip
+          category_id: category_id
+          shipping: shipping
+          price: price
+          product_id: product_id
+          popularity: popularity
+          free_delivery: true
+          currency: currency
+          company: true
+          seller_id: seller_id
+          image: image
+          delivery: delivery
+          images:
+          - images
+          - images
+          super_seller: true
+          sponsored: true
+          navigation_tree: navigation_tree
+          product_name: product_name
+          offer_id: offer_id
+          url: url
+          rating_count: 3
+          badges:
+            key:
+            - badges
+            - badges
+          positive_feedback_percent: 4.145608029883936
+          seller_brand: seller_brand
+          representative_offer_id: representative_offer_id
+          seller_logo: seller_logo
+          category_path:
+          - category_path
+          - category_path
+          seller_title: seller_title
+          position: 2
+          price_with_delivery: price_with_delivery
+          parameters:
+            key:
+            - parameters
+            - parameters
+          offer_count: 7
+        order: order
+      properties:
+        search_phrase:
+          title: Search Phrase
+          type: string
+        order:
+          title: Order
+          type: string
+        available_count:
+          nullable: true
+          type: integer
+        products_count:
+          nullable: true
+          type: integer
+        applied_filters_count:
+          nullable: true
+          type: integer
+        products_listing:
+          nullable: true
+          type: boolean
+        result_set_too_large:
+          nullable: true
+          type: boolean
+        market:
+          title: Market
+          type: string
+        page:
+          title: Page
+          type: integer
+        total_results:
+          title: Total Results
+          type: integer
+        total_pages:
+          title: Total Pages
+          type: integer
+        next_page:
+          nullable: true
+          type: integer
+        items:
+          items:
+            $ref: '#/components/schemas/AllegroItem'
+          type: array
+      required:
+      - applied_filters_count
+      - available_count
+      - items
+      - market
+      - next_page
+      - order
+      - page
+      - products_count
+      - products_listing
+      - result_set_too_large
+      - search_phrase
+      - total_pages
+      - total_results
+      title: AllegroPage
+    AllegroRatedOffer:
+      example:
+        id: id
+        title: title
+        url: url
+      properties:
+        id:
+          title: Id
+          type: string
+        title:
+          title: Title
+          type: string
+        url:
+          title: Url
+          type: string
+      required:
+      - id
+      - title
+      - url
+      title: AllegroRatedOffer
+    AllegroRating:
+      example:
+        excluded: true
+        offers:
+        - id: id
+          title: title
+          url: url
+        - id: id
+          title: title
+          url: url
+        rated_again: true
+        reasons:
+        - reasons
+        - reasons
+        updated_at: updated_at
+        created_at: created_at
+        comment: comment
+        language: language
+        id: id
+        created_utc: 5.637376656633329
+        recommended: true
+        updated_utc: 2.3021358869347655
+      properties:
+        id:
+          title: Id
+          type: string
+        recommended:
+          title: Recommended
+          type: boolean
+        comment:
+          title: Comment
+          type: string
+        language:
+          title: Language
+          type: string
+        rated_again:
+          title: Rated Again
+          type: boolean
+        excluded:
+          title: Excluded
+          type: boolean
+        reasons:
+          items:
+            type: string
+          nullable: true
+          type: array
+        offers:
+          items:
+            $ref: '#/components/schemas/AllegroRatedOffer'
+          nullable: true
+          type: array
+        created_at:
+          title: Created At
+          type: string
+        created_utc:
+          title: Created Utc
+          type: number
+        updated_at:
+          nullable: true
+          type: string
+        updated_utc:
+          nullable: true
+          type: number
+      required:
+      - comment
+      - created_at
+      - created_utc
+      - excluded
+      - id
+      - language
+      - offers
+      - rated_again
+      - reasons
+      - recommended
+      - updated_at
+      - updated_utc
+      title: AllegroRating
+    AllegroRatingBucket:
+      example:
+        count: 2
+        percent: 7
+      properties:
+        count:
+          title: Count
+          type: integer
+        percent:
+          title: Percent
+          type: integer
+      required:
+      - count
+      - percent
+      title: AllegroRatingBucket
+    AllegroRatings:
+      example:
+        market: market
+        next_page: 5
+        ratings:
+        - excluded: true
+          offers:
+          - id: id
+            title: title
+            url: url
+          - id: id
+            title: title
+            url: url
+          rated_again: true
+          reasons:
+          - reasons
+          - reasons
+          updated_at: updated_at
+          created_at: created_at
+          comment: comment
+          language: language
+          id: id
+          created_utc: 5.637376656633329
+          recommended: true
+          updated_utc: 2.3021358869347655
+        - excluded: true
+          offers:
+          - id: id
+            title: title
+            url: url
+          - id: id
+            title: title
+            url: url
+          rated_again: true
+          reasons:
+          - reasons
+          - reasons
+          updated_at: updated_at
+          created_at: created_at
+          comment: comment
+          language: language
+          id: id
+          created_utc: 5.637376656633329
+          recommended: true
+          updated_utc: 2.3021358869347655
+        total_pages: 6
+        page: 1
+        seller_id: seller_id
+        total_results: 0
+      properties:
+        market:
+          title: Market
+          type: string
+        total_results:
+          title: Total Results
+          type: integer
+        total_pages:
+          title: Total Pages
+          type: integer
+        page:
+          title: Page
+          type: integer
+        next_page:
+          nullable: true
+          type: integer
+        seller_id:
+          title: Seller Id
+          type: string
+        ratings:
+          items:
+            $ref: '#/components/schemas/AllegroRating'
+          type: array
+      required:
+      - market
+      - next_page
+      - page
+      - ratings
+      - seller_id
+      - total_pages
+      - total_results
+      title: AllegroRatings
+    AllegroReview:
+      example:
+        published_utc: 1.4894159098541704
+        seller: seller
+        pros: pros
+        rating: 1.0246457001441578
+        flags:
+        - flags
+        - flags
+        language: language
+        id: id
+        source: source
+        helpful: 6
+        body: body
+        published_at: published_at
+        cons: cons
+      properties:
+        rating:
+          title: Rating
+          type: number
+        body:
+          title: Body
+          type: string
+        published_at:
+          title: Published At
+          type: string
+        published_utc:
+          title: Published Utc
+          type: number
+        id:
+          title: Id
+          type: string
+        source:
+          title: Source
+          type: string
+        seller:
+          title: Seller
+          type: string
+        language:
+          title: Language
+          type: string
+        pros:
+          title: Pros
+          type: string
+        cons:
+          title: Cons
+          type: string
+        flags:
+          items:
+            type: string
+          type: array
+        helpful:
+          nullable: true
+          type: integer
+      required:
+      - body
+      - cons
+      - flags
+      - helpful
+      - id
+      - language
+      - pros
+      - published_at
+      - published_utc
+      - rating
+      - seller
+      - source
+      title: AllegroReview
+    AllegroReviews:
+      example:
+        market: market
+        reviews:
+        - published_utc: 1.4894159098541704
+          seller: seller
+          pros: pros
+          rating: 1.0246457001441578
+          flags:
+          - flags
+          - flags
+          language: language
+          id: id
+          source: source
+          helpful: 6
+          body: body
+          published_at: published_at
+          cons: cons
+        - published_utc: 1.4894159098541704
+          seller: seller
+          pros: pros
+          rating: 1.0246457001441578
+          flags:
+          - flags
+          - flags
+          language: language
+          id: id
+          source: source
+          helpful: 6
+          body: body
+          published_at: published_at
+          cons: cons
+        product_id: product_id
+        offer_id: offer_id
+      properties:
+        market:
+          title: Market
+          type: string
+        offer_id:
+          title: Offer Id
+          type: string
+        product_id:
+          title: Product Id
+          type: string
+        reviews:
+          items:
+            $ref: '#/components/schemas/AllegroReview'
+          type: array
+      required:
+      - market
+      - offer_id
+      - product_id
+      - reviews
+      title: AllegroReviews
+    AllegroSellerSummary:
+      example:
+        recommended_percent: 5.637376656633329
+        created_at: created_at
+        super_seller: true
+        unique_recommended: 1
+        received: 2
+        login: login
+        removed_after_compensation: 2
+        recommended: 0
+        market: market
+        excluded: 4
+        unique_not_recommended: 5
+        removed: 7
+        removed_by_admin: 9
+        company: true
+        created_utc: 7.386281948385884
+        not_recommended: 6
+        seller_id: seller_id
+        removed_by_buyer: 3
+      properties:
+        market:
+          title: Market
+          type: string
+        seller_id:
+          title: Seller Id
+          type: string
+        login:
+          title: Login
+          type: string
+        company:
+          nullable: true
+          type: boolean
+        super_seller:
+          nullable: true
+          type: boolean
+        recommended:
+          title: Recommended
+          type: integer
+        not_recommended:
+          title: Not Recommended
+          type: integer
+        unique_recommended:
+          title: Unique Recommended
+          type: integer
+        unique_not_recommended:
+          title: Unique Not Recommended
+          type: integer
+        recommended_percent:
+          nullable: true
+          type: number
+        received:
+          title: Received
+          type: integer
+        removed:
+          title: Removed
+          type: integer
+        removed_by_admin:
+          nullable: true
+          type: integer
+        removed_by_buyer:
+          nullable: true
+          type: integer
+        removed_after_compensation:
+          nullable: true
+          type: integer
+        excluded:
+          title: Excluded
+          type: integer
+        created_at:
+          nullable: true
+          type: string
+        created_utc:
+          nullable: true
+          type: number
+      required:
+      - company
+      - created_at
+      - created_utc
+      - excluded
+      - login
+      - market
+      - not_recommended
+      - received
+      - recommended
+      - recommended_percent
+      - removed
+      - removed_after_compensation
+      - removed_by_admin
+      - removed_by_buyer
+      - seller_id
+      - super_seller
+      - unique_not_recommended
+      - unique_recommended
+      title: AllegroSellerSummary
+    AllegroShippingOption:
+      example:
+        country: country
+        price: price
+        currency: currency
+        label: label
+      properties:
+        label:
+          title: Label
+          type: string
+        country:
+          title: Country
+          type: string
+        price:
+          title: Price
+          type: string
+        currency:
+          title: Currency
+          type: string
+      required:
+      - country
+      - currency
+      - label
+      - price
+      title: AllegroShippingOption
+    AllegroShop:
+      example:
+        market: market
+        name: name
+        tabs:
+        - id: id
+          title: title
+          type: type
+        - id: id
+          title: title
+          type: type
+        login: login
+        seller_id: seller_id
+      properties:
+        market:
+          title: Market
+          type: string
+        seller_id:
+          title: Seller Id
+          type: string
+        name:
+          title: Name
+          type: string
+        login:
+          title: Login
+          type: string
+        tabs:
+          items:
+            $ref: '#/components/schemas/AllegroShopTab'
+          type: array
+      required:
+      - login
+      - market
+      - name
+      - seller_id
+      - tabs
+      title: AllegroShop
+    AllegroShopTab:
+      example:
+        id: id
+        title: title
+        type: type
+      properties:
+        id:
+          title: Id
+          type: string
+        title:
+          title: Title
+          type: string
+        type:
+          title: Type
+          type: string
+      required:
+      - id
+      - title
+      - type
+      title: AllegroShopTab
+    AllegroSuggestion:
+      example:
+        display_type: display_type
+        image: image
+        query: query
+        group_type: group_type
+        label: label
+        type: type
+        url: url
+      properties:
+        group_type:
+          title: Group Type
+          type: string
+        display_type:
+          title: Display Type
+          type: string
+        query:
+          title: Query
+          type: string
+        label:
+          title: Label
+          type: string
+        image:
+          title: Image
+          type: string
+        type:
+          title: Type
+          type: string
+        url:
+          title: Url
+          type: string
+      required:
+      - display_type
+      - group_type
+      - image
+      - label
+      - query
+      - type
+      - url
+      title: AllegroSuggestion
+    AllegroSuggestions:
+      example:
+        market: market
+        query: query
+        suggestions:
+        - display_type: display_type
+          image: image
+          query: query
+          group_type: group_type
+          label: label
+          type: type
+          url: url
+        - display_type: display_type
+          image: image
+          query: query
+          group_type: group_type
+          label: label
+          type: type
+          url: url
+      properties:
+        market:
+          title: Market
+          type: string
+        query:
+          title: Query
+          type: string
+        suggestions:
+          items:
+            $ref: '#/components/schemas/AllegroSuggestion'
+          type: array
+      required:
+      - market
+      - query
+      - suggestions
+      title: AllegroSuggestions
     AppliedFilters:
       additionalProperties: true
       example:
