@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Body** | **string** |  | 
 **PublishedAt** | **string** |  | 
 **PublishedUtc** | **decimal** |  | 
+**FeatureMentions** | [**List&lt;AllegroFeatureMention&gt;**](AllegroFeatureMention.md) |  | [optional] 
 **HelpfulPercent** | **decimal?** |  | [optional] 
 **UnhelpfulPercent** | **decimal?** |  | [optional] 
 **Flags** | **List&lt;string&gt;** |  | 

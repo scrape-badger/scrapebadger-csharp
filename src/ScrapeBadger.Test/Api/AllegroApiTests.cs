@@ -142,6 +142,26 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test AllegroGetRepresentativeOffer
+        /// </summary>
+        [Fact]
+        public void AllegroGetRepresentativeOfferTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string productId = null;
+            //string market = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.AllegroGetRepresentativeOffer(productId, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<AllegroRepresentativeOffer>(response);
+        }
+
+        /// <summary>
         /// Test AllegroGetSellerOffers
         /// </summary>
         [Fact]
@@ -236,6 +256,9 @@ namespace ScrapeBadger.Test.Api
             //string market = null;
             //int? page = null;
             //int? rating = null;
+            //string sort = null;
+            //string featureId = null;
+            //string sentiment = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -243,7 +266,7 @@ namespace ScrapeBadger.Test.Api
             //int? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.AllegroListProductReviews(productId, market, page, rating, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.AllegroListProductReviews(productId, market, page, rating, sort, featureId, sentiment, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<AllegroOpinions>(response);
         }
 

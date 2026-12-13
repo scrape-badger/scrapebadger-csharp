@@ -91,6 +91,15 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'FeatureMentions'
+        /// </summary>
+        [Fact]
+        public void FeatureMentionsTest()
+        {
+            // TODO unit test for the property 'FeatureMentions'
+        }
+
+        /// <summary>
         /// Test the property 'HelpfulPercent'
         /// </summary>
         [Fact]

@@ -44,6 +44,7 @@ namespace ScrapeBadger.Model
         /// <param name="body">body (required).</param>
         /// <param name="publishedAt">publishedAt (required).</param>
         /// <param name="publishedUtc">publishedUtc (required).</param>
+        /// <param name="featureMentions">featureMentions.</param>
         /// <param name="helpfulPercent">helpfulPercent.</param>
         /// <param name="unhelpfulPercent">unhelpfulPercent.</param>
         /// <param name="flags">flags (required).</param>
@@ -59,7 +60,7 @@ namespace ScrapeBadger.Model
         /// <param name="seller">seller (required).</param>
         /// <param name="helpful">helpful (required).</param>
         /// <param name="unhelpful">unhelpful (required).</param>
-        public AllegroOpinion(decimal rating = default(decimal), string body = default(string), string publishedAt = default(string), decimal publishedUtc = default(decimal), decimal? helpfulPercent = default(decimal?), decimal? unhelpfulPercent = default(decimal?), List<string> flags = default(List<string>), string translatedBody = default(string), string translatedPros = default(string), string translatedCons = default(string), string id = default(string), int ratingPercent = default(int), string pros = default(string), string cons = default(string), string language = default(string), string source = default(string), string seller = default(string), int helpful = default(int), int unhelpful = default(int))
+        public AllegroOpinion(decimal rating = default(decimal), string body = default(string), string publishedAt = default(string), decimal publishedUtc = default(decimal), List<AllegroFeatureMention> featureMentions = default(List<AllegroFeatureMention>), decimal? helpfulPercent = default(decimal?), decimal? unhelpfulPercent = default(decimal?), List<string> flags = default(List<string>), string translatedBody = default(string), string translatedPros = default(string), string translatedCons = default(string), string id = default(string), int ratingPercent = default(int), string pros = default(string), string cons = default(string), string language = default(string), string source = default(string), string seller = default(string), int helpful = default(int), int unhelpful = default(int))
         {
             this.Rating = rating;
             // to ensure "body" is required (not null)
@@ -138,6 +139,7 @@ namespace ScrapeBadger.Model
             this.Seller = seller;
             this.Helpful = helpful;
             this.Unhelpful = unhelpful;
+            this.FeatureMentions = featureMentions;
             this.HelpfulPercent = helpfulPercent;
             this.UnhelpfulPercent = unhelpfulPercent;
         }
@@ -165,6 +167,12 @@ namespace ScrapeBadger.Model
         /// </summary>
         [DataMember(Name = "published_utc", IsRequired = true, EmitDefaultValue = true)]
         public decimal PublishedUtc { get; set; }
+
+        /// <summary>
+        /// Gets or Sets FeatureMentions
+        /// </summary>
+        [DataMember(Name = "feature_mentions", EmitDefaultValue = false)]
+        public List<AllegroFeatureMention> FeatureMentions { get; set; }
 
         /// <summary>
         /// Gets or Sets HelpfulPercent
@@ -268,6 +276,7 @@ namespace ScrapeBadger.Model
             sb.Append("  Body: ").Append(Body).Append("\n");
             sb.Append("  PublishedAt: ").Append(PublishedAt).Append("\n");
             sb.Append("  PublishedUtc: ").Append(PublishedUtc).Append("\n");
+            sb.Append("  FeatureMentions: ").Append(FeatureMentions).Append("\n");
             sb.Append("  HelpfulPercent: ").Append(HelpfulPercent).Append("\n");
             sb.Append("  UnhelpfulPercent: ").Append(UnhelpfulPercent).Append("\n");
             sb.Append("  Flags: ").Append(Flags).Append("\n");

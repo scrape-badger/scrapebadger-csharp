@@ -19,6 +19,7 @@ docs/AllegroBreadcrumb.md
 docs/AllegroCategoryNode.md
 docs/AllegroDetail.md
 docs/AllegroFeature.md
+docs/AllegroFeatureMention.md
 docs/AllegroGalleryImage.md
 docs/AllegroItem.md
 docs/AllegroOpinion.md
@@ -28,6 +29,7 @@ docs/AllegroRatedOffer.md
 docs/AllegroRating.md
 docs/AllegroRatingBucket.md
 docs/AllegroRatings.md
+docs/AllegroRepresentativeOffer.md
 docs/AllegroReview.md
 docs/AllegroReviews.md
 docs/AllegroSellerSummary.md
@@ -372,6 +374,7 @@ src/ScrapeBadger.Test/Model/AgentTrialInfoTests.cs
 src/ScrapeBadger.Test/Model/AllegroBreadcrumbTests.cs
 src/ScrapeBadger.Test/Model/AllegroCategoryNodeTests.cs
 src/ScrapeBadger.Test/Model/AllegroDetailTests.cs
+src/ScrapeBadger.Test/Model/AllegroFeatureMentionTests.cs
 src/ScrapeBadger.Test/Model/AllegroFeatureTests.cs
 src/ScrapeBadger.Test/Model/AllegroGalleryImageTests.cs
 src/ScrapeBadger.Test/Model/AllegroItemTests.cs
@@ -382,6 +385,7 @@ src/ScrapeBadger.Test/Model/AllegroRatedOfferTests.cs
 src/ScrapeBadger.Test/Model/AllegroRatingBucketTests.cs
 src/ScrapeBadger.Test/Model/AllegroRatingTests.cs
 src/ScrapeBadger.Test/Model/AllegroRatingsTests.cs
+src/ScrapeBadger.Test/Model/AllegroRepresentativeOfferTests.cs
 src/ScrapeBadger.Test/Model/AllegroReviewTests.cs
 src/ScrapeBadger.Test/Model/AllegroReviewsTests.cs
 src/ScrapeBadger.Test/Model/AllegroSellerSummaryTests.cs
@@ -692,6 +696,7 @@ src/ScrapeBadger/Model/AllegroBreadcrumb.cs
 src/ScrapeBadger/Model/AllegroCategoryNode.cs
 src/ScrapeBadger/Model/AllegroDetail.cs
 src/ScrapeBadger/Model/AllegroFeature.cs
+src/ScrapeBadger/Model/AllegroFeatureMention.cs
 src/ScrapeBadger/Model/AllegroGalleryImage.cs
 src/ScrapeBadger/Model/AllegroItem.cs
 src/ScrapeBadger/Model/AllegroOpinion.cs
@@ -701,6 +706,7 @@ src/ScrapeBadger/Model/AllegroRatedOffer.cs
 src/ScrapeBadger/Model/AllegroRating.cs
 src/ScrapeBadger/Model/AllegroRatingBucket.cs
 src/ScrapeBadger/Model/AllegroRatings.cs
+src/ScrapeBadger/Model/AllegroRepresentativeOffer.cs
 src/ScrapeBadger/Model/AllegroReview.cs
 src/ScrapeBadger/Model/AllegroReviews.cs
 src/ScrapeBadger/Model/AllegroSellerSummary.cs

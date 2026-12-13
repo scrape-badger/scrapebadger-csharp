@@ -228,6 +228,7 @@ Class | Method | HTTP request | Description
 *AllegroApi* | [**AllegroGetOffer**](docs/AllegroApi.md#allegrogetoffer) | **GET** /v1/allegro/offers/{offer_id} | Get offer
 *AllegroApi* | [**AllegroGetProductOffers**](docs/AllegroApi.md#allegrogetproductoffers) | **GET** /v1/allegro/products/{product}/offers | Get product offers
 *AllegroApi* | [**AllegroGetProductReviews**](docs/AllegroApi.md#allegrogetproductreviews) | **GET** /v1/allegro/offers/{offer_id}/reviews | Get product reviews
+*AllegroApi* | [**AllegroGetRepresentativeOffer**](docs/AllegroApi.md#allegrogetrepresentativeoffer) | **GET** /v1/allegro/products/{product_id}/representative-offer | Get representative offer
 *AllegroApi* | [**AllegroGetSellerOffers**](docs/AllegroApi.md#allegrogetselleroffers) | **GET** /v1/allegro/sellers/{login}/offers | Get seller offers
 *AllegroApi* | [**AllegroGetSellerShop**](docs/AllegroApi.md#allegrogetsellershop) | **GET** /v1/allegro/sellers/{login}/shop | Get seller shop
 *AllegroApi* | [**AllegroGetSellerSummary**](docs/AllegroApi.md#allegrogetsellersummary) | **GET** /v1/allegro/sellers/{login}/summary | Get seller summary
@@ -885,6 +886,7 @@ Class | Method | HTTP request | Description
  - [Model.AllegroCategoryNode](docs/AllegroCategoryNode.md)
  - [Model.AllegroDetail](docs/AllegroDetail.md)
  - [Model.AllegroFeature](docs/AllegroFeature.md)
+ - [Model.AllegroFeatureMention](docs/AllegroFeatureMention.md)
  - [Model.AllegroGalleryImage](docs/AllegroGalleryImage.md)
  - [Model.AllegroItem](docs/AllegroItem.md)
  - [Model.AllegroOpinion](docs/AllegroOpinion.md)
@@ -894,6 +896,7 @@ Class | Method | HTTP request | Description
  - [Model.AllegroRating](docs/AllegroRating.md)
  - [Model.AllegroRatingBucket](docs/AllegroRatingBucket.md)
  - [Model.AllegroRatings](docs/AllegroRatings.md)
+ - [Model.AllegroRepresentativeOffer](docs/AllegroRepresentativeOffer.md)
  - [Model.AllegroReview](docs/AllegroReview.md)
  - [Model.AllegroReviews](docs/AllegroReviews.md)
  - [Model.AllegroSellerSummary](docs/AllegroSellerSummary.md)
