@@ -100668,59 +100668,67 @@ components:
     AllegroDetail:
       example:
         seller: seller
+        foreign_dispatch: true
+        buy_now: true
+        business_implied_warranty_period_label: ""
         category_name: ""
         rating: 0.8008281904610115
-        review_count: 5
-        purchase_limit: 1
+        implied_warranty_period_label: ""
+        review_count: 1
+        seller_positive_percent_last_year: 7.061401241503109
+        purchase_limit: 7
         features:
         - sentiment: sentiment
-          negative: 2
-          mentions: 9
-          neutral: 4
+          negative: 4
+          mentions: 7
+          neutral: 5
           id: id
           label: label
-          positive: 3
+          positive: 1
         - sentiment: sentiment
-          negative: 2
-          mentions: 9
-          neutral: 4
+          negative: 4
+          mentions: 7
+          neutral: 5
           id: id
           label: label
-          positive: 3
+          positive: 1
+        product_offers_url: ""
         popularity_tooltip: popularity_tooltip
         reviews:
-        - published_utc: 1.4894159098541704
+        - published_utc: 8.762042012749001
           seller: seller
           pros: pros
-          rating: 1.0246457001441578
+          rating: 6.683562403749608
           flags:
           - flags
           - flags
           language: language
           id: id
           source: source
-          helpful: 6
+          helpful: 9
           body: body
           published_at: published_at
           cons: cons
-        - published_utc: 1.4894159098541704
+        - published_utc: 8.762042012749001
           seller: seller
           pros: pros
-          rating: 1.0246457001441578
+          rating: 6.683562403749608
           flags:
           - flags
           - flags
           language: language
           id: id
           source: source
-          helpful: 6
+          helpful: 9
           body: body
           published_at: published_at
           cons: cons
+        buyer_count: 1
+        seller_negative_percent_last_year: 9.301444243932576
         price: price
         product_id: product_id
         delivery_cost_label: delivery_cost_label
-        stock: 7
+        stock: 9
         brand: brand
         seller_id: seller_id
         gallery:
@@ -100736,6 +100744,8 @@ components:
         images:
         - images
         - images
+        seller_company_verified: true
+        ended_utc: 4.145608029883936
         shipping_options:
         - country: country
           price: price
@@ -100751,11 +100761,13 @@ components:
         stock_label: stock_label
         condition: condition
         seller_logo: ""
+        price_with_delivery_label: ""
         pharmacy: true
         rating_distribution:
           key:
-            count: 2
-            percent: 7
+            count: 1
+            percent: 6
+        started_at: started_at
         return_methods:
         - return_methods
         - return_methods
@@ -100763,7 +100775,11 @@ components:
           key:
           - parameters
           - parameters
+        offer_count: 5
+        cheapest_delivery_price: cheapest_delivery_price
         shipping_country: ""
+        warranty_type_label: ""
+        return_cost_label: ""
         breadcrumbs:
         - name: name
           id: id
@@ -100773,26 +100789,39 @@ components:
           id: id
           type: type
           url: url
+        withdrawal_period_label: ""
         seller_url: seller_url
         description: description
         stock_hidden: true
         availability: availability
         title: title
+        seller_negative_count_last_year: 2
         auction: true
+        ending_at: ending_at
         category_id: ""
         return_policy_url: return_policy_url
         return_policy_category: return_policy_category
         popularity: popularity
+        offer_status: ""
         currency: currency
+        ending_utc: 2.027123023002322
         gtin: gtin
-        return_days: 1
+        original_title: ""
+        return_days: 9
+        dispatch_country: ""
         rating_label: rating_label
         seller_rating: seller_rating
         super_seller: true
+        warranty_period_label: ""
+        dispatch_country_name: ""
         offer_id: offer_id
         url: url
+        seller_positive_count_last_year: 5
         stock_type: stock_type
-        deleted_rating_count: 5
+        handling_time_label: ""
+        started_utc: 3.616076749251911
+        deleted_rating_count: 1
+        ended_at: ended_at
         private_seller: true
       properties:
         offer_id:
@@ -100833,6 +100862,106 @@ components:
             items:
               type: string
           title: Parameters
+        offer_status:
+          default: ""
+          title: Offer Status
+          type: string
+        original_title:
+          default: ""
+          title: Original Title
+          type: string
+        buy_now:
+          nullable: true
+          type: boolean
+        buyer_count:
+          nullable: true
+          type: integer
+        offer_count:
+          nullable: true
+          type: integer
+        product_offers_url:
+          default: ""
+          title: Product Offers Url
+          type: string
+        dispatch_country:
+          default: ""
+          title: Dispatch Country
+          type: string
+        dispatch_country_name:
+          default: ""
+          title: Dispatch Country Name
+          type: string
+        foreign_dispatch:
+          nullable: true
+          type: boolean
+        handling_time_label:
+          default: ""
+          title: Handling Time Label
+          type: string
+        cheapest_delivery_price:
+          nullable: true
+          type: string
+        price_with_delivery_label:
+          default: ""
+          title: Price With Delivery Label
+          type: string
+        warranty_period_label:
+          default: ""
+          title: Warranty Period Label
+          type: string
+        warranty_type_label:
+          default: ""
+          title: Warranty Type Label
+          type: string
+        implied_warranty_period_label:
+          default: ""
+          title: Implied Warranty Period Label
+          type: string
+        business_implied_warranty_period_label:
+          default: ""
+          title: Business Implied Warranty Period Label
+          type: string
+        withdrawal_period_label:
+          default: ""
+          title: Withdrawal Period Label
+          type: string
+        return_cost_label:
+          default: ""
+          title: Return Cost Label
+          type: string
+        seller_company_verified:
+          nullable: true
+          type: boolean
+        seller_positive_count_last_year:
+          nullable: true
+          type: integer
+        seller_negative_count_last_year:
+          nullable: true
+          type: integer
+        seller_positive_percent_last_year:
+          nullable: true
+          type: number
+        seller_negative_percent_last_year:
+          nullable: true
+          type: number
+        started_at:
+          nullable: true
+          type: string
+        started_utc:
+          nullable: true
+          type: number
+        ending_at:
+          nullable: true
+          type: string
+        ending_utc:
+          nullable: true
+          type: number
+        ended_at:
+          nullable: true
+          type: string
+        ended_utc:
+          nullable: true
+          type: number
         product_name:
           default: ""
           title: Product Name
@@ -101011,12 +101140,12 @@ components:
     AllegroFeature:
       example:
         sentiment: sentiment
-        negative: 2
-        mentions: 9
-        neutral: 4
+        negative: 4
+        mentions: 7
+        neutral: 5
         id: id
         label: label
-        positive: 3
+        positive: 1
       properties:
         id:
           title: Id
@@ -101488,19 +101617,19 @@ components:
         next_page: 5
         features:
         - sentiment: sentiment
-          negative: 2
-          mentions: 9
-          neutral: 4
+          negative: 4
+          mentions: 7
+          neutral: 5
           id: id
           label: label
-          positive: 3
+          positive: 1
         - sentiment: sentiment
-          negative: 2
-          mentions: 9
-          neutral: 4
+          negative: 4
+          mentions: 7
+          neutral: 5
           id: id
           label: label
-          positive: 3
+          positive: 1
         reviews:
         - published_utc: 2.3021358869347655
           seller: seller
@@ -101836,7 +101965,6 @@ components:
       title: AllegroRatedOffer
     AllegroRating:
       example:
-        excluded: true
         offers:
         - id: id
           title: title
@@ -101844,19 +101972,57 @@ components:
         - id: id
           title: title
           url: url
-        rated_again: true
+        translation_language: ""
         reasons:
         - reasons
         - reasons
-        updated_at: updated_at
+        edited_utc: 2.3021358869347655
+        exclusion_code: ""
         created_at: created_at
-        comment: comment
         language: language
-        id: id
-        created_utc: 5.637376656633329
+        exclusion_description: ""
         recommended: true
-        updated_utc: 2.3021358869347655
+        updated_utc: 9.301444243932576
+        excluded: true
+        rated_again: true
+        updated_at: updated_at
+        translated_comment: ""
+        edited_at: edited_at
+        comment: comment
+        seller_reply:
+          translation_language: translation_language
+          translated_text: translated_text
+          created_at: created_at
+          language: language
+          text: text
+          created_utc: 5.637376656633329
+        id: id
+        created_utc: 7.061401241503109
       properties:
+        translated_comment:
+          default: ""
+          title: Translated Comment
+          type: string
+        translation_language:
+          default: ""
+          title: Translation Language
+          type: string
+        seller_reply:
+          $ref: '#/components/schemas/AllegroSellerReply'
+        edited_at:
+          nullable: true
+          type: string
+        edited_utc:
+          nullable: true
+          type: number
+        exclusion_code:
+          default: ""
+          title: Exclusion Code
+          type: string
+        exclusion_description:
+          default: ""
+          title: Exclusion Description
+          type: string
         id:
           title: Id
           type: string
@@ -101913,8 +102079,8 @@ components:
       title: AllegroRating
     AllegroRatingBucket:
       example:
-        count: 2
-        percent: 7
+        count: 1
+        percent: 6
       properties:
         count:
           title: Count
@@ -101931,46 +102097,72 @@ components:
         market: market
         next_page: 5
         ratings:
-        - excluded: true
-          offers:
+        - offers:
           - id: id
             title: title
             url: url
           - id: id
             title: title
             url: url
-          rated_again: true
+          translation_language: ""
           reasons:
           - reasons
           - reasons
-          updated_at: updated_at
+          edited_utc: 2.3021358869347655
+          exclusion_code: ""
           created_at: created_at
-          comment: comment
           language: language
-          id: id
-          created_utc: 5.637376656633329
+          exclusion_description: ""
           recommended: true
-          updated_utc: 2.3021358869347655
-        - excluded: true
-          offers:
-          - id: id
-            title: title
-            url: url
-          - id: id
-            title: title
-            url: url
+          updated_utc: 9.301444243932576
+          excluded: true
           rated_again: true
+          updated_at: updated_at
+          translated_comment: ""
+          edited_at: edited_at
+          comment: comment
+          seller_reply:
+            translation_language: translation_language
+            translated_text: translated_text
+            created_at: created_at
+            language: language
+            text: text
+            created_utc: 5.637376656633329
+          id: id
+          created_utc: 7.061401241503109
+        - offers:
+          - id: id
+            title: title
+            url: url
+          - id: id
+            title: title
+            url: url
+          translation_language: ""
           reasons:
           - reasons
           - reasons
-          updated_at: updated_at
+          edited_utc: 2.3021358869347655
+          exclusion_code: ""
           created_at: created_at
-          comment: comment
           language: language
-          id: id
-          created_utc: 5.637376656633329
+          exclusion_description: ""
           recommended: true
-          updated_utc: 2.3021358869347655
+          updated_utc: 9.301444243932576
+          excluded: true
+          rated_again: true
+          updated_at: updated_at
+          translated_comment: ""
+          edited_at: edited_at
+          comment: comment
+          seller_reply:
+            translation_language: translation_language
+            translated_text: translated_text
+            created_at: created_at
+            language: language
+            text: text
+            created_utc: 5.637376656633329
+          id: id
+          created_utc: 7.061401241503109
         total_pages: 6
         page: 1
         seller_id: seller_id
@@ -102041,17 +102233,17 @@ components:
       title: AllegroRepresentativeOffer
     AllegroReview:
       example:
-        published_utc: 1.4894159098541704
+        published_utc: 8.762042012749001
         seller: seller
         pros: pros
-        rating: 1.0246457001441578
+        rating: 6.683562403749608
         flags:
         - flags
         - flags
         language: language
         id: id
         source: source
-        helpful: 6
+        helpful: 9
         body: body
         published_at: published_at
         cons: cons
@@ -102111,31 +102303,31 @@ components:
       example:
         market: market
         reviews:
-        - published_utc: 1.4894159098541704
+        - published_utc: 8.762042012749001
           seller: seller
           pros: pros
-          rating: 1.0246457001441578
+          rating: 6.683562403749608
           flags:
           - flags
           - flags
           language: language
           id: id
           source: source
-          helpful: 6
+          helpful: 9
           body: body
           published_at: published_at
           cons: cons
-        - published_utc: 1.4894159098541704
+        - published_utc: 8.762042012749001
           seller: seller
           pros: pros
-          rating: 1.0246457001441578
+          rating: 6.683562403749608
           flags:
           - flags
           - flags
           language: language
           id: id
           source: source
-          helpful: 6
+          helpful: 9
           body: body
           published_at: published_at
           cons: cons
@@ -102161,6 +102353,41 @@ components:
       - product_id
       - reviews
       title: AllegroReviews
+    AllegroSellerReply:
+      example:
+        translation_language: translation_language
+        translated_text: translated_text
+        created_at: created_at
+        language: language
+        text: text
+        created_utc: 5.637376656633329
+      properties:
+        text:
+          title: Text
+          type: string
+        language:
+          title: Language
+          type: string
+        translated_text:
+          title: Translated Text
+          type: string
+        translation_language:
+          title: Translation Language
+          type: string
+        created_at:
+          nullable: true
+          type: string
+        created_utc:
+          nullable: true
+          type: number
+      required:
+      - created_at
+      - created_utc
+      - language
+      - text
+      - translated_text
+      - translation_language
+      title: AllegroSellerReply
     AllegroSellerSummary:
       example:
         recommended_percent: 5.637376656633329

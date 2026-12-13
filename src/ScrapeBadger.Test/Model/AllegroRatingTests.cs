@@ -55,6 +55,69 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'TranslatedComment'
+        /// </summary>
+        [Fact]
+        public void TranslatedCommentTest()
+        {
+            // TODO unit test for the property 'TranslatedComment'
+        }
+
+        /// <summary>
+        /// Test the property 'TranslationLanguage'
+        /// </summary>
+        [Fact]
+        public void TranslationLanguageTest()
+        {
+            // TODO unit test for the property 'TranslationLanguage'
+        }
+
+        /// <summary>
+        /// Test the property 'SellerReply'
+        /// </summary>
+        [Fact]
+        public void SellerReplyTest()
+        {
+            // TODO unit test for the property 'SellerReply'
+        }
+
+        /// <summary>
+        /// Test the property 'EditedAt'
+        /// </summary>
+        [Fact]
+        public void EditedAtTest()
+        {
+            // TODO unit test for the property 'EditedAt'
+        }
+
+        /// <summary>
+        /// Test the property 'EditedUtc'
+        /// </summary>
+        [Fact]
+        public void EditedUtcTest()
+        {
+            // TODO unit test for the property 'EditedUtc'
+        }
+
+        /// <summary>
+        /// Test the property 'ExclusionCode'
+        /// </summary>
+        [Fact]
+        public void ExclusionCodeTest()
+        {
+            // TODO unit test for the property 'ExclusionCode'
+        }
+
+        /// <summary>
+        /// Test the property 'ExclusionDescription'
+        /// </summary>
+        [Fact]
+        public void ExclusionDescriptionTest()
+        {
+            // TODO unit test for the property 'ExclusionDescription'
+        }
+
+        /// <summary>
         /// Test the property 'Id'
         /// </summary>
         [Fact]

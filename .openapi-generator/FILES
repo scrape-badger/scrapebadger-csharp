@@ -32,6 +32,7 @@ docs/AllegroRatings.md
 docs/AllegroRepresentativeOffer.md
 docs/AllegroReview.md
 docs/AllegroReviews.md
+docs/AllegroSellerReply.md
 docs/AllegroSellerSummary.md
 docs/AllegroShippingOption.md
 docs/AllegroShop.md
@@ -388,6 +389,7 @@ src/ScrapeBadger.Test/Model/AllegroRatingsTests.cs
 src/ScrapeBadger.Test/Model/AllegroRepresentativeOfferTests.cs
 src/ScrapeBadger.Test/Model/AllegroReviewTests.cs
 src/ScrapeBadger.Test/Model/AllegroReviewsTests.cs
+src/ScrapeBadger.Test/Model/AllegroSellerReplyTests.cs
 src/ScrapeBadger.Test/Model/AllegroSellerSummaryTests.cs
 src/ScrapeBadger.Test/Model/AllegroShippingOptionTests.cs
 src/ScrapeBadger.Test/Model/AllegroShopTabTests.cs
@@ -709,6 +711,7 @@ src/ScrapeBadger/Model/AllegroRatings.cs
 src/ScrapeBadger/Model/AllegroRepresentativeOffer.cs
 src/ScrapeBadger/Model/AllegroReview.cs
 src/ScrapeBadger/Model/AllegroReviews.cs
+src/ScrapeBadger/Model/AllegroSellerReply.cs
 src/ScrapeBadger/Model/AllegroSellerSummary.cs
 src/ScrapeBadger/Model/AllegroShippingOption.cs
 src/ScrapeBadger/Model/AllegroShop.cs

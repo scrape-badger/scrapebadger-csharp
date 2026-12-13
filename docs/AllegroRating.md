@@ -4,6 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**TranslatedComment** | **string** |  | [optional] [default to ""]
+**TranslationLanguage** | **string** |  | [optional] [default to ""]
+**SellerReply** | [**AllegroSellerReply**](AllegroSellerReply.md) |  | [optional] 
+**EditedAt** | **string** |  | [optional] 
+**EditedUtc** | **decimal?** |  | [optional] 
+**ExclusionCode** | **string** |  | [optional] [default to ""]
+**ExclusionDescription** | **string** |  | [optional] [default to ""]
 **Id** | **string** |  | 
 **Recommended** | **bool** |  | 
 **Comment** | **string** |  | 

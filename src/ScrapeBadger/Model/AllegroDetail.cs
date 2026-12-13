@@ -52,6 +52,35 @@ namespace ScrapeBadger.Model
         /// <param name="rating">rating (required).</param>
         /// <param name="ratingCount">ratingCount (required).</param>
         /// <param name="parameters">parameters (required).</param>
+        /// <param name="offerStatus">offerStatus (default to &quot;&quot;).</param>
+        /// <param name="originalTitle">originalTitle (default to &quot;&quot;).</param>
+        /// <param name="buyNow">buyNow.</param>
+        /// <param name="buyerCount">buyerCount.</param>
+        /// <param name="offerCount">offerCount.</param>
+        /// <param name="productOffersUrl">productOffersUrl (default to &quot;&quot;).</param>
+        /// <param name="dispatchCountry">dispatchCountry (default to &quot;&quot;).</param>
+        /// <param name="dispatchCountryName">dispatchCountryName (default to &quot;&quot;).</param>
+        /// <param name="foreignDispatch">foreignDispatch.</param>
+        /// <param name="handlingTimeLabel">handlingTimeLabel (default to &quot;&quot;).</param>
+        /// <param name="cheapestDeliveryPrice">cheapestDeliveryPrice.</param>
+        /// <param name="priceWithDeliveryLabel">priceWithDeliveryLabel (default to &quot;&quot;).</param>
+        /// <param name="warrantyPeriodLabel">warrantyPeriodLabel (default to &quot;&quot;).</param>
+        /// <param name="warrantyTypeLabel">warrantyTypeLabel (default to &quot;&quot;).</param>
+        /// <param name="impliedWarrantyPeriodLabel">impliedWarrantyPeriodLabel (default to &quot;&quot;).</param>
+        /// <param name="businessImpliedWarrantyPeriodLabel">businessImpliedWarrantyPeriodLabel (default to &quot;&quot;).</param>
+        /// <param name="withdrawalPeriodLabel">withdrawalPeriodLabel (default to &quot;&quot;).</param>
+        /// <param name="returnCostLabel">returnCostLabel (default to &quot;&quot;).</param>
+        /// <param name="sellerCompanyVerified">sellerCompanyVerified.</param>
+        /// <param name="sellerPositiveCountLastYear">sellerPositiveCountLastYear.</param>
+        /// <param name="sellerNegativeCountLastYear">sellerNegativeCountLastYear.</param>
+        /// <param name="sellerPositivePercentLastYear">sellerPositivePercentLastYear.</param>
+        /// <param name="sellerNegativePercentLastYear">sellerNegativePercentLastYear.</param>
+        /// <param name="startedAt">startedAt.</param>
+        /// <param name="startedUtc">startedUtc.</param>
+        /// <param name="endingAt">endingAt.</param>
+        /// <param name="endingUtc">endingUtc.</param>
+        /// <param name="endedAt">endedAt.</param>
+        /// <param name="endedUtc">endedUtc.</param>
         /// <param name="productName">productName (default to &quot;&quot;).</param>
         /// <param name="sellerLogo">sellerLogo (default to &quot;&quot;).</param>
         /// <param name="pharmacy">pharmacy.</param>
@@ -91,7 +120,7 @@ namespace ScrapeBadger.Model
         /// <param name="returnDays">returnDays (required).</param>
         /// <param name="sellerRating">sellerRating (required).</param>
         /// <param name="reviews">reviews (required).</param>
-        public AllegroDetail(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), decimal? rating = default(decimal?), int? ratingCount = default(int?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string productName = @"", string sellerLogo = @"", bool? pharmacy = default(bool?), bool? auction = default(bool?), string categoryId = @"", string categoryName = @"", string shippingCountry = @"", List<AllegroGalleryImage> gallery = default(List<AllegroGalleryImage>), List<AllegroShippingOption> shippingOptions = default(List<AllegroShippingOption>), string returnPolicyUrl = default(string), string returnPolicyCategory = default(string), List<string> returnMethods = default(List<string>), string popularity = default(string), string popularityTooltip = default(string), string stockLabel = default(string), string stockType = default(string), bool? stockHidden = default(bool?), int? purchaseLimit = default(int?), bool? verifiedInternationalSeller = default(bool?), string ratingLabel = default(string), int? reviewCount = default(int?), int? deletedRatingCount = default(int?), Dictionary<string, AllegroRatingBucket> ratingDistribution = default(Dictionary<string, AllegroRatingBucket>), List<AllegroFeature> features = default(List<AllegroFeature>), List<AllegroBreadcrumb> breadcrumbs = default(List<AllegroBreadcrumb>), string deliveryCostLabel = default(string), string sellerUrl = default(string), bool? privateSeller = default(bool?), string market = default(string), string gtin = default(string), string brand = default(string), string description = default(string), List<string> images = default(List<string>), string condition = default(string), string availability = default(string), int? stock = default(int?), int? returnDays = default(int?), string sellerRating = default(string), List<AllegroReview> reviews = default(List<AllegroReview>))
+        public AllegroDetail(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), decimal? rating = default(decimal?), int? ratingCount = default(int?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string offerStatus = @"", string originalTitle = @"", bool? buyNow = default(bool?), int? buyerCount = default(int?), int? offerCount = default(int?), string productOffersUrl = @"", string dispatchCountry = @"", string dispatchCountryName = @"", bool? foreignDispatch = default(bool?), string handlingTimeLabel = @"", string cheapestDeliveryPrice = default(string), string priceWithDeliveryLabel = @"", string warrantyPeriodLabel = @"", string warrantyTypeLabel = @"", string impliedWarrantyPeriodLabel = @"", string businessImpliedWarrantyPeriodLabel = @"", string withdrawalPeriodLabel = @"", string returnCostLabel = @"", bool? sellerCompanyVerified = default(bool?), int? sellerPositiveCountLastYear = default(int?), int? sellerNegativeCountLastYear = default(int?), decimal? sellerPositivePercentLastYear = default(decimal?), decimal? sellerNegativePercentLastYear = default(decimal?), string startedAt = default(string), decimal? startedUtc = default(decimal?), string endingAt = default(string), decimal? endingUtc = default(decimal?), string endedAt = default(string), decimal? endedUtc = default(decimal?), string productName = @"", string sellerLogo = @"", bool? pharmacy = default(bool?), bool? auction = default(bool?), string categoryId = @"", string categoryName = @"", string shippingCountry = @"", List<AllegroGalleryImage> gallery = default(List<AllegroGalleryImage>), List<AllegroShippingOption> shippingOptions = default(List<AllegroShippingOption>), string returnPolicyUrl = default(string), string returnPolicyCategory = default(string), List<string> returnMethods = default(List<string>), string popularity = default(string), string popularityTooltip = default(string), string stockLabel = default(string), string stockType = default(string), bool? stockHidden = default(bool?), int? purchaseLimit = default(int?), bool? verifiedInternationalSeller = default(bool?), string ratingLabel = default(string), int? reviewCount = default(int?), int? deletedRatingCount = default(int?), Dictionary<string, AllegroRatingBucket> ratingDistribution = default(Dictionary<string, AllegroRatingBucket>), List<AllegroFeature> features = default(List<AllegroFeature>), List<AllegroBreadcrumb> breadcrumbs = default(List<AllegroBreadcrumb>), string deliveryCostLabel = default(string), string sellerUrl = default(string), bool? privateSeller = default(bool?), string market = default(string), string gtin = default(string), string brand = default(string), string description = default(string), List<string> images = default(List<string>), string condition = default(string), string availability = default(string), int? stock = default(int?), int? returnDays = default(int?), string sellerRating = default(string), List<AllegroReview> reviews = default(List<AllegroReview>))
         {
             // to ensure "offerId" is required (not null)
             if (offerId == null)
@@ -351,6 +380,48 @@ namespace ScrapeBadger.Model
                 throw new ArgumentNullException("reviews is a required property for AllegroDetail and cannot be null");
             }
             this.Reviews = reviews;
+            // use default value if no "offerStatus" provided
+            this.OfferStatus = offerStatus ?? @"";
+            // use default value if no "originalTitle" provided
+            this.OriginalTitle = originalTitle ?? @"";
+            this.BuyNow = buyNow;
+            this.BuyerCount = buyerCount;
+            this.OfferCount = offerCount;
+            // use default value if no "productOffersUrl" provided
+            this.ProductOffersUrl = productOffersUrl ?? @"";
+            // use default value if no "dispatchCountry" provided
+            this.DispatchCountry = dispatchCountry ?? @"";
+            // use default value if no "dispatchCountryName" provided
+            this.DispatchCountryName = dispatchCountryName ?? @"";
+            this.ForeignDispatch = foreignDispatch;
+            // use default value if no "handlingTimeLabel" provided
+            this.HandlingTimeLabel = handlingTimeLabel ?? @"";
+            this.CheapestDeliveryPrice = cheapestDeliveryPrice;
+            // use default value if no "priceWithDeliveryLabel" provided
+            this.PriceWithDeliveryLabel = priceWithDeliveryLabel ?? @"";
+            // use default value if no "warrantyPeriodLabel" provided
+            this.WarrantyPeriodLabel = warrantyPeriodLabel ?? @"";
+            // use default value if no "warrantyTypeLabel" provided
+            this.WarrantyTypeLabel = warrantyTypeLabel ?? @"";
+            // use default value if no "impliedWarrantyPeriodLabel" provided
+            this.ImpliedWarrantyPeriodLabel = impliedWarrantyPeriodLabel ?? @"";
+            // use default value if no "businessImpliedWarrantyPeriodLabel" provided
+            this.BusinessImpliedWarrantyPeriodLabel = businessImpliedWarrantyPeriodLabel ?? @"";
+            // use default value if no "withdrawalPeriodLabel" provided
+            this.WithdrawalPeriodLabel = withdrawalPeriodLabel ?? @"";
+            // use default value if no "returnCostLabel" provided
+            this.ReturnCostLabel = returnCostLabel ?? @"";
+            this.SellerCompanyVerified = sellerCompanyVerified;
+            this.SellerPositiveCountLastYear = sellerPositiveCountLastYear;
+            this.SellerNegativeCountLastYear = sellerNegativeCountLastYear;
+            this.SellerPositivePercentLastYear = sellerPositivePercentLastYear;
+            this.SellerNegativePercentLastYear = sellerNegativePercentLastYear;
+            this.StartedAt = startedAt;
+            this.StartedUtc = startedUtc;
+            this.EndingAt = endingAt;
+            this.EndingUtc = endingUtc;
+            this.EndedAt = endedAt;
+            this.EndedUtc = endedUtc;
             // use default value if no "productName" provided
             this.ProductName = productName ?? @"";
             // use default value if no "sellerLogo" provided
@@ -437,6 +508,180 @@ namespace ScrapeBadger.Model
         /// </summary>
         [DataMember(Name = "parameters", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, List<string>> Parameters { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OfferStatus
+        /// </summary>
+        [DataMember(Name = "offer_status", EmitDefaultValue = false)]
+        public string OfferStatus { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OriginalTitle
+        /// </summary>
+        [DataMember(Name = "original_title", EmitDefaultValue = false)]
+        public string OriginalTitle { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BuyNow
+        /// </summary>
+        [DataMember(Name = "buy_now", EmitDefaultValue = true)]
+        public bool? BuyNow { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BuyerCount
+        /// </summary>
+        [DataMember(Name = "buyer_count", EmitDefaultValue = true)]
+        public int? BuyerCount { get; set; }
+
+        /// <summary>
+        /// Gets or Sets OfferCount
+        /// </summary>
+        [DataMember(Name = "offer_count", EmitDefaultValue = true)]
+        public int? OfferCount { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ProductOffersUrl
+        /// </summary>
+        [DataMember(Name = "product_offers_url", EmitDefaultValue = false)]
+        public string ProductOffersUrl { get; set; }
+
+        /// <summary>
+        /// Gets or Sets DispatchCountry
+        /// </summary>
+        [DataMember(Name = "dispatch_country", EmitDefaultValue = false)]
+        public string DispatchCountry { get; set; }
+
+        /// <summary>
+        /// Gets or Sets DispatchCountryName
+        /// </summary>
+        [DataMember(Name = "dispatch_country_name", EmitDefaultValue = false)]
+        public string DispatchCountryName { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ForeignDispatch
+        /// </summary>
+        [DataMember(Name = "foreign_dispatch", EmitDefaultValue = true)]
+        public bool? ForeignDispatch { get; set; }
+
+        /// <summary>
+        /// Gets or Sets HandlingTimeLabel
+        /// </summary>
+        [DataMember(Name = "handling_time_label", EmitDefaultValue = false)]
+        public string HandlingTimeLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CheapestDeliveryPrice
+        /// </summary>
+        [DataMember(Name = "cheapest_delivery_price", EmitDefaultValue = true)]
+        public string CheapestDeliveryPrice { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PriceWithDeliveryLabel
+        /// </summary>
+        [DataMember(Name = "price_with_delivery_label", EmitDefaultValue = false)]
+        public string PriceWithDeliveryLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets WarrantyPeriodLabel
+        /// </summary>
+        [DataMember(Name = "warranty_period_label", EmitDefaultValue = false)]
+        public string WarrantyPeriodLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets WarrantyTypeLabel
+        /// </summary>
+        [DataMember(Name = "warranty_type_label", EmitDefaultValue = false)]
+        public string WarrantyTypeLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ImpliedWarrantyPeriodLabel
+        /// </summary>
+        [DataMember(Name = "implied_warranty_period_label", EmitDefaultValue = false)]
+        public string ImpliedWarrantyPeriodLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BusinessImpliedWarrantyPeriodLabel
+        /// </summary>
+        [DataMember(Name = "business_implied_warranty_period_label", EmitDefaultValue = false)]
+        public string BusinessImpliedWarrantyPeriodLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets WithdrawalPeriodLabel
+        /// </summary>
+        [DataMember(Name = "withdrawal_period_label", EmitDefaultValue = false)]
+        public string WithdrawalPeriodLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ReturnCostLabel
+        /// </summary>
+        [DataMember(Name = "return_cost_label", EmitDefaultValue = false)]
+        public string ReturnCostLabel { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SellerCompanyVerified
+        /// </summary>
+        [DataMember(Name = "seller_company_verified", EmitDefaultValue = true)]
+        public bool? SellerCompanyVerified { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SellerPositiveCountLastYear
+        /// </summary>
+        [DataMember(Name = "seller_positive_count_last_year", EmitDefaultValue = true)]
+        public int? SellerPositiveCountLastYear { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SellerNegativeCountLastYear
+        /// </summary>
+        [DataMember(Name = "seller_negative_count_last_year", EmitDefaultValue = true)]
+        public int? SellerNegativeCountLastYear { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SellerPositivePercentLastYear
+        /// </summary>
+        [DataMember(Name = "seller_positive_percent_last_year", EmitDefaultValue = true)]
+        public decimal? SellerPositivePercentLastYear { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SellerNegativePercentLastYear
+        /// </summary>
+        [DataMember(Name = "seller_negative_percent_last_year", EmitDefaultValue = true)]
+        public decimal? SellerNegativePercentLastYear { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StartedAt
+        /// </summary>
+        [DataMember(Name = "started_at", EmitDefaultValue = true)]
+        public string StartedAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets StartedUtc
+        /// </summary>
+        [DataMember(Name = "started_utc", EmitDefaultValue = true)]
+        public decimal? StartedUtc { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EndingAt
+        /// </summary>
+        [DataMember(Name = "ending_at", EmitDefaultValue = true)]
+        public string EndingAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EndingUtc
+        /// </summary>
+        [DataMember(Name = "ending_utc", EmitDefaultValue = true)]
+        public decimal? EndingUtc { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EndedAt
+        /// </summary>
+        [DataMember(Name = "ended_at", EmitDefaultValue = true)]
+        public string EndedAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EndedUtc
+        /// </summary>
+        [DataMember(Name = "ended_utc", EmitDefaultValue = true)]
+        public decimal? EndedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductName
@@ -692,6 +937,35 @@ namespace ScrapeBadger.Model
             sb.Append("  Rating: ").Append(Rating).Append("\n");
             sb.Append("  RatingCount: ").Append(RatingCount).Append("\n");
             sb.Append("  Parameters: ").Append(Parameters).Append("\n");
+            sb.Append("  OfferStatus: ").Append(OfferStatus).Append("\n");
+            sb.Append("  OriginalTitle: ").Append(OriginalTitle).Append("\n");
+            sb.Append("  BuyNow: ").Append(BuyNow).Append("\n");
+            sb.Append("  BuyerCount: ").Append(BuyerCount).Append("\n");
+            sb.Append("  OfferCount: ").Append(OfferCount).Append("\n");
+            sb.Append("  ProductOffersUrl: ").Append(ProductOffersUrl).Append("\n");
+            sb.Append("  DispatchCountry: ").Append(DispatchCountry).Append("\n");
+            sb.Append("  DispatchCountryName: ").Append(DispatchCountryName).Append("\n");
+            sb.Append("  ForeignDispatch: ").Append(ForeignDispatch).Append("\n");
+            sb.Append("  HandlingTimeLabel: ").Append(HandlingTimeLabel).Append("\n");
+            sb.Append("  CheapestDeliveryPrice: ").Append(CheapestDeliveryPrice).Append("\n");
+            sb.Append("  PriceWithDeliveryLabel: ").Append(PriceWithDeliveryLabel).Append("\n");
+            sb.Append("  WarrantyPeriodLabel: ").Append(WarrantyPeriodLabel).Append("\n");
+            sb.Append("  WarrantyTypeLabel: ").Append(WarrantyTypeLabel).Append("\n");
+            sb.Append("  ImpliedWarrantyPeriodLabel: ").Append(ImpliedWarrantyPeriodLabel).Append("\n");
+            sb.Append("  BusinessImpliedWarrantyPeriodLabel: ").Append(BusinessImpliedWarrantyPeriodLabel).Append("\n");
+            sb.Append("  WithdrawalPeriodLabel: ").Append(WithdrawalPeriodLabel).Append("\n");
+            sb.Append("  ReturnCostLabel: ").Append(ReturnCostLabel).Append("\n");
+            sb.Append("  SellerCompanyVerified: ").Append(SellerCompanyVerified).Append("\n");
+            sb.Append("  SellerPositiveCountLastYear: ").Append(SellerPositiveCountLastYear).Append("\n");
+            sb.Append("  SellerNegativeCountLastYear: ").Append(SellerNegativeCountLastYear).Append("\n");
+            sb.Append("  SellerPositivePercentLastYear: ").Append(SellerPositivePercentLastYear).Append("\n");
+            sb.Append("  SellerNegativePercentLastYear: ").Append(SellerNegativePercentLastYear).Append("\n");
+            sb.Append("  StartedAt: ").Append(StartedAt).Append("\n");
+            sb.Append("  StartedUtc: ").Append(StartedUtc).Append("\n");
+            sb.Append("  EndingAt: ").Append(EndingAt).Append("\n");
+            sb.Append("  EndingUtc: ").Append(EndingUtc).Append("\n");
+            sb.Append("  EndedAt: ").Append(EndedAt).Append("\n");
+            sb.Append("  EndedUtc: ").Append(EndedUtc).Append("\n");
             sb.Append("  ProductName: ").Append(ProductName).Append("\n");
             sb.Append("  SellerLogo: ").Append(SellerLogo).Append("\n");
             sb.Append("  Pharmacy: ").Append(Pharmacy).Append("\n");

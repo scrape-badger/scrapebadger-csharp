@@ -163,6 +163,267 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'OfferStatus'
+        /// </summary>
+        [Fact]
+        public void OfferStatusTest()
+        {
+            // TODO unit test for the property 'OfferStatus'
+        }
+
+        /// <summary>
+        /// Test the property 'OriginalTitle'
+        /// </summary>
+        [Fact]
+        public void OriginalTitleTest()
+        {
+            // TODO unit test for the property 'OriginalTitle'
+        }
+
+        /// <summary>
+        /// Test the property 'BuyNow'
+        /// </summary>
+        [Fact]
+        public void BuyNowTest()
+        {
+            // TODO unit test for the property 'BuyNow'
+        }
+
+        /// <summary>
+        /// Test the property 'BuyerCount'
+        /// </summary>
+        [Fact]
+        public void BuyerCountTest()
+        {
+            // TODO unit test for the property 'BuyerCount'
+        }
+
+        /// <summary>
+        /// Test the property 'OfferCount'
+        /// </summary>
+        [Fact]
+        public void OfferCountTest()
+        {
+            // TODO unit test for the property 'OfferCount'
+        }
+
+        /// <summary>
+        /// Test the property 'ProductOffersUrl'
+        /// </summary>
+        [Fact]
+        public void ProductOffersUrlTest()
+        {
+            // TODO unit test for the property 'ProductOffersUrl'
+        }
+
+        /// <summary>
+        /// Test the property 'DispatchCountry'
+        /// </summary>
+        [Fact]
+        public void DispatchCountryTest()
+        {
+            // TODO unit test for the property 'DispatchCountry'
+        }
+
+        /// <summary>
+        /// Test the property 'DispatchCountryName'
+        /// </summary>
+        [Fact]
+        public void DispatchCountryNameTest()
+        {
+            // TODO unit test for the property 'DispatchCountryName'
+        }
+
+        /// <summary>
+        /// Test the property 'ForeignDispatch'
+        /// </summary>
+        [Fact]
+        public void ForeignDispatchTest()
+        {
+            // TODO unit test for the property 'ForeignDispatch'
+        }
+
+        /// <summary>
+        /// Test the property 'HandlingTimeLabel'
+        /// </summary>
+        [Fact]
+        public void HandlingTimeLabelTest()
+        {
+            // TODO unit test for the property 'HandlingTimeLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'CheapestDeliveryPrice'
+        /// </summary>
+        [Fact]
+        public void CheapestDeliveryPriceTest()
+        {
+            // TODO unit test for the property 'CheapestDeliveryPrice'
+        }
+
+        /// <summary>
+        /// Test the property 'PriceWithDeliveryLabel'
+        /// </summary>
+        [Fact]
+        public void PriceWithDeliveryLabelTest()
+        {
+            // TODO unit test for the property 'PriceWithDeliveryLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'WarrantyPeriodLabel'
+        /// </summary>
+        [Fact]
+        public void WarrantyPeriodLabelTest()
+        {
+            // TODO unit test for the property 'WarrantyPeriodLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'WarrantyTypeLabel'
+        /// </summary>
+        [Fact]
+        public void WarrantyTypeLabelTest()
+        {
+            // TODO unit test for the property 'WarrantyTypeLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'ImpliedWarrantyPeriodLabel'
+        /// </summary>
+        [Fact]
+        public void ImpliedWarrantyPeriodLabelTest()
+        {
+            // TODO unit test for the property 'ImpliedWarrantyPeriodLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'BusinessImpliedWarrantyPeriodLabel'
+        /// </summary>
+        [Fact]
+        public void BusinessImpliedWarrantyPeriodLabelTest()
+        {
+            // TODO unit test for the property 'BusinessImpliedWarrantyPeriodLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'WithdrawalPeriodLabel'
+        /// </summary>
+        [Fact]
+        public void WithdrawalPeriodLabelTest()
+        {
+            // TODO unit test for the property 'WithdrawalPeriodLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'ReturnCostLabel'
+        /// </summary>
+        [Fact]
+        public void ReturnCostLabelTest()
+        {
+            // TODO unit test for the property 'ReturnCostLabel'
+        }
+
+        /// <summary>
+        /// Test the property 'SellerCompanyVerified'
+        /// </summary>
+        [Fact]
+        public void SellerCompanyVerifiedTest()
+        {
+            // TODO unit test for the property 'SellerCompanyVerified'
+        }
+
+        /// <summary>
+        /// Test the property 'SellerPositiveCountLastYear'
+        /// </summary>
+        [Fact]
+        public void SellerPositiveCountLastYearTest()
+        {
+            // TODO unit test for the property 'SellerPositiveCountLastYear'
+        }
+
+        /// <summary>
+        /// Test the property 'SellerNegativeCountLastYear'
+        /// </summary>
+        [Fact]
+        public void SellerNegativeCountLastYearTest()
+        {
+            // TODO unit test for the property 'SellerNegativeCountLastYear'
+        }
+
+        /// <summary>
+        /// Test the property 'SellerPositivePercentLastYear'
+        /// </summary>
+        [Fact]
+        public void SellerPositivePercentLastYearTest()
+        {
+            // TODO unit test for the property 'SellerPositivePercentLastYear'
+        }
+
+        /// <summary>
+        /// Test the property 'SellerNegativePercentLastYear'
+        /// </summary>
+        [Fact]
+        public void SellerNegativePercentLastYearTest()
+        {
+            // TODO unit test for the property 'SellerNegativePercentLastYear'
+        }
+
+        /// <summary>
+        /// Test the property 'StartedAt'
+        /// </summary>
+        [Fact]
+        public void StartedAtTest()
+        {
+            // TODO unit test for the property 'StartedAt'
+        }
+
+        /// <summary>
+        /// Test the property 'StartedUtc'
+        /// </summary>
+        [Fact]
+        public void StartedUtcTest()
+        {
+            // TODO unit test for the property 'StartedUtc'
+        }
+
+        /// <summary>
+        /// Test the property 'EndingAt'
+        /// </summary>
+        [Fact]
+        public void EndingAtTest()
+        {
+            // TODO unit test for the property 'EndingAt'
+        }
+
+        /// <summary>
+        /// Test the property 'EndingUtc'
+        /// </summary>
+        [Fact]
+        public void EndingUtcTest()
+        {
+            // TODO unit test for the property 'EndingUtc'
+        }
+
+        /// <summary>
+        /// Test the property 'EndedAt'
+        /// </summary>
+        [Fact]
+        public void EndedAtTest()
+        {
+            // TODO unit test for the property 'EndedAt'
+        }
+
+        /// <summary>
+        /// Test the property 'EndedUtc'
+        /// </summary>
+        [Fact]
+        public void EndedUtcTest()
+        {
+            // TODO unit test for the property 'EndedUtc'
+        }
+
+        /// <summary>
         /// Test the property 'ProductName'
         /// </summary>
         [Fact]

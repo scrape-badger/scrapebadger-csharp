@@ -40,6 +40,13 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AllegroRating" /> class.
         /// </summary>
+        /// <param name="translatedComment">translatedComment (default to &quot;&quot;).</param>
+        /// <param name="translationLanguage">translationLanguage (default to &quot;&quot;).</param>
+        /// <param name="sellerReply">sellerReply.</param>
+        /// <param name="editedAt">editedAt.</param>
+        /// <param name="editedUtc">editedUtc.</param>
+        /// <param name="exclusionCode">exclusionCode (default to &quot;&quot;).</param>
+        /// <param name="exclusionDescription">exclusionDescription (default to &quot;&quot;).</param>
         /// <param name="id">id (required).</param>
         /// <param name="recommended">recommended (required).</param>
         /// <param name="comment">comment (required).</param>
@@ -52,7 +59,7 @@ namespace ScrapeBadger.Model
         /// <param name="createdUtc">createdUtc (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="updatedUtc">updatedUtc (required).</param>
-        public AllegroRating(string id = default(string), bool recommended = default(bool), string comment = default(string), string language = default(string), bool ratedAgain = default(bool), bool excluded = default(bool), List<string> reasons = default(List<string>), List<AllegroRatedOffer> offers = default(List<AllegroRatedOffer>), string createdAt = default(string), decimal createdUtc = default(decimal), string updatedAt = default(string), decimal? updatedUtc = default(decimal?))
+        public AllegroRating(string translatedComment = @"", string translationLanguage = @"", AllegroSellerReply sellerReply = default(AllegroSellerReply), string editedAt = default(string), decimal? editedUtc = default(decimal?), string exclusionCode = @"", string exclusionDescription = @"", string id = default(string), bool recommended = default(bool), string comment = default(string), string language = default(string), bool ratedAgain = default(bool), bool excluded = default(bool), List<string> reasons = default(List<string>), List<AllegroRatedOffer> offers = default(List<AllegroRatedOffer>), string createdAt = default(string), decimal createdUtc = default(decimal), string updatedAt = default(string), decimal? updatedUtc = default(decimal?))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -106,7 +113,60 @@ namespace ScrapeBadger.Model
                 throw new ArgumentNullException("updatedUtc is a required property for AllegroRating and cannot be null");
             }
             this.UpdatedUtc = updatedUtc;
+            // use default value if no "translatedComment" provided
+            this.TranslatedComment = translatedComment ?? @"";
+            // use default value if no "translationLanguage" provided
+            this.TranslationLanguage = translationLanguage ?? @"";
+            this.SellerReply = sellerReply;
+            this.EditedAt = editedAt;
+            this.EditedUtc = editedUtc;
+            // use default value if no "exclusionCode" provided
+            this.ExclusionCode = exclusionCode ?? @"";
+            // use default value if no "exclusionDescription" provided
+            this.ExclusionDescription = exclusionDescription ?? @"";
         }
+
+        /// <summary>
+        /// Gets or Sets TranslatedComment
+        /// </summary>
+        [DataMember(Name = "translated_comment", EmitDefaultValue = false)]
+        public string TranslatedComment { get; set; }
+
+        /// <summary>
+        /// Gets or Sets TranslationLanguage
+        /// </summary>
+        [DataMember(Name = "translation_language", EmitDefaultValue = false)]
+        public string TranslationLanguage { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SellerReply
+        /// </summary>
+        [DataMember(Name = "seller_reply", EmitDefaultValue = true)]
+        public AllegroSellerReply SellerReply { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EditedAt
+        /// </summary>
+        [DataMember(Name = "edited_at", EmitDefaultValue = true)]
+        public string EditedAt { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EditedUtc
+        /// </summary>
+        [DataMember(Name = "edited_utc", EmitDefaultValue = true)]
+        public decimal? EditedUtc { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ExclusionCode
+        /// </summary>
+        [DataMember(Name = "exclusion_code", EmitDefaultValue = false)]
+        public string ExclusionCode { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ExclusionDescription
+        /// </summary>
+        [DataMember(Name = "exclusion_description", EmitDefaultValue = false)]
+        public string ExclusionDescription { get; set; }
 
         /// <summary>
         /// Gets or Sets Id
@@ -188,6 +248,13 @@ namespace ScrapeBadger.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AllegroRating {\n");
+            sb.Append("  TranslatedComment: ").Append(TranslatedComment).Append("\n");
+            sb.Append("  TranslationLanguage: ").Append(TranslationLanguage).Append("\n");
+            sb.Append("  SellerReply: ").Append(SellerReply).Append("\n");
+            sb.Append("  EditedAt: ").Append(EditedAt).Append("\n");
+            sb.Append("  EditedUtc: ").Append(EditedUtc).Append("\n");
+            sb.Append("  ExclusionCode: ").Append(ExclusionCode).Append("\n");
+            sb.Append("  ExclusionDescription: ").Append(ExclusionDescription).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Recommended: ").Append(Recommended).Append("\n");
             sb.Append("  Comment: ").Append(Comment).Append("\n");

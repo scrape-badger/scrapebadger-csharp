@@ -899,6 +899,7 @@ Class | Method | HTTP request | Description
  - [Model.AllegroRepresentativeOffer](docs/AllegroRepresentativeOffer.md)
  - [Model.AllegroReview](docs/AllegroReview.md)
  - [Model.AllegroReviews](docs/AllegroReviews.md)
+ - [Model.AllegroSellerReply](docs/AllegroSellerReply.md)
  - [Model.AllegroSellerSummary](docs/AllegroSellerSummary.md)
  - [Model.AllegroShippingOption](docs/AllegroShippingOption.md)
  - [Model.AllegroShop](docs/AllegroShop.md)
