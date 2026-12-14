@@ -18532,8 +18532,8 @@ paths:
           title: Prompt
           type: string
         style: form
-      - description: "ISO-3166 alpha-2 country to ask from, e.g. 'JP', 'US', 'GB'.\
-          \ Unless `market` is set, Copilot also answers in that country's market."
+      - description: "ISO-3166 alpha-2 country to ask from, e.g. 'JP', 'US', 'KR'.\
+          \ Also selects the initial Bing market unless you specify one."
         explode: true
         in: query
         name: country
@@ -18542,8 +18542,10 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Bing market (language-COUNTRY), e.g. 'ja-JP', 'en-GB'. Defaults\
-          \ to the country's."
+      - description: "Initial Bing market, e.g. 'ja-JP'. If Bing's regional page is\
+          \ missing, Copilot may retry in the same language on the US market. Check\
+          \ the returned `market`. Set `country`, `market` and `strict_country=true`\
+          \ to require an exact market."
         explode: true
         in: query
         name: market
@@ -18552,18 +18554,17 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Answer only from `country`, never from another country; 503\
-          \ `country_unavailable` (not billed) when that country is unavailable right\
-          \ now. Requires `country`."
+      - description: Keep the request in the specified `country` (required). Set `market`
+          too to require both. An unavailable country returns an unbilled 503 `country_unavailable`.
         explode: true
         in: query
         name: strict_country
         required: false
         schema:
           default: false
-          description: "Answer only from `country`, never from another country; 503\
-            \ `country_unavailable` (not billed) when that country is unavailable\
-            \ right now. Requires `country`."
+          description: Keep the request in the specified `country` (required). Set
+            `market` too to require both. An unavailable country returns an unbilled
+            503 `country_unavailable`.
           title: Strict Country
           type: boolean
         style: form
@@ -18884,8 +18885,8 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "ISO-3166 alpha-2 country to ask from, e.g. 'JP', 'US', 'GB'.\
-          \ Unless `market` is set, Copilot also answers in that country's market."
+      - description: "ISO-3166 alpha-2 country to ask from, e.g. 'JP', 'US', 'KR'.\
+          \ Also selects the initial Bing market unless you specify one."
         explode: true
         in: query
         name: country
@@ -18894,8 +18895,10 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Bing market (language-COUNTRY), e.g. 'ja-JP', 'en-GB'. Defaults\
-          \ to the country's."
+      - description: "Initial Bing market, e.g. 'ja-JP'. If Bing's regional page is\
+          \ missing, Copilot may retry in the same language on the US market. Check\
+          \ the returned `market`. Set `country`, `market` and `strict_country=true`\
+          \ to require an exact market."
         explode: true
         in: query
         name: market
@@ -18904,18 +18907,17 @@ paths:
           nullable: true
           type: string
         style: form
-      - description: "Answer only from `country`, never from another country; 503\
-          \ `country_unavailable` (not billed) when that country is unavailable right\
-          \ now. Requires `country`."
+      - description: Keep the request in the specified `country` (required). Set `market`
+          too to require both. An unavailable country returns an unbilled 503 `country_unavailable`.
         explode: true
         in: query
         name: strict_country
         required: false
         schema:
           default: false
-          description: "Answer only from `country`, never from another country; 503\
-            \ `country_unavailable` (not billed) when that country is unavailable\
-            \ right now. Requires `country`."
+          description: Keep the request in the specified `country` (required). Set
+            `market` too to require both. An unavailable country returns an unbilled
+            503 `country_unavailable`.
           title: Strict Country
           type: boolean
         style: form
