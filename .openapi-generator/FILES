@@ -195,7 +195,6 @@ docs/PageAge.md
 docs/PageFetched.md
 docs/PageFetchedAt.md
 docs/PageFetchedUtc.md
-docs/PerplexityApi.md
 docs/PortalApiRoutersV1AsosSearchResponse.md
 docs/PortalApiRoutersV1TrustpilotSearchResponse.md
 docs/PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse.md
@@ -345,7 +344,6 @@ src/ScrapeBadger.Test/Api/LinkedInApiTests.cs
 src/ScrapeBadger.Test/Api/LoopNetApiTests.cs
 src/ScrapeBadger.Test/Api/MetaAiApiTests.cs
 src/ScrapeBadger.Test/Api/NaverApiTests.cs
-src/ScrapeBadger.Test/Api/PerplexityApiTests.cs
 src/ScrapeBadger.Test/Api/QuoteApiTests.cs
 src/ScrapeBadger.Test/Api/RealtorApiTests.cs
 src/ScrapeBadger.Test/Api/RedditApiTests.cs
@@ -649,7 +647,6 @@ src/ScrapeBadger/Api/LinkedInApi.cs
 src/ScrapeBadger/Api/LoopNetApi.cs
 src/ScrapeBadger/Api/MetaAiApi.cs
 src/ScrapeBadger/Api/NaverApi.cs
-src/ScrapeBadger/Api/PerplexityApi.cs
 src/ScrapeBadger/Api/QuoteApi.cs
 src/ScrapeBadger/Api/RealtorApi.cs
 src/ScrapeBadger/Api/RedditApi.cs

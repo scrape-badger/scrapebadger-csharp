@@ -80,7 +80,7 @@ namespace ScrapeBadger.Model
         /// Initializes a new instance of the <see cref="WebhookDelivery" /> class.
         /// </summary>
         /// <param name="requestId">requestId (required).</param>
-        /// <param name="endpoint">Path of the call, e.g. &#x60;/v1/perplexity/ask&#x60; (never its query). (required).</param>
+        /// <param name="endpoint">Path of the call, e.g. &#x60;/v1/chatgpt/ask&#x60; (never its query). (required).</param>
         /// <param name="state">&#x60;pending&#x60;: the call is still running. &#x60;delivering&#x60;: an attempt is under way or the next retry is due at &#x60;next_attempt_at&#x60;. &#x60;delivered&#x60;: the endpoint answered 2xx. &#x60;failed&#x60;: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (&#x60;last_error&#x60; \&quot;interrupted (gateway restart)\&quot;). (required).</param>
         /// <param name="attempts">attempts (required).</param>
         /// <param name="lastStatus">lastStatus.</param>
@@ -123,9 +123,9 @@ namespace ScrapeBadger.Model
         public string RequestId { get; set; }
 
         /// <summary>
-        /// Path of the call, e.g. &#x60;/v1/perplexity/ask&#x60; (never its query).
+        /// Path of the call, e.g. &#x60;/v1/chatgpt/ask&#x60; (never its query).
         /// </summary>
-        /// <value>Path of the call, e.g. &#x60;/v1/perplexity/ask&#x60; (never its query).</value>
+        /// <value>Path of the call, e.g. &#x60;/v1/chatgpt/ask&#x60; (never its query).</value>
         [DataMember(Name = "endpoint", IsRequired = true, EmitDefaultValue = true)]
         public string Endpoint { get; set; }
 
