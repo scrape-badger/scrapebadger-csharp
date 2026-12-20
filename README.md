@@ -639,11 +639,6 @@ Class | Method | HTTP request | Description
 *RequestsApi* | [**RequestsCallbackStatus**](docs/RequestsApi.md#requestscallbackstatus) | **GET** /v1/requests/{request_id}/callback | Callback status
 *RequestsApi* | [**RequestsPollAnAsyncRequest**](docs/RequestsApi.md#requestspollanasyncrequest) | **GET** /v1/requests/{request_id} | Poll an async request
 *ResultsApi* | [**ResultsReReadAResultRemoved**](docs/ResultsApi.md#resultsrereadaresultremoved) | **GET** /v1/results/{result_id} | Re-read a result (removed)
-*RufusApi* | [**RufusAmazonRufusScraperHealthCheck**](docs/RufusApi.md#rufusamazonrufusscraperhealthcheck) | **GET** /v1/rufus/health | Amazon Rufus scraper health check
-*RufusApi* | [**RufusAmazonRufusScraperHealthCheckHead**](docs/RufusApi.md#rufusamazonrufusscraperhealthcheckhead) | **HEAD** /v1/rufus/health | Amazon Rufus scraper health check
-*RufusApi* | [**RufusAskAmazonRufusAQuestion**](docs/RufusApi.md#rufusaskamazonrufusaquestion) | **GET** /v1/rufus/ask | Ask Amazon Rufus a question
-*RufusApi* | [**RufusAskAmazonRufusAQuestionPost**](docs/RufusApi.md#rufusaskamazonrufusaquestionpost) | **POST** /v1/rufus/ask | Ask Amazon Rufus a question (POST)
-*RufusApi* | [**RufusListAmazonRufusModels**](docs/RufusApi.md#rufuslistamazonrufusmodels) | **GET** /v1/rufus/models | List Amazon Rufus models
 *TargetApi* | [**TargetBrowseACategory**](docs/TargetApi.md#targetbrowseacategory) | **GET** /v1/target/category | Browse a category
 *TargetApi* | [**TargetFindNearbyStores**](docs/TargetApi.md#targetfindnearbystores) | **GET** /v1/target/stores | Find nearby stores
 *TargetApi* | [**TargetGetCategories**](docs/TargetApi.md#targetgetcategories) | **GET** /v1/target/categories | Get categories
@@ -1053,7 +1048,6 @@ Class | Method | HTTP request | Description
  - [Model.Review1](docs/Review1.md)
  - [Model.ReviewResponse](docs/ReviewResponse.md)
  - [Model.ReviewsResponse](docs/ReviewsResponse.md)
- - [Model.RufusAskRequest](docs/RufusAskRequest.md)
  - [Model.ScreenshotRequest](docs/ScreenshotRequest.md)
  - [Model.SearchBusiness](docs/SearchBusiness.md)
  - [Model.Searchterm](docs/Searchterm.md)
