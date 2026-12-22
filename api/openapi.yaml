@@ -6611,26 +6611,25 @@ paths:
   /v1/amazon/products/{asin}/reviews:
     get:
       description: |-
-        Customer reviews for an ASIN, filtered, sorted and paginated.
+        Public customer reviews for an ASIN, filtered, sorted and paginated.
 
-        ``mode=public`` (the default) returns the reviews shown on the product page:
-        a subset of the full history (``ratings_total`` reports the true total).
-        ``pagination`` gives the filtered count and the last page, so paging past it
-        returns an empty list. When Amazon shows a product's reviews only to signed-in
-        visitors the answer is an unbilled 422 ``reviews_require_sign_in`` (not a
-        temporary block: retrying will not help), never an empty 200; on amazon.com
-        Amazon currently does this for most products. An unrecognised
-        ``star`` or ``sort_by`` is rejected with 422 rather than silently answered
-        with unfiltered reviews.
+        Only public reviews: the reviews Amazon shows on the product page to visitors who are
+        not signed in. That is the top reviews from the marketplace and, where Amazon shows
+        them, top reviews from other countries (``is_global_review`` true, with
+        ``review_country``). Every answer says so with ``public_reviews_only: true`` and a
+        ``note``. ``rating``, ``ratings_total`` and ``rating_breakdown`` cover all of the
+        product's ratings, so ``ratings_total`` is usually far larger than the number of
+        reviews returned. ``star``, ``verified_only``, ``media_only``, ``sort_by`` and ``page``
+        apply to the public reviews; ``pagination`` gives the filtered count and the last page,
+        so paging past it returns an empty list. When Amazon shows a product's reviews only to
+        signed-in visitors the answer is an unbilled 422 ``reviews_require_sign_in`` (not a
+        temporary block: retrying will not help), never an empty 200; on amazon.com Amazon
+        currently does this for most products. An unrecognised ``star`` or ``sort_by`` is
+        rejected with 422 rather than silently answered with unfiltered reviews.
 
-        ``mode=full`` collects the deeper review history across Amazon's review
-        pages until Amazon shows no new reviews; ``max_pages``, ``per_star`` and
-        ``limit`` bound it. It is not available on every marketplace (an unsupported
-        one answers 503). With ``woot_offer`` (amazon.com only) the reviews on that
-        woot.com offer page are merged in, deduplicated by review id. The same
-        filter, sort and pagination contract applies to the collected set. When no
-        reviews could be read the answer is a 503 (not billed; retry later), never
-        an empty 200 that reads as "no reviews".
+        ``mode=full``, the deeper review history, is no longer available: it answers an
+        unbilled 422 ``mode_unavailable``. ``max_pages``, ``per_star``, ``limit`` and
+        ``woot_offer`` belonged to it and are ignored.
       operationId: amazon_get_product_reviews
       parameters:
       - explode: false
@@ -6701,46 +6700,44 @@ paths:
           title: Media Only
           type: boolean
         style: form
-      - description: "public: the reviews shown on the product page (fast; a subset)\
-          \ | full: the deeper review history, collected across Amazon's review pages\
-          \ (slower)"
+      - description: "public: the reviews Amazon shows on the product page to visitors\
+          \ who are not signed in | full: no longer available (an unbilled 422 mode_unavailable)"
         explode: true
         in: query
         name: mode
         required: false
         schema:
           default: public
-          description: "public: the reviews shown on the product page (fast; a subset)\
-            \ | full: the deeper review history, collected across Amazon's review\
-            \ pages (slower)"
+          description: "public: the reviews Amazon shows on the product page to visitors\
+            \ who are not signed in | full: no longer available (an unbilled 422 mode_unavailable)"
           title: Mode
           type: string
         style: form
-      - description: "full mode: pages to walk per star sweep"
+      - description: "Ignored (belonged to mode=full, no longer available)"
         explode: true
         in: query
         name: max_pages
         required: false
         schema:
           default: 10
-          description: "full mode: pages to walk per star sweep"
+          description: "Ignored (belonged to mode=full, no longer available)"
           maximum: 50
           minimum: 1
           title: Max Pages
           type: integer
         style: form
-      - description: "full mode: sweep each star filter and merge + dedupe"
+      - description: "Ignored (belonged to mode=full, no longer available)"
         explode: true
         in: query
         name: per_star
         required: false
         schema:
           default: false
-          description: "full mode: sweep each star filter and merge + dedupe"
+          description: "Ignored (belonged to mode=full, no longer available)"
           title: Per Star
           type: boolean
         style: form
-      - description: "full mode: stop at this many distinct reviews"
+      - description: "Ignored (belonged to mode=full, no longer available)"
         explode: true
         in: query
         name: limit
@@ -6751,9 +6748,7 @@ paths:
           nullable: true
           type: integer
         style: form
-      - description: "full mode, amazon.com only: URL (or slug) of a current woot.com\
-          \ offer page for the same product. Its reviews are merged in, deduplicated\
-          \ by review id."
+      - description: "Ignored (belonged to mode=full, no longer available)"
         explode: true
         in: query
         name: woot_offer
