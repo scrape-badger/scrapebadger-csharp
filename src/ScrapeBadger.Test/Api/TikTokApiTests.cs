@@ -295,6 +295,28 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test TiktokGetNewHashtagVideos
+        /// </summary>
+        [Fact]
+        public void TiktokGetNewHashtagVideosTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string name = null;
+            //string region = null;
+            //int? withinHours = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TiktokGetNewHashtagVideos(name, region, withinHours, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test TiktokGetOembedMetadata
         /// </summary>
         [Fact]
@@ -437,6 +459,26 @@ namespace ScrapeBadger.Test.Api
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TiktokGetUserVideos(username, region, count, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TiktokGetVideoByUrl
+        /// </summary>
+        [Fact]
+        public void TiktokGetVideoByUrlTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string url = null;
+            //string region = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //int? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TiktokGetVideoByUrl(url, region, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
