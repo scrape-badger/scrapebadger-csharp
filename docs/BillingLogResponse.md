@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **MonitorId** | **string** |  | 
 **MonitorName** | **string** |  | 
 **BilledAt** | **DateTime** |  | 
-**NumAccounts** | **int** |  | 
-**CreditsDeducted** | **decimal** |  | 
+**NumAccounts** | **long** |  | 
+**CreditsDeducted** | **double** |  | 
 **TierLabel** | **string** |  | 
-**RateApplied** | **decimal** |  | 
+**RateApplied** | **double** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

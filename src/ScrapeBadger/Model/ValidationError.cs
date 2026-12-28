@@ -43,7 +43,7 @@ namespace ScrapeBadger.Model
         /// <param name="loc">loc (required).</param>
         /// <param name="msg">msg (required).</param>
         /// <param name="type">type (required).</param>
-        public ValidationError(List<ValidationErrorLocInner> loc = default(List<ValidationErrorLocInner>), string msg = default(string), string type = default(string))
+        public ValidationError(List<Object> loc = default(List<Object>), string msg = default(string), string type = default(string))
         {
             // to ensure "loc" is required (not null)
             if (loc == null)
@@ -69,7 +69,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Loc
         /// </summary>
         [DataMember(Name = "loc", IsRequired = true, EmitDefaultValue = true)]
-        public List<ValidationErrorLocInner> Loc { get; set; }
+        public List<Object> Loc { get; set; }
 
         /// <summary>
         /// Gets or Sets Msg

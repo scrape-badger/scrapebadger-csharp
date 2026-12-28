@@ -5,7 +5,7 @@ A colour filter value.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int** |  | 
+**Id** | **long** |  | 
 **Title** | **string** |  | 
 **Hex** | **string** |  | 
 **Code** | **string** |  | 

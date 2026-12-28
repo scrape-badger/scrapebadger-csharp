@@ -69,22 +69,19 @@ namespace ScrapeBadger.Model
         /// Initializes a new instance of the <see cref="ExtractRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected ExtractRequest()
-        {
-            this.AdditionalProperties = new Dictionary<string, object>();
-        }
+        protected ExtractRequest() { }
         /// <summary>
         /// Initializes a new instance of the <see cref="ExtractRequest" /> class.
         /// </summary>
         /// <param name="url">The page to fetch. (required).</param>
-        /// <param name="waitFor">waitFor.</param>
-        /// <param name="country">country.</param>
+        /// <param name="waitFor">CSS selector to wait for before capturing (browser render)..</param>
+        /// <param name="country">Proxy exit country (ISO code)..</param>
         /// <param name="proxyTier">Proxy pool: simple, premium or ultra. (default to ProxyTierEnum.Simple).</param>
-        /// <param name="extractRules">extractRules.</param>
-        /// <param name="aiExtractRules">aiExtractRules.</param>
-        /// <param name="aiQuery">aiQuery.</param>
+        /// <param name="extractRules">Field -&gt; CSS/XPath selector, e.g. {\&quot;title\&quot;: \&quot;h1\&quot;, \&quot;links\&quot;: {\&quot;selector\&quot;: \&quot;a::attr(href)\&quot;, \&quot;all\&quot;: true}}. A selector starting with \&quot;/\&quot; or \&quot;(\&quot; is XPath..</param>
+        /// <param name="aiExtractRules">Field -&gt; description for the AI, e.g. {\&quot;price\&quot;: \&quot;product price\&quot;}..</param>
+        /// <param name="aiQuery">Freeform question about the page..</param>
         /// <param name="renderJs">Render the page in a browser first. (default to false).</param>
-        public ExtractRequest(string url = default(string), string waitFor = default(string), string country = default(string), ProxyTierEnum? proxyTier = ProxyTierEnum.Simple, Dictionary<string, ExtractRequestExtractRulesValue> extractRules = default(Dictionary<string, ExtractRequestExtractRulesValue>), Dictionary<string, string> aiExtractRules = default(Dictionary<string, string>), string aiQuery = default(string), bool renderJs = false)
+        public ExtractRequest(string url = default(string), string waitFor = default(string), string country = default(string), ProxyTierEnum? proxyTier = ProxyTierEnum.Simple, Dictionary<string, Object> extractRules = default(Dictionary<string, Object>), Dictionary<string, string> aiExtractRules = default(Dictionary<string, string>), string aiQuery = default(string), bool renderJs = false)
         {
             // to ensure "url" is required (not null)
             if (url == null)
@@ -99,7 +96,6 @@ namespace ScrapeBadger.Model
             this.AiExtractRules = aiExtractRules;
             this.AiQuery = aiQuery;
             this.RenderJs = renderJs;
-            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
@@ -110,32 +106,37 @@ namespace ScrapeBadger.Model
         public string Url { get; set; }
 
         /// <summary>
-        /// Gets or Sets WaitFor
+        /// CSS selector to wait for before capturing (browser render).
         /// </summary>
+        /// <value>CSS selector to wait for before capturing (browser render).</value>
         [DataMember(Name = "wait_for", EmitDefaultValue = true)]
         public string WaitFor { get; set; }
 
         /// <summary>
-        /// Gets or Sets Country
+        /// Proxy exit country (ISO code).
         /// </summary>
+        /// <value>Proxy exit country (ISO code).</value>
         [DataMember(Name = "country", EmitDefaultValue = true)]
         public string Country { get; set; }
 
         /// <summary>
-        /// Gets or Sets ExtractRules
+        /// Field -&gt; CSS/XPath selector, e.g. {\&quot;title\&quot;: \&quot;h1\&quot;, \&quot;links\&quot;: {\&quot;selector\&quot;: \&quot;a::attr(href)\&quot;, \&quot;all\&quot;: true}}. A selector starting with \&quot;/\&quot; or \&quot;(\&quot; is XPath.
         /// </summary>
+        /// <value>Field -&gt; CSS/XPath selector, e.g. {\&quot;title\&quot;: \&quot;h1\&quot;, \&quot;links\&quot;: {\&quot;selector\&quot;: \&quot;a::attr(href)\&quot;, \&quot;all\&quot;: true}}. A selector starting with \&quot;/\&quot; or \&quot;(\&quot; is XPath.</value>
         [DataMember(Name = "extract_rules", EmitDefaultValue = true)]
-        public Dictionary<string, ExtractRequestExtractRulesValue> ExtractRules { get; set; }
+        public Dictionary<string, Object> ExtractRules { get; set; }
 
         /// <summary>
-        /// Gets or Sets AiExtractRules
+        /// Field -&gt; description for the AI, e.g. {\&quot;price\&quot;: \&quot;product price\&quot;}.
         /// </summary>
+        /// <value>Field -&gt; description for the AI, e.g. {\&quot;price\&quot;: \&quot;product price\&quot;}.</value>
         [DataMember(Name = "ai_extract_rules", EmitDefaultValue = true)]
         public Dictionary<string, string> AiExtractRules { get; set; }
 
         /// <summary>
-        /// Gets or Sets AiQuery
+        /// Freeform question about the page.
         /// </summary>
+        /// <value>Freeform question about the page.</value>
         [DataMember(Name = "ai_query", EmitDefaultValue = true)]
         public string AiQuery { get; set; }
 
@@ -145,12 +146,6 @@ namespace ScrapeBadger.Model
         /// <value>Render the page in a browser first.</value>
         [DataMember(Name = "render_js", EmitDefaultValue = true)]
         public bool RenderJs { get; set; }
-
-        /// <summary>
-        /// Gets or Sets additional properties
-        /// </summary>
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -168,7 +163,6 @@ namespace ScrapeBadger.Model
             sb.Append("  AiExtractRules: ").Append(AiExtractRules).Append("\n");
             sb.Append("  AiQuery: ").Append(AiQuery).Append("\n");
             sb.Append("  RenderJs: ").Append(RenderJs).Append("\n");
-            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

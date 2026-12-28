@@ -46,10 +46,10 @@ namespace ScrapeBadger.Model
         /// <param name="hasNext">hasNext (required).</param>
         /// <param name="page">page.</param>
         /// <param name="nextPage">nextPage.</param>
-        /// <param name="nextPageToken">nextPageToken.</param>
+        /// <param name="nextPageToken">Opaque cursor for the stars tab only..</param>
         /// <param name="total">total.</param>
         /// <param name="pageCount">pageCount.</param>
-        public GitHubPagination(bool hasNext = default(bool), int? page = default(int?), int? nextPage = default(int?), string nextPageToken = default(string), int? total = default(int?), int? pageCount = default(int?))
+        public GitHubPagination(bool hasNext = default(bool), long? page = default(long?), long? nextPage = default(long?), string nextPageToken = default(string), long? total = default(long?), long? pageCount = default(long?))
         {
             this.HasNext = hasNext;
             this.Page = page;
@@ -70,17 +70,18 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", EmitDefaultValue = true)]
-        public int? Page { get; set; }
+        public long? Page { get; set; }
 
         /// <summary>
         /// Gets or Sets NextPage
         /// </summary>
         [DataMember(Name = "next_page", EmitDefaultValue = true)]
-        public int? NextPage { get; set; }
+        public long? NextPage { get; set; }
 
         /// <summary>
-        /// Gets or Sets NextPageToken
+        /// Opaque cursor for the stars tab only.
         /// </summary>
+        /// <value>Opaque cursor for the stars tab only.</value>
         [DataMember(Name = "next_page_token", EmitDefaultValue = true)]
         public string NextPageToken { get; set; }
 
@@ -88,13 +89,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Total
         /// </summary>
         [DataMember(Name = "total", EmitDefaultValue = true)]
-        public int? Total { get; set; }
+        public long? Total { get; set; }
 
         /// <summary>
         /// Gets or Sets PageCount
         /// </summary>
         [DataMember(Name = "page_count", EmitDefaultValue = true)]
-        public int? PageCount { get; set; }
+        public long? PageCount { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

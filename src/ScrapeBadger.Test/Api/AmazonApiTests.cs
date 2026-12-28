@@ -84,12 +84,12 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string domain = null;
             //string category = null;
-            //int? page = null;
+            //long? page = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonBestsellersByCategory(domain, category, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -105,13 +105,13 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string node = null;
             //string domain = null;
-            //int? page = null;
+            //long? page = null;
             //string sortBy = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonBrowseNodeCategoryListing(node, domain, page, sortBy, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -128,12 +128,12 @@ namespace ScrapeBadger.Test.Api
             //string asin = null;
             //string domain = null;
             //string zip = null;
-            //int? page = null;
+            //long? page = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonGetAllSellerOffersBuybox(asin, domain, zip, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -155,7 +155,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonGetProductDetail(asin, domain, zip, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -171,21 +171,21 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string asin = null;
             //string domain = null;
-            //int? page = null;
+            //long? page = null;
             //string sortBy = null;
             //string star = null;
             //bool? verifiedOnly = null;
             //bool? mediaOnly = null;
             //string mode = null;
-            //int? maxPages = null;
+            //long? maxPages = null;
             //bool? perStar = null;
-            //int? limit = null;
+            //long? limit = null;
             //string wootOffer = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonGetProductReviews(asin, domain, page, sortBy, star, verifiedOnly, mediaOnly, mode, maxPages, perStar, limit, wootOffer, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -201,12 +201,12 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string sellerId = null;
             //string domain = null;
-            //int? page = null;
+            //long? page = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonGetSellerFeedback(sellerId, domain, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -226,7 +226,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonGetSellerProfile(sellerId, domain, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -242,12 +242,12 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string sellerId = null;
             //string domain = null;
-            //int? page = null;
+            //long? page = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonGetSellerStorefrontProducts(sellerId, domain, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -267,7 +267,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonKeywordSuggestions(query, domain, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -286,7 +286,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonListCategoryAliases(domain, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -304,7 +304,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonListMarketplaces(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -320,12 +320,12 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string domain = null;
             //string category = null;
-            //int? page = null;
+            //long? page = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonNewReleasesByCategory(domain, category, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -341,18 +341,18 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
             //string domain = null;
-            //int? page = null;
+            //long? page = null;
             //string sortBy = null;
             //string category = null;
-            //decimal? minPrice = null;
-            //decimal? maxPrice = null;
+            //double? minPrice = null;
+            //double? maxPrice = null;
             //string zip = null;
             //string language = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonSearchAmazonProducts(query, domain, page, sortBy, category, minPrice, maxPrice, zip, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -368,12 +368,12 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string domain = null;
             //string category = null;
-            //int? page = null;
+            //long? page = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AmazonTodaySDeals(domain, category, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);

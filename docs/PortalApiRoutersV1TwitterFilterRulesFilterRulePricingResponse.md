@@ -5,8 +5,8 @@ Per-poll rates for filter rules (no tiers — usage-based).
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CreditsPerEmptyCall** | **decimal** |  | 
-**CreditsPerTweetReturned** | **decimal** |  | 
+**CreditsPerEmptyCall** | **double** |  | 
+**CreditsPerTweetReturned** | **double** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

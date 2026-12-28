@@ -61,15 +61,15 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string categoryId = null;
-            //int? page = null;
-            //int? pageSize = null;
+            //long? page = null;
+            //long? pageSize = null;
             //string storeId = null;
             //string zipCode = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetBrowseACategory(categoryId, page, pageSize, storeId, zipCode, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -84,12 +84,12 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string zipCode = null;
-            //int? limit = null;
+            //long? limit = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetFindNearbyStores(zipCode, limit, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -108,7 +108,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetGetCategories(categoryId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -124,12 +124,12 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string tcin = null;
             //string zipCode = null;
-            //int? limit = null;
+            //long? limit = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetGetProductAvailability(tcin, zipCode, limit, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -150,7 +150,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetGetProductDetail(tcin, storeId, zipCode, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -165,13 +165,13 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string tcin = null;
-            //int? page = null;
-            //int? pageSize = null;
+            //long? page = null;
+            //long? pageSize = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetGetProductQuestions(tcin, page, pageSize, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -186,14 +186,14 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string tcin = null;
-            //int? page = null;
-            //int? pageSize = null;
+            //long? page = null;
+            //long? pageSize = null;
             //string sort = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetGetProductReviews(tcin, page, pageSize, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -212,7 +212,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetGetSearchSuggestions(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -231,7 +231,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetGetStoreDetail(storeId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -249,7 +249,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetListSupportedMarkets(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -264,8 +264,8 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
-            //int? page = null;
-            //int? pageSize = null;
+            //long? page = null;
+            //long? pageSize = null;
             //string storeId = null;
             //string zipCode = null;
             //string sort = null;
@@ -273,7 +273,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TargetSearchProducts(query, page, pageSize, storeId, zipCode, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);

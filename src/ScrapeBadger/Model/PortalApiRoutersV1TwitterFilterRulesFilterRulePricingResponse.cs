@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="creditsPerEmptyCall">creditsPerEmptyCall (required).</param>
         /// <param name="creditsPerTweetReturned">creditsPerTweetReturned (required).</param>
-        public PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse(decimal creditsPerEmptyCall = default(decimal), decimal creditsPerTweetReturned = default(decimal))
+        public PortalApiRoutersV1TwitterFilterRulesFilterRulePricingResponse(double creditsPerEmptyCall = default(double), double creditsPerTweetReturned = default(double))
         {
             this.CreditsPerEmptyCall = creditsPerEmptyCall;
             this.CreditsPerTweetReturned = creditsPerTweetReturned;
@@ -52,13 +52,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreditsPerEmptyCall
         /// </summary>
         [DataMember(Name = "credits_per_empty_call", IsRequired = true, EmitDefaultValue = true)]
-        public decimal CreditsPerEmptyCall { get; set; }
+        public double CreditsPerEmptyCall { get; set; }
 
         /// <summary>
         /// Gets or Sets CreditsPerTweetReturned
         /// </summary>
         [DataMember(Name = "credits_per_tweet_returned", IsRequired = true, EmitDefaultValue = true)]
-        public decimal CreditsPerTweetReturned { get; set; }
+        public double CreditsPerTweetReturned { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

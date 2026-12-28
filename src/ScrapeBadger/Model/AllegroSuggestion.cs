@@ -50,7 +50,7 @@ namespace ScrapeBadger.Model
         /// <param name="image">image (required).</param>
         /// <param name="type">type (required).</param>
         /// <param name="url">url (required).</param>
-        public AllegroSuggestion(string completionText = @"", string imageSize = @"", decimal? imageAspect = default(decimal?), string groupType = default(string), string displayType = default(string), string query = default(string), string label = default(string), string image = default(string), string type = default(string), string url = default(string))
+        public AllegroSuggestion(string completionText = @"", string imageSize = @"", double? imageAspect = default(double?), string groupType = default(string), string displayType = default(string), string query = default(string), string label = default(string), string image = default(string), string type = default(string), string url = default(string))
         {
             // to ensure "groupType" is required (not null)
             if (groupType == null)
@@ -117,7 +117,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ImageAspect
         /// </summary>
         [DataMember(Name = "image_aspect", EmitDefaultValue = true)]
-        public decimal? ImageAspect { get; set; }
+        public double? ImageAspect { get; set; }
 
         /// <summary>
         /// Gets or Sets GroupType

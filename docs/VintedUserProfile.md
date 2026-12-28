@@ -5,21 +5,21 @@ A seller's public profile.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int** |  | 
+**Id** | **long** |  | 
 **Login** | **string** |  | 
 **PhotoUrl** | **string** |  | [optional] 
 **Business** | **bool** |  | [optional] [default to false]
 **CountryCode** | **string** |  | [optional] 
 **City** | **string** |  | [optional] 
-**FeedbackCount** | **int** |  | [optional] [default to 0]
-**FeedbackReputation** | **decimal** |  | [optional] [default to 0.0M]
-**PositiveFeedbackCount** | **int** |  | [optional] [default to 0]
-**NeutralFeedbackCount** | **int** |  | [optional] [default to 0]
-**NegativeFeedbackCount** | **int** |  | [optional] [default to 0]
-**ItemCount** | **int** |  | [optional] [default to 0]
-**TotalItemsCount** | **int** |  | [optional] [default to 0]
-**FollowersCount** | **int** |  | [optional] [default to 0]
-**FollowingCount** | **int** |  | [optional] [default to 0]
+**FeedbackCount** | **long** |  | [optional] [default to 0]
+**FeedbackReputation** | **double** |  | [optional] [default to 0.0D]
+**PositiveFeedbackCount** | **long** |  | [optional] [default to 0]
+**NeutralFeedbackCount** | **long** |  | [optional] [default to 0]
+**NegativeFeedbackCount** | **long** |  | [optional] [default to 0]
+**ItemCount** | **long** |  | [optional] [default to 0]
+**TotalItemsCount** | **long** |  | [optional] [default to 0]
+**FollowersCount** | **long** |  | [optional] [default to 0]
+**FollowingCount** | **long** |  | [optional] [default to 0]
 **IsOnline** | **bool** |  | [optional] [default to false]
 **IsOnHoliday** | **bool** |  | [optional] [default to false]
 **LastLogedOnTs** | **string** |  | [optional] 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RequestId** | **string** |  | 
 **Status** | **string** |  | 
-**RetryAfterSeconds** | **int** |  | 
+**RetryAfterSeconds** | **long** |  | 
 **NextAction** | [**AsyncAcceptedNextAction**](AsyncAcceptedNextAction.md) |  | 
 **Detail** | **string** |  | [optional] 
 **Callback** | **Object** | Only on a poll of a call submitted with a callback: the delivery state so far (&#x60;status&#x60;, &#x60;attempts&#x60;, &#x60;last_error&#x60;). | [optional] 

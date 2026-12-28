@@ -58,7 +58,7 @@ namespace ScrapeBadger.Model
         /// <param name="pusher">pusher.</param>
         /// <param name="checks">checks.</param>
         /// <param name="isSpoofed">isSpoofed.</param>
-        public GitHubLatestCommit(string sha = default(string), string link = default(string), string message = default(string), string messageHtml = default(string), string body = default(string), string bodyHtml = default(string), string committedAt = default(string), decimal? committedUtc = default(decimal?), string pushedAt = default(string), decimal? pushedUtc = default(decimal?), List<GitHubCommitActor> authors = default(List<GitHubCommitActor>), GitHubCommitActor committer = default(GitHubCommitActor), GitHubCommitActor pusher = default(GitHubCommitActor), GitHubCommitChecks checks = default(GitHubCommitChecks), bool? isSpoofed = default(bool?))
+        public GitHubLatestCommit(string sha = default(string), string link = default(string), string message = default(string), string messageHtml = default(string), string body = default(string), string bodyHtml = default(string), DateTime? committedAt = default(DateTime?), double? committedUtc = default(double?), DateTime? pushedAt = default(DateTime?), double? pushedUtc = default(double?), List<GitHubCommitActor> authors = default(List<GitHubCommitActor>), GitHubCommitActor committer = default(GitHubCommitActor), GitHubCommitActor pusher = default(GitHubCommitActor), GitHubCommitChecks checks = default(GitHubCommitChecks), bool? isSpoofed = default(bool?))
         {
             // to ensure "sha" is required (not null)
             if (sha == null)
@@ -133,25 +133,25 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CommittedAt
         /// </summary>
         [DataMember(Name = "committed_at", EmitDefaultValue = true)]
-        public string CommittedAt { get; set; }
+        public DateTime? CommittedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets CommittedUtc
         /// </summary>
         [DataMember(Name = "committed_utc", EmitDefaultValue = true)]
-        public decimal? CommittedUtc { get; set; }
+        public double? CommittedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets PushedAt
         /// </summary>
         [DataMember(Name = "pushed_at", EmitDefaultValue = true)]
-        public string PushedAt { get; set; }
+        public DateTime? PushedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets PushedUtc
         /// </summary>
         [DataMember(Name = "pushed_utc", EmitDefaultValue = true)]
-        public decimal? PushedUtc { get; set; }
+        public double? PushedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets Authors

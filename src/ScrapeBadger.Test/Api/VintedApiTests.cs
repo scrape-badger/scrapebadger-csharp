@@ -60,13 +60,13 @@ namespace ScrapeBadger.Test.Api
         public void VintedGetItemDetailsTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //int itemId = null;
+            //long itemId = null;
             //string market = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedGetItemDetails(itemId, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -80,13 +80,13 @@ namespace ScrapeBadger.Test.Api
         public void VintedGetUserProfileTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //int userId = null;
+            //long userId = null;
             //string market = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedGetUserProfile(userId, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -100,15 +100,15 @@ namespace ScrapeBadger.Test.Api
         public void VintedGetUserSListedItemsTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //int userId = null;
+            //long userId = null;
             //string market = null;
-            //int? page = null;
-            //int? perPage = null;
+            //long? page = null;
+            //long? perPage = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedGetUserSListedItems(userId, market, page, perPage, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -127,7 +127,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedListColors(market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -146,7 +146,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedListItemConditions(market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -164,7 +164,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedListMarkets(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -182,7 +182,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedListPublicVintedMobileOperations(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -202,7 +202,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedReadVintedMobileData(operation, vintedMobileReadRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -222,7 +222,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedSearchBrands(keyword, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -241,7 +241,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedSearchByImage(vintedImageSearchRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -258,16 +258,16 @@ namespace ScrapeBadger.Test.Api
             //string query = null;
             //string market = null;
             //string sellerCountry = null;
-            //int? page = null;
-            //int? perPage = null;
-            //decimal? priceFrom = null;
-            //decimal? priceTo = null;
+            //long? page = null;
+            //long? perPage = null;
+            //double? priceFrom = null;
+            //double? priceTo = null;
             //string brandIds = null;
             //string catalogIds = null;
             //string colorIds = null;
             //string sizeIds = null;
             //string materialIds = null;
-            //int? time = null;
+            //long? time = null;
             //string searchSessionId = null;
             //string statusIds = null;
             //string order = null;
@@ -275,7 +275,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.VintedSearchVintedItems(query, market, sellerCountry, page, perPage, priceFrom, priceTo, brandIds, catalogIds, colorIds, sizeIds, materialIds, time, searchSessionId, statusIds, order, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);

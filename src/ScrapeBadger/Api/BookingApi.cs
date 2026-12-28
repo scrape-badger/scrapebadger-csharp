@@ -85,7 +85,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object BookingGetPropertyDetail(string countryCode, string slug, int? photos = default(int?), int? questions = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object BookingGetPropertyDetail(string countryCode, string slug, long? photos = default(long?), long? questions = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get property detail
@@ -107,7 +107,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BookingGetPropertyDetailWithHttpInfo(string countryCode, string slug, int? photos = default(int?), int? questions = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> BookingGetPropertyDetailWithHttpInfo(string countryCode, string slug, long? photos = default(long?), long? questions = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get property reviews
         /// </summary>
@@ -131,7 +131,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object BookingGetPropertyReviews(string countryCode, string slug, int? limit = default(int?), int? offset = default(int?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object BookingGetPropertyReviews(string countryCode, string slug, long? limit = default(long?), long? offset = default(long?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get property reviews
@@ -156,7 +156,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BookingGetPropertyReviewsWithHttpInfo(string countryCode, string slug, int? limit = default(int?), int? offset = default(int?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> BookingGetPropertyReviewsWithHttpInfo(string countryCode, string slug, long? limit = default(long?), long? offset = default(long?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get room types and live rates
         /// </summary>
@@ -181,7 +181,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object BookingGetRoomTypesAndLiveRates(string countryCode, string slug, string checkin, string checkout, int? adults = default(int?), string children = default(string), int? rooms = default(int?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object BookingGetRoomTypesAndLiveRates(string countryCode, string slug, string checkin, string checkout, long? adults = default(long?), string children = default(string), long? rooms = default(long?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get room types and live rates
@@ -207,7 +207,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BookingGetRoomTypesAndLiveRatesWithHttpInfo(string countryCode, string slug, string checkin, string checkout, int? adults = default(int?), string children = default(string), int? rooms = default(int?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> BookingGetRoomTypesAndLiveRatesWithHttpInfo(string countryCode, string slug, string checkin, string checkout, long? adults = default(long?), string children = default(string), long? rooms = default(long?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search destinations
         /// </summary>
@@ -226,7 +226,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object BookingSearchDestinations(string query, int? limit = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object BookingSearchDestinations(string query, long? limit = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search destinations
@@ -246,7 +246,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BookingSearchDestinationsWithHttpInfo(string query, int? limit = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> BookingSearchDestinationsWithHttpInfo(string query, long? limit = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search properties
         /// </summary>
@@ -276,7 +276,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object BookingSearchProperties(string location = default(string), int? destId = default(int?), string destType = default(string), string checkin = default(string), string checkout = default(string), int? adults = default(int?), string children = default(string), int? rooms = default(int?), int? offset = default(int?), int? limit = default(int?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object BookingSearchProperties(string location = default(string), long? destId = default(long?), string destType = default(string), string checkin = default(string), string checkout = default(string), long? adults = default(long?), string children = default(string), long? rooms = default(long?), long? offset = default(long?), long? limit = default(long?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search properties
@@ -307,7 +307,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BookingSearchPropertiesWithHttpInfo(string location = default(string), int? destId = default(int?), string destType = default(string), string checkin = default(string), string checkout = default(string), int? adults = default(int?), string children = default(string), int? rooms = default(int?), int? offset = default(int?), int? limit = default(int?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> BookingSearchPropertiesWithHttpInfo(string location = default(string), long? destId = default(long?), string destType = default(string), string checkin = default(string), string checkout = default(string), long? adults = default(long?), string children = default(string), long? rooms = default(long?), long? offset = default(long?), long? limit = default(long?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         #endregion Synchronous Operations
     }
 
@@ -380,7 +380,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BookingGetPropertyDetailAsync(string countryCode, string slug, int? photos = default(int?), int? questions = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> BookingGetPropertyDetailAsync(string countryCode, string slug, long? photos = default(long?), long? questions = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get property detail
@@ -403,7 +403,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BookingGetPropertyDetailWithHttpInfoAsync(string countryCode, string slug, int? photos = default(int?), int? questions = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> BookingGetPropertyDetailWithHttpInfoAsync(string countryCode, string slug, long? photos = default(long?), long? questions = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get property reviews
         /// </summary>
@@ -428,7 +428,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BookingGetPropertyReviewsAsync(string countryCode, string slug, int? limit = default(int?), int? offset = default(int?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> BookingGetPropertyReviewsAsync(string countryCode, string slug, long? limit = default(long?), long? offset = default(long?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get property reviews
@@ -454,7 +454,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BookingGetPropertyReviewsWithHttpInfoAsync(string countryCode, string slug, int? limit = default(int?), int? offset = default(int?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> BookingGetPropertyReviewsWithHttpInfoAsync(string countryCode, string slug, long? limit = default(long?), long? offset = default(long?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get room types and live rates
         /// </summary>
@@ -480,7 +480,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BookingGetRoomTypesAndLiveRatesAsync(string countryCode, string slug, string checkin, string checkout, int? adults = default(int?), string children = default(string), int? rooms = default(int?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> BookingGetRoomTypesAndLiveRatesAsync(string countryCode, string slug, string checkin, string checkout, long? adults = default(long?), string children = default(string), long? rooms = default(long?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get room types and live rates
@@ -507,7 +507,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BookingGetRoomTypesAndLiveRatesWithHttpInfoAsync(string countryCode, string slug, string checkin, string checkout, int? adults = default(int?), string children = default(string), int? rooms = default(int?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> BookingGetRoomTypesAndLiveRatesWithHttpInfoAsync(string countryCode, string slug, string checkin, string checkout, long? adults = default(long?), string children = default(string), long? rooms = default(long?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search destinations
         /// </summary>
@@ -527,7 +527,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BookingSearchDestinationsAsync(string query, int? limit = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> BookingSearchDestinationsAsync(string query, long? limit = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search destinations
@@ -548,7 +548,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BookingSearchDestinationsWithHttpInfoAsync(string query, int? limit = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> BookingSearchDestinationsWithHttpInfoAsync(string query, long? limit = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search properties
         /// </summary>
@@ -579,7 +579,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BookingSearchPropertiesAsync(string location = default(string), int? destId = default(int?), string destType = default(string), string checkin = default(string), string checkout = default(string), int? adults = default(int?), string children = default(string), int? rooms = default(int?), int? offset = default(int?), int? limit = default(int?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> BookingSearchPropertiesAsync(string location = default(string), long? destId = default(long?), string destType = default(string), string checkin = default(string), string checkout = default(string), long? adults = default(long?), string children = default(string), long? rooms = default(long?), long? offset = default(long?), long? limit = default(long?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search properties
@@ -611,7 +611,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BookingSearchPropertiesWithHttpInfoAsync(string location = default(string), int? destId = default(int?), string destType = default(string), string checkin = default(string), string checkout = default(string), int? adults = default(int?), string children = default(string), int? rooms = default(int?), int? offset = default(int?), int? limit = default(int?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> BookingSearchPropertiesWithHttpInfoAsync(string location = default(string), long? destId = default(long?), string destType = default(string), string checkin = default(string), string checkout = default(string), long? adults = default(long?), string children = default(string), long? rooms = default(long?), long? offset = default(long?), long? limit = default(long?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -1064,7 +1064,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object BookingGetPropertyDetail(string countryCode, string slug, int? photos = default(int?), int? questions = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object BookingGetPropertyDetail(string countryCode, string slug, long? photos = default(long?), long? questions = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = BookingGetPropertyDetailWithHttpInfo(countryCode, slug, photos, questions, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1087,7 +1087,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> BookingGetPropertyDetailWithHttpInfo(string countryCode, string slug, int? photos = default(int?), int? questions = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> BookingGetPropertyDetailWithHttpInfo(string countryCode, string slug, long? photos = default(long?), long? questions = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'countryCode' is set
             if (countryCode == null)
@@ -1192,7 +1192,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BookingGetPropertyDetailAsync(string countryCode, string slug, int? photos = default(int?), int? questions = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> BookingGetPropertyDetailAsync(string countryCode, string slug, long? photos = default(long?), long? questions = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await BookingGetPropertyDetailWithHttpInfoAsync(countryCode, slug, photos, questions, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1216,7 +1216,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingGetPropertyDetailWithHttpInfoAsync(string countryCode, string slug, int? photos = default(int?), int? questions = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingGetPropertyDetailWithHttpInfoAsync(string countryCode, string slug, long? photos = default(long?), long? questions = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'countryCode' is set
             if (countryCode == null)
@@ -1326,7 +1326,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object BookingGetPropertyReviews(string countryCode, string slug, int? limit = default(int?), int? offset = default(int?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object BookingGetPropertyReviews(string countryCode, string slug, long? limit = default(long?), long? offset = default(long?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = BookingGetPropertyReviewsWithHttpInfo(countryCode, slug, limit, offset, sort, reviewLanguage, guestType, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1352,7 +1352,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> BookingGetPropertyReviewsWithHttpInfo(string countryCode, string slug, int? limit = default(int?), int? offset = default(int?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> BookingGetPropertyReviewsWithHttpInfo(string countryCode, string slug, long? limit = default(long?), long? offset = default(long?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'countryCode' is set
             if (countryCode == null)
@@ -1472,7 +1472,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BookingGetPropertyReviewsAsync(string countryCode, string slug, int? limit = default(int?), int? offset = default(int?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> BookingGetPropertyReviewsAsync(string countryCode, string slug, long? limit = default(long?), long? offset = default(long?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await BookingGetPropertyReviewsWithHttpInfoAsync(countryCode, slug, limit, offset, sort, reviewLanguage, guestType, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1499,7 +1499,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingGetPropertyReviewsWithHttpInfoAsync(string countryCode, string slug, int? limit = default(int?), int? offset = default(int?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingGetPropertyReviewsWithHttpInfoAsync(string countryCode, string slug, long? limit = default(long?), long? offset = default(long?), string sort = default(string), string reviewLanguage = default(string), string guestType = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'countryCode' is set
             if (countryCode == null)
@@ -1622,7 +1622,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object BookingGetRoomTypesAndLiveRates(string countryCode, string slug, string checkin, string checkout, int? adults = default(int?), string children = default(string), int? rooms = default(int?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object BookingGetRoomTypesAndLiveRates(string countryCode, string slug, string checkin, string checkout, long? adults = default(long?), string children = default(string), long? rooms = default(long?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = BookingGetRoomTypesAndLiveRatesWithHttpInfo(countryCode, slug, checkin, checkout, adults, children, rooms, currency, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1649,7 +1649,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> BookingGetRoomTypesAndLiveRatesWithHttpInfo(string countryCode, string slug, string checkin, string checkout, int? adults = default(int?), string children = default(string), int? rooms = default(int?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> BookingGetRoomTypesAndLiveRatesWithHttpInfo(string countryCode, string slug, string checkin, string checkout, long? adults = default(long?), string children = default(string), long? rooms = default(long?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'countryCode' is set
             if (countryCode == null)
@@ -1776,7 +1776,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BookingGetRoomTypesAndLiveRatesAsync(string countryCode, string slug, string checkin, string checkout, int? adults = default(int?), string children = default(string), int? rooms = default(int?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> BookingGetRoomTypesAndLiveRatesAsync(string countryCode, string slug, string checkin, string checkout, long? adults = default(long?), string children = default(string), long? rooms = default(long?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await BookingGetRoomTypesAndLiveRatesWithHttpInfoAsync(countryCode, slug, checkin, checkout, adults, children, rooms, currency, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1804,7 +1804,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingGetRoomTypesAndLiveRatesWithHttpInfoAsync(string countryCode, string slug, string checkin, string checkout, int? adults = default(int?), string children = default(string), int? rooms = default(int?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingGetRoomTypesAndLiveRatesWithHttpInfoAsync(string countryCode, string slug, string checkin, string checkout, long? adults = default(long?), string children = default(string), long? rooms = default(long?), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'countryCode' is set
             if (countryCode == null)
@@ -1927,7 +1927,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object BookingSearchDestinations(string query, int? limit = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object BookingSearchDestinations(string query, long? limit = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = BookingSearchDestinationsWithHttpInfo(query, limit, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1948,7 +1948,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> BookingSearchDestinationsWithHttpInfo(string query, int? limit = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> BookingSearchDestinationsWithHttpInfo(string query, long? limit = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'query' is set
             if (query == null)
@@ -2042,7 +2042,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BookingSearchDestinationsAsync(string query, int? limit = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> BookingSearchDestinationsAsync(string query, long? limit = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await BookingSearchDestinationsWithHttpInfoAsync(query, limit, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2064,7 +2064,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingSearchDestinationsWithHttpInfoAsync(string query, int? limit = default(int?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingSearchDestinationsWithHttpInfoAsync(string query, long? limit = default(long?), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'query' is set
             if (query == null)
@@ -2171,7 +2171,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object BookingSearchProperties(string location = default(string), int? destId = default(int?), string destType = default(string), string checkin = default(string), string checkout = default(string), int? adults = default(int?), string children = default(string), int? rooms = default(int?), int? offset = default(int?), int? limit = default(int?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object BookingSearchProperties(string location = default(string), long? destId = default(long?), string destType = default(string), string checkin = default(string), string checkout = default(string), long? adults = default(long?), string children = default(string), long? rooms = default(long?), long? offset = default(long?), long? limit = default(long?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = BookingSearchPropertiesWithHttpInfo(location, destId, destType, checkin, checkout, adults, children, rooms, offset, limit, sort, filters, currency, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -2203,7 +2203,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> BookingSearchPropertiesWithHttpInfo(string location = default(string), int? destId = default(int?), string destType = default(string), string checkin = default(string), string checkout = default(string), int? adults = default(int?), string children = default(string), int? rooms = default(int?), int? offset = default(int?), int? limit = default(int?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> BookingSearchPropertiesWithHttpInfo(string location = default(string), long? destId = default(long?), string destType = default(string), string checkin = default(string), string checkout = default(string), long? adults = default(long?), string children = default(string), long? rooms = default(long?), long? offset = default(long?), long? limit = default(long?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -2351,7 +2351,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BookingSearchPropertiesAsync(string location = default(string), int? destId = default(int?), string destType = default(string), string checkin = default(string), string checkout = default(string), int? adults = default(int?), string children = default(string), int? rooms = default(int?), int? offset = default(int?), int? limit = default(int?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> BookingSearchPropertiesAsync(string location = default(string), long? destId = default(long?), string destType = default(string), string checkin = default(string), string checkout = default(string), long? adults = default(long?), string children = default(string), long? rooms = default(long?), long? offset = default(long?), long? limit = default(long?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await BookingSearchPropertiesWithHttpInfoAsync(location, destId, destType, checkin, checkout, adults, children, rooms, offset, limit, sort, filters, currency, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2384,7 +2384,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingSearchPropertiesWithHttpInfoAsync(string location = default(string), int? destId = default(int?), string destType = default(string), string checkin = default(string), string checkout = default(string), int? adults = default(int?), string children = default(string), int? rooms = default(int?), int? offset = default(int?), int? limit = default(int?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> BookingSearchPropertiesWithHttpInfoAsync(string location = default(string), long? destId = default(long?), string destType = default(string), string checkin = default(string), string checkout = default(string), long? adults = default(long?), string children = default(string), long? rooms = default(long?), long? offset = default(long?), long? limit = default(long?), string sort = default(string), string filters = default(string), string currency = default(string), string language = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();

@@ -49,7 +49,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object IdealistaAgencyByPhone(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object IdealistaAgencyByPhone(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Agency by phone
@@ -73,7 +73,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> IdealistaAgencyByPhoneWithHttpInfo(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> IdealistaAgencyByPhoneWithHttpInfo(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Agency profile + listings
         /// </summary>
@@ -96,7 +96,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object IdealistaAgencyProfileListings(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object IdealistaAgencyProfileListings(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Agency profile + listings
@@ -120,7 +120,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> IdealistaAgencyProfileListingsWithHttpInfo(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> IdealistaAgencyProfileListingsWithHttpInfo(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get listing engagement stats
         /// </summary>
@@ -139,7 +139,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object IdealistaGetListingEngagementStats(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object IdealistaGetListingEngagementStats(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get listing engagement stats
@@ -159,7 +159,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> IdealistaGetListingEngagementStatsWithHttpInfo(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> IdealistaGetListingEngagementStatsWithHttpInfo(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get property detail
         /// </summary>
@@ -178,7 +178,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object IdealistaGetPropertyDetail(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object IdealistaGetPropertyDetail(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get property detail
@@ -198,7 +198,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> IdealistaGetPropertyDetailWithHttpInfo(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> IdealistaGetPropertyDetailWithHttpInfo(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Idealista scraper health check
         /// </summary>
@@ -252,7 +252,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object IdealistaListMarkets(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object IdealistaListMarkets(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// List markets
@@ -269,7 +269,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> IdealistaListMarketsWithHttpInfo(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> IdealistaListMarketsWithHttpInfo(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Resolve locations
         /// </summary>
@@ -290,7 +290,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object IdealistaResolveLocations(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object IdealistaResolveLocations(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Resolve locations
@@ -312,7 +312,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> IdealistaResolveLocationsWithHttpInfo(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> IdealistaResolveLocationsWithHttpInfo(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search all (beats result cap)
         /// </summary>
@@ -340,7 +340,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object IdealistaSearchAllBeatsResultCap(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? maxResults = default(int?), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object IdealistaSearchAllBeatsResultCap(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? maxResults = default(long?), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search all (beats result cap)
@@ -369,7 +369,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> IdealistaSearchAllBeatsResultCapWithHttpInfo(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? maxResults = default(int?), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> IdealistaSearchAllBeatsResultCapWithHttpInfo(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? maxResults = default(long?), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search listings
         /// </summary>
@@ -400,7 +400,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object IdealistaSearchListings(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? page = default(int?), int? maxItems = default(int?), string sortBy = default(string), string sortOrder = default(string), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object IdealistaSearchListings(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? page = default(long?), long? maxItems = default(long?), string sortBy = default(string), string sortOrder = default(string), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search listings
@@ -432,7 +432,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> IdealistaSearchListingsWithHttpInfo(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? page = default(int?), int? maxItems = default(int?), string sortBy = default(string), string sortOrder = default(string), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> IdealistaSearchListingsWithHttpInfo(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? page = default(long?), long? maxItems = default(long?), string sortBy = default(string), string sortOrder = default(string), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         #endregion Synchronous Operations
     }
 
@@ -465,7 +465,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> IdealistaAgencyByPhoneAsync(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> IdealistaAgencyByPhoneAsync(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Agency by phone
@@ -490,7 +490,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaAgencyByPhoneWithHttpInfoAsync(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaAgencyByPhoneWithHttpInfoAsync(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Agency profile + listings
         /// </summary>
@@ -514,7 +514,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> IdealistaAgencyProfileListingsAsync(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> IdealistaAgencyProfileListingsAsync(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Agency profile + listings
@@ -539,7 +539,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaAgencyProfileListingsWithHttpInfoAsync(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaAgencyProfileListingsWithHttpInfoAsync(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get listing engagement stats
         /// </summary>
@@ -559,7 +559,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> IdealistaGetListingEngagementStatsAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> IdealistaGetListingEngagementStatsAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get listing engagement stats
@@ -580,7 +580,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaGetListingEngagementStatsWithHttpInfoAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaGetListingEngagementStatsWithHttpInfoAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get property detail
         /// </summary>
@@ -600,7 +600,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> IdealistaGetPropertyDetailAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> IdealistaGetPropertyDetailAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get property detail
@@ -621,7 +621,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaGetPropertyDetailWithHttpInfoAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaGetPropertyDetailWithHttpInfoAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Idealista scraper health check
         /// </summary>
@@ -680,7 +680,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> IdealistaListMarketsAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> IdealistaListMarketsAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// List markets
@@ -698,7 +698,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaListMarketsWithHttpInfoAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaListMarketsWithHttpInfoAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Resolve locations
         /// </summary>
@@ -720,7 +720,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> IdealistaResolveLocationsAsync(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> IdealistaResolveLocationsAsync(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Resolve locations
@@ -743,7 +743,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaResolveLocationsWithHttpInfoAsync(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaResolveLocationsWithHttpInfoAsync(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search all (beats result cap)
         /// </summary>
@@ -772,7 +772,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> IdealistaSearchAllBeatsResultCapAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? maxResults = default(int?), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> IdealistaSearchAllBeatsResultCapAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? maxResults = default(long?), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search all (beats result cap)
@@ -802,7 +802,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaSearchAllBeatsResultCapWithHttpInfoAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? maxResults = default(int?), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaSearchAllBeatsResultCapWithHttpInfoAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? maxResults = default(long?), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search listings
         /// </summary>
@@ -834,7 +834,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> IdealistaSearchListingsAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? page = default(int?), int? maxItems = default(int?), string sortBy = default(string), string sortOrder = default(string), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> IdealistaSearchListingsAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? page = default(long?), long? maxItems = default(long?), string sortBy = default(string), string sortOrder = default(string), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search listings
@@ -867,7 +867,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaSearchListingsWithHttpInfoAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? page = default(int?), int? maxItems = default(int?), string sortBy = default(string), string sortOrder = default(string), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> IdealistaSearchListingsWithHttpInfoAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? page = default(long?), long? maxItems = default(long?), string sortBy = default(string), string sortOrder = default(string), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -1100,7 +1100,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object IdealistaAgencyByPhone(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object IdealistaAgencyByPhone(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = IdealistaAgencyByPhoneWithHttpInfo(phone, market, operation, propertyType, page, maxItems, includeListings, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1125,7 +1125,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> IdealistaAgencyByPhoneWithHttpInfo(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> IdealistaAgencyByPhoneWithHttpInfo(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'phone' is set
             if (phone == null)
@@ -1239,7 +1239,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> IdealistaAgencyByPhoneAsync(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> IdealistaAgencyByPhoneAsync(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await IdealistaAgencyByPhoneWithHttpInfoAsync(phone, market, operation, propertyType, page, maxItems, includeListings, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1265,7 +1265,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaAgencyByPhoneWithHttpInfoAsync(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaAgencyByPhoneWithHttpInfoAsync(string phone, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'phone' is set
             if (phone == null)
@@ -1381,7 +1381,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object IdealistaAgencyProfileListings(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object IdealistaAgencyProfileListings(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = IdealistaAgencyProfileListingsWithHttpInfo(shortName, market, operation, propertyType, page, maxItems, includeListings, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1406,7 +1406,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> IdealistaAgencyProfileListingsWithHttpInfo(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> IdealistaAgencyProfileListingsWithHttpInfo(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'shortName' is set
             if (shortName == null)
@@ -1520,7 +1520,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> IdealistaAgencyProfileListingsAsync(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> IdealistaAgencyProfileListingsAsync(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await IdealistaAgencyProfileListingsWithHttpInfoAsync(shortName, market, operation, propertyType, page, maxItems, includeListings, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1546,7 +1546,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaAgencyProfileListingsWithHttpInfoAsync(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), int? page = default(int?), int? maxItems = default(int?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaAgencyProfileListingsWithHttpInfoAsync(string shortName, string market = default(string), string operation = default(string), string propertyType = default(string), long? page = default(long?), long? maxItems = default(long?), bool? includeListings = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'shortName' is set
             if (shortName == null)
@@ -1658,7 +1658,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object IdealistaGetListingEngagementStats(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object IdealistaGetListingEngagementStats(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = IdealistaGetListingEngagementStatsWithHttpInfo(propertyCode, market, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1679,7 +1679,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> IdealistaGetListingEngagementStatsWithHttpInfo(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> IdealistaGetListingEngagementStatsWithHttpInfo(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'propertyCode' is set
             if (propertyCode == null)
@@ -1773,7 +1773,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> IdealistaGetListingEngagementStatsAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> IdealistaGetListingEngagementStatsAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await IdealistaGetListingEngagementStatsWithHttpInfoAsync(propertyCode, market, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1795,7 +1795,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaGetListingEngagementStatsWithHttpInfoAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaGetListingEngagementStatsWithHttpInfoAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'propertyCode' is set
             if (propertyCode == null)
@@ -1891,7 +1891,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object IdealistaGetPropertyDetail(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object IdealistaGetPropertyDetail(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = IdealistaGetPropertyDetailWithHttpInfo(propertyCode, market, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1912,7 +1912,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> IdealistaGetPropertyDetailWithHttpInfo(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> IdealistaGetPropertyDetailWithHttpInfo(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'propertyCode' is set
             if (propertyCode == null)
@@ -2006,7 +2006,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> IdealistaGetPropertyDetailAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> IdealistaGetPropertyDetailAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await IdealistaGetPropertyDetailWithHttpInfoAsync(propertyCode, market, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2028,7 +2028,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaGetPropertyDetailWithHttpInfoAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaGetPropertyDetailWithHttpInfoAsync(string propertyCode, string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'propertyCode' is set
             if (propertyCode == null)
@@ -2343,7 +2343,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object IdealistaListMarkets(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object IdealistaListMarkets(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = IdealistaListMarketsWithHttpInfo(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -2361,7 +2361,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> IdealistaListMarketsWithHttpInfo(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> IdealistaListMarketsWithHttpInfo(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -2439,7 +2439,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> IdealistaListMarketsAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> IdealistaListMarketsAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await IdealistaListMarketsWithHttpInfoAsync(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2458,7 +2458,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaListMarketsWithHttpInfoAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaListMarketsWithHttpInfoAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -2543,7 +2543,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object IdealistaResolveLocations(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object IdealistaResolveLocations(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = IdealistaResolveLocationsWithHttpInfo(query, operation, propertyType, market, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -2566,7 +2566,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> IdealistaResolveLocationsWithHttpInfo(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> IdealistaResolveLocationsWithHttpInfo(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'query' is set
             if (query == null)
@@ -2670,7 +2670,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> IdealistaResolveLocationsAsync(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> IdealistaResolveLocationsAsync(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await IdealistaResolveLocationsWithHttpInfoAsync(query, operation, propertyType, market, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -2694,7 +2694,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaResolveLocationsWithHttpInfoAsync(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaResolveLocationsWithHttpInfoAsync(string query, string operation = default(string), string propertyType = default(string), string market = default(string), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'query' is set
             if (query == null)
@@ -2807,7 +2807,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object IdealistaSearchAllBeatsResultCap(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? maxResults = default(int?), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object IdealistaSearchAllBeatsResultCap(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? maxResults = default(long?), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = IdealistaSearchAllBeatsResultCapWithHttpInfo(location, operation, propertyType, market, maxResults, minPrice, maxPrice, minSize, maxSize, minRooms, maxRooms, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -2837,7 +2837,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> IdealistaSearchAllBeatsResultCapWithHttpInfo(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? maxResults = default(int?), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> IdealistaSearchAllBeatsResultCapWithHttpInfo(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? maxResults = default(long?), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'location' is set
             if (location == null)
@@ -2976,7 +2976,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> IdealistaSearchAllBeatsResultCapAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? maxResults = default(int?), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> IdealistaSearchAllBeatsResultCapAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? maxResults = default(long?), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await IdealistaSearchAllBeatsResultCapWithHttpInfoAsync(location, operation, propertyType, market, maxResults, minPrice, maxPrice, minSize, maxSize, minRooms, maxRooms, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -3007,7 +3007,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaSearchAllBeatsResultCapWithHttpInfoAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? maxResults = default(int?), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaSearchAllBeatsResultCapWithHttpInfoAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? maxResults = default(long?), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'location' is set
             if (location == null)
@@ -3151,7 +3151,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object IdealistaSearchListings(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? page = default(int?), int? maxItems = default(int?), string sortBy = default(string), string sortOrder = default(string), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object IdealistaSearchListings(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? page = default(long?), long? maxItems = default(long?), string sortBy = default(string), string sortOrder = default(string), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = IdealistaSearchListingsWithHttpInfo(location, operation, propertyType, market, page, maxItems, sortBy, sortOrder, minPrice, maxPrice, minSize, maxSize, minRooms, maxRooms, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -3184,7 +3184,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> IdealistaSearchListingsWithHttpInfo(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? page = default(int?), int? maxItems = default(int?), string sortBy = default(string), string sortOrder = default(string), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> IdealistaSearchListingsWithHttpInfo(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? page = default(long?), long? maxItems = default(long?), string sortBy = default(string), string sortOrder = default(string), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'location' is set
             if (location == null)
@@ -3338,7 +3338,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> IdealistaSearchListingsAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? page = default(int?), int? maxItems = default(int?), string sortBy = default(string), string sortOrder = default(string), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> IdealistaSearchListingsAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? page = default(long?), long? maxItems = default(long?), string sortBy = default(string), string sortOrder = default(string), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await IdealistaSearchListingsWithHttpInfoAsync(location, operation, propertyType, market, page, maxItems, sortBy, sortOrder, minPrice, maxPrice, minSize, maxSize, minRooms, maxRooms, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -3372,7 +3372,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaSearchListingsWithHttpInfoAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), int? page = default(int?), int? maxItems = default(int?), string sortBy = default(string), string sortOrder = default(string), decimal? minPrice = default(decimal?), decimal? maxPrice = default(decimal?), decimal? minSize = default(decimal?), decimal? maxSize = default(decimal?), int? minRooms = default(int?), int? maxRooms = default(int?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> IdealistaSearchListingsWithHttpInfoAsync(string location, string operation = default(string), string propertyType = default(string), string market = default(string), long? page = default(long?), long? maxItems = default(long?), string sortBy = default(string), string sortOrder = default(string), double? minPrice = default(double?), double? maxPrice = default(double?), double? minSize = default(double?), double? maxSize = default(double?), long? minRooms = default(long?), long? maxRooms = default(long?), string locale = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'location' is set
             if (location == null)

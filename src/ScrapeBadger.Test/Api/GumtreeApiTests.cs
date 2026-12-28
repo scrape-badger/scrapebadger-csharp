@@ -66,7 +66,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeGetListing(listingId, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -89,7 +89,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeGetSearchFilters(category, location, query, filters, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -104,13 +104,13 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string listingId = null;
-            //int? page = null;
+            //long? page = null;
             //string market = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeGetSellerListings(listingId, page, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -146,13 +146,13 @@ namespace ScrapeBadger.Test.Api
         public void GumtreeListCategoriesTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //int? parentId = null;
+            //long? parentId = null;
             //string market = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeListCategories(parentId, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -166,13 +166,13 @@ namespace ScrapeBadger.Test.Api
         public void GumtreeListLocationsTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //int? parentId = null;
+            //long? parentId = null;
             //string market = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeListLocations(parentId, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -190,7 +190,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeListMarkets(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -210,7 +210,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeLocationSuggestions(query, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -227,21 +227,21 @@ namespace ScrapeBadger.Test.Api
             //string query = null;
             //string category = null;
             //string location = null;
-            //decimal? distance = null;
-            //int? minPrice = null;
-            //int? maxPrice = null;
+            //double? distance = null;
+            //long? minPrice = null;
+            //long? maxPrice = null;
             //string sort = null;
             //string sellerType = null;
             //bool? urgentOnly = null;
             //bool? withPhotos = null;
             //string filters = null;
-            //int? page = null;
+            //long? page = null;
             //string market = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeSearchListings(query, category, location, distance, minPrice, maxPrice, sort, sellerType, urgentOnly, withPhotos, filters, page, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -261,7 +261,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.GumtreeSearchSuggestions(query, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);

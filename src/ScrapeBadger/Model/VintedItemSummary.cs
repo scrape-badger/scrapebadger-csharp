@@ -57,12 +57,12 @@ namespace ScrapeBadger.Model
         /// <param name="serviceFee">serviceFee.</param>
         /// <param name="totalItemPrice">totalItemPrice.</param>
         /// <param name="contentSource">contentSource.</param>
-        /// <param name="sellerCountryCode">sellerCountryCode.</param>
-        /// <param name="similarityScore">similarityScore.</param>
+        /// <param name="sellerCountryCode">Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter..</param>
+        /// <param name="similarityScore">Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item..</param>
         /// <param name="user">user.</param>
         /// <param name="photo">photo.</param>
         /// <param name="photos">photos.</param>
-        public VintedItemSummary(int id = default(int), string title = default(string), VintedPrice price = default(VintedPrice), string brandTitle = default(string), string displayTitle = default(string), string displaySubtitle = default(string), string sizeTitle = default(string), string status = default(string), string url = default(string), string path = default(string), bool isVisible = true, bool promoted = false, int favouriteCount = 0, int viewCount = 0, string serviceFee = default(string), string totalItemPrice = default(string), string contentSource = default(string), string sellerCountryCode = default(string), decimal? similarityScore = default(decimal?), VintedUserSummary user = default(VintedUserSummary), VintedPhoto photo = default(VintedPhoto), List<VintedPhoto> photos = default(List<VintedPhoto>))
+        public VintedItemSummary(long id = default(long), string title = default(string), VintedPrice price = default(VintedPrice), string brandTitle = default(string), string displayTitle = default(string), string displaySubtitle = default(string), string sizeTitle = default(string), string status = default(string), string url = default(string), string path = default(string), bool isVisible = true, bool promoted = false, long favouriteCount = 0, long viewCount = 0, string serviceFee = default(string), string totalItemPrice = default(string), string contentSource = default(string), string sellerCountryCode = default(string), double? similarityScore = default(double?), VintedUserSummary user = default(VintedUserSummary), VintedPhoto photo = default(VintedPhoto), List<VintedPhoto> photos = default(List<VintedPhoto>))
         {
             this.Id = id;
             // to ensure "title" is required (not null)
@@ -107,7 +107,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Title
@@ -179,13 +179,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets FavouriteCount
         /// </summary>
         [DataMember(Name = "favourite_count", EmitDefaultValue = false)]
-        public int FavouriteCount { get; set; }
+        public long FavouriteCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ViewCount
         /// </summary>
         [DataMember(Name = "view_count", EmitDefaultValue = false)]
-        public int ViewCount { get; set; }
+        public long ViewCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ServiceFee
@@ -206,16 +206,18 @@ namespace ScrapeBadger.Model
         public string ContentSource { get; set; }
 
         /// <summary>
-        /// Gets or Sets SellerCountryCode
+        /// Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
         /// </summary>
+        /// <value>Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.</value>
         [DataMember(Name = "seller_country_code", EmitDefaultValue = true)]
         public string SellerCountryCode { get; set; }
 
         /// <summary>
-        /// Gets or Sets SimilarityScore
+        /// Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
         /// </summary>
+        /// <value>Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.</value>
         [DataMember(Name = "similarity_score", EmitDefaultValue = true)]
-        public decimal? SimilarityScore { get; set; }
+        public double? SimilarityScore { get; set; }
 
         /// <summary>
         /// Gets or Sets User

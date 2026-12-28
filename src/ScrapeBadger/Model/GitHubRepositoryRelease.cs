@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// <param name="tag">tag.</param>
         /// <param name="publishedAt">publishedAt.</param>
         /// <param name="publishedUtc">publishedUtc.</param>
-        public GitHubRepositoryRelease(string name = default(string), string link = default(string), string tag = default(string), string publishedAt = default(string), decimal? publishedUtc = default(decimal?))
+        public GitHubRepositoryRelease(string name = default(string), string link = default(string), string tag = default(string), DateTime? publishedAt = default(DateTime?), double? publishedUtc = default(double?))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -90,13 +90,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PublishedAt
         /// </summary>
         [DataMember(Name = "published_at", EmitDefaultValue = true)]
-        public string PublishedAt { get; set; }
+        public DateTime? PublishedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets PublishedUtc
         /// </summary>
         [DataMember(Name = "published_utc", EmitDefaultValue = true)]
-        public decimal? PublishedUtc { get; set; }
+        public double? PublishedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

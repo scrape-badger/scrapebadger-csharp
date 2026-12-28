@@ -62,16 +62,16 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string category = null;
             //string location = null;
-            //int? minPrice = null;
-            //int? maxPrice = null;
+            //long? minPrice = null;
+            //long? maxPrice = null;
             //string sortBy = null;
-            //int? radius = null;
+            //long? radius = null;
             //string after = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookBrowseAMarketplaceCategory(category, location, minPrice, maxPrice, sortBy, radius, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -90,7 +90,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetAMarketplaceItem(itemId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -110,7 +110,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetAdvertiserPageInfo(pageId, country, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -130,7 +130,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetAnAd(adArchiveId, country, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -149,7 +149,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetGroupDetail(groupId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -170,7 +170,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetGroupPosts(groupId, after, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -189,7 +189,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetPageDetail(identifier, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -209,7 +209,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetPagePosts(identifier, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -231,7 +231,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetPostComments(postId, url, after, sort, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -251,7 +251,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetPostDetail(postId, url, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -270,7 +270,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetProfileDetail(identifier, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -290,7 +290,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookGetProfilePosts(identifier, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -308,7 +308,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookListCategories(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -326,7 +326,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookListLocations(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -341,14 +341,14 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
-            //decimal? latitude = null;
-            //decimal? longitude = null;
+            //double? latitude = null;
+            //double? longitude = null;
             //string country = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookResolveATownPostcodeToAMarketplaceLocation(query, latitude, longitude, country, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -368,7 +368,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchAdvertiserPages(query, country, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -388,7 +388,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchEvents(q, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -408,7 +408,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchEverything(q, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -428,7 +428,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchGroups(q, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -444,13 +444,13 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
             //string location = null;
-            //int? minPrice = null;
-            //int? maxPrice = null;
-            //int? daysSinceListed = null;
+            //long? minPrice = null;
+            //long? maxPrice = null;
+            //long? daysSinceListed = null;
             //string sortBy = null;
             //string itemCondition = null;
             //string deliveryMethod = null;
-            //int? radius = null;
+            //long? radius = null;
             //string after = null;
             //bool? strictFilters = null;
             //bool? includeDetails = null;
@@ -458,7 +458,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchMarketplace(query, location, minPrice, maxPrice, daysSinceListed, sortBy, itemCondition, deliveryMethod, radius, after, strictFilters, includeDetails, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -478,7 +478,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchPages(q, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -498,7 +498,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchPeople(q, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -518,7 +518,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchPlaces(q, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -538,7 +538,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchPosts(q, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -561,7 +561,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.FacebookSearchTheAdLibrary(query, country, adType, activeStatus, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);

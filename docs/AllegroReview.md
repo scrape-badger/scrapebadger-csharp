@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Rating** | **decimal** |  | 
+**Rating** | **double** |  | 
 **Body** | **string** |  | 
 **PublishedAt** | **string** |  | 
-**PublishedUtc** | **decimal** |  | 
+**PublishedUtc** | **double** |  | 
 **Id** | **string** |  | 
 **Source** | **string** |  | 
 **Seller** | **string** |  | 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **Pros** | **string** |  | 
 **Cons** | **string** |  | 
 **Flags** | **List&lt;string&gt;** |  | 
-**Helpful** | **int?** |  | 
+**Helpful** | **long?** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

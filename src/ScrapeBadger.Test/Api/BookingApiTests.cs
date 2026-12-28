@@ -84,14 +84,14 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string countryCode = null;
             //string slug = null;
-            //int? photos = null;
-            //int? questions = null;
+            //long? photos = null;
+            //long? questions = null;
             //string language = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.BookingGetPropertyDetail(countryCode, slug, photos, questions, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -107,8 +107,8 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string countryCode = null;
             //string slug = null;
-            //int? limit = null;
-            //int? offset = null;
+            //long? limit = null;
+            //long? offset = null;
             //string sort = null;
             //string reviewLanguage = null;
             //string guestType = null;
@@ -117,7 +117,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.BookingGetPropertyReviews(countryCode, slug, limit, offset, sort, reviewLanguage, guestType, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -135,16 +135,16 @@ namespace ScrapeBadger.Test.Api
             //string slug = null;
             //string checkin = null;
             //string checkout = null;
-            //int? adults = null;
+            //long? adults = null;
             //string children = null;
-            //int? rooms = null;
+            //long? rooms = null;
             //string currency = null;
             //string language = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.BookingGetRoomTypesAndLiveRates(countryCode, slug, checkin, checkout, adults, children, rooms, currency, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -159,13 +159,13 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string query = null;
-            //int? limit = null;
+            //long? limit = null;
             //string language = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.BookingSearchDestinations(query, limit, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -180,15 +180,15 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string location = null;
-            //int? destId = null;
+            //long? destId = null;
             //string destType = null;
             //string checkin = null;
             //string checkout = null;
-            //int? adults = null;
+            //long? adults = null;
             //string children = null;
-            //int? rooms = null;
-            //int? offset = null;
-            //int? limit = null;
+            //long? rooms = null;
+            //long? offset = null;
+            //long? limit = null;
             //string sort = null;
             //string filters = null;
             //string currency = null;
@@ -197,7 +197,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.BookingSearchProperties(location, destId, destType, checkin, checkout, adults, children, rooms, offset, limit, sort, filters, currency, language, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);

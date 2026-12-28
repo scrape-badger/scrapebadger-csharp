@@ -53,7 +53,7 @@ namespace ScrapeBadger.Model
         /// <param name="filters">filters (required).</param>
         /// <param name="appliedFilters">appliedFilters (required).</param>
         /// <param name="latencyMs">latencyMs (required).</param>
-        public AutoScout24SearchResponse(string market = default(string), string sourceUrl = default(string), int totalResults = default(int), int totalPages = default(int), int page = default(int), int pageSize = 20, bool hasNextPage = default(bool), int? nextPage = default(int?), int paginationCap = 200, List<AutoScout24Listing> results = default(List<AutoScout24Listing>), Dictionary<string, Object> filters = default(Dictionary<string, Object>), Dictionary<string, Object> appliedFilters = default(Dictionary<string, Object>), int latencyMs = default(int))
+        public AutoScout24SearchResponse(string market = default(string), string sourceUrl = default(string), long totalResults = default(long), long totalPages = default(long), long page = default(long), long pageSize = 20, bool hasNextPage = default(bool), long? nextPage = default(long?), long paginationCap = 200, List<AutoScout24Listing> results = default(List<AutoScout24Listing>), Dictionary<string, Object> filters = default(Dictionary<string, Object>), Dictionary<string, Object> appliedFilters = default(Dictionary<string, Object>), long latencyMs = default(long))
         {
             // to ensure "market" is required (not null)
             if (market == null)
@@ -116,25 +116,25 @@ namespace ScrapeBadger.Model
         /// Gets or Sets TotalResults
         /// </summary>
         [DataMember(Name = "total_results", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalResults { get; set; }
+        public long TotalResults { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalPages
         /// </summary>
         [DataMember(Name = "total_pages", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalPages { get; set; }
+        public long TotalPages { get; set; }
 
         /// <summary>
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", IsRequired = true, EmitDefaultValue = true)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Gets or Sets PageSize
         /// </summary>
         [DataMember(Name = "page_size", EmitDefaultValue = false)]
-        public int PageSize { get; set; }
+        public long PageSize { get; set; }
 
         /// <summary>
         /// Gets or Sets HasNextPage
@@ -146,13 +146,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets NextPage
         /// </summary>
         [DataMember(Name = "next_page", IsRequired = true, EmitDefaultValue = true)]
-        public int? NextPage { get; set; }
+        public long? NextPage { get; set; }
 
         /// <summary>
         /// Gets or Sets PaginationCap
         /// </summary>
         [DataMember(Name = "pagination_cap", EmitDefaultValue = false)]
-        public int PaginationCap { get; set; }
+        public long PaginationCap { get; set; }
 
         /// <summary>
         /// Gets or Sets Results
@@ -176,7 +176,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets LatencyMs
         /// </summary>
         [DataMember(Name = "latency_ms", IsRequired = true, EmitDefaultValue = true)]
-        public int LatencyMs { get; set; }
+        public long LatencyMs { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -35,11 +35,11 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GoogleResolveRow" /> class.
         /// </summary>
-        /// <param name="link">link.</param>
-        /// <param name="linkToken">linkToken.</param>
-        /// <param name="retryAfterSeconds">retryAfterSeconds.</param>
-        /// <param name="error">error.</param>
-        public GoogleResolveRow(string link = default(string), string linkToken = default(string), int? retryAfterSeconds = default(int?), string error = default(string))
+        /// <param name="link">On a resolved row: the result&#39;s own URL. On any other row: the &#x60;link&#x60; that was sent, if any..</param>
+        /// <param name="linkToken">Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent..</param>
+        /// <param name="retryAfterSeconds">Set on a row that is not ready: how many seconds to wait before sending its &#x60;link_token&#x60; again. At least 1..</param>
+        /// <param name="error">Set on a failed row: why the link will not resolve. Do not send this &#x60;link_token&#x60; again..</param>
+        public GoogleResolveRow(string link = default(string), string linkToken = default(string), long? retryAfterSeconds = default(long?), string error = default(string))
         {
             this.Link = link;
             this.LinkToken = linkToken;
@@ -49,26 +49,30 @@ namespace ScrapeBadger.Model
         }
 
         /// <summary>
-        /// Gets or Sets Link
+        /// On a resolved row: the result&#39;s own URL. On any other row: the &#x60;link&#x60; that was sent, if any.
         /// </summary>
+        /// <value>On a resolved row: the result&#39;s own URL. On any other row: the &#x60;link&#x60; that was sent, if any.</value>
         [DataMember(Name = "link", EmitDefaultValue = true)]
         public string Link { get; set; }
 
         /// <summary>
-        /// Gets or Sets LinkToken
+        /// Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent.
         /// </summary>
+        /// <value>Absent on a resolved row. On a row that is not ready: the token to send next time. It can differ from the one sent, so keep the latest. On a failed row: the token that was sent.</value>
         [DataMember(Name = "link_token", EmitDefaultValue = true)]
         public string LinkToken { get; set; }
 
         /// <summary>
-        /// Gets or Sets RetryAfterSeconds
+        /// Set on a row that is not ready: how many seconds to wait before sending its &#x60;link_token&#x60; again. At least 1.
         /// </summary>
+        /// <value>Set on a row that is not ready: how many seconds to wait before sending its &#x60;link_token&#x60; again. At least 1.</value>
         [DataMember(Name = "retry_after_seconds", EmitDefaultValue = true)]
-        public int? RetryAfterSeconds { get; set; }
+        public long? RetryAfterSeconds { get; set; }
 
         /// <summary>
-        /// Gets or Sets Error
+        /// Set on a failed row: why the link will not resolve. Do not send this &#x60;link_token&#x60; again.
         /// </summary>
+        /// <value>Set on a failed row: why the link will not resolve. Do not send this &#x60;link_token&#x60; again.</value>
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public string Error { get; set; }
 

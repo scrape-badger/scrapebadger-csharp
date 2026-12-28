@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Languages** | **string** |  | 
-**Stars** | **List&lt;int&gt;** |  | 
+**Stars** | **List&lt;long&gt;** |  | 
 **Date** | **string** |  | [optional] 
 **Sort** | **string** |  | 
 **Verified** | **bool** |  | 

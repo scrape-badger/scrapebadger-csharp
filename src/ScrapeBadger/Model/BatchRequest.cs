@@ -41,7 +41,7 @@ namespace ScrapeBadger.Model
         /// Initializes a new instance of the <see cref="BatchRequest" /> class.
         /// </summary>
         /// <param name="requests">requests (required).</param>
-        /// <param name="callbackUrl">callbackUrl.</param>
+        /// <param name="callbackUrl">Webhook for every item..</param>
         public BatchRequest(List<BatchItem> requests = default(List<BatchItem>), string callbackUrl = default(string))
         {
             // to ensure "requests" is required (not null)
@@ -60,8 +60,9 @@ namespace ScrapeBadger.Model
         public List<BatchItem> Requests { get; set; }
 
         /// <summary>
-        /// Gets or Sets CallbackUrl
+        /// Webhook for every item.
         /// </summary>
+        /// <value>Webhook for every item.</value>
         [DataMember(Name = "callback_url", EmitDefaultValue = true)]
         public string CallbackUrl { get; set; }
 

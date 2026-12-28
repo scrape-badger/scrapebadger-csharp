@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="positive">positive (required).</param>
         /// <param name="negative">negative (required).</param>
         /// <param name="neutral">neutral (required).</param>
-        public AllegroFeature(string id = default(string), string label = default(string), string sentiment = default(string), int mentions = default(int), int positive = default(int), int negative = default(int), int neutral = default(int))
+        public AllegroFeature(string id = default(string), string label = default(string), string sentiment = default(string), long mentions = default(long), long positive = default(long), long negative = default(long), long neutral = default(long))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -95,25 +95,25 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Mentions
         /// </summary>
         [DataMember(Name = "mentions", IsRequired = true, EmitDefaultValue = true)]
-        public int Mentions { get; set; }
+        public long Mentions { get; set; }
 
         /// <summary>
         /// Gets or Sets Positive
         /// </summary>
         [DataMember(Name = "positive", IsRequired = true, EmitDefaultValue = true)]
-        public int Positive { get; set; }
+        public long Positive { get; set; }
 
         /// <summary>
         /// Gets or Sets Negative
         /// </summary>
         [DataMember(Name = "negative", IsRequired = true, EmitDefaultValue = true)]
-        public int Negative { get; set; }
+        public long Negative { get; set; }
 
         /// <summary>
         /// Gets or Sets Neutral
         /// </summary>
         [DataMember(Name = "neutral", IsRequired = true, EmitDefaultValue = true)]
-        public int Neutral { get; set; }
+        public long Neutral { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

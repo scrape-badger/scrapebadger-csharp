@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Position** | **int** |  | 
+**Position** | **long** |  | 
 **Name** | **string** |  | 
 **FullName** | **string** |  | 
 **Owner** | [**GitHubAccountPreview**](GitHubAccountPreview.md) |  | 
 **Link** | **string** |  | 
-**Id** | **int?** |  | [optional] 
+**Id** | **long?** |  | [optional] 
 **Description** | **string** |  | [optional] 
 **Language** | **string** |  | [optional] 
 **LanguageColor** | **string** |  | [optional] 
-**Stars** | **int?** |  | [optional] 
-**Forks** | **int?** |  | [optional] 
-**Issues** | **int?** |  | [optional] 
-**PullRequests** | **int?** |  | [optional] 
+**Stars** | **long?** |  | [optional] 
+**Forks** | **long?** |  | [optional] 
+**Issues** | **long?** |  | [optional] 
+**PullRequests** | **long?** |  | [optional] 
 **StarsApproximate** | **bool?** |  | [optional] 
 **ForksApproximate** | **bool?** |  | [optional] 
 **IssuesApproximate** | **bool?** |  | [optional] 
@@ -25,9 +25,9 @@ Name | Type | Description | Notes
 **IsFork** | **bool?** |  | [optional] 
 **License** | **string** |  | [optional] 
 **Topics** | **List&lt;string&gt;** |  | [optional] 
-**Participation** | **List&lt;int&gt;** |  | [optional] 
-**UpdatedAt** | **string** |  | [optional] 
-**UpdatedUtc** | **decimal?** |  | [optional] 
+**Participation** | **List&lt;long&gt;** |  | [optional] 
+**UpdatedAt** | **DateTime?** |  | [optional] 
+**UpdatedUtc** | **double?** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

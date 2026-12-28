@@ -52,7 +52,7 @@ namespace ScrapeBadger.Model
         /// <param name="links">links.</param>
         /// <param name="createdAt">createdAt.</param>
         /// <param name="createdUtc">createdUtc.</param>
-        public GitHubActivityRow(string text = default(string), int? count = default(int?), string title = default(string), string link = default(string), string repository = default(string), string repositoryLink = default(string), List<GitHubTextLink> links = default(List<GitHubTextLink>), string createdAt = default(string), decimal? createdUtc = default(decimal?))
+        public GitHubActivityRow(string text = default(string), long? count = default(long?), string title = default(string), string link = default(string), string repository = default(string), string repositoryLink = default(string), List<GitHubTextLink> links = default(List<GitHubTextLink>), DateTime? createdAt = default(DateTime?), double? createdUtc = default(double?))
         {
             // to ensure "text" is required (not null)
             if (text == null)
@@ -81,7 +81,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Count
         /// </summary>
         [DataMember(Name = "count", EmitDefaultValue = true)]
-        public int? Count { get; set; }
+        public long? Count { get; set; }
 
         /// <summary>
         /// Gets or Sets Title
@@ -117,13 +117,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreatedAt
         /// </summary>
         [DataMember(Name = "created_at", EmitDefaultValue = true)]
-        public string CreatedAt { get; set; }
+        public DateTime? CreatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedUtc
         /// </summary>
         [DataMember(Name = "created_utc", EmitDefaultValue = true)]
-        public decimal? CreatedUtc { get; set; }
+        public double? CreatedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

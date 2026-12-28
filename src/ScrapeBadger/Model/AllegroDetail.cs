@@ -120,7 +120,7 @@ namespace ScrapeBadger.Model
         /// <param name="returnDays">returnDays (required).</param>
         /// <param name="sellerRating">sellerRating (required).</param>
         /// <param name="reviews">reviews (required).</param>
-        public AllegroDetail(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), decimal? rating = default(decimal?), int? ratingCount = default(int?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string offerStatus = @"", string originalTitle = @"", bool? buyNow = default(bool?), int? buyerCount = default(int?), int? offerCount = default(int?), string productOffersUrl = @"", string dispatchCountry = @"", string dispatchCountryName = @"", bool? foreignDispatch = default(bool?), string handlingTimeLabel = @"", string cheapestDeliveryPrice = default(string), string priceWithDeliveryLabel = @"", string warrantyPeriodLabel = @"", string warrantyTypeLabel = @"", string impliedWarrantyPeriodLabel = @"", string businessImpliedWarrantyPeriodLabel = @"", string withdrawalPeriodLabel = @"", string returnCostLabel = @"", bool? sellerCompanyVerified = default(bool?), int? sellerPositiveCountLastYear = default(int?), int? sellerNegativeCountLastYear = default(int?), decimal? sellerPositivePercentLastYear = default(decimal?), decimal? sellerNegativePercentLastYear = default(decimal?), string startedAt = default(string), decimal? startedUtc = default(decimal?), string endingAt = default(string), decimal? endingUtc = default(decimal?), string endedAt = default(string), decimal? endedUtc = default(decimal?), string productName = @"", string sellerLogo = @"", bool? pharmacy = default(bool?), bool? auction = default(bool?), string categoryId = @"", string categoryName = @"", string shippingCountry = @"", List<AllegroGalleryImage> gallery = default(List<AllegroGalleryImage>), List<AllegroShippingOption> shippingOptions = default(List<AllegroShippingOption>), string returnPolicyUrl = default(string), string returnPolicyCategory = default(string), List<string> returnMethods = default(List<string>), string popularity = default(string), string popularityTooltip = default(string), string stockLabel = default(string), string stockType = default(string), bool? stockHidden = default(bool?), int? purchaseLimit = default(int?), bool? verifiedInternationalSeller = default(bool?), string ratingLabel = default(string), int? reviewCount = default(int?), int? deletedRatingCount = default(int?), Dictionary<string, AllegroRatingBucket> ratingDistribution = default(Dictionary<string, AllegroRatingBucket>), List<AllegroFeature> features = default(List<AllegroFeature>), List<AllegroBreadcrumb> breadcrumbs = default(List<AllegroBreadcrumb>), string deliveryCostLabel = default(string), string sellerUrl = default(string), bool? privateSeller = default(bool?), string market = default(string), string gtin = default(string), string brand = default(string), string description = default(string), List<string> images = default(List<string>), string condition = default(string), string availability = default(string), int? stock = default(int?), int? returnDays = default(int?), string sellerRating = default(string), List<AllegroReview> reviews = default(List<AllegroReview>))
+        public AllegroDetail(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), double? rating = default(double?), long? ratingCount = default(long?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string offerStatus = @"", string originalTitle = @"", bool? buyNow = default(bool?), long? buyerCount = default(long?), long? offerCount = default(long?), string productOffersUrl = @"", string dispatchCountry = @"", string dispatchCountryName = @"", bool? foreignDispatch = default(bool?), string handlingTimeLabel = @"", string cheapestDeliveryPrice = default(string), string priceWithDeliveryLabel = @"", string warrantyPeriodLabel = @"", string warrantyTypeLabel = @"", string impliedWarrantyPeriodLabel = @"", string businessImpliedWarrantyPeriodLabel = @"", string withdrawalPeriodLabel = @"", string returnCostLabel = @"", bool? sellerCompanyVerified = default(bool?), long? sellerPositiveCountLastYear = default(long?), long? sellerNegativeCountLastYear = default(long?), double? sellerPositivePercentLastYear = default(double?), double? sellerNegativePercentLastYear = default(double?), string startedAt = default(string), double? startedUtc = default(double?), string endingAt = default(string), double? endingUtc = default(double?), string endedAt = default(string), double? endedUtc = default(double?), string productName = @"", string sellerLogo = @"", bool? pharmacy = default(bool?), bool? auction = default(bool?), string categoryId = @"", string categoryName = @"", string shippingCountry = @"", List<AllegroGalleryImage> gallery = default(List<AllegroGalleryImage>), List<AllegroShippingOption> shippingOptions = default(List<AllegroShippingOption>), string returnPolicyUrl = default(string), string returnPolicyCategory = default(string), List<string> returnMethods = default(List<string>), string popularity = default(string), string popularityTooltip = default(string), string stockLabel = default(string), string stockType = default(string), bool? stockHidden = default(bool?), long? purchaseLimit = default(long?), bool? verifiedInternationalSeller = default(bool?), string ratingLabel = default(string), long? reviewCount = default(long?), long? deletedRatingCount = default(long?), Dictionary<string, AllegroRatingBucket> ratingDistribution = default(Dictionary<string, AllegroRatingBucket>), List<AllegroFeature> features = default(List<AllegroFeature>), List<AllegroBreadcrumb> breadcrumbs = default(List<AllegroBreadcrumb>), string deliveryCostLabel = default(string), string sellerUrl = default(string), bool? privateSeller = default(bool?), string market = default(string), string gtin = default(string), string brand = default(string), string description = default(string), List<string> images = default(List<string>), string condition = default(string), string availability = default(string), long? stock = default(long?), long? returnDays = default(long?), string sellerRating = default(string), List<AllegroReview> reviews = default(List<AllegroReview>))
         {
             // to ensure "offerId" is required (not null)
             if (offerId == null)
@@ -495,13 +495,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Rating
         /// </summary>
         [DataMember(Name = "rating", IsRequired = true, EmitDefaultValue = true)]
-        public decimal? Rating { get; set; }
+        public double? Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets RatingCount
         /// </summary>
         [DataMember(Name = "rating_count", IsRequired = true, EmitDefaultValue = true)]
-        public int? RatingCount { get; set; }
+        public long? RatingCount { get; set; }
 
         /// <summary>
         /// Gets or Sets Parameters
@@ -531,13 +531,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets BuyerCount
         /// </summary>
         [DataMember(Name = "buyer_count", EmitDefaultValue = true)]
-        public int? BuyerCount { get; set; }
+        public long? BuyerCount { get; set; }
 
         /// <summary>
         /// Gets or Sets OfferCount
         /// </summary>
         [DataMember(Name = "offer_count", EmitDefaultValue = true)]
-        public int? OfferCount { get; set; }
+        public long? OfferCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductOffersUrl
@@ -627,25 +627,25 @@ namespace ScrapeBadger.Model
         /// Gets or Sets SellerPositiveCountLastYear
         /// </summary>
         [DataMember(Name = "seller_positive_count_last_year", EmitDefaultValue = true)]
-        public int? SellerPositiveCountLastYear { get; set; }
+        public long? SellerPositiveCountLastYear { get; set; }
 
         /// <summary>
         /// Gets or Sets SellerNegativeCountLastYear
         /// </summary>
         [DataMember(Name = "seller_negative_count_last_year", EmitDefaultValue = true)]
-        public int? SellerNegativeCountLastYear { get; set; }
+        public long? SellerNegativeCountLastYear { get; set; }
 
         /// <summary>
         /// Gets or Sets SellerPositivePercentLastYear
         /// </summary>
         [DataMember(Name = "seller_positive_percent_last_year", EmitDefaultValue = true)]
-        public decimal? SellerPositivePercentLastYear { get; set; }
+        public double? SellerPositivePercentLastYear { get; set; }
 
         /// <summary>
         /// Gets or Sets SellerNegativePercentLastYear
         /// </summary>
         [DataMember(Name = "seller_negative_percent_last_year", EmitDefaultValue = true)]
-        public decimal? SellerNegativePercentLastYear { get; set; }
+        public double? SellerNegativePercentLastYear { get; set; }
 
         /// <summary>
         /// Gets or Sets StartedAt
@@ -657,7 +657,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets StartedUtc
         /// </summary>
         [DataMember(Name = "started_utc", EmitDefaultValue = true)]
-        public decimal? StartedUtc { get; set; }
+        public double? StartedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets EndingAt
@@ -669,7 +669,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets EndingUtc
         /// </summary>
         [DataMember(Name = "ending_utc", EmitDefaultValue = true)]
-        public decimal? EndingUtc { get; set; }
+        public double? EndingUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets EndedAt
@@ -681,7 +681,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets EndedUtc
         /// </summary>
         [DataMember(Name = "ended_utc", EmitDefaultValue = true)]
-        public decimal? EndedUtc { get; set; }
+        public double? EndedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductName
@@ -789,7 +789,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PurchaseLimit
         /// </summary>
         [DataMember(Name = "purchase_limit", IsRequired = true, EmitDefaultValue = true)]
-        public int? PurchaseLimit { get; set; }
+        public long? PurchaseLimit { get; set; }
 
         /// <summary>
         /// Gets or Sets VerifiedInternationalSeller
@@ -807,13 +807,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ReviewCount
         /// </summary>
         [DataMember(Name = "review_count", IsRequired = true, EmitDefaultValue = true)]
-        public int? ReviewCount { get; set; }
+        public long? ReviewCount { get; set; }
 
         /// <summary>
         /// Gets or Sets DeletedRatingCount
         /// </summary>
         [DataMember(Name = "deleted_rating_count", IsRequired = true, EmitDefaultValue = true)]
-        public int? DeletedRatingCount { get; set; }
+        public long? DeletedRatingCount { get; set; }
 
         /// <summary>
         /// Gets or Sets RatingDistribution
@@ -897,13 +897,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Stock
         /// </summary>
         [DataMember(Name = "stock", IsRequired = true, EmitDefaultValue = true)]
-        public int? Stock { get; set; }
+        public long? Stock { get; set; }
 
         /// <summary>
         /// Gets or Sets ReturnDays
         /// </summary>
         [DataMember(Name = "return_days", IsRequired = true, EmitDefaultValue = true)]
-        public int? ReturnDays { get; set; }
+        public long? ReturnDays { get; set; }
 
         /// <summary>
         /// Gets or Sets SellerRating

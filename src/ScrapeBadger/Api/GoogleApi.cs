@@ -44,7 +44,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGetAuthorCitationsPerYearChart(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGetAuthorCitationsPerYearChart(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get author citations-per-year chart
@@ -63,7 +63,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGetAuthorCitationsPerYearChartWithHttpInfo(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGetAuthorCitationsPerYearChartWithHttpInfo(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get business posts
         /// </summary>
@@ -78,7 +78,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGetBusinessPosts(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGetBusinessPosts(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get business posts
@@ -97,7 +97,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGetBusinessPostsWithHttpInfo(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGetBusinessPostsWithHttpInfo(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get citation formats for a Scholar paper
         /// </summary>
@@ -115,7 +115,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGetCitationFormatsForAScholarPaper(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGetCitationFormatsForAScholarPaper(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get citation formats for a Scholar paper
@@ -134,7 +134,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGetCitationFormatsForAScholarPaperWithHttpInfo(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGetCitationFormatsForAScholarPaperWithHttpInfo(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get place details
         /// </summary>
@@ -151,7 +151,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGetPlaceDetails(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGetPlaceDetails(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get place details
@@ -172,7 +172,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGetPlaceDetailsWithHttpInfo(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGetPlaceDetailsWithHttpInfo(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get place photos
         /// </summary>
@@ -188,7 +188,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGetPlacePhotos(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGetPlacePhotos(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get place photos
@@ -208,7 +208,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGetPlacePhotosWithHttpInfo(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGetPlacePhotosWithHttpInfo(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get place reviews
         /// </summary>
@@ -226,7 +226,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGetPlaceReviews(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), int? results = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGetPlaceReviews(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), long? results = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get place reviews
@@ -248,7 +248,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGetPlaceReviewsWithHttpInfo(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), int? results = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGetPlaceReviewsWithHttpInfo(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), long? results = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get Scholar author profile
         /// </summary>
@@ -268,7 +268,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGetScholarAuthorProfile(string authorId, string hl = default(string), int? cstart = default(int?), int? pagesize = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGetScholarAuthorProfile(string authorId, string hl = default(string), long? cstart = default(long?), long? pagesize = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get Scholar author profile
@@ -289,7 +289,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGetScholarAuthorProfileWithHttpInfo(string authorId, string hl = default(string), int? cstart = default(int?), int? pagesize = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGetScholarAuthorProfileWithHttpInfo(string authorId, string hl = default(string), long? cstart = default(long?), long? pagesize = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Get stock/index quote
         /// </summary>
@@ -307,7 +307,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGetStockIndexQuote(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGetStockIndexQuote(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get stock/index quote
@@ -326,7 +326,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGetStockIndexQuoteWithHttpInfo(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGetStockIndexQuoteWithHttpInfo(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google AI Mode search
         /// </summary>
@@ -350,7 +350,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleAiModeSearch(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleAiModeSearch(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), double? lat = default(double?), double? lon = default(double?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google AI Mode search
@@ -375,7 +375,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleAiModeSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleAiModeSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), double? lat = default(double?), double? lon = default(double?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google AI Overview (inline SERP block)
         /// </summary>
@@ -394,7 +394,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleAiOverviewInlineSerpBlock(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleAiOverviewInlineSerpBlock(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google AI Overview (inline SERP block)
@@ -414,7 +414,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfo(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfo(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google Flights calendar — cheapest fare per date
         /// </summary>
@@ -446,7 +446,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleFlightsCalendarCheapestFarePerDate(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), int? tripLengthDays = default(int?), string returnDateFrom = default(string), string returnDateTo = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleFlightsCalendarCheapestFarePerDate(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), long? tripLengthDays = default(long?), string returnDateFrom = default(string), string returnDateTo = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google Flights calendar — cheapest fare per date
@@ -479,7 +479,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfo(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), int? tripLengthDays = default(int?), string returnDateFrom = default(string), string returnDateTo = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfo(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), long? tripLengthDays = default(long?), string returnDateFrom = default(string), string returnDateTo = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google Flights search
         /// </summary>
@@ -512,7 +512,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleFlightsSearch(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), int? maxPrice = default(int?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleFlightsSearch(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), long? maxPrice = default(long?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google Flights search
@@ -546,7 +546,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleFlightsSearchWithHttpInfo(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), int? maxPrice = default(int?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleFlightsSearchWithHttpInfo(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), long? maxPrice = default(long?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google Lens visual search
         /// </summary>
@@ -571,7 +571,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleLensVisualSearch(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleLensVisualSearch(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google Lens visual search
@@ -597,7 +597,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleLensVisualSearchWithHttpInfo(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleLensVisualSearchWithHttpInfo(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google Light web search
         /// </summary>
@@ -621,8 +621,8 @@ namespace ScrapeBadger.Api
         /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -659,7 +659,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleLightWebSearch(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), int? filter = default(int?), int? nfpr = default(int?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleLightWebSearch(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), long? filter = default(long?), long? nfpr = default(long?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google Light web search
@@ -684,8 +684,8 @@ namespace ScrapeBadger.Api
         /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -722,7 +722,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleLightWebSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), int? filter = default(int?), int? nfpr = default(int?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleLightWebSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), long? filter = default(long?), long? nfpr = default(long?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google scraper health check
         /// </summary>
@@ -779,7 +779,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleSearchSuggestions(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleSearchSuggestions(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google search suggestions
@@ -799,7 +799,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleSearchSuggestionsWithHttpInfo(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleSearchSuggestionsWithHttpInfo(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google Shorts search
         /// </summary>
@@ -821,7 +821,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleShortsSearch(string q, string gl = default(string), string hl = default(string), string domain = default(string), int? num = default(int?), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleShortsSearch(string q, string gl = default(string), string hl = default(string), string domain = default(string), long? num = default(long?), long? start = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google Shorts search
@@ -844,7 +844,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleShortsSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), string domain = default(string), int? num = default(int?), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleShortsSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), string domain = default(string), long? num = default(long?), long? start = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Google web search
         /// </summary>
@@ -880,8 +880,8 @@ namespace ScrapeBadger.Api
         /// <param name="mode"> (optional, default to full)</param>
         /// <param name="expandRelatedQuestions">Open all People Also Ask answers (true) or the first N (0-99). (optional)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -909,7 +909,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleGoogleWebSearch(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), int? filter = default(int?), int? nfpr = default(int?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleGoogleWebSearch(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), long? filter = default(long?), long? nfpr = default(long?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Google web search
@@ -946,8 +946,8 @@ namespace ScrapeBadger.Api
         /// <param name="mode"> (optional, default to full)</param>
         /// <param name="expandRelatedQuestions">Open all People Also Ask answers (true) or the first N (0-99). (optional)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -975,7 +975,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleGoogleWebSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), int? filter = default(int?), int? nfpr = default(int?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleGoogleWebSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), long? filter = default(long?), long? nfpr = default(long?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Hotel details
         /// </summary>
@@ -995,7 +995,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleHotelDetails(string propertyToken, string checkIn, string checkOut, int? adults = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleHotelDetails(string propertyToken, string checkIn, string checkOut, long? adults = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Hotel details
@@ -1019,7 +1019,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleHotelDetailsWithHttpInfo(string propertyToken, string checkIn, string checkOut, int? adults = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleHotelDetailsWithHttpInfo(string propertyToken, string checkIn, string checkOut, long? adults = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Immersive product detail
         /// </summary>
@@ -1046,7 +1046,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleImmersiveProductDetail(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleImmersiveProductDetail(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Immersive product detail
@@ -1074,7 +1074,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleImmersiveProductDetailWithHttpInfo(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleImmersiveProductDetailWithHttpInfo(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Interest by region
         /// </summary>
@@ -1089,7 +1089,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleInterestByRegion(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleInterestByRegion(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Interest by region
@@ -1108,7 +1108,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleInterestByRegionWithHttpInfo(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleInterestByRegionWithHttpInfo(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Interest over time
         /// </summary>
@@ -1124,7 +1124,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleInterestOverTime(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleInterestOverTime(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Interest over time
@@ -1144,7 +1144,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleInterestOverTimeWithHttpInfo(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleInterestOverTimeWithHttpInfo(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Multi-seller offers by barcode
         /// </summary>
@@ -1165,7 +1165,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleMultiSellerOffersByBarcode(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleMultiSellerOffersByBarcode(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Multi-seller offers by barcode
@@ -1187,7 +1187,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleMultiSellerOffersByBarcodeWithHttpInfo(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleMultiSellerOffersByBarcodeWithHttpInfo(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// News by topic
         /// </summary>
@@ -1204,7 +1204,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleNewsByTopic(string topic, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleNewsByTopic(string topic, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// News by topic
@@ -1225,7 +1225,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleNewsByTopicWithHttpInfo(string topic, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleNewsByTopicWithHttpInfo(string topic, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Patent details
         /// </summary>
@@ -1239,7 +1239,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GooglePatentDetails(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GooglePatentDetails(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Patent details
@@ -1257,7 +1257,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GooglePatentDetailsWithHttpInfo(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GooglePatentDetailsWithHttpInfo(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Related topics &amp; queries
         /// </summary>
@@ -1275,7 +1275,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleRelatedTopicsQueries(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleRelatedTopicsQueries(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Related topics &amp; queries
@@ -1294,7 +1294,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleRelatedTopicsQueriesWithHttpInfo(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleRelatedTopicsQueriesWithHttpInfo(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Resolve
         /// </summary>
@@ -1340,7 +1340,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchGoogleImages(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchGoogleImages(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Google Images
@@ -1366,7 +1366,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchGoogleImagesWithHttpInfo(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchGoogleImagesWithHttpInfo(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search Google Jobs
         /// </summary>
@@ -1398,7 +1398,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchGoogleJobs(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchGoogleJobs(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Google Jobs
@@ -1431,7 +1431,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchGoogleJobsWithHttpInfo(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchGoogleJobsWithHttpInfo(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search Google Maps places
         /// </summary>
@@ -1450,7 +1450,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchGoogleMapsPlaces(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchGoogleMapsPlaces(string q, string ll = default(string), string gl = default(string), string hl = default(string), long? start = default(long?), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Google Maps places
@@ -1473,7 +1473,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchGoogleMapsPlacesWithHttpInfo(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchGoogleMapsPlacesWithHttpInfo(string q, string ll = default(string), string gl = default(string), string hl = default(string), long? start = default(long?), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search Google News
         /// </summary>
@@ -1490,7 +1490,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchGoogleNews(string q, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchGoogleNews(string q, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Google News
@@ -1511,7 +1511,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchGoogleNewsWithHttpInfo(string q, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchGoogleNewsWithHttpInfo(string q, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search Google Scholar
         /// </summary>
@@ -1534,7 +1534,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchGoogleScholar(string q, string hl = default(string), int? asYlo = default(int?), int? asYhi = default(int?), string asSdt = default(string), int? page = default(int?), int? num = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchGoogleScholar(string q, string hl = default(string), long? asYlo = default(long?), long? asYhi = default(long?), string asSdt = default(string), long? page = default(long?), long? num = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Google Scholar
@@ -1558,7 +1558,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchGoogleScholarWithHttpInfo(string q, string hl = default(string), int? asYlo = default(int?), int? asYhi = default(int?), string asSdt = default(string), int? page = default(int?), int? num = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchGoogleScholarWithHttpInfo(string q, string hl = default(string), long? asYlo = default(long?), long? asYhi = default(long?), string asSdt = default(string), long? page = default(long?), long? num = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search Google Videos
         /// </summary>
@@ -1580,7 +1580,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchGoogleVideos(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchGoogleVideos(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Google Videos
@@ -1603,7 +1603,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchGoogleVideosWithHttpInfo(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchGoogleVideosWithHttpInfo(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search hotels
         /// </summary>
@@ -1631,7 +1631,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchHotels(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchHotels(string q, string checkIn, string checkOut, long? adults = default(long?), long? children = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search hotels
@@ -1660,7 +1660,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchHotelsWithHttpInfo(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchHotelsWithHttpInfo(string q, string checkIn, string checkOut, long? adults = default(long?), long? children = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search patents
         /// </summary>
@@ -1688,7 +1688,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchPatents(string q, int? page = default(int?), int? num = default(int?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchPatents(string q, long? page = default(long?), long? num = default(long?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search patents
@@ -1717,7 +1717,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchPatentsWithHttpInfo(string q, int? page = default(int?), int? num = default(int?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchPatentsWithHttpInfo(string q, long? page = default(long?), long? num = default(long?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search products
         /// </summary>
@@ -1735,7 +1735,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchProducts(string q, string gl = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchProducts(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search products
@@ -1757,7 +1757,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchProductsWithHttpInfo(string q, string gl = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchProductsWithHttpInfo(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search Scholar author profiles
         /// </summary>
@@ -1777,7 +1777,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchScholarAuthorProfiles(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchScholarAuthorProfiles(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search Scholar author profiles
@@ -1798,7 +1798,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchScholarAuthorProfilesWithHttpInfo(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchScholarAuthorProfilesWithHttpInfo(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Trending news
         /// </summary>
@@ -1814,7 +1814,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleTrendingNews(string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleTrendingNews(string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Trending news
@@ -1834,7 +1834,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleTrendingNewsWithHttpInfo(string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleTrendingNewsWithHttpInfo(string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Trending searches
         /// </summary>
@@ -1848,7 +1848,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleTrendingSearches(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleTrendingSearches(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Trending searches
@@ -1866,7 +1866,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleTrendingSearchesWithHttpInfo(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleTrendingSearchesWithHttpInfo(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Trends topic autocomplete
         /// </summary>
@@ -1885,7 +1885,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleTrendsTopicAutocomplete(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleTrendsTopicAutocomplete(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Trends topic autocomplete
@@ -1905,7 +1905,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleTrendsTopicAutocompleteWithHttpInfo(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleTrendsTopicAutocompleteWithHttpInfo(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         #endregion Synchronous Operations
     }
 
@@ -1933,7 +1933,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGetAuthorCitationsPerYearChartAsync(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGetAuthorCitationsPerYearChartAsync(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get author citations-per-year chart
@@ -1953,7 +1953,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetAuthorCitationsPerYearChartWithHttpInfoAsync(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetAuthorCitationsPerYearChartWithHttpInfoAsync(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get business posts
         /// </summary>
@@ -1972,7 +1972,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGetBusinessPostsAsync(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGetBusinessPostsAsync(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get business posts
@@ -1992,7 +1992,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetBusinessPostsWithHttpInfoAsync(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetBusinessPostsWithHttpInfoAsync(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get citation formats for a Scholar paper
         /// </summary>
@@ -2011,7 +2011,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGetCitationFormatsForAScholarPaperAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGetCitationFormatsForAScholarPaperAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get citation formats for a Scholar paper
@@ -2031,7 +2031,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetCitationFormatsForAScholarPaperWithHttpInfoAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetCitationFormatsForAScholarPaperWithHttpInfoAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get place details
         /// </summary>
@@ -2052,7 +2052,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGetPlaceDetailsAsync(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGetPlaceDetailsAsync(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get place details
@@ -2074,7 +2074,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetPlaceDetailsWithHttpInfoAsync(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetPlaceDetailsWithHttpInfoAsync(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get place photos
         /// </summary>
@@ -2094,7 +2094,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGetPlacePhotosAsync(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGetPlacePhotosAsync(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get place photos
@@ -2115,7 +2115,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetPlacePhotosWithHttpInfoAsync(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetPlacePhotosWithHttpInfoAsync(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get place reviews
         /// </summary>
@@ -2137,7 +2137,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGetPlaceReviewsAsync(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), int? results = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGetPlaceReviewsAsync(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), long? results = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get place reviews
@@ -2160,7 +2160,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetPlaceReviewsWithHttpInfoAsync(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), int? results = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetPlaceReviewsWithHttpInfoAsync(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), long? results = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get Scholar author profile
         /// </summary>
@@ -2181,7 +2181,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGetScholarAuthorProfileAsync(string authorId, string hl = default(string), int? cstart = default(int?), int? pagesize = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGetScholarAuthorProfileAsync(string authorId, string hl = default(string), long? cstart = default(long?), long? pagesize = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get Scholar author profile
@@ -2203,7 +2203,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetScholarAuthorProfileWithHttpInfoAsync(string authorId, string hl = default(string), int? cstart = default(int?), int? pagesize = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetScholarAuthorProfileWithHttpInfoAsync(string authorId, string hl = default(string), long? cstart = default(long?), long? pagesize = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Get stock/index quote
         /// </summary>
@@ -2222,7 +2222,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGetStockIndexQuoteAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGetStockIndexQuoteAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get stock/index quote
@@ -2242,7 +2242,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetStockIndexQuoteWithHttpInfoAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGetStockIndexQuoteWithHttpInfoAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google AI Mode search
         /// </summary>
@@ -2267,7 +2267,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleAiModeSearchAsync(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleAiModeSearchAsync(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), double? lat = default(double?), double? lon = default(double?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google AI Mode search
@@ -2293,7 +2293,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleAiModeSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleAiModeSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), double? lat = default(double?), double? lon = default(double?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google AI Overview (inline SERP block)
         /// </summary>
@@ -2313,7 +2313,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleAiOverviewInlineSerpBlockAsync(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleAiOverviewInlineSerpBlockAsync(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google AI Overview (inline SERP block)
@@ -2334,7 +2334,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google Flights calendar — cheapest fare per date
         /// </summary>
@@ -2367,7 +2367,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleFlightsCalendarCheapestFarePerDateAsync(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), int? tripLengthDays = default(int?), string returnDateFrom = default(string), string returnDateTo = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleFlightsCalendarCheapestFarePerDateAsync(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), long? tripLengthDays = default(long?), string returnDateFrom = default(string), string returnDateTo = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google Flights calendar — cheapest fare per date
@@ -2401,7 +2401,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfoAsync(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), int? tripLengthDays = default(int?), string returnDateFrom = default(string), string returnDateTo = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfoAsync(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), long? tripLengthDays = default(long?), string returnDateFrom = default(string), string returnDateTo = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google Flights search
         /// </summary>
@@ -2435,7 +2435,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleFlightsSearchAsync(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), int? maxPrice = default(int?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleFlightsSearchAsync(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), long? maxPrice = default(long?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google Flights search
@@ -2470,7 +2470,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleFlightsSearchWithHttpInfoAsync(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), int? maxPrice = default(int?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleFlightsSearchWithHttpInfoAsync(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), long? maxPrice = default(long?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google Lens visual search
         /// </summary>
@@ -2496,7 +2496,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleLensVisualSearchAsync(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleLensVisualSearchAsync(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google Lens visual search
@@ -2523,7 +2523,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleLensVisualSearchWithHttpInfoAsync(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleLensVisualSearchWithHttpInfoAsync(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google Light web search
         /// </summary>
@@ -2547,8 +2547,8 @@ namespace ScrapeBadger.Api
         /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -2586,7 +2586,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleLightWebSearchAsync(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), int? filter = default(int?), int? nfpr = default(int?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleLightWebSearchAsync(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), long? filter = default(long?), long? nfpr = default(long?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google Light web search
@@ -2611,8 +2611,8 @@ namespace ScrapeBadger.Api
         /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -2650,7 +2650,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleLightWebSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), int? filter = default(int?), int? nfpr = default(int?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleLightWebSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), long? filter = default(long?), long? nfpr = default(long?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google scraper health check
         /// </summary>
@@ -2712,7 +2712,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleSearchSuggestionsAsync(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleSearchSuggestionsAsync(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google search suggestions
@@ -2733,7 +2733,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleSearchSuggestionsWithHttpInfoAsync(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleSearchSuggestionsWithHttpInfoAsync(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google Shorts search
         /// </summary>
@@ -2756,7 +2756,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleShortsSearchAsync(string q, string gl = default(string), string hl = default(string), string domain = default(string), int? num = default(int?), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleShortsSearchAsync(string q, string gl = default(string), string hl = default(string), string domain = default(string), long? num = default(long?), long? start = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google Shorts search
@@ -2780,7 +2780,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleShortsSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string domain = default(string), int? num = default(int?), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleShortsSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string domain = default(string), long? num = default(long?), long? start = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Google web search
         /// </summary>
@@ -2816,8 +2816,8 @@ namespace ScrapeBadger.Api
         /// <param name="mode"> (optional, default to full)</param>
         /// <param name="expandRelatedQuestions">Open all People Also Ask answers (true) or the first N (0-99). (optional)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -2846,7 +2846,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleGoogleWebSearchAsync(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), int? filter = default(int?), int? nfpr = default(int?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleGoogleWebSearchAsync(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), long? filter = default(long?), long? nfpr = default(long?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Google web search
@@ -2883,8 +2883,8 @@ namespace ScrapeBadger.Api
         /// <param name="mode"> (optional, default to full)</param>
         /// <param name="expandRelatedQuestions">Open all People Also Ask answers (true) or the first N (0-99). (optional)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -2913,7 +2913,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleWebSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), int? filter = default(int?), int? nfpr = default(int?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleGoogleWebSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), long? filter = default(long?), long? nfpr = default(long?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Hotel details
         /// </summary>
@@ -2937,7 +2937,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleHotelDetailsAsync(string propertyToken, string checkIn, string checkOut, int? adults = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleHotelDetailsAsync(string propertyToken, string checkIn, string checkOut, long? adults = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Hotel details
@@ -2962,7 +2962,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleHotelDetailsWithHttpInfoAsync(string propertyToken, string checkIn, string checkOut, int? adults = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleHotelDetailsWithHttpInfoAsync(string propertyToken, string checkIn, string checkOut, long? adults = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Immersive product detail
         /// </summary>
@@ -2990,7 +2990,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleImmersiveProductDetailAsync(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleImmersiveProductDetailAsync(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Immersive product detail
@@ -3019,7 +3019,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleImmersiveProductDetailWithHttpInfoAsync(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleImmersiveProductDetailWithHttpInfoAsync(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Interest by region
         /// </summary>
@@ -3038,7 +3038,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleInterestByRegionAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleInterestByRegionAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Interest by region
@@ -3058,7 +3058,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleInterestByRegionWithHttpInfoAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleInterestByRegionWithHttpInfoAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Interest over time
         /// </summary>
@@ -3078,7 +3078,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleInterestOverTimeAsync(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleInterestOverTimeAsync(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Interest over time
@@ -3099,7 +3099,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleInterestOverTimeWithHttpInfoAsync(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleInterestOverTimeWithHttpInfoAsync(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Multi-seller offers by barcode
         /// </summary>
@@ -3121,7 +3121,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleMultiSellerOffersByBarcodeAsync(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleMultiSellerOffersByBarcodeAsync(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Multi-seller offers by barcode
@@ -3144,7 +3144,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleMultiSellerOffersByBarcodeWithHttpInfoAsync(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleMultiSellerOffersByBarcodeWithHttpInfoAsync(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// News by topic
         /// </summary>
@@ -3165,7 +3165,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleNewsByTopicAsync(string topic, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleNewsByTopicAsync(string topic, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// News by topic
@@ -3187,7 +3187,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleNewsByTopicWithHttpInfoAsync(string topic, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleNewsByTopicWithHttpInfoAsync(string topic, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Patent details
         /// </summary>
@@ -3205,7 +3205,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GooglePatentDetailsAsync(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GooglePatentDetailsAsync(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Patent details
@@ -3224,7 +3224,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GooglePatentDetailsWithHttpInfoAsync(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GooglePatentDetailsWithHttpInfoAsync(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Related topics &amp; queries
         /// </summary>
@@ -3243,7 +3243,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleRelatedTopicsQueriesAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleRelatedTopicsQueriesAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Related topics &amp; queries
@@ -3263,7 +3263,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleRelatedTopicsQueriesWithHttpInfoAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleRelatedTopicsQueriesWithHttpInfoAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Resolve
         /// </summary>
@@ -3312,7 +3312,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchGoogleImagesAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchGoogleImagesAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Google Images
@@ -3339,7 +3339,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleImagesWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleImagesWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search Google Jobs
         /// </summary>
@@ -3372,7 +3372,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchGoogleJobsAsync(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchGoogleJobsAsync(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Google Jobs
@@ -3406,7 +3406,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleJobsWithHttpInfoAsync(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleJobsWithHttpInfoAsync(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search Google Maps places
         /// </summary>
@@ -3429,7 +3429,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchGoogleMapsPlacesAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchGoogleMapsPlacesAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), long? start = default(long?), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Google Maps places
@@ -3453,7 +3453,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), long? start = default(long?), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search Google News
         /// </summary>
@@ -3474,7 +3474,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchGoogleNewsAsync(string q, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchGoogleNewsAsync(string q, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Google News
@@ -3496,7 +3496,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleNewsWithHttpInfoAsync(string q, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleNewsWithHttpInfoAsync(string q, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search Google Scholar
         /// </summary>
@@ -3520,7 +3520,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchGoogleScholarAsync(string q, string hl = default(string), int? asYlo = default(int?), int? asYhi = default(int?), string asSdt = default(string), int? page = default(int?), int? num = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchGoogleScholarAsync(string q, string hl = default(string), long? asYlo = default(long?), long? asYhi = default(long?), string asSdt = default(string), long? page = default(long?), long? num = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Google Scholar
@@ -3545,7 +3545,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleScholarWithHttpInfoAsync(string q, string hl = default(string), int? asYlo = default(int?), int? asYhi = default(int?), string asSdt = default(string), int? page = default(int?), int? num = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleScholarWithHttpInfoAsync(string q, string hl = default(string), long? asYlo = default(long?), long? asYhi = default(long?), string asSdt = default(string), long? page = default(long?), long? num = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search Google Videos
         /// </summary>
@@ -3568,7 +3568,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchGoogleVideosAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchGoogleVideosAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Google Videos
@@ -3592,7 +3592,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleVideosWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchGoogleVideosWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search hotels
         /// </summary>
@@ -3621,7 +3621,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchHotelsAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchHotelsAsync(string q, string checkIn, string checkOut, long? adults = default(long?), long? children = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search hotels
@@ -3651,7 +3651,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchHotelsWithHttpInfoAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchHotelsWithHttpInfoAsync(string q, string checkIn, string checkOut, long? adults = default(long?), long? children = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search patents
         /// </summary>
@@ -3680,7 +3680,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchPatentsAsync(string q, int? page = default(int?), int? num = default(int?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchPatentsAsync(string q, long? page = default(long?), long? num = default(long?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search patents
@@ -3710,7 +3710,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchPatentsWithHttpInfoAsync(string q, int? page = default(int?), int? num = default(int?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchPatentsWithHttpInfoAsync(string q, long? page = default(long?), long? num = default(long?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search products
         /// </summary>
@@ -3732,7 +3732,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchProductsAsync(string q, string gl = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchProductsAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search products
@@ -3755,7 +3755,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchProductsWithHttpInfoAsync(string q, string gl = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchProductsWithHttpInfoAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search Scholar author profiles
         /// </summary>
@@ -3776,7 +3776,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchScholarAuthorProfilesAsync(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchScholarAuthorProfilesAsync(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search Scholar author profiles
@@ -3798,7 +3798,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchScholarAuthorProfilesWithHttpInfoAsync(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchScholarAuthorProfilesWithHttpInfoAsync(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Trending news
         /// </summary>
@@ -3818,7 +3818,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleTrendingNewsAsync(string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleTrendingNewsAsync(string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Trending news
@@ -3839,7 +3839,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleTrendingNewsWithHttpInfoAsync(string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleTrendingNewsWithHttpInfoAsync(string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Trending searches
         /// </summary>
@@ -3857,7 +3857,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleTrendingSearchesAsync(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleTrendingSearchesAsync(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Trending searches
@@ -3876,7 +3876,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleTrendingSearchesWithHttpInfoAsync(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleTrendingSearchesWithHttpInfoAsync(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Trends topic autocomplete
         /// </summary>
@@ -3896,7 +3896,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleTrendsTopicAutocompleteAsync(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleTrendsTopicAutocompleteAsync(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Trends topic autocomplete
@@ -3917,7 +3917,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleTrendsTopicAutocompleteWithHttpInfoAsync(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleTrendsTopicAutocompleteWithHttpInfoAsync(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -4145,7 +4145,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGetAuthorCitationsPerYearChart(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGetAuthorCitationsPerYearChart(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGetAuthorCitationsPerYearChartWithHttpInfo(authorId, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -4165,7 +4165,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetAuthorCitationsPerYearChartWithHttpInfo(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetAuthorCitationsPerYearChartWithHttpInfo(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'authorId' is set
             if (authorId == null)
@@ -4254,7 +4254,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGetAuthorCitationsPerYearChartAsync(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGetAuthorCitationsPerYearChartAsync(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGetAuthorCitationsPerYearChartWithHttpInfoAsync(authorId, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -4275,7 +4275,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetAuthorCitationsPerYearChartWithHttpInfoAsync(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetAuthorCitationsPerYearChartWithHttpInfoAsync(string authorId, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'authorId' is set
             if (authorId == null)
@@ -4366,7 +4366,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGetBusinessPosts(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGetBusinessPosts(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGetBusinessPostsWithHttpInfo(dataId, nextPageToken, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -4386,7 +4386,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetBusinessPostsWithHttpInfo(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetBusinessPostsWithHttpInfo(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'dataId' is set
             if (dataId == null)
@@ -4475,7 +4475,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGetBusinessPostsAsync(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGetBusinessPostsAsync(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGetBusinessPostsWithHttpInfoAsync(dataId, nextPageToken, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -4496,7 +4496,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetBusinessPostsWithHttpInfoAsync(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetBusinessPostsWithHttpInfoAsync(string dataId, string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'dataId' is set
             if (dataId == null)
@@ -4587,7 +4587,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGetCitationFormatsForAScholarPaper(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGetCitationFormatsForAScholarPaper(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGetCitationFormatsForAScholarPaperWithHttpInfo(q, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -4607,7 +4607,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetCitationFormatsForAScholarPaperWithHttpInfo(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetCitationFormatsForAScholarPaperWithHttpInfo(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -4696,7 +4696,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGetCitationFormatsForAScholarPaperAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGetCitationFormatsForAScholarPaperAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGetCitationFormatsForAScholarPaperWithHttpInfoAsync(q, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -4717,7 +4717,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetCitationFormatsForAScholarPaperWithHttpInfoAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetCitationFormatsForAScholarPaperWithHttpInfoAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -4810,7 +4810,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGetPlaceDetails(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGetPlaceDetails(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGetPlaceDetailsWithHttpInfo(placeId, dataId, hl, gl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -4832,7 +4832,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetPlaceDetailsWithHttpInfo(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetPlaceDetailsWithHttpInfo(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -4930,7 +4930,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGetPlaceDetailsAsync(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGetPlaceDetailsAsync(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGetPlaceDetailsWithHttpInfoAsync(placeId, dataId, hl, gl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -4953,7 +4953,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetPlaceDetailsWithHttpInfoAsync(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetPlaceDetailsWithHttpInfoAsync(string placeId = default(string), string dataId = default(string), string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -5052,7 +5052,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGetPlacePhotos(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGetPlacePhotos(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGetPlacePhotosWithHttpInfo(dataId, hl, nextPageToken, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -5073,7 +5073,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetPlacePhotosWithHttpInfo(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetPlacePhotosWithHttpInfo(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'dataId' is set
             if (dataId == null)
@@ -5167,7 +5167,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGetPlacePhotosAsync(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGetPlacePhotosAsync(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGetPlacePhotosWithHttpInfoAsync(dataId, hl, nextPageToken, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -5189,7 +5189,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetPlacePhotosWithHttpInfoAsync(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetPlacePhotosWithHttpInfoAsync(string dataId, string hl = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'dataId' is set
             if (dataId == null)
@@ -5287,7 +5287,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGetPlaceReviews(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), int? results = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGetPlaceReviews(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), long? results = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGetPlaceReviewsWithHttpInfo(dataId, sortBy, hl, nextPageToken, results, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -5310,7 +5310,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetPlaceReviewsWithHttpInfo(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), int? results = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetPlaceReviewsWithHttpInfo(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), long? results = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'dataId' is set
             if (dataId == null)
@@ -5414,7 +5414,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGetPlaceReviewsAsync(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), int? results = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGetPlaceReviewsAsync(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), long? results = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGetPlaceReviewsWithHttpInfoAsync(dataId, sortBy, hl, nextPageToken, results, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -5438,7 +5438,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetPlaceReviewsWithHttpInfoAsync(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), int? results = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetPlaceReviewsWithHttpInfoAsync(string dataId, string sortBy = default(string), string hl = default(string), string nextPageToken = default(string), long? results = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'dataId' is set
             if (dataId == null)
@@ -5543,7 +5543,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGetScholarAuthorProfile(string authorId, string hl = default(string), int? cstart = default(int?), int? pagesize = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGetScholarAuthorProfile(string authorId, string hl = default(string), long? cstart = default(long?), long? pagesize = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGetScholarAuthorProfileWithHttpInfo(authorId, hl, cstart, pagesize, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -5565,7 +5565,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetScholarAuthorProfileWithHttpInfo(string authorId, string hl = default(string), int? cstart = default(int?), int? pagesize = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetScholarAuthorProfileWithHttpInfo(string authorId, string hl = default(string), long? cstart = default(long?), long? pagesize = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'authorId' is set
             if (authorId == null)
@@ -5664,7 +5664,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGetScholarAuthorProfileAsync(string authorId, string hl = default(string), int? cstart = default(int?), int? pagesize = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGetScholarAuthorProfileAsync(string authorId, string hl = default(string), long? cstart = default(long?), long? pagesize = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGetScholarAuthorProfileWithHttpInfoAsync(authorId, hl, cstart, pagesize, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -5687,7 +5687,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetScholarAuthorProfileWithHttpInfoAsync(string authorId, string hl = default(string), int? cstart = default(int?), int? pagesize = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetScholarAuthorProfileWithHttpInfoAsync(string authorId, string hl = default(string), long? cstart = default(long?), long? pagesize = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'authorId' is set
             if (authorId == null)
@@ -5786,7 +5786,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGetStockIndexQuote(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGetStockIndexQuote(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGetStockIndexQuoteWithHttpInfo(q, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -5806,7 +5806,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetStockIndexQuoteWithHttpInfo(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGetStockIndexQuoteWithHttpInfo(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -5895,7 +5895,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGetStockIndexQuoteAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGetStockIndexQuoteAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGetStockIndexQuoteWithHttpInfoAsync(q, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -5916,7 +5916,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetStockIndexQuoteWithHttpInfoAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGetStockIndexQuoteWithHttpInfoAsync(string q, string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -6013,7 +6013,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleAiModeSearch(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleAiModeSearch(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), double? lat = default(double?), double? lon = default(double?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleAiModeSearchWithHttpInfo(q, gl, hl, includeHtml, location, uule, lat, lon, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -6039,7 +6039,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleAiModeSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleAiModeSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), double? lat = default(double?), double? lon = default(double?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -6158,7 +6158,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleAiModeSearchAsync(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleAiModeSearchAsync(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), double? lat = default(double?), double? lon = default(double?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleAiModeSearchWithHttpInfoAsync(q, gl, hl, includeHtml, location, uule, lat, lon, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -6185,7 +6185,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleAiModeSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleAiModeSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), bool? includeHtml = default(bool?), string location = default(string), string uule = default(string), double? lat = default(double?), double? lon = default(double?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -6301,7 +6301,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleAiOverviewInlineSerpBlock(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleAiOverviewInlineSerpBlock(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfo(q, gl, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -6322,7 +6322,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfo(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfo(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -6416,7 +6416,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleAiOverviewInlineSerpBlockAsync(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleAiOverviewInlineSerpBlockAsync(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfoAsync(q, gl, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -6438,7 +6438,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleAiOverviewInlineSerpBlockWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -6547,7 +6547,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleFlightsCalendarCheapestFarePerDate(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), int? tripLengthDays = default(int?), string returnDateFrom = default(string), string returnDateTo = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleFlightsCalendarCheapestFarePerDate(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), long? tripLengthDays = default(long?), string returnDateFrom = default(string), string returnDateTo = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfo(departureId, arrivalId, outboundDateFrom, outboundDateTo, tripType, tripLengthDays, returnDateFrom, returnDateTo, adults, children, infantsInSeat, infantsOnLap, travelClass, currency, gl, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -6581,7 +6581,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfo(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), int? tripLengthDays = default(int?), string returnDateFrom = default(string), string returnDateTo = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfo(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), long? tripLengthDays = default(long?), string returnDateFrom = default(string), string returnDateTo = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'departureId' is set
             if (departureId == null)
@@ -6743,7 +6743,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleFlightsCalendarCheapestFarePerDateAsync(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), int? tripLengthDays = default(int?), string returnDateFrom = default(string), string returnDateTo = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleFlightsCalendarCheapestFarePerDateAsync(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), long? tripLengthDays = default(long?), string returnDateFrom = default(string), string returnDateTo = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfoAsync(departureId, arrivalId, outboundDateFrom, outboundDateTo, tripType, tripLengthDays, returnDateFrom, returnDateTo, adults, children, infantsInSeat, infantsOnLap, travelClass, currency, gl, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -6778,7 +6778,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfoAsync(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), int? tripLengthDays = default(int?), string returnDateFrom = default(string), string returnDateTo = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleFlightsCalendarCheapestFarePerDateWithHttpInfoAsync(string departureId, string arrivalId, string outboundDateFrom, string outboundDateTo, string tripType = default(string), long? tripLengthDays = default(long?), string returnDateFrom = default(string), string returnDateTo = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'departureId' is set
             if (departureId == null)
@@ -6943,7 +6943,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleFlightsSearch(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), int? maxPrice = default(int?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleFlightsSearch(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), long? maxPrice = default(long?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleFlightsSearchWithHttpInfo(departureId, arrivalId, outboundDate, returnDate, tripType, adults, children, infantsInSeat, infantsOnLap, travelClass, currency, gl, hl, stops, maxPrice, sortBy, departureToken, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -6978,7 +6978,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleFlightsSearchWithHttpInfo(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), int? maxPrice = default(int?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleFlightsSearchWithHttpInfo(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), long? maxPrice = default(long?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'departureId' is set
             if (departureId == null)
@@ -7144,7 +7144,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleFlightsSearchAsync(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), int? maxPrice = default(int?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleFlightsSearchAsync(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), long? maxPrice = default(long?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleFlightsSearchWithHttpInfoAsync(departureId, arrivalId, outboundDate, returnDate, tripType, adults, children, infantsInSeat, infantsOnLap, travelClass, currency, gl, hl, stops, maxPrice, sortBy, departureToken, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -7180,7 +7180,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleFlightsSearchWithHttpInfoAsync(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), int? adults = default(int?), int? children = default(int?), int? infantsInSeat = default(int?), int? infantsOnLap = default(int?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), int? maxPrice = default(int?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleFlightsSearchWithHttpInfoAsync(string departureId, string arrivalId, string outboundDate, string returnDate = default(string), string tripType = default(string), long? adults = default(long?), long? children = default(long?), long? infantsInSeat = default(long?), long? infantsOnLap = default(long?), string travelClass = default(string), string currency = default(string), string gl = default(string), string hl = default(string), string stops = default(string), long? maxPrice = default(long?), string sortBy = default(string), string departureToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'departureId' is set
             if (departureId == null)
@@ -7340,7 +7340,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleLensVisualSearch(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleLensVisualSearch(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleLensVisualSearchWithHttpInfo(url, query, country, language, gl, hl, product, visualMatches, exactMatches, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -7367,7 +7367,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleLensVisualSearchWithHttpInfo(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleLensVisualSearchWithHttpInfo(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'url' is set
             if (url == null)
@@ -7491,7 +7491,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleLensVisualSearchAsync(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleLensVisualSearchAsync(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleLensVisualSearchWithHttpInfoAsync(url, query, country, language, gl, hl, product, visualMatches, exactMatches, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -7519,7 +7519,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleLensVisualSearchWithHttpInfoAsync(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleLensVisualSearchWithHttpInfoAsync(string url, string query = default(string), string country = default(string), string language = default(string), string gl = default(string), string hl = default(string), bool? product = default(bool?), bool? visualMatches = default(bool?), bool? exactMatches = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'url' is set
             if (url == null)
@@ -7644,8 +7644,8 @@ namespace ScrapeBadger.Api
         /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -7682,7 +7682,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleLightWebSearch(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), int? filter = default(int?), int? nfpr = default(int?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleLightWebSearch(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), long? filter = default(long?), long? nfpr = default(long?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleLightWebSearchWithHttpInfo(q, gl, hl, num, start, domain, location, uule, lr, tbs, safe, filter, nfpr, requireResolvedLinks, output, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, device, userAgent, cr, ludocid, lsig, kgmid, si, ibp, uds, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -7708,8 +7708,8 @@ namespace ScrapeBadger.Api
         /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -7746,7 +7746,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleLightWebSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), int? filter = default(int?), int? nfpr = default(int?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleLightWebSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), long? filter = default(long?), long? nfpr = default(long?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -8016,8 +8016,8 @@ namespace ScrapeBadger.Api
         /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -8055,7 +8055,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleLightWebSearchAsync(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), int? filter = default(int?), int? nfpr = default(int?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleLightWebSearchAsync(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), long? filter = default(long?), long? nfpr = default(long?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleLightWebSearchWithHttpInfoAsync(q, gl, hl, num, start, domain, location, uule, lr, tbs, safe, filter, nfpr, requireResolvedLinks, output, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, device, userAgent, cr, ludocid, lsig, kgmid, si, ibp, uds, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -8081,8 +8081,8 @@ namespace ScrapeBadger.Api
         /// <param name="requireResolvedLinks">Accepted for compatibility with &#x60;GET /v1/google/search&#x60;. It does not apply to Light: a Light result whose link is still a Google redirect carries a &#x60;link_token&#x60; for &#x60;POST /v1/google/resolve&#x60;. (optional, default to false)</param>
         /// <param name="output"> (optional, default to json)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -8120,7 +8120,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleLightWebSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), int? filter = default(int?), int? nfpr = default(int?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleLightWebSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string location = default(string), string uule = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), long? filter = default(long?), long? nfpr = default(long?), bool? requireResolvedLinks = default(bool?), string output = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string device = default(string), string userAgent = default(string), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -8610,7 +8610,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleSearchSuggestions(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleSearchSuggestions(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleSearchSuggestionsWithHttpInfo(q, hl, gl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -8631,7 +8631,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleSearchSuggestionsWithHttpInfo(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleSearchSuggestionsWithHttpInfo(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -8725,7 +8725,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleSearchSuggestionsAsync(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleSearchSuggestionsAsync(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleSearchSuggestionsWithHttpInfoAsync(q, hl, gl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -8747,7 +8747,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleSearchSuggestionsWithHttpInfoAsync(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleSearchSuggestionsWithHttpInfoAsync(string q, string hl = default(string), string gl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -8846,7 +8846,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleShortsSearch(string q, string gl = default(string), string hl = default(string), string domain = default(string), int? num = default(int?), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleShortsSearch(string q, string gl = default(string), string hl = default(string), string domain = default(string), long? num = default(long?), long? start = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleShortsSearchWithHttpInfo(q, gl, hl, domain, num, start, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -8870,7 +8870,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleShortsSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), string domain = default(string), int? num = default(int?), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleShortsSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), string domain = default(string), long? num = default(long?), long? start = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -8979,7 +8979,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleShortsSearchAsync(string q, string gl = default(string), string hl = default(string), string domain = default(string), int? num = default(int?), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleShortsSearchAsync(string q, string gl = default(string), string hl = default(string), string domain = default(string), long? num = default(long?), long? start = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleShortsSearchWithHttpInfoAsync(q, gl, hl, domain, num, start, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -9004,7 +9004,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleShortsSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string domain = default(string), int? num = default(int?), int? start = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleShortsSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string domain = default(string), long? num = default(long?), long? start = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -9129,8 +9129,8 @@ namespace ScrapeBadger.Api
         /// <param name="mode"> (optional, default to full)</param>
         /// <param name="expandRelatedQuestions">Open all People Also Ask answers (true) or the first N (0-99). (optional)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -9158,7 +9158,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleGoogleWebSearch(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), int? filter = default(int?), int? nfpr = default(int?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleGoogleWebSearch(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), long? filter = default(long?), long? nfpr = default(long?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleGoogleWebSearchWithHttpInfo(q, gl, hl, num, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -9196,8 +9196,8 @@ namespace ScrapeBadger.Api
         /// <param name="mode"> (optional, default to full)</param>
         /// <param name="expandRelatedQuestions">Open all People Also Ask answers (true) or the first N (0-99). (optional)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -9225,7 +9225,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleWebSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), int? filter = default(int?), int? nfpr = default(int?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleGoogleWebSearchWithHttpInfo(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), long? filter = default(long?), long? nfpr = default(long?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -9519,8 +9519,8 @@ namespace ScrapeBadger.Api
         /// <param name="mode"> (optional, default to full)</param>
         /// <param name="expandRelatedQuestions">Open all People Also Ask answers (true) or the first N (0-99). (optional)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -9549,7 +9549,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleGoogleWebSearchAsync(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), int? filter = default(int?), int? nfpr = default(int?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleGoogleWebSearchAsync(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), long? filter = default(long?), long? nfpr = default(long?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleGoogleWebSearchWithHttpInfoAsync(q, gl, hl, num, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -9587,8 +9587,8 @@ namespace ScrapeBadger.Api
         /// <param name="mode"> (optional, default to full)</param>
         /// <param name="expandRelatedQuestions">Open all People Also Ask answers (true) or the first N (0-99). (optional)</param>
         /// <param name="oq">Original query sent to Google. Defaults to q; an empty string omits it. (optional)</param>
-        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional)</param>
-        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional)</param>
+        /// <param name="sourceid">Google source identifier. Defaults to chrome; an empty string omits it. (optional, default to &quot;chrome&quot;)</param>
+        /// <param name="ie">Google input encoding hint. Defaults to UTF-8; an empty string omits it. (optional, default to &quot;UTF-8&quot;)</param>
         /// <param name="googleDomain">Alias for domain; Google requests use google.com with country targeting. (optional)</param>
         /// <param name="lat">Latitude; supply together with lon instead of location or uule. (optional)</param>
         /// <param name="lon">Longitude; supply together with lat. (optional)</param>
@@ -9617,7 +9617,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleWebSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), int? num = default(int?), int? start = default(int?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), int? filter = default(int?), int? nfpr = default(int?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), decimal? lat = default(decimal?), decimal? lon = default(decimal?), decimal? radius = default(decimal?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleGoogleWebSearchWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), long? num = default(long?), long? start = default(long?), string domain = default(string), string device = default(string), string userAgent = default(string), bool? requireResolvedLinks = default(bool?), string output = default(string), string location = default(string), string lr = default(string), string tbs = default(string), string safe = default(string), string uule = default(string), long? filter = default(long?), long? nfpr = default(long?), string cr = default(string), string ludocid = default(string), string lsig = default(string), string kgmid = default(string), string si = default(string), string ibp = default(string), string uds = default(string), bool? aiOverview = default(bool?), string mode = default(string), string expandRelatedQuestions = default(string), string oq = default(string), string sourceid = default(string), string ie = default(string), string googleDomain = default(string), double? lat = default(double?), double? lon = default(double?), double? radius = default(double?), string colorScheme = default(string), string tbm = default(string), string udm = default(string), bool? noCache = default(bool?), string asDt = default(string), string asEpq = default(string), string asEq = default(string), string asLq = default(string), string asNlo = default(string), string asNhi = default(string), string asOq = default(string), string asQ = default(string), string asQdr = default(string), string asRq = default(string), string asSitesearch = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -9901,7 +9901,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleHotelDetails(string propertyToken, string checkIn, string checkOut, int? adults = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleHotelDetails(string propertyToken, string checkIn, string checkOut, long? adults = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleHotelDetailsWithHttpInfo(propertyToken, checkIn, checkOut, adults, currency, gl, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -9926,7 +9926,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleHotelDetailsWithHttpInfo(string propertyToken, string checkIn, string checkOut, int? adults = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleHotelDetailsWithHttpInfo(string propertyToken, string checkIn, string checkOut, long? adults = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'propertyToken' is set
             if (propertyToken == null)
@@ -10042,7 +10042,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleHotelDetailsAsync(string propertyToken, string checkIn, string checkOut, int? adults = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleHotelDetailsAsync(string propertyToken, string checkIn, string checkOut, long? adults = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleHotelDetailsWithHttpInfoAsync(propertyToken, checkIn, checkOut, adults, currency, gl, hl, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -10068,7 +10068,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleHotelDetailsWithHttpInfoAsync(string propertyToken, string checkIn, string checkOut, int? adults = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleHotelDetailsWithHttpInfoAsync(string propertyToken, string checkIn, string checkOut, long? adults = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'propertyToken' is set
             if (propertyToken == null)
@@ -10190,7 +10190,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleImmersiveProductDetail(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleImmersiveProductDetail(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleImmersiveProductDetailWithHttpInfo(pageToken, productId, q, gl, hl, catalogId, imageDocid, headlineOfferDocid, mid, includeOffers, includeVariants, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -10219,7 +10219,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleImmersiveProductDetailWithHttpInfo(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleImmersiveProductDetailWithHttpInfo(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -10352,7 +10352,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleImmersiveProductDetailAsync(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleImmersiveProductDetailAsync(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleImmersiveProductDetailWithHttpInfoAsync(pageToken, productId, q, gl, hl, catalogId, imageDocid, headlineOfferDocid, mid, includeOffers, includeVariants, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -10382,7 +10382,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleImmersiveProductDetailWithHttpInfoAsync(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleImmersiveProductDetailWithHttpInfoAsync(string pageToken = default(string), string productId = default(string), string q = default(string), string gl = default(string), string hl = default(string), string catalogId = default(string), string imageDocid = default(string), string headlineOfferDocid = default(string), string mid = default(string), bool? includeOffers = default(bool?), bool? includeVariants = default(bool?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -10508,7 +10508,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleInterestByRegion(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleInterestByRegion(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleInterestByRegionWithHttpInfo(q, geo, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -10528,7 +10528,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleInterestByRegionWithHttpInfo(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleInterestByRegionWithHttpInfo(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -10617,7 +10617,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleInterestByRegionAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleInterestByRegionAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleInterestByRegionWithHttpInfoAsync(q, geo, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -10638,7 +10638,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleInterestByRegionWithHttpInfoAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleInterestByRegionWithHttpInfoAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -10730,7 +10730,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleInterestOverTime(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleInterestOverTime(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleInterestOverTimeWithHttpInfo(q, geo, date, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -10751,7 +10751,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleInterestOverTimeWithHttpInfo(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleInterestOverTimeWithHttpInfo(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -10845,7 +10845,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleInterestOverTimeAsync(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleInterestOverTimeAsync(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleInterestOverTimeWithHttpInfoAsync(q, geo, date, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -10867,7 +10867,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleInterestOverTimeWithHttpInfoAsync(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleInterestOverTimeWithHttpInfoAsync(string q, string geo = default(string), string date = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -10965,7 +10965,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleMultiSellerOffersByBarcode(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleMultiSellerOffersByBarcode(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleMultiSellerOffersByBarcodeWithHttpInfo(barcode, catalogId, gl, hl, domain, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -10988,7 +10988,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleMultiSellerOffersByBarcodeWithHttpInfo(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleMultiSellerOffersByBarcodeWithHttpInfo(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -11091,7 +11091,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleMultiSellerOffersByBarcodeAsync(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleMultiSellerOffersByBarcodeAsync(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleMultiSellerOffersByBarcodeWithHttpInfoAsync(barcode, catalogId, gl, hl, domain, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -11115,7 +11115,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleMultiSellerOffersByBarcodeWithHttpInfoAsync(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleMultiSellerOffersByBarcodeWithHttpInfoAsync(string barcode = default(string), string catalogId = default(string), string gl = default(string), string hl = default(string), string domain = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -11219,7 +11219,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleNewsByTopic(string topic, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleNewsByTopic(string topic, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleNewsByTopicWithHttpInfo(topic, hl, gl, maxResults, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -11241,7 +11241,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleNewsByTopicWithHttpInfo(string topic, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleNewsByTopicWithHttpInfo(string topic, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'topic' is set
             if (topic == null)
@@ -11340,7 +11340,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleNewsByTopicAsync(string topic, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleNewsByTopicAsync(string topic, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleNewsByTopicWithHttpInfoAsync(topic, hl, gl, maxResults, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -11363,7 +11363,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleNewsByTopicWithHttpInfoAsync(string topic, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleNewsByTopicWithHttpInfoAsync(string topic, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'topic' is set
             if (topic == null)
@@ -11461,7 +11461,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GooglePatentDetails(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GooglePatentDetails(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GooglePatentDetailsWithHttpInfo(patentId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -11480,7 +11480,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GooglePatentDetailsWithHttpInfo(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GooglePatentDetailsWithHttpInfo(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'patentId' is set
             if (patentId == null)
@@ -11564,7 +11564,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GooglePatentDetailsAsync(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GooglePatentDetailsAsync(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GooglePatentDetailsWithHttpInfoAsync(patentId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -11584,7 +11584,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GooglePatentDetailsWithHttpInfoAsync(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GooglePatentDetailsWithHttpInfoAsync(string patentId, string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'patentId' is set
             if (patentId == null)
@@ -11671,7 +11671,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleRelatedTopicsQueries(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleRelatedTopicsQueries(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleRelatedTopicsQueriesWithHttpInfo(q, geo, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -11691,7 +11691,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleRelatedTopicsQueriesWithHttpInfo(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleRelatedTopicsQueriesWithHttpInfo(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -11780,7 +11780,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleRelatedTopicsQueriesAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleRelatedTopicsQueriesAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleRelatedTopicsQueriesWithHttpInfoAsync(q, geo, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -11801,7 +11801,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleRelatedTopicsQueriesWithHttpInfoAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleRelatedTopicsQueriesWithHttpInfoAsync(string q, string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12026,7 +12026,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchGoogleImages(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchGoogleImages(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchGoogleImagesWithHttpInfo(q, gl, hl, tbs, imgsz, imgcolor, imgtype, safe, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -12053,7 +12053,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleImagesWithHttpInfo(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleImagesWithHttpInfo(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12177,7 +12177,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleImagesAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleImagesAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchGoogleImagesWithHttpInfoAsync(q, gl, hl, tbs, imgsz, imgcolor, imgtype, safe, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -12205,7 +12205,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleImagesWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleImagesWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string imgsz = default(string), string imgcolor = default(string), string imgtype = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12338,7 +12338,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchGoogleJobs(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchGoogleJobs(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchGoogleJobsWithHttpInfo(q, location, gl, hl, language, country, domain, jobType, datePosted, ltype, chips, uds, uule, lrad, mode, nextPageToken, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -12372,7 +12372,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleJobsWithHttpInfo(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleJobsWithHttpInfo(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12531,7 +12531,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleJobsAsync(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleJobsAsync(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchGoogleJobsWithHttpInfoAsync(q, location, gl, hl, language, country, domain, jobType, datePosted, ltype, chips, uds, uule, lrad, mode, nextPageToken, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -12566,7 +12566,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleJobsWithHttpInfoAsync(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleJobsWithHttpInfoAsync(string q, string location = default(string), string gl = default(string), string hl = default(string), string language = default(string), string country = default(string), string domain = default(string), string jobType = default(string), string datePosted = default(string), string ltype = default(string), string chips = default(string), string uds = default(string), string uule = default(string), string lrad = default(string), string mode = default(string), string nextPageToken = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12717,7 +12717,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchGoogleMapsPlaces(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchGoogleMapsPlaces(string q, string ll = default(string), string gl = default(string), string hl = default(string), long? start = default(long?), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchGoogleMapsPlacesWithHttpInfo(q, ll, gl, hl, start, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -12741,7 +12741,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleMapsPlacesWithHttpInfo(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleMapsPlacesWithHttpInfo(string q, string ll = default(string), string gl = default(string), string hl = default(string), long? start = default(long?), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12850,7 +12850,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleMapsPlacesAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleMapsPlacesAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), long? start = default(long?), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(q, ll, gl, hl, start, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -12875,7 +12875,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), int? start = default(int?), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleMapsPlacesWithHttpInfoAsync(string q, string ll = default(string), string gl = default(string), string hl = default(string), long? start = default(long?), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -12984,7 +12984,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchGoogleNews(string q, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchGoogleNews(string q, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchGoogleNewsWithHttpInfo(q, hl, gl, maxResults, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -13006,7 +13006,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleNewsWithHttpInfo(string q, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleNewsWithHttpInfo(string q, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13105,7 +13105,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleNewsAsync(string q, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleNewsAsync(string q, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchGoogleNewsWithHttpInfoAsync(q, hl, gl, maxResults, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -13128,7 +13128,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleNewsWithHttpInfoAsync(string q, string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleNewsWithHttpInfoAsync(string q, string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13232,7 +13232,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchGoogleScholar(string q, string hl = default(string), int? asYlo = default(int?), int? asYhi = default(int?), string asSdt = default(string), int? page = default(int?), int? num = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchGoogleScholar(string q, string hl = default(string), long? asYlo = default(long?), long? asYhi = default(long?), string asSdt = default(string), long? page = default(long?), long? num = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchGoogleScholarWithHttpInfo(q, hl, asYlo, asYhi, asSdt, page, num, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -13257,7 +13257,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleScholarWithHttpInfo(string q, string hl = default(string), int? asYlo = default(int?), int? asYhi = default(int?), string asSdt = default(string), int? page = default(int?), int? num = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleScholarWithHttpInfo(string q, string hl = default(string), long? asYlo = default(long?), long? asYhi = default(long?), string asSdt = default(string), long? page = default(long?), long? num = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13371,7 +13371,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleScholarAsync(string q, string hl = default(string), int? asYlo = default(int?), int? asYhi = default(int?), string asSdt = default(string), int? page = default(int?), int? num = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleScholarAsync(string q, string hl = default(string), long? asYlo = default(long?), long? asYhi = default(long?), string asSdt = default(string), long? page = default(long?), long? num = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchGoogleScholarWithHttpInfoAsync(q, hl, asYlo, asYhi, asSdt, page, num, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -13397,7 +13397,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleScholarWithHttpInfoAsync(string q, string hl = default(string), int? asYlo = default(int?), int? asYhi = default(int?), string asSdt = default(string), int? page = default(int?), int? num = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleScholarWithHttpInfoAsync(string q, string hl = default(string), long? asYlo = default(long?), long? asYhi = default(long?), string asSdt = default(string), long? page = default(long?), long? num = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13512,7 +13512,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchGoogleVideos(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchGoogleVideos(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchGoogleVideosWithHttpInfo(q, gl, hl, tbs, safe, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -13536,7 +13536,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleVideosWithHttpInfo(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchGoogleVideosWithHttpInfo(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13645,7 +13645,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleVideosAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchGoogleVideosAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchGoogleVideosWithHttpInfoAsync(q, gl, hl, tbs, safe, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -13670,7 +13670,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleVideosWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchGoogleVideosWithHttpInfoAsync(string q, string gl = default(string), string hl = default(string), string tbs = default(string), string safe = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13787,7 +13787,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchHotels(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchHotels(string q, string checkIn, string checkOut, long? adults = default(long?), long? children = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchHotelsWithHttpInfo(q, checkIn, checkOut, adults, children, currency, gl, hl, sortBy, minPrice, maxPrice, hotelClass, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -13817,7 +13817,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchHotelsWithHttpInfo(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchHotelsWithHttpInfo(string q, string checkIn, string checkOut, long? adults = default(long?), long? children = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -13958,7 +13958,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchHotelsAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchHotelsAsync(string q, string checkIn, string checkOut, long? adults = default(long?), long? children = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchHotelsWithHttpInfoAsync(q, checkIn, checkOut, adults, children, currency, gl, hl, sortBy, minPrice, maxPrice, hotelClass, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -13989,7 +13989,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchHotelsWithHttpInfoAsync(string q, string checkIn, string checkOut, int? adults = default(int?), int? children = default(int?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchHotelsWithHttpInfoAsync(string q, string checkIn, string checkOut, long? adults = default(long?), long? children = default(long?), string currency = default(string), string gl = default(string), string hl = default(string), string sortBy = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string hotelClass = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -14132,7 +14132,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchPatents(string q, int? page = default(int?), int? num = default(int?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchPatents(string q, long? page = default(long?), long? num = default(long?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchPatentsWithHttpInfo(q, page, num, sort, inventor, assignee, country, language, status, patentType, before, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -14162,7 +14162,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchPatentsWithHttpInfo(string q, int? page = default(int?), int? num = default(int?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchPatentsWithHttpInfo(string q, long? page = default(long?), long? num = default(long?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -14301,7 +14301,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchPatentsAsync(string q, int? page = default(int?), int? num = default(int?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchPatentsAsync(string q, long? page = default(long?), long? num = default(long?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchPatentsWithHttpInfoAsync(q, page, num, sort, inventor, assignee, country, language, status, patentType, before, after, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -14332,7 +14332,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchPatentsWithHttpInfoAsync(string q, int? page = default(int?), int? num = default(int?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchPatentsWithHttpInfoAsync(string q, long? page = default(long?), long? num = default(long?), string sort = default(string), string inventor = default(string), string assignee = default(string), string country = default(string), string language = default(string), string status = default(string), string patentType = default(string), string before = default(string), string after = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -14466,7 +14466,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchProducts(string q, string gl = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchProducts(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchProductsWithHttpInfo(q, gl, minPrice, maxPrice, sortBy, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -14489,7 +14489,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchProductsWithHttpInfo(string q, string gl = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchProductsWithHttpInfo(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -14593,7 +14593,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchProductsAsync(string q, string gl = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchProductsAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchProductsWithHttpInfoAsync(q, gl, minPrice, maxPrice, sortBy, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -14617,7 +14617,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchProductsWithHttpInfoAsync(string q, string gl = default(string), int? minPrice = default(int?), int? maxPrice = default(int?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchProductsWithHttpInfoAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -14722,7 +14722,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchScholarAuthorProfiles(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchScholarAuthorProfiles(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchScholarAuthorProfilesWithHttpInfo(mauthors, hl, afterAuthor, beforeAuthor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -14744,7 +14744,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchScholarAuthorProfilesWithHttpInfo(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchScholarAuthorProfilesWithHttpInfo(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'mauthors' is set
             if (mauthors == null)
@@ -14843,7 +14843,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchScholarAuthorProfilesAsync(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchScholarAuthorProfilesAsync(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchScholarAuthorProfilesWithHttpInfoAsync(mauthors, hl, afterAuthor, beforeAuthor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -14866,7 +14866,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchScholarAuthorProfilesWithHttpInfoAsync(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchScholarAuthorProfilesWithHttpInfoAsync(string mauthors, string hl = default(string), string afterAuthor = default(string), string beforeAuthor = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'mauthors' is set
             if (mauthors == null)
@@ -14966,7 +14966,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleTrendingNews(string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleTrendingNews(string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleTrendingNewsWithHttpInfo(hl, gl, maxResults, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -14987,7 +14987,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleTrendingNewsWithHttpInfo(string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleTrendingNewsWithHttpInfo(string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -15080,7 +15080,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleTrendingNewsAsync(string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleTrendingNewsAsync(string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleTrendingNewsWithHttpInfoAsync(hl, gl, maxResults, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -15102,7 +15102,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleTrendingNewsWithHttpInfoAsync(string hl = default(string), string gl = default(string), int? maxResults = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleTrendingNewsWithHttpInfoAsync(string hl = default(string), string gl = default(string), long? maxResults = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -15195,7 +15195,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleTrendingSearches(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleTrendingSearches(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleTrendingSearchesWithHttpInfo(geo, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -15214,7 +15214,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleTrendingSearchesWithHttpInfo(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleTrendingSearchesWithHttpInfo(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -15297,7 +15297,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleTrendingSearchesAsync(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleTrendingSearchesAsync(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleTrendingSearchesWithHttpInfoAsync(geo, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -15317,7 +15317,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleTrendingSearchesWithHttpInfoAsync(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleTrendingSearchesWithHttpInfoAsync(string geo = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -15404,7 +15404,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleTrendsTopicAutocomplete(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleTrendsTopicAutocomplete(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleTrendsTopicAutocompleteWithHttpInfo(q, hl, tz, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -15425,7 +15425,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleTrendsTopicAutocompleteWithHttpInfo(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleTrendsTopicAutocompleteWithHttpInfo(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -15519,7 +15519,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleTrendsTopicAutocompleteAsync(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleTrendsTopicAutocompleteAsync(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleTrendsTopicAutocompleteWithHttpInfoAsync(q, hl, tz, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -15541,7 +15541,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleTrendsTopicAutocompleteWithHttpInfoAsync(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleTrendsTopicAutocompleteWithHttpInfoAsync(string q, string hl = default(string), string tz = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)

@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="concurrentRequests">concurrentRequests (required).</param>
         /// <param name="subscription">subscription.</param>
         /// <param name="agentTrial">agentTrial.</param>
-        public AccountInfo(int creditsBalance = default(int), int subscriptionCreditsBalance = default(int), int totalCreditsBalance = default(int), int maxConcurrency = default(int), int concurrentRequests = default(int), SubscriptionInfo subscription = default(SubscriptionInfo), AgentTrialInfo agentTrial = default(AgentTrialInfo))
+        public AccountInfo(long creditsBalance = default(long), long subscriptionCreditsBalance = default(long), long totalCreditsBalance = default(long), long maxConcurrency = default(long), long concurrentRequests = default(long), SubscriptionInfo subscription = default(SubscriptionInfo), AgentTrialInfo agentTrial = default(AgentTrialInfo))
         {
             this.CreditsBalance = creditsBalance;
             this.SubscriptionCreditsBalance = subscriptionCreditsBalance;
@@ -62,31 +62,31 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreditsBalance
         /// </summary>
         [DataMember(Name = "credits_balance", IsRequired = true, EmitDefaultValue = true)]
-        public int CreditsBalance { get; set; }
+        public long CreditsBalance { get; set; }
 
         /// <summary>
         /// Gets or Sets SubscriptionCreditsBalance
         /// </summary>
         [DataMember(Name = "subscription_credits_balance", IsRequired = true, EmitDefaultValue = true)]
-        public int SubscriptionCreditsBalance { get; set; }
+        public long SubscriptionCreditsBalance { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalCreditsBalance
         /// </summary>
         [DataMember(Name = "total_credits_balance", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalCreditsBalance { get; set; }
+        public long TotalCreditsBalance { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxConcurrency
         /// </summary>
         [DataMember(Name = "max_concurrency", IsRequired = true, EmitDefaultValue = true)]
-        public int MaxConcurrency { get; set; }
+        public long MaxConcurrency { get; set; }
 
         /// <summary>
         /// Gets or Sets ConcurrentRequests
         /// </summary>
         [DataMember(Name = "concurrent_requests", IsRequired = true, EmitDefaultValue = true)]
-        public int ConcurrentRequests { get; set; }
+        public long ConcurrentRequests { get; set; }
 
         /// <summary>
         /// Gets or Sets Subscription

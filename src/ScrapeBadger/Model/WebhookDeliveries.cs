@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="deliveries">deliveries (required).</param>
         /// <param name="windowHours">windowHours (required).</param>
-        public WebhookDeliveries(List<WebhookDelivery> deliveries = default(List<WebhookDelivery>), int windowHours = default(int))
+        public WebhookDeliveries(List<WebhookDelivery> deliveries = default(List<WebhookDelivery>), long windowHours = default(long))
         {
             // to ensure "deliveries" is required (not null)
             if (deliveries == null)
@@ -66,7 +66,7 @@ namespace ScrapeBadger.Model
         <example>24</example>
         */
         [DataMember(Name = "window_hours", IsRequired = true, EmitDefaultValue = true)]
-        public int WindowHours { get; set; }
+        public long WindowHours { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -52,7 +52,7 @@ namespace ScrapeBadger.Model
         /// <param name="nextOffset">nextOffset.</param>
         /// <param name="products">products (required).</param>
         /// <param name="facets">facets.</param>
-        public PortalApiRoutersV1AsosSearchResponse(string market = default(string), Searchterm searchTerm = default(Searchterm), Categoryname categoryName = default(Categoryname), int totalResults = default(int), int offset = default(int), int limit = default(int), NextOffset nextOffset = default(NextOffset), List<Product> products = default(List<Product>), List<Dictionary<string, Object>> facets = default(List<Dictionary<string, Object>>))
+        public PortalApiRoutersV1AsosSearchResponse(string market = default(string), string searchTerm = default(string), string categoryName = default(string), long totalResults = default(long), long offset = default(long), long limit = default(long), long? nextOffset = default(long?), List<Product> products = default(List<Product>), List<Dictionary<string, Object>> facets = default(List<Dictionary<string, Object>>))
         {
             // to ensure "market" is required (not null)
             if (market == null)
@@ -85,38 +85,38 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Gets or Sets SearchTerm
         /// </summary>
-        [DataMember(Name = "searchTerm", EmitDefaultValue = false)]
-        public Searchterm SearchTerm { get; set; }
+        [DataMember(Name = "searchTerm", EmitDefaultValue = true)]
+        public string SearchTerm { get; set; }
 
         /// <summary>
         /// Gets or Sets CategoryName
         /// </summary>
-        [DataMember(Name = "categoryName", EmitDefaultValue = false)]
-        public Categoryname CategoryName { get; set; }
+        [DataMember(Name = "categoryName", EmitDefaultValue = true)]
+        public string CategoryName { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalResults
         /// </summary>
         [DataMember(Name = "total_results", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalResults { get; set; }
+        public long TotalResults { get; set; }
 
         /// <summary>
         /// Gets or Sets Offset
         /// </summary>
         [DataMember(Name = "offset", IsRequired = true, EmitDefaultValue = true)]
-        public int Offset { get; set; }
+        public long Offset { get; set; }
 
         /// <summary>
         /// Gets or Sets Limit
         /// </summary>
         [DataMember(Name = "limit", IsRequired = true, EmitDefaultValue = true)]
-        public int Limit { get; set; }
+        public long Limit { get; set; }
 
         /// <summary>
         /// Gets or Sets NextOffset
         /// </summary>
-        [DataMember(Name = "next_offset", EmitDefaultValue = false)]
-        public NextOffset NextOffset { get; set; }
+        [DataMember(Name = "next_offset", EmitDefaultValue = true)]
+        public long? NextOffset { get; set; }
 
         /// <summary>
         /// Gets or Sets Products

@@ -5,7 +5,7 @@ Seller as nested in an item response.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int** |  | 
+**Id** | **long** |  | 
 **Login** | **string** |  | 
 **PhotoUrl** | **string** |  | [optional] 
 **Business** | **bool** |  | [optional] [default to false]

@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// <param name="negativeReviewsCount">negativeReviewsCount (required).</param>
         /// <param name="negativeReviewsWithRepliesCount">negativeReviewsWithRepliesCount (required).</param>
         /// <param name="lastReplyToNegativeReviewAt">lastReplyToNegativeReviewAt.</param>
-        public ReplyBehavior(decimal replyPercentage = default(decimal), decimal averageDaysToReply = default(decimal), int negativeReviewsCount = default(int), int negativeReviewsWithRepliesCount = default(int), string lastReplyToNegativeReviewAt = default(string))
+        public ReplyBehavior(double replyPercentage = default(double), double averageDaysToReply = default(double), long negativeReviewsCount = default(long), long negativeReviewsWithRepliesCount = default(long), string lastReplyToNegativeReviewAt = default(string))
         {
             this.ReplyPercentage = replyPercentage;
             this.AverageDaysToReply = averageDaysToReply;
@@ -63,25 +63,25 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <value>Share of negative reviews replied to, 0-100.</value>
         [DataMember(Name = "reply_percentage", IsRequired = true, EmitDefaultValue = true)]
-        public decimal ReplyPercentage { get; set; }
+        public double ReplyPercentage { get; set; }
 
         /// <summary>
         /// Gets or Sets AverageDaysToReply
         /// </summary>
         [DataMember(Name = "average_days_to_reply", IsRequired = true, EmitDefaultValue = true)]
-        public decimal AverageDaysToReply { get; set; }
+        public double AverageDaysToReply { get; set; }
 
         /// <summary>
         /// Gets or Sets NegativeReviewsCount
         /// </summary>
         [DataMember(Name = "negative_reviews_count", IsRequired = true, EmitDefaultValue = true)]
-        public int NegativeReviewsCount { get; set; }
+        public long NegativeReviewsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets NegativeReviewsWithRepliesCount
         /// </summary>
         [DataMember(Name = "negative_reviews_with_replies_count", IsRequired = true, EmitDefaultValue = true)]
-        public int NegativeReviewsWithRepliesCount { get; set; }
+        public long NegativeReviewsWithRepliesCount { get; set; }
 
         /// <summary>
         /// Gets or Sets LastReplyToNegativeReviewAt

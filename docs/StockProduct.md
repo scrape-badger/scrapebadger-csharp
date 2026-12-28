@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ProductId** | **int** |  | 
+**ProductId** | **long** |  | 
 **ProductPrice** | [**Price**](Price.md) |  | [optional] 
 **IsInStock** | **bool** |  | 
 **Variants** | [**List&lt;Variant&gt;**](Variant.md) |  | [optional] 

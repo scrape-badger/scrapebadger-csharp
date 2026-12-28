@@ -44,7 +44,7 @@ namespace ScrapeBadger.Model
         /// <param name="total">total (required).</param>
         /// <param name="page">page (required).</param>
         /// <param name="pageSize">pageSize (required).</param>
-        public StreamMonitorListResponse(List<StreamMonitorResponse> monitors = default(List<StreamMonitorResponse>), int total = default(int), int page = default(int), int pageSize = default(int))
+        public StreamMonitorListResponse(List<StreamMonitorResponse> monitors = default(List<StreamMonitorResponse>), long total = default(long), long page = default(long), long pageSize = default(long))
         {
             // to ensure "monitors" is required (not null)
             if (monitors == null)
@@ -67,19 +67,19 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Total
         /// </summary>
         [DataMember(Name = "total", IsRequired = true, EmitDefaultValue = true)]
-        public int Total { get; set; }
+        public long Total { get; set; }
 
         /// <summary>
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", IsRequired = true, EmitDefaultValue = true)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Gets or Sets PageSize
         /// </summary>
         [DataMember(Name = "page_size", IsRequired = true, EmitDefaultValue = true)]
-        public int PageSize { get; set; }
+        public long PageSize { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

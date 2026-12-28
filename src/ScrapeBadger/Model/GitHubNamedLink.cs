@@ -45,8 +45,8 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="name">name (required).</param>
         /// <param name="link">link (required).</param>
-        /// <param name="repositoryCount">repositoryCount.</param>
-        public GitHubNamedLink(string name = default(string), string link = default(string), int? repositoryCount = default(int?))
+        /// <param name="repositoryCount">Star lists only: how many repositories the list holds..</param>
+        public GitHubNamedLink(string name = default(string), string link = default(string), long? repositoryCount = default(long?))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -77,10 +77,11 @@ namespace ScrapeBadger.Model
         public string Link { get; set; }
 
         /// <summary>
-        /// Gets or Sets RepositoryCount
+        /// Star lists only: how many repositories the list holds.
         /// </summary>
+        /// <value>Star lists only: how many repositories the list holds.</value>
         [DataMember(Name = "repository_count", EmitDefaultValue = true)]
-        public int? RepositoryCount { get; set; }
+        public long? RepositoryCount { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -120,8 +121,8 @@ namespace ScrapeBadger.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // RepositoryCount (int?) minimum
-            if (this.RepositoryCount < (int?)0)
+            // RepositoryCount (long?) minimum
+            if (this.RepositoryCount < (long?)0)
             {
                 yield return new ValidationResult("Invalid value for RepositoryCount, must be a value greater than or equal to 0.", new [] { "RepositoryCount" });
             }

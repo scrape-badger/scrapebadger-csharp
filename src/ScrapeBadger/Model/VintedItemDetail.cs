@@ -57,8 +57,8 @@ namespace ScrapeBadger.Model
         /// <param name="serviceFee">serviceFee.</param>
         /// <param name="totalItemPrice">totalItemPrice.</param>
         /// <param name="contentSource">contentSource.</param>
-        /// <param name="sellerCountryCode">sellerCountryCode.</param>
-        /// <param name="similarityScore">similarityScore.</param>
+        /// <param name="sellerCountryCode">Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter..</param>
+        /// <param name="similarityScore">Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item..</param>
         /// <param name="user">user.</param>
         /// <param name="photo">photo.</param>
         /// <param name="photos">photos.</param>
@@ -80,9 +80,9 @@ namespace ScrapeBadger.Model
         /// <param name="statusId">statusId.</param>
         /// <param name="brandId">brandId.</param>
         /// <param name="category">category.</param>
-        /// <param name="uploadDate">uploadDate.</param>
-        /// <param name="uploadedAt">uploadedAt.</param>
-        public VintedItemDetail(int id = default(int), string title = default(string), VintedPrice price = default(VintedPrice), string brandTitle = default(string), string displayTitle = default(string), string displaySubtitle = default(string), string sizeTitle = default(string), string status = default(string), string url = default(string), string path = default(string), bool isVisible = true, bool promoted = false, int favouriteCount = 0, int viewCount = 0, string serviceFee = default(string), string totalItemPrice = default(string), string contentSource = default(string), string sellerCountryCode = default(string), decimal? similarityScore = default(decimal?), VintedUserSummary user = default(VintedUserSummary), VintedPhoto photo = default(VintedPhoto), List<VintedPhoto> photos = default(List<VintedPhoto>), string description = default(string), int? catalogId = default(int?), string color1 = default(string), string color2 = default(string), int? packageSizeId = default(int?), bool isFavourite = false, bool canBuy = true, bool canBundle = false, bool canReserve = false, bool instantBuy = false, bool isHidden = false, bool isReserved = false, bool isClosed = false, VintedSellerSummary seller = default(VintedSellerSummary), int? sizeId = default(int?), int? statusId = default(int?), int? brandId = default(int?), List<string> category = default(List<string>), string uploadDate = default(string), string uploadedAt = default(string))
+        /// <param name="uploadDate">Vinted&#39;s own &#39;listed&#39; wording, localised and relative (&#39;9 uur geleden&#39;, &#39;Il y a 2 heures&#39;). Some markets render it with no number at all (&#39;godziny&#39;), so it cannot be parsed into a date - - use uploaded_at..</param>
+        /// <param name="uploadedAt">Approximate absolute upload time, ISO 8601 UTC (e.g. &#39;2026-09-23T11:28:44Z&#39;), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only - - search and image search responses carry no photo timestamps..</param>
+        public VintedItemDetail(long id = default(long), string title = default(string), VintedPrice price = default(VintedPrice), string brandTitle = default(string), string displayTitle = default(string), string displaySubtitle = default(string), string sizeTitle = default(string), string status = default(string), string url = default(string), string path = default(string), bool isVisible = true, bool promoted = false, long favouriteCount = 0, long viewCount = 0, string serviceFee = default(string), string totalItemPrice = default(string), string contentSource = default(string), string sellerCountryCode = default(string), double? similarityScore = default(double?), VintedUserSummary user = default(VintedUserSummary), VintedPhoto photo = default(VintedPhoto), List<VintedPhoto> photos = default(List<VintedPhoto>), string description = default(string), long? catalogId = default(long?), string color1 = default(string), string color2 = default(string), long? packageSizeId = default(long?), bool isFavourite = false, bool canBuy = true, bool canBundle = false, bool canReserve = false, bool instantBuy = false, bool isHidden = false, bool isReserved = false, bool isClosed = false, VintedSellerSummary seller = default(VintedSellerSummary), long? sizeId = default(long?), long? statusId = default(long?), long? brandId = default(long?), List<string> category = default(List<string>), string uploadDate = default(string), string uploadedAt = default(string))
         {
             this.Id = id;
             // to ensure "title" is required (not null)
@@ -147,7 +147,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Title
@@ -219,13 +219,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets FavouriteCount
         /// </summary>
         [DataMember(Name = "favourite_count", EmitDefaultValue = false)]
-        public int FavouriteCount { get; set; }
+        public long FavouriteCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ViewCount
         /// </summary>
         [DataMember(Name = "view_count", EmitDefaultValue = false)]
-        public int ViewCount { get; set; }
+        public long ViewCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ServiceFee
@@ -246,16 +246,18 @@ namespace ScrapeBadger.Model
         public string ContentSource { get; set; }
 
         /// <summary>
-        /// Gets or Sets SellerCountryCode
+        /// Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.
         /// </summary>
+        /// <value>Physical country of the seller, ISO-2 upper-case. Populated only when a search requests seller-country enrichment via the seller_country filter.</value>
         [DataMember(Name = "seller_country_code", EmitDefaultValue = true)]
         public string SellerCountryCode { get; set; }
 
         /// <summary>
-        /// Gets or Sets SimilarityScore
+        /// Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.
         /// </summary>
+        /// <value>Visual similarity to the query image, on Vinted&#39;s own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item.</value>
         [DataMember(Name = "similarity_score", EmitDefaultValue = true)]
-        public decimal? SimilarityScore { get; set; }
+        public double? SimilarityScore { get; set; }
 
         /// <summary>
         /// Gets or Sets User
@@ -285,7 +287,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CatalogId
         /// </summary>
         [DataMember(Name = "catalog_id", EmitDefaultValue = true)]
-        public int? CatalogId { get; set; }
+        public long? CatalogId { get; set; }
 
         /// <summary>
         /// Gets or Sets Color1
@@ -303,7 +305,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PackageSizeId
         /// </summary>
         [DataMember(Name = "package_size_id", EmitDefaultValue = true)]
-        public int? PackageSizeId { get; set; }
+        public long? PackageSizeId { get; set; }
 
         /// <summary>
         /// Gets or Sets IsFavourite
@@ -363,19 +365,19 @@ namespace ScrapeBadger.Model
         /// Gets or Sets SizeId
         /// </summary>
         [DataMember(Name = "size_id", EmitDefaultValue = true)]
-        public int? SizeId { get; set; }
+        public long? SizeId { get; set; }
 
         /// <summary>
         /// Gets or Sets StatusId
         /// </summary>
         [DataMember(Name = "status_id", EmitDefaultValue = true)]
-        public int? StatusId { get; set; }
+        public long? StatusId { get; set; }
 
         /// <summary>
         /// Gets or Sets BrandId
         /// </summary>
         [DataMember(Name = "brand_id", EmitDefaultValue = true)]
-        public int? BrandId { get; set; }
+        public long? BrandId { get; set; }
 
         /// <summary>
         /// Gets or Sets Category
@@ -384,14 +386,16 @@ namespace ScrapeBadger.Model
         public List<string> Category { get; set; }
 
         /// <summary>
-        /// Gets or Sets UploadDate
+        /// Vinted&#39;s own &#39;listed&#39; wording, localised and relative (&#39;9 uur geleden&#39;, &#39;Il y a 2 heures&#39;). Some markets render it with no number at all (&#39;godziny&#39;), so it cannot be parsed into a date - - use uploaded_at.
         /// </summary>
+        /// <value>Vinted&#39;s own &#39;listed&#39; wording, localised and relative (&#39;9 uur geleden&#39;, &#39;Il y a 2 heures&#39;). Some markets render it with no number at all (&#39;godziny&#39;), so it cannot be parsed into a date - - use uploaded_at.</value>
         [DataMember(Name = "upload_date", EmitDefaultValue = true)]
         public string UploadDate { get; set; }
 
         /// <summary>
-        /// Gets or Sets UploadedAt
+        /// Approximate absolute upload time, ISO 8601 UTC (e.g. &#39;2026-09-23T11:28:44Z&#39;), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only - - search and image search responses carry no photo timestamps.
         /// </summary>
+        /// <value>Approximate absolute upload time, ISO 8601 UTC (e.g. &#39;2026-09-23T11:28:44Z&#39;), derived from the earliest photo Vinted timestamps, since the listing itself carries no creation time. It is approximate in both directions: replacing a photo after listing moves it later, and a photo uploaded before publishing can predate the listing by about 30 minutes. Null when Vinted stamps no photo. Item detail only - - search and image search responses carry no photo timestamps.</value>
         [DataMember(Name = "uploaded_at", EmitDefaultValue = true)]
         public string UploadedAt { get; set; }
 

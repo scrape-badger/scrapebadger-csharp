@@ -62,7 +62,7 @@ namespace ScrapeBadger.Model
         /// <param name="sourceUrl">sourceUrl (required).</param>
         /// <param name="fetchedAt">fetchedAt (required).</param>
         /// <param name="fetchedUtc">fetchedUtc (required).</param>
-        public YelpSearchResponse(string market = default(string), string query = default(string), string location = default(string), YelpResolvedLocation locationResolved = default(YelpResolvedLocation), string didYouMean = default(string), bool queryMatched = default(bool), int totalResults = default(int), int page = default(int), int pageSize = default(int), int totalPages = default(int), bool hasNextPage = default(bool), int? nextPage = default(int?), List<YelpBusiness> results = default(List<YelpBusiness>), List<YelpBusiness> ads = default(List<YelpBusiness>), Dictionary<string, YelpFilterGroup> filters = default(Dictionary<string, YelpFilterGroup>), List<YelpLink> relatedSearches = default(List<YelpLink>), string sourceUrl = default(string), string fetchedAt = default(string), decimal fetchedUtc = default(decimal))
+        public YelpSearchResponse(string market = default(string), string query = default(string), string location = default(string), YelpResolvedLocation locationResolved = default(YelpResolvedLocation), string didYouMean = default(string), bool queryMatched = default(bool), long totalResults = default(long), long page = default(long), long pageSize = default(long), long totalPages = default(long), bool hasNextPage = default(bool), long? nextPage = default(long?), List<YelpBusiness> results = default(List<YelpBusiness>), List<YelpBusiness> ads = default(List<YelpBusiness>), Dictionary<string, YelpFilterGroup> filters = default(Dictionary<string, YelpFilterGroup>), List<YelpLink> relatedSearches = default(List<YelpLink>), string sourceUrl = default(string), string fetchedAt = default(string), double fetchedUtc = default(double))
         {
             // to ensure "market" is required (not null)
             if (market == null)
@@ -178,25 +178,25 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <value>Yelp&#39;s reported total; at most 110 are browsable.</value>
         [DataMember(Name = "total_results", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalResults { get; set; }
+        public long TotalResults { get; set; }
 
         /// <summary>
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", IsRequired = true, EmitDefaultValue = true)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Gets or Sets PageSize
         /// </summary>
         [DataMember(Name = "page_size", IsRequired = true, EmitDefaultValue = true)]
-        public int PageSize { get; set; }
+        public long PageSize { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalPages
         /// </summary>
         [DataMember(Name = "total_pages", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalPages { get; set; }
+        public long TotalPages { get; set; }
 
         /// <summary>
         /// Gets or Sets HasNextPage
@@ -208,7 +208,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets NextPage
         /// </summary>
         [DataMember(Name = "next_page", EmitDefaultValue = true)]
-        public int? NextPage { get; set; }
+        public long? NextPage { get; set; }
 
         /// <summary>
         /// Gets or Sets Results
@@ -250,7 +250,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets FetchedUtc
         /// </summary>
         [DataMember(Name = "fetched_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal FetchedUtc { get; set; }
+        public double FetchedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

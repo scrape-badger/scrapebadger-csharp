@@ -51,7 +51,7 @@ namespace ScrapeBadger.Model
         /// <param name="replies">replies (required).</param>
         /// <param name="search">search.</param>
         /// <param name="topics">topics (required).</param>
-        public AppliedFilters(string languages = default(string), List<int> stars = default(List<int>), string date = default(string), string sort = default(string), bool verified = default(bool), bool replies = default(bool), string search = default(string), List<string> topics = default(List<string>))
+        public AppliedFilters(string languages = default(string), List<long> stars = default(List<long>), string date = default(string), string sort = default(string), bool verified = default(bool), bool replies = default(bool), string search = default(string), List<string> topics = default(List<string>))
         {
             // to ensure "languages" is required (not null)
             if (languages == null)
@@ -94,7 +94,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Stars
         /// </summary>
         [DataMember(Name = "stars", IsRequired = true, EmitDefaultValue = true)]
-        public List<int> Stars { get; set; }
+        public List<long> Stars { get; set; }
 
         /// <summary>
         /// Gets or Sets Date

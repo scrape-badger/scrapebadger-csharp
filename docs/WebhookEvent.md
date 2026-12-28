@@ -7,16 +7,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Event** | **string** |  | 
 **RequestId** | **string** |  | 
-**BatchId** | **string** |  | 
-**Status** | **int** | The call&#39;s own HTTP status. | 
+**BatchId** | **string** | Set for an item of &#x60;POST /v1/batch&#x60;. | 
+**Status** | **long** | The call&#39;s own HTTP status. | 
 **Headers** | **Dictionary&lt;string, string&gt;** | The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). | 
 **ResultUrl** | **string** |  | 
-**ResultExpiresAt** | **int** | Unix time. | 
-**BodySize** | **int?** |  | 
-**Body** | **Object** |  | 
+**ResultExpiresAt** | **long** | Unix time. | 
+**BodySize** | **long** |  | 
+**Body** | **Object** | The call&#39;s body: parsed JSON for a JSON response, else text; null when omitted. | 
 **BodyOmitted** | **bool** | Present (true) when the body was over 1 MB: fetch &#x60;result_url&#x60;. | [optional] 
-**Attempt** | **int?** |  | 
-**SentAt** | **int** | Unix time of this attempt. | 
+**Attempt** | **long** |  | 
+**SentAt** | **long** | Unix time of this attempt. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -54,7 +54,7 @@ namespace ScrapeBadger.Model
         /// <param name="activityTo">activityTo.</param>
         /// <param name="previousActivityUrl">previousActivityUrl.</param>
         /// <param name="years">years.</param>
-        public GitHubContributions(int total = default(int), List<GitHubCalendarDay> calendar = default(List<GitHubCalendarDay>), DateTime from = default(DateTime), DateTime to = default(DateTime), GitHubActivityOverview activityOverview = default(GitHubActivityOverview), List<GitHubActivityBlock> activity = default(List<GitHubActivityBlock>), int? privateContributions = default(int?), string activityFrom = default(string), string activityTo = default(string), string previousActivityUrl = default(string), List<int> years = default(List<int>))
+        public GitHubContributions(long total = default(long), List<GitHubCalendarDay> calendar = default(List<GitHubCalendarDay>), DateTime from = default(DateTime), DateTime to = default(DateTime), GitHubActivityOverview activityOverview = default(GitHubActivityOverview), List<GitHubActivityBlock> activity = default(List<GitHubActivityBlock>), long? privateContributions = default(long?), string activityFrom = default(string), string activityTo = default(string), string previousActivityUrl = default(string), List<long> years = default(List<long>))
         {
             this.Total = total;
             // to ensure "calendar" is required (not null)
@@ -79,7 +79,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Total
         /// </summary>
         [DataMember(Name = "total", IsRequired = true, EmitDefaultValue = true)]
-        public int Total { get; set; }
+        public long Total { get; set; }
 
         /// <summary>
         /// Gets or Sets Calendar
@@ -117,7 +117,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PrivateContributions
         /// </summary>
         [DataMember(Name = "private_contributions", EmitDefaultValue = true)]
-        public int? PrivateContributions { get; set; }
+        public long? PrivateContributions { get; set; }
 
         /// <summary>
         /// Gets or Sets ActivityFrom
@@ -141,7 +141,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Years
         /// </summary>
         [DataMember(Name = "years", EmitDefaultValue = true)]
-        public List<int> Years { get; set; }
+        public List<long> Years { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

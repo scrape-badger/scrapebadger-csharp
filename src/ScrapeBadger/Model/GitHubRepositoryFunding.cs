@@ -39,7 +39,7 @@ namespace ScrapeBadger.Model
         /// <param name="links">links.</param>
         /// <param name="sponsorableCount">sponsorableCount.</param>
         /// <param name="sponsorsLink">sponsorsLink.</param>
-        public GitHubRepositoryFunding(List<GitHubRepositoryAccount> githubSponsors = default(List<GitHubRepositoryAccount>), List<GitHubFundingLink> links = default(List<GitHubFundingLink>), int? sponsorableCount = default(int?), string sponsorsLink = default(string))
+        public GitHubRepositoryFunding(List<GitHubRepositoryAccount> githubSponsors = default(List<GitHubRepositoryAccount>), List<GitHubFundingLink> links = default(List<GitHubFundingLink>), long? sponsorableCount = default(long?), string sponsorsLink = default(string))
         {
             this.GithubSponsors = githubSponsors;
             this.Links = links;
@@ -64,7 +64,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets SponsorableCount
         /// </summary>
         [DataMember(Name = "sponsorable_count", EmitDefaultValue = true)]
-        public int? SponsorableCount { get; set; }
+        public long? SponsorableCount { get; set; }
 
         /// <summary>
         /// Gets or Sets SponsorsLink

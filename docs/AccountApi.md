@@ -296,7 +296,7 @@ This endpoint does not need any parameter.
 
 <a id="accountwebhookdeliveries"></a>
 # **AccountWebhookDeliveries**
-> WebhookDeliveries AccountWebhookDeliveries (int? limit = null)
+> WebhookDeliveries AccountWebhookDeliveries (long? limit = null)
 
 Webhook deliveries
 
@@ -328,7 +328,7 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AccountApi(httpClient, config, httpClientHandler);
-            var limit = 50;  // int? | How many deliveries to return (1-200). (optional)  (default to 50)
+            var limit = 50L;  // long? | How many deliveries to return (1-200). (optional)  (default to 50)
 
             try
             {
@@ -371,7 +371,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **limit** | **int?** | How many deliveries to return (1-200). | [optional] [default to 50] |
+| **limit** | **long?** | How many deliveries to return (1-200). | [optional] [default to 50] |
 
 ### Return type
 

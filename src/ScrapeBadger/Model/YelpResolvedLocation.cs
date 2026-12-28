@@ -38,9 +38,9 @@ namespace ScrapeBadger.Model
         /// <param name="city">city.</param>
         /// <param name="state">state.</param>
         /// <param name="country">country.</param>
-        /// <param name="latitude">latitude.</param>
+        /// <param name="latitude">Search centre, not a business..</param>
         /// <param name="longitude">longitude.</param>
-        public YelpResolvedLocation(string city = default(string), string state = default(string), string country = default(string), decimal? latitude = default(decimal?), decimal? longitude = default(decimal?))
+        public YelpResolvedLocation(string city = default(string), string state = default(string), string country = default(string), double? latitude = default(double?), double? longitude = default(double?))
         {
             this.City = city;
             this.State = state;
@@ -69,16 +69,17 @@ namespace ScrapeBadger.Model
         public string Country { get; set; }
 
         /// <summary>
-        /// Gets or Sets Latitude
+        /// Search centre, not a business.
         /// </summary>
+        /// <value>Search centre, not a business.</value>
         [DataMember(Name = "latitude", EmitDefaultValue = true)]
-        public decimal? Latitude { get; set; }
+        public double? Latitude { get; set; }
 
         /// <summary>
         /// Gets or Sets Longitude
         /// </summary>
         [DataMember(Name = "longitude", EmitDefaultValue = true)]
-        public decimal? Longitude { get; set; }
+        public double? Longitude { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Query** | **string** |  | 
 **Country** | **string** |  | 
-**Page** | **int** |  | 
-**TotalPages** | **int** |  | 
-**TotalResults** | **int** |  | 
+**Page** | **long** |  | 
+**TotalPages** | **long** |  | 
+**TotalResults** | **long** |  | 
 **HasMore** | **bool** |  | 
 **Businesses** | [**List&lt;SearchBusiness&gt;**](SearchBusiness.md) |  | 
 

@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="sourceUrl">sourceUrl (required).</param>
         /// <param name="fetchedAt">fetchedAt (required).</param>
         /// <param name="fetchedUtc">fetchedUtc (required).</param>
-        public BraveAutocompleteResponse(string query = default(string), string country = default(string), List<BraveSuggestion> suggestions = default(List<BraveSuggestion>), int resultCount = default(int), string sourceUrl = default(string), string fetchedAt = default(string), decimal fetchedUtc = default(decimal))
+        public BraveAutocompleteResponse(string query = default(string), string country = default(string), List<BraveSuggestion> suggestions = default(List<BraveSuggestion>), long resultCount = default(long), string sourceUrl = default(string), string fetchedAt = default(string), double fetchedUtc = default(double))
         {
             // to ensure "query" is required (not null)
             if (query == null)
@@ -105,7 +105,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ResultCount
         /// </summary>
         [DataMember(Name = "result_count", IsRequired = true, EmitDefaultValue = true)]
-        public int ResultCount { get; set; }
+        public long ResultCount { get; set; }
 
         /// <summary>
         /// Gets or Sets SourceUrl
@@ -123,7 +123,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets FetchedUtc
         /// </summary>
         [DataMember(Name = "fetched_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal FetchedUtc { get; set; }
+        public double FetchedUtc { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

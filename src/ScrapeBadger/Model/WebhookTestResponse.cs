@@ -41,10 +41,10 @@ namespace ScrapeBadger.Model
         /// Initializes a new instance of the <see cref="WebhookTestResponse" /> class.
         /// </summary>
         /// <param name="success">success (required).</param>
-        /// <param name="statusCode">statusCode.</param>
+        /// <param name="statusCode">HTTP status code from the webhook URL.</param>
         /// <param name="responseTimeMs">Round-trip time in milliseconds (required).</param>
-        /// <param name="error">error.</param>
-        public WebhookTestResponse(bool success = default(bool), int? statusCode = default(int?), decimal responseTimeMs = default(decimal), string error = default(string))
+        /// <param name="error">Error message if delivery failed.</param>
+        public WebhookTestResponse(bool success = default(bool), long? statusCode = default(long?), double responseTimeMs = default(double), string error = default(string))
         {
             this.Success = success;
             this.ResponseTimeMs = responseTimeMs;
@@ -59,21 +59,23 @@ namespace ScrapeBadger.Model
         public bool Success { get; set; }
 
         /// <summary>
-        /// Gets or Sets StatusCode
+        /// HTTP status code from the webhook URL
         /// </summary>
+        /// <value>HTTP status code from the webhook URL</value>
         [DataMember(Name = "status_code", EmitDefaultValue = true)]
-        public int? StatusCode { get; set; }
+        public long? StatusCode { get; set; }
 
         /// <summary>
         /// Round-trip time in milliseconds
         /// </summary>
         /// <value>Round-trip time in milliseconds</value>
         [DataMember(Name = "response_time_ms", IsRequired = true, EmitDefaultValue = true)]
-        public decimal ResponseTimeMs { get; set; }
+        public double ResponseTimeMs { get; set; }
 
         /// <summary>
-        /// Gets or Sets Error
+        /// Error message if delivery failed
         /// </summary>
+        /// <value>Error message if delivery failed</value>
         [DataMember(Name = "error", EmitDefaultValue = true)]
         public string Error { get; set; }
 

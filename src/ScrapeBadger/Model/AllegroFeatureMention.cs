@@ -43,7 +43,7 @@ namespace ScrapeBadger.Model
         /// <param name="source">source (required).</param>
         /// <param name="start">start (required).</param>
         /// <param name="end">end (required).</param>
-        public AllegroFeatureMention(string source = default(string), int start = default(int), int end = default(int))
+        public AllegroFeatureMention(string source = default(string), long start = default(long), long end = default(long))
         {
             // to ensure "source" is required (not null)
             if (source == null)
@@ -65,13 +65,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Start
         /// </summary>
         [DataMember(Name = "start", IsRequired = true, EmitDefaultValue = true)]
-        public int Start { get; set; }
+        public long Start { get; set; }
 
         /// <summary>
         /// Gets or Sets End
         /// </summary>
         [DataMember(Name = "end", IsRequired = true, EmitDefaultValue = true)]
-        public int End { get; set; }
+        public long End { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

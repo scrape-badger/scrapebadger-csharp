@@ -46,7 +46,7 @@ namespace ScrapeBadger.Model
         /// <param name="level">level (required).</param>
         /// <param name="text">text (required).</param>
         /// <param name="anchor">anchor (required).</param>
-        public GitHubReadmeHeading(int level = default(int), string text = default(string), string anchor = default(string))
+        public GitHubReadmeHeading(long level = default(long), string text = default(string), string anchor = default(string))
         {
             this.Level = level;
             // to ensure "text" is required (not null)
@@ -68,7 +68,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Level
         /// </summary>
         [DataMember(Name = "level", IsRequired = true, EmitDefaultValue = true)]
-        public int Level { get; set; }
+        public long Level { get; set; }
 
         /// <summary>
         /// Gets or Sets Text

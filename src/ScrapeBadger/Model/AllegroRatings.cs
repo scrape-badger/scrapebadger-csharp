@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="nextPage">nextPage (required).</param>
         /// <param name="sellerId">sellerId (required).</param>
         /// <param name="ratings">ratings (required).</param>
-        public AllegroRatings(string market = default(string), int totalResults = default(int), int totalPages = default(int), int page = default(int), int? nextPage = default(int?), string sellerId = default(string), List<AllegroRating> ratings = default(List<AllegroRating>))
+        public AllegroRatings(string market = default(string), long totalResults = default(long), long totalPages = default(long), long page = default(long), long? nextPage = default(long?), string sellerId = default(string), List<AllegroRating> ratings = default(List<AllegroRating>))
         {
             // to ensure "market" is required (not null)
             if (market == null)
@@ -88,25 +88,25 @@ namespace ScrapeBadger.Model
         /// Gets or Sets TotalResults
         /// </summary>
         [DataMember(Name = "total_results", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalResults { get; set; }
+        public long TotalResults { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalPages
         /// </summary>
         [DataMember(Name = "total_pages", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalPages { get; set; }
+        public long TotalPages { get; set; }
 
         /// <summary>
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", IsRequired = true, EmitDefaultValue = true)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Gets or Sets NextPage
         /// </summary>
         [DataMember(Name = "next_page", IsRequired = true, EmitDefaultValue = true)]
-        public int? NextPage { get; set; }
+        public long? NextPage { get; set; }
 
         /// <summary>
         /// Gets or Sets SellerId

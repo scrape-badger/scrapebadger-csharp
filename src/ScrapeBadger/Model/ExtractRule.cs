@@ -33,8 +33,9 @@ namespace ScrapeBadger.Model
     public partial class ExtractRule : IValidatableObject
     {
         /// <summary>
-        /// Defines Type
+        /// Selector language; inferred from the selector when unset.
         /// </summary>
+        /// <value>Selector language; inferred from the selector when unset.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum TypeEnum
         {
@@ -53,8 +54,9 @@ namespace ScrapeBadger.Model
 
 
         /// <summary>
-        /// Gets or Sets Type
+        /// Selector language; inferred from the selector when unset.
         /// </summary>
+        /// <value>Selector language; inferred from the selector when unset.</value>
         [DataMember(Name = "type", EmitDefaultValue = true)]
         public TypeEnum? Type { get; set; }
         /// <summary>
@@ -88,15 +90,12 @@ namespace ScrapeBadger.Model
         /// Initializes a new instance of the <see cref="ExtractRule" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected ExtractRule()
-        {
-            this.AdditionalProperties = new Dictionary<string, object>();
-        }
+        protected ExtractRule() { }
         /// <summary>
         /// Initializes a new instance of the <see cref="ExtractRule" /> class.
         /// </summary>
         /// <param name="selector">CSS or XPath selector. (required).</param>
-        /// <param name="type">type.</param>
+        /// <param name="type">Selector language; inferred from the selector when unset..</param>
         /// <param name="all">Return every match as a list, not just the first. (default to false).</param>
         /// <param name="output">An element&#39;s text content, or its outer HTML. (default to OutputEnum.Text).</param>
         public ExtractRule(string selector = default(string), TypeEnum? type = default(TypeEnum?), bool all = false, OutputEnum? output = OutputEnum.Text)
@@ -110,7 +109,6 @@ namespace ScrapeBadger.Model
             this.Type = type;
             this.All = all;
             this.Output = output;
-            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
@@ -128,12 +126,6 @@ namespace ScrapeBadger.Model
         public bool All { get; set; }
 
         /// <summary>
-        /// Gets or Sets additional properties
-        /// </summary>
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties { get; set; }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -145,7 +137,6 @@ namespace ScrapeBadger.Model
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  All: ").Append(All).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");
-            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

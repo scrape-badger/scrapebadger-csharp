@@ -5,7 +5,7 @@ Present only for an unclaimed agent trial key (services/agent_trial.py).
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CreditsRemaining** | **int** |  | 
+**CreditsRemaining** | **long** |  | 
 **ExpiresAt** | **DateTime?** |  | [optional] 
 **ClaimUrl** | **string** |  | 
 

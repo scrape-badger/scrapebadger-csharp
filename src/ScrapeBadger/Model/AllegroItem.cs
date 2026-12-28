@@ -90,7 +90,7 @@ namespace ScrapeBadger.Model
         /// <param name="offerCount">offerCount (required).</param>
         /// <param name="sponsored">sponsored (required).</param>
         /// <param name="promoted">promoted (required).</param>
-        public AllegroItem(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), decimal? rating = default(decimal?), int? ratingCount = default(int?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string largeImage = @"", string bundleLabel = @"", string variantsLabel = @"", List<string> dispatchLabels = default(List<string>), List<string> smartLabels = default(List<string>), string energyLabelIcon = @"", bool? promotionEmphasized = default(bool?), string productName = default(string), string representativeOfferId = default(string), string productUrl = default(string), string productSlug = default(string), string sellerTitle = default(string), string sellerBrand = default(string), string sellerLogo = default(string), string navigationTree = default(string), List<string> unitPrices = default(List<string>), Dictionary<string, List<string>> badges = default(Dictionary<string, List<string>>), string popularityTooltip = default(string), int position = default(int), List<string> images = default(List<string>), bool? company = default(bool?), string sellerUrl = default(string), decimal? positiveFeedbackPercent = default(decimal?), string categoryId = default(string), List<string> categoryPath = default(List<string>), string navigationCategoryId = default(string), bool? freeDelivery = default(bool?), bool? freeReturn = default(bool?), bool? bestPriceGuarantee = default(bool?), bool? featured = default(bool?), string image = default(string), string shipping = default(string), string priceWithDelivery = default(string), string delivery = default(string), string popularity = default(string), int? offerCount = default(int?), bool sponsored = default(bool), bool promoted = default(bool))
+        public AllegroItem(string offerId = default(string), string productId = default(string), string title = default(string), string url = default(string), string price = default(string), string currency = default(string), string seller = default(string), string sellerId = default(string), bool? superSeller = default(bool?), double? rating = default(double?), long? ratingCount = default(long?), Dictionary<string, List<string>> parameters = default(Dictionary<string, List<string>>), string largeImage = @"", string bundleLabel = @"", string variantsLabel = @"", List<string> dispatchLabels = default(List<string>), List<string> smartLabels = default(List<string>), string energyLabelIcon = @"", bool? promotionEmphasized = default(bool?), string productName = default(string), string representativeOfferId = default(string), string productUrl = default(string), string productSlug = default(string), string sellerTitle = default(string), string sellerBrand = default(string), string sellerLogo = default(string), string navigationTree = default(string), List<string> unitPrices = default(List<string>), Dictionary<string, List<string>> badges = default(Dictionary<string, List<string>>), string popularityTooltip = default(string), long position = default(long), List<string> images = default(List<string>), bool? company = default(bool?), string sellerUrl = default(string), double? positiveFeedbackPercent = default(double?), string categoryId = default(string), List<string> categoryPath = default(List<string>), string navigationCategoryId = default(string), bool? freeDelivery = default(bool?), bool? freeReturn = default(bool?), bool? bestPriceGuarantee = default(bool?), bool? featured = default(bool?), string image = default(string), string shipping = default(string), string priceWithDelivery = default(string), string delivery = default(string), string popularity = default(string), long? offerCount = default(long?), bool sponsored = default(bool), bool promoted = default(bool))
         {
             // to ensure "offerId" is required (not null)
             if (offerId == null)
@@ -406,13 +406,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Rating
         /// </summary>
         [DataMember(Name = "rating", IsRequired = true, EmitDefaultValue = true)]
-        public decimal? Rating { get; set; }
+        public double? Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets RatingCount
         /// </summary>
         [DataMember(Name = "rating_count", IsRequired = true, EmitDefaultValue = true)]
-        public int? RatingCount { get; set; }
+        public long? RatingCount { get; set; }
 
         /// <summary>
         /// Gets or Sets Parameters
@@ -532,7 +532,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Position
         /// </summary>
         [DataMember(Name = "position", IsRequired = true, EmitDefaultValue = true)]
-        public int Position { get; set; }
+        public long Position { get; set; }
 
         /// <summary>
         /// Gets or Sets Images
@@ -556,7 +556,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PositiveFeedbackPercent
         /// </summary>
         [DataMember(Name = "positive_feedback_percent", IsRequired = true, EmitDefaultValue = true)]
-        public decimal? PositiveFeedbackPercent { get; set; }
+        public double? PositiveFeedbackPercent { get; set; }
 
         /// <summary>
         /// Gets or Sets CategoryId
@@ -634,7 +634,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets OfferCount
         /// </summary>
         [DataMember(Name = "offer_count", IsRequired = true, EmitDefaultValue = true)]
-        public int? OfferCount { get; set; }
+        public long? OfferCount { get; set; }
 
         /// <summary>
         /// Gets or Sets Sponsored

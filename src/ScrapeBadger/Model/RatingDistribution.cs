@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// <param name="three">three (required).</param>
         /// <param name="four">four (required).</param>
         /// <param name="five">five (required).</param>
-        public RatingDistribution(int one = default(int), int two = default(int), int three = default(int), int four = default(int), int five = default(int))
+        public RatingDistribution(long one = default(long), long two = default(long), long three = default(long), long four = default(long), long five = default(long))
         {
             this.One = one;
             this.Two = two;
@@ -62,31 +62,31 @@ namespace ScrapeBadger.Model
         /// Gets or Sets One
         /// </summary>
         [DataMember(Name = "one", IsRequired = true, EmitDefaultValue = true)]
-        public int One { get; set; }
+        public long One { get; set; }
 
         /// <summary>
         /// Gets or Sets Two
         /// </summary>
         [DataMember(Name = "two", IsRequired = true, EmitDefaultValue = true)]
-        public int Two { get; set; }
+        public long Two { get; set; }
 
         /// <summary>
         /// Gets or Sets Three
         /// </summary>
         [DataMember(Name = "three", IsRequired = true, EmitDefaultValue = true)]
-        public int Three { get; set; }
+        public long Three { get; set; }
 
         /// <summary>
         /// Gets or Sets Four
         /// </summary>
         [DataMember(Name = "four", IsRequired = true, EmitDefaultValue = true)]
-        public int Four { get; set; }
+        public long Four { get; set; }
 
         /// <summary>
         /// Gets or Sets Five
         /// </summary>
         [DataMember(Name = "five", IsRequired = true, EmitDefaultValue = true)]
-        public int Five { get; set; }
+        public long Five { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="webhooks">webhooks (required).</param>
         /// <param name="total">total (required).</param>
-        public WebhookListResponse(List<WebhookListItem> webhooks = default(List<WebhookListItem>), int total = default(int))
+        public WebhookListResponse(List<WebhookListItem> webhooks = default(List<WebhookListItem>), long total = default(long))
         {
             // to ensure "webhooks" is required (not null)
             if (webhooks == null)
@@ -63,7 +63,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Total
         /// </summary>
         [DataMember(Name = "total", IsRequired = true, EmitDefaultValue = true)]
-        public int Total { get; set; }
+        public long Total { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

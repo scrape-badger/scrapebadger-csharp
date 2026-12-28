@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Market** | **string** |  | 
-**TotalResults** | **int** |  | 
-**TotalPages** | **int** |  | 
-**Page** | **int** |  | 
-**NextPage** | **int?** |  | 
+**TotalResults** | **long** |  | 
+**TotalPages** | **long** |  | 
+**Page** | **long** |  | 
+**NextPage** | **long?** |  | 
 **ProductId** | **string** |  | 
 **Reviews** | [**List&lt;AllegroOpinion&gt;**](AllegroOpinion.md) |  | 
 **Features** | [**List&lt;AllegroFeature&gt;**](AllegroFeature.md) |  | 

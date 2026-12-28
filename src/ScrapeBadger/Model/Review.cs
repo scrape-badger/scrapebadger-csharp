@@ -50,16 +50,16 @@ namespace ScrapeBadger.Model
         /// <param name="rating">rating (required).</param>
         /// <param name="language">language.</param>
         /// <param name="publishedAt">publishedAt.</param>
-        /// <param name="experiencedAt">experiencedAt.</param>
+        /// <param name="experiencedAt">Date of the experience..</param>
         /// <param name="updatedAt">updatedAt.</param>
         /// <param name="likes">likes (required).</param>
-        /// <param name="source">source.</param>
+        /// <param name="source">How the review was collected, e.g. Organic, Invitation..</param>
         /// <param name="isVerified">isVerified (required).</param>
         /// <param name="verificationLevel">verificationLevel.</param>
         /// <param name="verificationSource">verificationSource.</param>
         /// <param name="consumer">consumer (required).</param>
-        /// <param name="reply">reply.</param>
-        public Review(string id = default(string), string url = default(string), string title = default(string), string text = default(string), int rating = default(int), string language = default(string), string publishedAt = default(string), string experiencedAt = default(string), string updatedAt = default(string), int likes = default(int), string source = default(string), bool isVerified = default(bool), string verificationLevel = default(string), string verificationSource = default(string), Consumer consumer = default(Consumer), Reply reply = default(Reply))
+        /// <param name="reply">The business&#39;s public reply..</param>
+        public Review(string id = default(string), string url = default(string), string title = default(string), string text = default(string), long rating = default(long), string language = default(string), string publishedAt = default(string), string experiencedAt = default(string), string updatedAt = default(string), long likes = default(long), string source = default(string), bool isVerified = default(bool), string verificationLevel = default(string), string verificationSource = default(string), Consumer consumer = default(Consumer), Reply reply = default(Reply))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -128,7 +128,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Rating
         /// </summary>
         [DataMember(Name = "rating", IsRequired = true, EmitDefaultValue = true)]
-        public int Rating { get; set; }
+        public long Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets Language
@@ -143,8 +143,9 @@ namespace ScrapeBadger.Model
         public string PublishedAt { get; set; }
 
         /// <summary>
-        /// Gets or Sets ExperiencedAt
+        /// Date of the experience.
         /// </summary>
+        /// <value>Date of the experience.</value>
         [DataMember(Name = "experienced_at", EmitDefaultValue = true)]
         public string ExperiencedAt { get; set; }
 
@@ -158,11 +159,12 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Likes
         /// </summary>
         [DataMember(Name = "likes", IsRequired = true, EmitDefaultValue = true)]
-        public int Likes { get; set; }
+        public long Likes { get; set; }
 
         /// <summary>
-        /// Gets or Sets Source
+        /// How the review was collected, e.g. Organic, Invitation.
         /// </summary>
+        /// <value>How the review was collected, e.g. Organic, Invitation.</value>
         [DataMember(Name = "source", EmitDefaultValue = true)]
         public string Source { get; set; }
 
@@ -191,8 +193,9 @@ namespace ScrapeBadger.Model
         public Consumer Consumer { get; set; }
 
         /// <summary>
-        /// Gets or Sets Reply
+        /// The business&#39;s public reply.
         /// </summary>
+        /// <value>The business&#39;s public reply.</value>
         [DataMember(Name = "reply", EmitDefaultValue = true)]
         public Reply Reply { get; set; }
 
@@ -247,14 +250,14 @@ namespace ScrapeBadger.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Rating (int) maximum
-            if (this.Rating > (int)5)
+            // Rating (long) maximum
+            if (this.Rating > (long)5)
             {
                 yield return new ValidationResult("Invalid value for Rating, must be a value less than or equal to 5.", new [] { "Rating" });
             }
 
-            // Rating (int) minimum
-            if (this.Rating < (int)1)
+            // Rating (long) minimum
+            if (this.Rating < (long)1)
             {
                 yield return new ValidationResult("Invalid value for Rating, must be a value greater than or equal to 1.", new [] { "Rating" });
             }

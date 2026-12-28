@@ -8,13 +8,13 @@ Name | Type | Description | Notes
 **Id** | **string** |  | 
 **Tag** | **string** |  | 
 **Query** | **string** |  | 
-**IntervalSeconds** | **decimal** |  | 
-**MaxResultsPerPoll** | **int** |  | 
+**IntervalSeconds** | **double** |  | 
+**MaxResultsPerPoll** | **long** |  | 
 **Status** | **string** |  | 
 **StatusReason** | **string** |  | 
 **WebhookUrl** | **string** |  | 
 **WebhookSecretSet** | **bool** |  | 
-**TotalCreditsBurned** | **decimal** |  | 
+**TotalCreditsBurned** | **double** |  | 
 **CreatedAt** | **DateTime** |  | 
 **UpdatedAt** | **DateTime** |  | 
 

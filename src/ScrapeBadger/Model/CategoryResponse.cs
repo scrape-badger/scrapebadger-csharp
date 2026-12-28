@@ -50,7 +50,7 @@ namespace ScrapeBadger.Model
         /// <param name="totalResults">totalResults (required).</param>
         /// <param name="hasMore">hasMore (required).</param>
         /// <param name="businesses">businesses (required).</param>
-        public CategoryResponse(CategoryInfo category = default(CategoryInfo), string country = default(string), int page = default(int), int totalPages = default(int), int totalResults = default(int), bool hasMore = default(bool), List<CategoryBusiness> businesses = default(List<CategoryBusiness>))
+        public CategoryResponse(CategoryInfo category = default(CategoryInfo), string country = default(string), long page = default(long), long totalPages = default(long), long totalResults = default(long), bool hasMore = default(bool), List<CategoryBusiness> businesses = default(List<CategoryBusiness>))
         {
             // to ensure "category" is required (not null)
             if (category == null)
@@ -93,19 +93,19 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", IsRequired = true, EmitDefaultValue = true)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalPages
         /// </summary>
         [DataMember(Name = "total_pages", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalPages { get; set; }
+        public long TotalPages { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalResults
         /// </summary>
         [DataMember(Name = "total_results", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalResults { get; set; }
+        public long TotalResults { get; set; }
 
         /// <summary>
         /// Gets or Sets HasMore

@@ -49,8 +49,8 @@ namespace ScrapeBadger.Model
         /// <param name="totalPages">Pages reachable, at most 10. (required).</param>
         /// <param name="totalReviews">Reviews matching the filters. (required).</param>
         /// <param name="hasMore">hasMore (required).</param>
-        /// <param name="filters">The filters Trustpilot applied. (required).</param>
-        public ReviewsResponse(BusinessRef business = default(BusinessRef), List<Review> reviews = default(List<Review>), int page = default(int), int totalPages = default(int), int totalReviews = default(int), bool hasMore = default(bool), AppliedFilters filters = default(AppliedFilters))
+        /// <param name="filters">filters (required).</param>
+        public ReviewsResponse(BusinessRef business = default(BusinessRef), List<Review> reviews = default(List<Review>), long page = default(long), long totalPages = default(long), long totalReviews = default(long), bool hasMore = default(bool), AppliedFilters filters = default(AppliedFilters))
         {
             // to ensure "business" is required (not null)
             if (business == null)
@@ -93,21 +93,21 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", IsRequired = true, EmitDefaultValue = true)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Pages reachable, at most 10.
         /// </summary>
         /// <value>Pages reachable, at most 10.</value>
         [DataMember(Name = "total_pages", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalPages { get; set; }
+        public long TotalPages { get; set; }
 
         /// <summary>
         /// Reviews matching the filters.
         /// </summary>
         /// <value>Reviews matching the filters.</value>
         [DataMember(Name = "total_reviews", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalReviews { get; set; }
+        public long TotalReviews { get; set; }
 
         /// <summary>
         /// Gets or Sets HasMore
@@ -116,9 +116,8 @@ namespace ScrapeBadger.Model
         public bool HasMore { get; set; }
 
         /// <summary>
-        /// The filters Trustpilot applied.
+        /// Gets or Sets Filters
         /// </summary>
-        /// <value>The filters Trustpilot applied.</value>
         [DataMember(Name = "filters", IsRequired = true, EmitDefaultValue = true)]
         public AppliedFilters Filters { get; set; }
 

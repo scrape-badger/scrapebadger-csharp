@@ -5,11 +5,11 @@ Account information response: credit balances and max concurrency.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CreditsBalance** | **int** |  | 
-**SubscriptionCreditsBalance** | **int** |  | 
-**TotalCreditsBalance** | **int** |  | 
-**MaxConcurrency** | **int** |  | 
-**ConcurrentRequests** | **int** |  | 
+**CreditsBalance** | **long** |  | 
+**SubscriptionCreditsBalance** | **long** |  | 
+**TotalCreditsBalance** | **long** |  | 
+**MaxConcurrency** | **long** |  | 
+**ConcurrentRequests** | **long** |  | 
 **Subscription** | [**SubscriptionInfo**](SubscriptionInfo.md) |  | [optional] 
 **AgentTrial** | [**AgentTrialInfo**](AgentTrialInfo.md) |  | [optional] 
 

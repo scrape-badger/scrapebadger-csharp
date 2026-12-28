@@ -70,10 +70,10 @@ namespace ScrapeBadger.Model
         /// <param name="license">license.</param>
         /// <param name="topics">topics.</param>
         /// <param name="stars">stars.</param>
-        /// <param name="watchers">watchers.</param>
+        /// <param name="watchers">Actual subscribers, not REST watchers_count&#39;s star alias..</param>
         /// <param name="forks">forks.</param>
         /// <param name="networkCount">networkCount.</param>
-        /// <param name="openIssuesCount">openIssuesCount.</param>
+        /// <param name="openIssuesCount">Website issue badge, excluding pull requests..</param>
         /// <param name="openPullRequestsCount">openPullRequestsCount.</param>
         /// <param name="openIssuesCountApproximate">openIssuesCountApproximate.</param>
         /// <param name="openPullRequestsCountApproximate">openPullRequestsCountApproximate.</param>
@@ -81,7 +81,7 @@ namespace ScrapeBadger.Model
         /// <param name="openPullRequestsDisplay">openPullRequestsDisplay.</param>
         /// <param name="isOpenIssuesCountCapped">isOpenIssuesCountCapped.</param>
         /// <param name="isOpenPullRequestsCountCapped">isOpenPullRequestsCountCapped.</param>
-        /// <param name="openIssuesAndPullRequestsCount">openIssuesAndPullRequestsCount.</param>
+        /// <param name="openIssuesAndPullRequestsCount">Combined public REST count, when available..</param>
         /// <param name="commitsCount">commitsCount.</param>
         /// <param name="commitsDisplay">commitsDisplay.</param>
         /// <param name="commitsCountApproximate">commitsCountApproximate.</param>
@@ -94,7 +94,7 @@ namespace ScrapeBadger.Model
         /// <param name="usedByCount">usedByCount.</param>
         /// <param name="usedByCountApproximate">usedByCountApproximate.</param>
         /// <param name="securityAdvisoriesCount">securityAdvisoriesCount.</param>
-        /// <param name="filesCount">filesCount.</param>
+        /// <param name="filesCount">Root entries, including directories; not a recursive file count..</param>
         /// <param name="filesTruncated">filesTruncated.</param>
         /// <param name="hasIssues">hasIssues.</param>
         /// <param name="hasPullRequests">hasPullRequests.</param>
@@ -123,7 +123,7 @@ namespace ScrapeBadger.Model
         /// <param name="updatedUtc">updatedUtc.</param>
         /// <param name="pushedAt">pushedAt.</param>
         /// <param name="pushedUtc">pushedUtc.</param>
-        public GitHubRepositoryIdentity(string name = default(string), string fullName = default(string), string link = default(string), GitHubRepositoryAccount owner = default(GitHubRepositoryAccount), bool isEmpty = default(bool), int? id = default(int?), string nodeId = default(string), string description = default(string), string website = default(string), string socialImage = default(string), string defaultBranch = default(string), string currentCommit = default(string), string visibility = default(string), bool? isFork = default(bool?), string forkedFrom = default(string), GitHubRepositoryReference parent = default(GitHubRepositoryReference), GitHubRepositoryReference source = default(GitHubRepositoryReference), GitHubForkComparison forkComparison = default(GitHubForkComparison), bool? isArchived = default(bool?), bool? isTemplate = default(bool?), bool? isMirror = default(bool?), bool? isDisabled = default(bool?), string language = default(string), string languageColor = default(string), GitHubRepositoryLicense license = default(GitHubRepositoryLicense), List<string> topics = default(List<string>), int? stars = default(int?), int? watchers = default(int?), int? forks = default(int?), int? networkCount = default(int?), int? openIssuesCount = default(int?), int? openPullRequestsCount = default(int?), bool? openIssuesCountApproximate = default(bool?), bool? openPullRequestsCountApproximate = default(bool?), string openIssuesDisplay = default(string), string openPullRequestsDisplay = default(string), bool? isOpenIssuesCountCapped = default(bool?), bool? isOpenPullRequestsCountCapped = default(bool?), int? openIssuesAndPullRequestsCount = default(int?), int? commitsCount = default(int?), string commitsDisplay = default(string), bool? commitsCountApproximate = default(bool?), int? branchesCount = default(int?), bool? branchesCountApproximate = default(bool?), int? tagsCount = default(int?), int? releasesCount = default(int?), int? contributorsCount = default(int?), bool? contributorsCountApproximate = default(bool?), int? usedByCount = default(int?), bool? usedByCountApproximate = default(bool?), int? securityAdvisoriesCount = default(int?), int? filesCount = default(int?), bool? filesTruncated = default(bool?), bool? hasIssues = default(bool?), bool? hasPullRequests = default(bool?), bool? hasDiscussions = default(bool?), bool? hasProjects = default(bool?), bool? hasWiki = default(bool?), bool? hasPages = default(bool?), bool? hasDownloads = default(bool?), bool? hasCitation = default(bool?), bool? hasCodeOfConduct = default(bool?), bool? hasContributingGuide = default(bool?), bool? hasSecurityPolicy = default(bool?), bool? allowForking = default(bool?), bool? webCommitSignoffRequired = default(bool?), string pullRequestCreationPolicy = default(string), int? sizeKb = default(int?), string cloneUrl = default(string), string sshUrl = default(string), string gitUrl = default(string), string svnUrl = default(string), string archiveUrl = default(string), string mirrorUrl = default(string), string createdAt = default(string), decimal? createdUtc = default(decimal?), string updatedAt = default(string), decimal? updatedUtc = default(decimal?), string pushedAt = default(string), decimal? pushedUtc = default(decimal?))
+        public GitHubRepositoryIdentity(string name = default(string), string fullName = default(string), string link = default(string), GitHubRepositoryAccount owner = default(GitHubRepositoryAccount), bool isEmpty = default(bool), long? id = default(long?), string nodeId = default(string), string description = default(string), string website = default(string), string socialImage = default(string), string defaultBranch = default(string), string currentCommit = default(string), string visibility = default(string), bool? isFork = default(bool?), string forkedFrom = default(string), GitHubRepositoryReference parent = default(GitHubRepositoryReference), GitHubRepositoryReference source = default(GitHubRepositoryReference), GitHubForkComparison forkComparison = default(GitHubForkComparison), bool? isArchived = default(bool?), bool? isTemplate = default(bool?), bool? isMirror = default(bool?), bool? isDisabled = default(bool?), string language = default(string), string languageColor = default(string), GitHubRepositoryLicense license = default(GitHubRepositoryLicense), List<string> topics = default(List<string>), long? stars = default(long?), long? watchers = default(long?), long? forks = default(long?), long? networkCount = default(long?), long? openIssuesCount = default(long?), long? openPullRequestsCount = default(long?), bool? openIssuesCountApproximate = default(bool?), bool? openPullRequestsCountApproximate = default(bool?), string openIssuesDisplay = default(string), string openPullRequestsDisplay = default(string), bool? isOpenIssuesCountCapped = default(bool?), bool? isOpenPullRequestsCountCapped = default(bool?), long? openIssuesAndPullRequestsCount = default(long?), long? commitsCount = default(long?), string commitsDisplay = default(string), bool? commitsCountApproximate = default(bool?), long? branchesCount = default(long?), bool? branchesCountApproximate = default(bool?), long? tagsCount = default(long?), long? releasesCount = default(long?), long? contributorsCount = default(long?), bool? contributorsCountApproximate = default(bool?), long? usedByCount = default(long?), bool? usedByCountApproximate = default(bool?), long? securityAdvisoriesCount = default(long?), long? filesCount = default(long?), bool? filesTruncated = default(bool?), bool? hasIssues = default(bool?), bool? hasPullRequests = default(bool?), bool? hasDiscussions = default(bool?), bool? hasProjects = default(bool?), bool? hasWiki = default(bool?), bool? hasPages = default(bool?), bool? hasDownloads = default(bool?), bool? hasCitation = default(bool?), bool? hasCodeOfConduct = default(bool?), bool? hasContributingGuide = default(bool?), bool? hasSecurityPolicy = default(bool?), bool? allowForking = default(bool?), bool? webCommitSignoffRequired = default(bool?), string pullRequestCreationPolicy = default(string), long? sizeKb = default(long?), string cloneUrl = default(string), string sshUrl = default(string), string gitUrl = default(string), string svnUrl = default(string), string archiveUrl = default(string), string mirrorUrl = default(string), DateTime? createdAt = default(DateTime?), double? createdUtc = default(double?), DateTime? updatedAt = default(DateTime?), double? updatedUtc = default(double?), DateTime? pushedAt = default(DateTime?), double? pushedUtc = default(double?))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -262,7 +262,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public int? Id { get; set; }
+        public long? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets NodeId
@@ -388,37 +388,39 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Stars
         /// </summary>
         [DataMember(Name = "stars", EmitDefaultValue = true)]
-        public int? Stars { get; set; }
+        public long? Stars { get; set; }
 
         /// <summary>
-        /// Gets or Sets Watchers
+        /// Actual subscribers, not REST watchers_count&#39;s star alias.
         /// </summary>
+        /// <value>Actual subscribers, not REST watchers_count&#39;s star alias.</value>
         [DataMember(Name = "watchers", EmitDefaultValue = true)]
-        public int? Watchers { get; set; }
+        public long? Watchers { get; set; }
 
         /// <summary>
         /// Gets or Sets Forks
         /// </summary>
         [DataMember(Name = "forks", EmitDefaultValue = true)]
-        public int? Forks { get; set; }
+        public long? Forks { get; set; }
 
         /// <summary>
         /// Gets or Sets NetworkCount
         /// </summary>
         [DataMember(Name = "network_count", EmitDefaultValue = true)]
-        public int? NetworkCount { get; set; }
+        public long? NetworkCount { get; set; }
 
         /// <summary>
-        /// Gets or Sets OpenIssuesCount
+        /// Website issue badge, excluding pull requests.
         /// </summary>
+        /// <value>Website issue badge, excluding pull requests.</value>
         [DataMember(Name = "open_issues_count", EmitDefaultValue = true)]
-        public int? OpenIssuesCount { get; set; }
+        public long? OpenIssuesCount { get; set; }
 
         /// <summary>
         /// Gets or Sets OpenPullRequestsCount
         /// </summary>
         [DataMember(Name = "open_pull_requests_count", EmitDefaultValue = true)]
-        public int? OpenPullRequestsCount { get; set; }
+        public long? OpenPullRequestsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets OpenIssuesCountApproximate
@@ -457,16 +459,17 @@ namespace ScrapeBadger.Model
         public bool? IsOpenPullRequestsCountCapped { get; set; }
 
         /// <summary>
-        /// Gets or Sets OpenIssuesAndPullRequestsCount
+        /// Combined public REST count, when available.
         /// </summary>
+        /// <value>Combined public REST count, when available.</value>
         [DataMember(Name = "open_issues_and_pull_requests_count", EmitDefaultValue = true)]
-        public int? OpenIssuesAndPullRequestsCount { get; set; }
+        public long? OpenIssuesAndPullRequestsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets CommitsCount
         /// </summary>
         [DataMember(Name = "commits_count", EmitDefaultValue = true)]
-        public int? CommitsCount { get; set; }
+        public long? CommitsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets CommitsDisplay
@@ -484,7 +487,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets BranchesCount
         /// </summary>
         [DataMember(Name = "branches_count", EmitDefaultValue = true)]
-        public int? BranchesCount { get; set; }
+        public long? BranchesCount { get; set; }
 
         /// <summary>
         /// Gets or Sets BranchesCountApproximate
@@ -496,19 +499,19 @@ namespace ScrapeBadger.Model
         /// Gets or Sets TagsCount
         /// </summary>
         [DataMember(Name = "tags_count", EmitDefaultValue = true)]
-        public int? TagsCount { get; set; }
+        public long? TagsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ReleasesCount
         /// </summary>
         [DataMember(Name = "releases_count", EmitDefaultValue = true)]
-        public int? ReleasesCount { get; set; }
+        public long? ReleasesCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ContributorsCount
         /// </summary>
         [DataMember(Name = "contributors_count", EmitDefaultValue = true)]
-        public int? ContributorsCount { get; set; }
+        public long? ContributorsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ContributorsCountApproximate
@@ -520,7 +523,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets UsedByCount
         /// </summary>
         [DataMember(Name = "used_by_count", EmitDefaultValue = true)]
-        public int? UsedByCount { get; set; }
+        public long? UsedByCount { get; set; }
 
         /// <summary>
         /// Gets or Sets UsedByCountApproximate
@@ -532,13 +535,14 @@ namespace ScrapeBadger.Model
         /// Gets or Sets SecurityAdvisoriesCount
         /// </summary>
         [DataMember(Name = "security_advisories_count", EmitDefaultValue = true)]
-        public int? SecurityAdvisoriesCount { get; set; }
+        public long? SecurityAdvisoriesCount { get; set; }
 
         /// <summary>
-        /// Gets or Sets FilesCount
+        /// Root entries, including directories; not a recursive file count.
         /// </summary>
+        /// <value>Root entries, including directories; not a recursive file count.</value>
         [DataMember(Name = "files_count", EmitDefaultValue = true)]
-        public int? FilesCount { get; set; }
+        public long? FilesCount { get; set; }
 
         /// <summary>
         /// Gets or Sets FilesTruncated
@@ -634,7 +638,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets SizeKb
         /// </summary>
         [DataMember(Name = "size_kb", EmitDefaultValue = true)]
-        public int? SizeKb { get; set; }
+        public long? SizeKb { get; set; }
 
         /// <summary>
         /// Gets or Sets CloneUrl
@@ -676,37 +680,37 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreatedAt
         /// </summary>
         [DataMember(Name = "created_at", EmitDefaultValue = true)]
-        public string CreatedAt { get; set; }
+        public DateTime? CreatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedUtc
         /// </summary>
         [DataMember(Name = "created_utc", EmitDefaultValue = true)]
-        public decimal? CreatedUtc { get; set; }
+        public double? CreatedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets UpdatedAt
         /// </summary>
         [DataMember(Name = "updated_at", EmitDefaultValue = true)]
-        public string UpdatedAt { get; set; }
+        public DateTime? UpdatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets UpdatedUtc
         /// </summary>
         [DataMember(Name = "updated_utc", EmitDefaultValue = true)]
-        public decimal? UpdatedUtc { get; set; }
+        public double? UpdatedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets PushedAt
         /// </summary>
         [DataMember(Name = "pushed_at", EmitDefaultValue = true)]
-        public string PushedAt { get; set; }
+        public DateTime? PushedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets PushedUtc
         /// </summary>
         [DataMember(Name = "pushed_utc", EmitDefaultValue = true)]
-        public decimal? PushedUtc { get; set; }
+        public double? PushedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

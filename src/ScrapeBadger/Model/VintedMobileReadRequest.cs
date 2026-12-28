@@ -42,7 +42,6 @@ namespace ScrapeBadger.Model
             // use default value if no "market" provided
             this.Market = market ?? @"fr";
             this.Parameters = parameters;
-            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
@@ -60,12 +59,6 @@ namespace ScrapeBadger.Model
         public Dictionary<string, Object> Parameters { get; set; }
 
         /// <summary>
-        /// Gets or Sets additional properties
-        /// </summary>
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties { get; set; }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -75,7 +68,6 @@ namespace ScrapeBadger.Model
             sb.Append("class VintedMobileReadRequest {\n");
             sb.Append("  Market: ").Append(Market).Append("\n");
             sb.Append("  Parameters: ").Append(Parameters).Append("\n");
-            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

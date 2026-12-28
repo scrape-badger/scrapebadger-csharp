@@ -65,7 +65,7 @@ namespace ScrapeBadger.Model
         /// <param name="nextAction">nextAction (required).</param>
         /// <param name="detail">detail.</param>
         /// <param name="callback">Only on a poll of a call submitted with a callback: the delivery state so far (&#x60;status&#x60;, &#x60;attempts&#x60;, &#x60;last_error&#x60;)..</param>
-        public AsyncAccepted(string requestId = default(string), StatusEnum status = default(StatusEnum), int retryAfterSeconds = default(int), AsyncAcceptedNextAction nextAction = default(AsyncAcceptedNextAction), string detail = default(string), Object callback = default(Object))
+        public AsyncAccepted(string requestId = default(string), StatusEnum status = default(StatusEnum), long retryAfterSeconds = default(long), AsyncAcceptedNextAction nextAction = default(AsyncAcceptedNextAction), string detail = default(string), Object callback = default(Object))
         {
             // to ensure "requestId" is required (not null)
             if (requestId == null)
@@ -98,7 +98,7 @@ namespace ScrapeBadger.Model
         <example>5</example>
         */
         [DataMember(Name = "retry_after_seconds", IsRequired = true, EmitDefaultValue = true)]
-        public int RetryAfterSeconds { get; set; }
+        public long RetryAfterSeconds { get; set; }
 
         /// <summary>
         /// Gets or Sets NextAction

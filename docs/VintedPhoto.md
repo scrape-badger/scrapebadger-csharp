@@ -5,12 +5,12 @@ One item photo.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int** |  | 
+**Id** | **long** |  | 
 **Url** | **string** |  | 
 **DominantColor** | **string** |  | [optional] 
 **IsMain** | **bool** |  | [optional] [default to false]
-**Width** | **int?** |  | [optional] 
-**Height** | **int?** |  | [optional] 
+**Width** | **long?** |  | [optional] 
+**Height** | **long?** |  | [optional] 
 **FullSizeUrl** | **string** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

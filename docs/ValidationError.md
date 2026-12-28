@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Loc** | [**List&lt;ValidationErrorLocInner&gt;**](ValidationErrorLocInner.md) |  | 
+**Loc** | **List&lt;Object&gt;** |  | 
 **Msg** | **string** |  | 
 **Type** | **string** |  | 
 

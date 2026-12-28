@@ -46,7 +46,7 @@ namespace ScrapeBadger.Model
         /// <param name="date">date (required).</param>
         /// <param name="count">count (required).</param>
         /// <param name="level">level (required).</param>
-        public GitHubCalendarDay(DateTime date = default(DateTime), int count = default(int), int level = default(int))
+        public GitHubCalendarDay(DateTime date = default(DateTime), long count = default(long), long level = default(long))
         {
             this.Date = date;
             this.Count = count;
@@ -65,13 +65,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Count
         /// </summary>
         [DataMember(Name = "count", IsRequired = true, EmitDefaultValue = true)]
-        public int Count { get; set; }
+        public long Count { get; set; }
 
         /// <summary>
         /// Gets or Sets Level
         /// </summary>
         [DataMember(Name = "level", IsRequired = true, EmitDefaultValue = true)]
-        public int Level { get; set; }
+        public long Level { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -111,20 +111,20 @@ namespace ScrapeBadger.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Count (int) minimum
-            if (this.Count < (int)0)
+            // Count (long) minimum
+            if (this.Count < (long)0)
             {
                 yield return new ValidationResult("Invalid value for Count, must be a value greater than or equal to 0.", new [] { "Count" });
             }
 
-            // Level (int) maximum
-            if (this.Level > (int)4)
+            // Level (long) maximum
+            if (this.Level > (long)4)
             {
                 yield return new ValidationResult("Invalid value for Level, must be a value less than or equal to 4.", new [] { "Level" });
             }
 
-            // Level (int) minimum
-            if (this.Level < (int)0)
+            // Level (long) minimum
+            if (this.Level < (long)0)
             {
                 yield return new ValidationResult("Invalid value for Level, must be a value greater than or equal to 0.", new [] { "Level" });
             }

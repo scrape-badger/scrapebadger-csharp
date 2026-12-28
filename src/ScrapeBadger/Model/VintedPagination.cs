@@ -45,7 +45,7 @@ namespace ScrapeBadger.Model
         /// <param name="totalEntries">totalEntries (required).</param>
         /// <param name="perPage">perPage (required).</param>
         /// <param name="time">time.</param>
-        public VintedPagination(int currentPage = default(int), int totalPages = default(int), int totalEntries = default(int), int perPage = default(int), int? time = default(int?))
+        public VintedPagination(long currentPage = default(long), long totalPages = default(long), long totalEntries = default(long), long perPage = default(long), long? time = default(long?))
         {
             this.CurrentPage = currentPage;
             this.TotalPages = totalPages;
@@ -58,31 +58,31 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CurrentPage
         /// </summary>
         [DataMember(Name = "current_page", IsRequired = true, EmitDefaultValue = true)]
-        public int CurrentPage { get; set; }
+        public long CurrentPage { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalPages
         /// </summary>
         [DataMember(Name = "total_pages", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalPages { get; set; }
+        public long TotalPages { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalEntries
         /// </summary>
         [DataMember(Name = "total_entries", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalEntries { get; set; }
+        public long TotalEntries { get; set; }
 
         /// <summary>
         /// Gets or Sets PerPage
         /// </summary>
         [DataMember(Name = "per_page", IsRequired = true, EmitDefaultValue = true)]
-        public int PerPage { get; set; }
+        public long PerPage { get; set; }
 
         /// <summary>
         /// Gets or Sets Time
         /// </summary>
         [DataMember(Name = "time", EmitDefaultValue = true)]
-        public int? Time { get; set; }
+        public long? Time { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

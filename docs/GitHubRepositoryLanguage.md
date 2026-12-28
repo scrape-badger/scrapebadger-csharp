@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**Percentage** | **decimal?** |  | [optional] 
+**Percentage** | **double?** |  | [optional] 
 **Color** | **string** |  | [optional] 
-**Bytes** | **int?** |  | [optional] 
+**Bytes** | **long?** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

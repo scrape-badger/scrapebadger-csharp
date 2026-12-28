@@ -93,7 +93,7 @@ namespace ScrapeBadger.Api
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many deliveries to return (1-200). (optional, default to 50)</param>
         /// <returns>WebhookDeliveries</returns>
-        WebhookDeliveries AccountWebhookDeliveries(int? limit = default(int?));
+        WebhookDeliveries AccountWebhookDeliveries(long? limit = default(long?));
 
         /// <summary>
         /// Webhook deliveries
@@ -104,7 +104,7 @@ namespace ScrapeBadger.Api
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many deliveries to return (1-200). (optional, default to 50)</param>
         /// <returns>ApiResponse of WebhookDeliveries</returns>
-        ApiResponse<WebhookDeliveries> AccountWebhookDeliveriesWithHttpInfo(int? limit = default(int?));
+        ApiResponse<WebhookDeliveries> AccountWebhookDeliveriesWithHttpInfo(long? limit = default(long?));
         #endregion Synchronous Operations
     }
 
@@ -187,7 +187,7 @@ namespace ScrapeBadger.Api
         /// <param name="limit">How many deliveries to return (1-200). (optional, default to 50)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveries</returns>
-        System.Threading.Tasks.Task<WebhookDeliveries> AccountWebhookDeliveriesAsync(int? limit = default(int?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<WebhookDeliveries> AccountWebhookDeliveriesAsync(long? limit = default(long?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Webhook deliveries
@@ -199,7 +199,7 @@ namespace ScrapeBadger.Api
         /// <param name="limit">How many deliveries to return (1-200). (optional, default to 50)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveries)</returns>
-        System.Threading.Tasks.Task<ApiResponse<WebhookDeliveries>> AccountWebhookDeliveriesWithHttpInfoAsync(int? limit = default(int?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<WebhookDeliveries>> AccountWebhookDeliveriesWithHttpInfoAsync(long? limit = default(long?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -752,7 +752,7 @@ namespace ScrapeBadger.Api
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many deliveries to return (1-200). (optional, default to 50)</param>
         /// <returns>WebhookDeliveries</returns>
-        public WebhookDeliveries AccountWebhookDeliveries(int? limit = default(int?))
+        public WebhookDeliveries AccountWebhookDeliveries(long? limit = default(long?))
         {
             ScrapeBadger.Client.ApiResponse<WebhookDeliveries> localVarResponse = AccountWebhookDeliveriesWithHttpInfo(limit);
             return localVarResponse.Data;
@@ -764,7 +764,7 @@ namespace ScrapeBadger.Api
         /// <exception cref="ScrapeBadger.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">How many deliveries to return (1-200). (optional, default to 50)</param>
         /// <returns>ApiResponse of WebhookDeliveries</returns>
-        public ScrapeBadger.Client.ApiResponse<WebhookDeliveries> AccountWebhookDeliveriesWithHttpInfo(int? limit = default(int?))
+        public ScrapeBadger.Client.ApiResponse<WebhookDeliveries> AccountWebhookDeliveriesWithHttpInfo(long? limit = default(long?))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -812,7 +812,7 @@ namespace ScrapeBadger.Api
         /// <param name="limit">How many deliveries to return (1-200). (optional, default to 50)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of WebhookDeliveries</returns>
-        public async System.Threading.Tasks.Task<WebhookDeliveries> AccountWebhookDeliveriesAsync(int? limit = default(int?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<WebhookDeliveries> AccountWebhookDeliveriesAsync(long? limit = default(long?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<WebhookDeliveries> localVarResponse = await AccountWebhookDeliveriesWithHttpInfoAsync(limit, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -825,7 +825,7 @@ namespace ScrapeBadger.Api
         /// <param name="limit">How many deliveries to return (1-200). (optional, default to 50)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WebhookDeliveries)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<WebhookDeliveries>> AccountWebhookDeliveriesWithHttpInfoAsync(int? limit = default(int?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<WebhookDeliveries>> AccountWebhookDeliveriesWithHttpInfoAsync(long? limit = default(long?), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();

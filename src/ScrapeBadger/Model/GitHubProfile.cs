@@ -57,7 +57,7 @@ namespace ScrapeBadger.Model
         /// <param name="description">description.</param>
         /// <param name="pronouns">pronouns.</param>
         /// <param name="localTime">localTime.</param>
-        /// <param name="utcOffset">utcOffset.</param>
+        /// <param name="utcOffset">Public profile UTC offset in hours..</param>
         /// <param name="company">company.</param>
         /// <param name="location">location.</param>
         /// <param name="email">email.</param>
@@ -66,7 +66,7 @@ namespace ScrapeBadger.Model
         /// <param name="hireable">hireable.</param>
         /// <param name="socialAccounts">socialAccounts.</param>
         /// <param name="status">status.</param>
-        /// <param name="followers">followers.</param>
+        /// <param name="followers">Exact when public metadata is available..</param>
         /// <param name="following">following.</param>
         /// <param name="repos">repos.</param>
         /// <param name="publicRepos">publicRepos.</param>
@@ -96,7 +96,7 @@ namespace ScrapeBadger.Model
         /// <param name="updatedUtc">updatedUtc.</param>
         /// <param name="archivedAt">archivedAt.</param>
         /// <param name="archivedUtc">archivedUtc.</param>
-        public GitHubProfile(string login = default(string), string link = default(string), bool isOrganization = default(bool), int? id = default(int?), string nodeId = default(string), string type = default(string), string userViewType = default(string), bool? siteAdmin = default(bool?), string name = default(string), string avatarUrl = default(string), string bio = default(string), string description = default(string), string pronouns = default(string), string localTime = default(string), decimal? utcOffset = default(decimal?), string company = default(string), string location = default(string), string email = default(string), string website = default(string), string twitterUsername = default(string), bool? hireable = default(bool?), List<GitHubSocialAccount> socialAccounts = default(List<GitHubSocialAccount>), GitHubStatus status = default(GitHubStatus), int? followers = default(int?), int? following = default(int?), int? repos = default(int?), int? publicRepos = default(int?), int? publicGists = default(int?), int? followersDisplayCount = default(int?), int? followingDisplayCount = default(int?), int? reposDisplayCount = default(int?), bool? followersApproximate = default(bool?), bool? followingApproximate = default(bool?), bool? reposApproximate = default(bool?), int? starredCount = default(int?), bool? starredCountApproximate = default(bool?), int? projectsCount = default(int?), bool? projectsCountApproximate = default(bool?), int? packagesCount = default(int?), bool? packagesCountApproximate = default(bool?), int? sponsoringCount = default(int?), bool? sponsoringCountApproximate = default(bool?), bool? isSponsorable = default(bool?), string sponsorsLink = default(string), bool? isVerified = default(bool?), bool? hasOrganizationProjects = default(bool?), bool? hasRepositoryProjects = default(bool?), string createdAt = default(string), decimal? createdUtc = default(decimal?), string updatedAt = default(string), decimal? updatedUtc = default(decimal?), string archivedAt = default(string), decimal? archivedUtc = default(decimal?))
+        public GitHubProfile(string login = default(string), string link = default(string), bool isOrganization = default(bool), long? id = default(long?), string nodeId = default(string), string type = default(string), string userViewType = default(string), bool? siteAdmin = default(bool?), string name = default(string), string avatarUrl = default(string), string bio = default(string), string description = default(string), string pronouns = default(string), string localTime = default(string), double? utcOffset = default(double?), string company = default(string), string location = default(string), string email = default(string), string website = default(string), string twitterUsername = default(string), bool? hireable = default(bool?), List<GitHubSocialAccount> socialAccounts = default(List<GitHubSocialAccount>), GitHubStatus status = default(GitHubStatus), long? followers = default(long?), long? following = default(long?), long? repos = default(long?), long? publicRepos = default(long?), long? publicGists = default(long?), long? followersDisplayCount = default(long?), long? followingDisplayCount = default(long?), long? reposDisplayCount = default(long?), bool? followersApproximate = default(bool?), bool? followingApproximate = default(bool?), bool? reposApproximate = default(bool?), long? starredCount = default(long?), bool? starredCountApproximate = default(bool?), long? projectsCount = default(long?), bool? projectsCountApproximate = default(bool?), long? packagesCount = default(long?), bool? packagesCountApproximate = default(bool?), long? sponsoringCount = default(long?), bool? sponsoringCountApproximate = default(bool?), bool? isSponsorable = default(bool?), string sponsorsLink = default(string), bool? isVerified = default(bool?), bool? hasOrganizationProjects = default(bool?), bool? hasRepositoryProjects = default(bool?), DateTime? createdAt = default(DateTime?), double? createdUtc = default(double?), DateTime? updatedAt = default(DateTime?), double? updatedUtc = default(double?), DateTime? archivedAt = default(DateTime?), double? archivedUtc = default(double?))
         {
             // to ensure "login" is required (not null)
             if (login == null)
@@ -186,7 +186,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public int? Id { get; set; }
+        public long? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets NodeId
@@ -249,10 +249,11 @@ namespace ScrapeBadger.Model
         public string LocalTime { get; set; }
 
         /// <summary>
-        /// Gets or Sets UtcOffset
+        /// Public profile UTC offset in hours.
         /// </summary>
+        /// <value>Public profile UTC offset in hours.</value>
         [DataMember(Name = "utc_offset", EmitDefaultValue = true)]
-        public decimal? UtcOffset { get; set; }
+        public double? UtcOffset { get; set; }
 
         /// <summary>
         /// Gets or Sets Company
@@ -303,52 +304,53 @@ namespace ScrapeBadger.Model
         public GitHubStatus Status { get; set; }
 
         /// <summary>
-        /// Gets or Sets Followers
+        /// Exact when public metadata is available.
         /// </summary>
+        /// <value>Exact when public metadata is available.</value>
         [DataMember(Name = "followers", EmitDefaultValue = true)]
-        public int? Followers { get; set; }
+        public long? Followers { get; set; }
 
         /// <summary>
         /// Gets or Sets Following
         /// </summary>
         [DataMember(Name = "following", EmitDefaultValue = true)]
-        public int? Following { get; set; }
+        public long? Following { get; set; }
 
         /// <summary>
         /// Gets or Sets Repos
         /// </summary>
         [DataMember(Name = "repos", EmitDefaultValue = true)]
-        public int? Repos { get; set; }
+        public long? Repos { get; set; }
 
         /// <summary>
         /// Gets or Sets PublicRepos
         /// </summary>
         [DataMember(Name = "public_repos", EmitDefaultValue = true)]
-        public int? PublicRepos { get; set; }
+        public long? PublicRepos { get; set; }
 
         /// <summary>
         /// Gets or Sets PublicGists
         /// </summary>
         [DataMember(Name = "public_gists", EmitDefaultValue = true)]
-        public int? PublicGists { get; set; }
+        public long? PublicGists { get; set; }
 
         /// <summary>
         /// Gets or Sets FollowersDisplayCount
         /// </summary>
         [DataMember(Name = "followers_display_count", EmitDefaultValue = true)]
-        public int? FollowersDisplayCount { get; set; }
+        public long? FollowersDisplayCount { get; set; }
 
         /// <summary>
         /// Gets or Sets FollowingDisplayCount
         /// </summary>
         [DataMember(Name = "following_display_count", EmitDefaultValue = true)]
-        public int? FollowingDisplayCount { get; set; }
+        public long? FollowingDisplayCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ReposDisplayCount
         /// </summary>
         [DataMember(Name = "repos_display_count", EmitDefaultValue = true)]
-        public int? ReposDisplayCount { get; set; }
+        public long? ReposDisplayCount { get; set; }
 
         /// <summary>
         /// Gets or Sets FollowersApproximate
@@ -372,7 +374,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets StarredCount
         /// </summary>
         [DataMember(Name = "starred_count", EmitDefaultValue = true)]
-        public int? StarredCount { get; set; }
+        public long? StarredCount { get; set; }
 
         /// <summary>
         /// Gets or Sets StarredCountApproximate
@@ -384,7 +386,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ProjectsCount
         /// </summary>
         [DataMember(Name = "projects_count", EmitDefaultValue = true)]
-        public int? ProjectsCount { get; set; }
+        public long? ProjectsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ProjectsCountApproximate
@@ -396,7 +398,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PackagesCount
         /// </summary>
         [DataMember(Name = "packages_count", EmitDefaultValue = true)]
-        public int? PackagesCount { get; set; }
+        public long? PackagesCount { get; set; }
 
         /// <summary>
         /// Gets or Sets PackagesCountApproximate
@@ -408,7 +410,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets SponsoringCount
         /// </summary>
         [DataMember(Name = "sponsoring_count", EmitDefaultValue = true)]
-        public int? SponsoringCount { get; set; }
+        public long? SponsoringCount { get; set; }
 
         /// <summary>
         /// Gets or Sets SponsoringCountApproximate
@@ -450,37 +452,37 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreatedAt
         /// </summary>
         [DataMember(Name = "created_at", EmitDefaultValue = true)]
-        public string CreatedAt { get; set; }
+        public DateTime? CreatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedUtc
         /// </summary>
         [DataMember(Name = "created_utc", EmitDefaultValue = true)]
-        public decimal? CreatedUtc { get; set; }
+        public double? CreatedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets UpdatedAt
         /// </summary>
         [DataMember(Name = "updated_at", EmitDefaultValue = true)]
-        public string UpdatedAt { get; set; }
+        public DateTime? UpdatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets UpdatedUtc
         /// </summary>
         [DataMember(Name = "updated_utc", EmitDefaultValue = true)]
-        public decimal? UpdatedUtc { get; set; }
+        public double? UpdatedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets ArchivedAt
         /// </summary>
         [DataMember(Name = "archived_at", EmitDefaultValue = true)]
-        public string ArchivedAt { get; set; }
+        public DateTime? ArchivedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets ArchivedUtc
         /// </summary>
         [DataMember(Name = "archived_utc", EmitDefaultValue = true)]
-        public decimal? ArchivedUtc { get; set; }
+        public double? ArchivedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

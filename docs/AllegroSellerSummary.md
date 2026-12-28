@@ -9,19 +9,19 @@ Name | Type | Description | Notes
 **Login** | **string** |  | 
 **Company** | **bool?** |  | 
 **SuperSeller** | **bool?** |  | 
-**Recommended** | **int** |  | 
-**NotRecommended** | **int** |  | 
-**UniqueRecommended** | **int** |  | 
-**UniqueNotRecommended** | **int** |  | 
-**RecommendedPercent** | **decimal?** |  | 
-**Received** | **int** |  | 
-**Removed** | **int** |  | 
-**RemovedByAdmin** | **int?** |  | 
-**RemovedByBuyer** | **int?** |  | 
-**RemovedAfterCompensation** | **int?** |  | 
-**Excluded** | **int** |  | 
+**Recommended** | **long** |  | 
+**NotRecommended** | **long** |  | 
+**UniqueRecommended** | **long** |  | 
+**UniqueNotRecommended** | **long** |  | 
+**RecommendedPercent** | **double?** |  | 
+**Received** | **long** |  | 
+**Removed** | **long** |  | 
+**RemovedByAdmin** | **long?** |  | 
+**RemovedByBuyer** | **long?** |  | 
+**RemovedAfterCompensation** | **long?** |  | 
+**Excluded** | **long** |  | 
 **CreatedAt** | **string** |  | 
-**CreatedUtc** | **decimal?** |  | 
+**CreatedUtc** | **double?** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

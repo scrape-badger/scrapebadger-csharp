@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
-**Rating** | **int** |  | 
+**Rating** | **long** |  | 
 **Text** | **string** |  | 
 **PublishedAt** | **string** |  | [optional] 
 **ConsumerName** | **string** |  | 

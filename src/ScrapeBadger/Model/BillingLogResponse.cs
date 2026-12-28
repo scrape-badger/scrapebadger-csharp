@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// <param name="creditsDeducted">creditsDeducted (required).</param>
         /// <param name="tierLabel">tierLabel (required).</param>
         /// <param name="rateApplied">rateApplied (required).</param>
-        public BillingLogResponse(string id = default(string), string monitorId = default(string), string monitorName = default(string), DateTime billedAt = default(DateTime), int numAccounts = default(int), decimal creditsDeducted = default(decimal), string tierLabel = default(string), decimal rateApplied = default(decimal))
+        public BillingLogResponse(string id = default(string), string monitorId = default(string), string monitorName = default(string), DateTime billedAt = default(DateTime), long numAccounts = default(long), double creditsDeducted = default(double), string tierLabel = default(string), double rateApplied = default(double))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -108,13 +108,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets NumAccounts
         /// </summary>
         [DataMember(Name = "num_accounts", IsRequired = true, EmitDefaultValue = true)]
-        public int NumAccounts { get; set; }
+        public long NumAccounts { get; set; }
 
         /// <summary>
         /// Gets or Sets CreditsDeducted
         /// </summary>
         [DataMember(Name = "credits_deducted", IsRequired = true, EmitDefaultValue = true)]
-        public decimal CreditsDeducted { get; set; }
+        public double CreditsDeducted { get; set; }
 
         /// <summary>
         /// Gets or Sets TierLabel
@@ -126,7 +126,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets RateApplied
         /// </summary>
         [DataMember(Name = "rate_applied", IsRequired = true, EmitDefaultValue = true)]
-        public decimal RateApplied { get; set; }
+        public double RateApplied { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

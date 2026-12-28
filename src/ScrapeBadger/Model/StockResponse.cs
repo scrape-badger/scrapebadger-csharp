@@ -46,7 +46,7 @@ namespace ScrapeBadger.Model
         /// <param name="market">market (required).</param>
         /// <param name="products">products (required).</param>
         /// <param name="missingProductIds">missingProductIds.</param>
-        public StockResponse(string market = default(string), List<StockProduct> products = default(List<StockProduct>), List<int> missingProductIds = default(List<int>))
+        public StockResponse(string market = default(string), List<StockProduct> products = default(List<StockProduct>), List<long> missingProductIds = default(List<long>))
         {
             // to ensure "market" is required (not null)
             if (market == null)
@@ -80,7 +80,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets MissingProductIds
         /// </summary>
         [DataMember(Name = "missing_product_ids", EmitDefaultValue = false)]
-        public List<int> MissingProductIds { get; set; }
+        public List<long> MissingProductIds { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

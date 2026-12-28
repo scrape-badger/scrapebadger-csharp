@@ -43,7 +43,7 @@ namespace ScrapeBadger.Model
         /// <param name="creditsRemaining">creditsRemaining (required).</param>
         /// <param name="expiresAt">expiresAt.</param>
         /// <param name="claimUrl">claimUrl (required).</param>
-        public AgentTrialInfo(int creditsRemaining = default(int), DateTime? expiresAt = default(DateTime?), string claimUrl = default(string))
+        public AgentTrialInfo(long creditsRemaining = default(long), DateTime? expiresAt = default(DateTime?), string claimUrl = default(string))
         {
             this.CreditsRemaining = creditsRemaining;
             // to ensure "claimUrl" is required (not null)
@@ -59,7 +59,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreditsRemaining
         /// </summary>
         [DataMember(Name = "credits_remaining", IsRequired = true, EmitDefaultValue = true)]
-        public int CreditsRemaining { get; set; }
+        public long CreditsRemaining { get; set; }
 
         /// <summary>
         /// Gets or Sets ExpiresAt

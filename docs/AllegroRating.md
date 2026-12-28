@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **TranslationLanguage** | **string** |  | [optional] [default to ""]
 **SellerReply** | [**AllegroSellerReply**](AllegroSellerReply.md) |  | [optional] 
 **EditedAt** | **string** |  | [optional] 
-**EditedUtc** | **decimal?** |  | [optional] 
+**EditedUtc** | **double?** |  | [optional] 
 **ExclusionCode** | **string** |  | [optional] [default to ""]
 **ExclusionDescription** | **string** |  | [optional] [default to ""]
 **Id** | **string** |  | 
@@ -20,9 +20,9 @@ Name | Type | Description | Notes
 **Reasons** | **List&lt;string&gt;** |  | 
 **Offers** | [**List&lt;AllegroRatedOffer&gt;**](AllegroRatedOffer.md) |  | 
 **CreatedAt** | **string** |  | 
-**CreatedUtc** | **decimal** |  | 
+**CreatedUtc** | **double** |  | 
 **UpdatedAt** | **string** |  | 
-**UpdatedUtc** | **decimal?** |  | 
+**UpdatedUtc** | **double?** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

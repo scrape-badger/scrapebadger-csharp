@@ -62,7 +62,7 @@ namespace ScrapeBadger.Model
         /// <param name="method">method (default to MethodEnum.GET).</param>
         /// <param name="path">path (required).</param>
         /// <param name="query">query.</param>
-        public BatchItem(MethodEnum? method = MethodEnum.GET, string path = default(string), Dictionary<string, BatchItemQueryValue> query = default(Dictionary<string, BatchItemQueryValue>))
+        public BatchItem(MethodEnum? method = MethodEnum.GET, string path = default(string), Dictionary<string, Object> query = default(Dictionary<string, Object>))
         {
             // to ensure "path" is required (not null)
             if (path == null)
@@ -84,7 +84,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Query
         /// </summary>
         [DataMember(Name = "query", EmitDefaultValue = true)]
-        public Dictionary<string, BatchItemQueryValue> Query { get; set; }
+        public Dictionary<string, Object> Query { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

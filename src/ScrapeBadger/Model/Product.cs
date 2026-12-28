@@ -63,7 +63,7 @@ namespace ScrapeBadger.Model
         /// <param name="description">description.</param>
         /// <param name="ratings">ratings.</param>
         /// <param name="breadcrumbs">breadcrumbs.</param>
-        public Product(int id = default(int), string name = default(string), Productcode productCode = default(Productcode), Brandname brandName = default(Brandname), Brandid brandId = default(Brandid), Colour colour = default(Colour), Colourwayid colourWayId = default(Colourwayid), ProductPrice price = default(ProductPrice), Url url = default(Url), Imageurl imageUrl = default(Imageurl), List<string> additionalImageUrls = default(List<string>), List<Dictionary<string, Object>> images = default(List<Dictionary<string, Object>>), List<Variant> variants = default(List<Variant>), Issellingfast isSellingFast = default(Issellingfast), Isrestockingsoon isRestockingSoon = default(Isrestockingsoon), Isinstock isInStock = default(Isinstock), Gender gender = default(Gender), Description1 description = default(Description1), Ratings ratings = default(Ratings), List<Dictionary<string, Object>> breadcrumbs = default(List<Dictionary<string, Object>>))
+        public Product(long id = default(long), string name = default(string), Object productCode = default(Object), string brandName = default(string), long? brandId = default(long?), string colour = default(string), long? colourWayId = default(long?), Price price = default(Price), string url = default(string), string imageUrl = default(string), List<string> additionalImageUrls = default(List<string>), List<Dictionary<string, Object>> images = default(List<Dictionary<string, Object>>), List<Variant> variants = default(List<Variant>), bool? isSellingFast = default(bool?), bool? isRestockingSoon = default(bool?), bool? isInStock = default(bool?), string gender = default(string), Dictionary<string, Object> description = default(Dictionary<string, Object>), Dictionary<string, Object> ratings = default(Dictionary<string, Object>), List<Dictionary<string, Object>> breadcrumbs = default(List<Dictionary<string, Object>>))
         {
             this.Id = id;
             // to ensure "name" is required (not null)
@@ -97,7 +97,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Name
@@ -108,50 +108,50 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Gets or Sets ProductCode
         /// </summary>
-        [DataMember(Name = "productCode", EmitDefaultValue = false)]
-        public Productcode ProductCode { get; set; }
+        [DataMember(Name = "productCode", EmitDefaultValue = true)]
+        public Object ProductCode { get; set; }
 
         /// <summary>
         /// Gets or Sets BrandName
         /// </summary>
-        [DataMember(Name = "brandName", EmitDefaultValue = false)]
-        public Brandname BrandName { get; set; }
+        [DataMember(Name = "brandName", EmitDefaultValue = true)]
+        public string BrandName { get; set; }
 
         /// <summary>
         /// Gets or Sets BrandId
         /// </summary>
-        [DataMember(Name = "brandId", EmitDefaultValue = false)]
-        public Brandid BrandId { get; set; }
+        [DataMember(Name = "brandId", EmitDefaultValue = true)]
+        public long? BrandId { get; set; }
 
         /// <summary>
         /// Gets or Sets Colour
         /// </summary>
-        [DataMember(Name = "colour", EmitDefaultValue = false)]
-        public Colour Colour { get; set; }
+        [DataMember(Name = "colour", EmitDefaultValue = true)]
+        public string Colour { get; set; }
 
         /// <summary>
         /// Gets or Sets ColourWayId
         /// </summary>
-        [DataMember(Name = "colourWayId", EmitDefaultValue = false)]
-        public Colourwayid ColourWayId { get; set; }
+        [DataMember(Name = "colourWayId", EmitDefaultValue = true)]
+        public long? ColourWayId { get; set; }
 
         /// <summary>
         /// Gets or Sets Price
         /// </summary>
-        [DataMember(Name = "price", EmitDefaultValue = false)]
-        public ProductPrice Price { get; set; }
+        [DataMember(Name = "price", EmitDefaultValue = true)]
+        public Price Price { get; set; }
 
         /// <summary>
         /// Gets or Sets Url
         /// </summary>
         [DataMember(Name = "url", EmitDefaultValue = true)]
-        public Url Url { get; set; }
+        public string Url { get; set; }
 
         /// <summary>
         /// Gets or Sets ImageUrl
         /// </summary>
-        [DataMember(Name = "imageUrl", EmitDefaultValue = false)]
-        public Imageurl ImageUrl { get; set; }
+        [DataMember(Name = "imageUrl", EmitDefaultValue = true)]
+        public string ImageUrl { get; set; }
 
         /// <summary>
         /// Gets or Sets AdditionalImageUrls
@@ -174,38 +174,38 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Gets or Sets IsSellingFast
         /// </summary>
-        [DataMember(Name = "isSellingFast", EmitDefaultValue = false)]
-        public Issellingfast IsSellingFast { get; set; }
+        [DataMember(Name = "isSellingFast", EmitDefaultValue = true)]
+        public bool? IsSellingFast { get; set; }
 
         /// <summary>
         /// Gets or Sets IsRestockingSoon
         /// </summary>
-        [DataMember(Name = "isRestockingSoon", EmitDefaultValue = false)]
-        public Isrestockingsoon IsRestockingSoon { get; set; }
+        [DataMember(Name = "isRestockingSoon", EmitDefaultValue = true)]
+        public bool? IsRestockingSoon { get; set; }
 
         /// <summary>
         /// Gets or Sets IsInStock
         /// </summary>
-        [DataMember(Name = "isInStock", EmitDefaultValue = false)]
-        public Isinstock IsInStock { get; set; }
+        [DataMember(Name = "isInStock", EmitDefaultValue = true)]
+        public bool? IsInStock { get; set; }
 
         /// <summary>
         /// Gets or Sets Gender
         /// </summary>
-        [DataMember(Name = "gender", EmitDefaultValue = false)]
-        public Gender Gender { get; set; }
+        [DataMember(Name = "gender", EmitDefaultValue = true)]
+        public string Gender { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
-        [DataMember(Name = "description", EmitDefaultValue = false)]
-        public Description1 Description { get; set; }
+        [DataMember(Name = "description", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Description { get; set; }
 
         /// <summary>
         /// Gets or Sets Ratings
         /// </summary>
-        [DataMember(Name = "ratings", EmitDefaultValue = false)]
-        public Ratings Ratings { get; set; }
+        [DataMember(Name = "ratings", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Ratings { get; set; }
 
         /// <summary>
         /// Gets or Sets Breadcrumbs

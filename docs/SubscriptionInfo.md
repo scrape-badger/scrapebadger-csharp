@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **CurrentPeriodEnd** | **DateTime?** |  | [optional] 
 **CancelAtPeriodEnd** | **bool** |  | [optional] [default to false]
 **CancelEffectiveAt** | **DateTime?** |  | [optional] 
-**MonthlyCredits** | **int** |  | [optional] [default to 0]
+**MonthlyCredits** | **long** |  | [optional] [default to 0]
 **PendingPlanCode** | **string** |  | [optional] 
 **PendingPlanTitle** | **string** |  | [optional] 
 **PendingChangeEffectiveAt** | **DateTime?** |  | [optional] 

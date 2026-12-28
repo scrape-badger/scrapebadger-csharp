@@ -5,13 +5,13 @@ Richer seller block carried on item detail.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int** |  | 
+**Id** | **long** |  | 
 **Login** | **string** |  | [optional] [default to ""]
 **PhotoUrl** | **string** |  | [optional] 
 **Business** | **bool** |  | [optional] [default to false]
-**FeedbackCount** | **int** |  | [optional] [default to 0]
-**FeedbackReputation** | **decimal** |  | [optional] [default to 0.0M]
-**ItemCount** | **int** |  | [optional] [default to 0]
+**FeedbackCount** | **long** |  | [optional] [default to 0]
+**FeedbackReputation** | **double** |  | [optional] [default to 0.0D]
+**ItemCount** | **long** |  | [optional] [default to 0]
 **Location** | **string** |  | [optional] 
 **LastSeen** | **string** |  | [optional] 
 **Badges** | **List&lt;string&gt;** |  | [optional] 

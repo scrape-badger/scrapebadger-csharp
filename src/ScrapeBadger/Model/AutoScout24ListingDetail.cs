@@ -65,7 +65,7 @@ namespace ScrapeBadger.Model
         /// <param name="variant">variant.</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="mileageKm">mileageKm.</param>
-        /// <param name="firstRegistration">firstRegistration.</param>
+        /// <param name="firstRegistration">Month precision, YYYY-MM; no invented day or timestamp..</param>
         /// <param name="registrationYear">registrationYear.</param>
         /// <param name="registrationMonth">registrationMonth.</param>
         /// <param name="powerKw">powerKw.</param>
@@ -111,8 +111,8 @@ namespace ScrapeBadger.Model
         /// <param name="warranty">warranty.</param>
         /// <param name="hasWarranty">hasWarranty.</param>
         /// <param name="financingFlags">financingFlags.</param>
-        /// <param name="financingAndInsurance">financingAndInsurance.</param>
-        /// <param name="onlinePurchase">onlinePurchase.</param>
+        /// <param name="financingAndInsurance">Summary of the financing, insurance and leasing offers shown on the listing (no tracking links)..</param>
+        /// <param name="onlinePurchase">Online-purchase (smyle) details; null for ordinary dealer listings..</param>
         /// <param name="seals">seals.</param>
         /// <param name="specialConditions">specialConditions.</param>
         /// <param name="searchResultType">searchResultType.</param>
@@ -123,7 +123,7 @@ namespace ScrapeBadger.Model
         /// <param name="isListingBoost">isListingBoost.</param>
         /// <param name="statistics">statistics.</param>
         /// <param name="interactionStatistics">interactionStatistics.</param>
-        public AutoScout24ListingDetail(string id = default(string), string title = default(string), string url = default(string), string description = default(string), string descriptionHtml = default(string), string status = default(string), string currency = @"EUR", decimal? price = default(decimal?), string priceFormatted = default(string), decimal? netPrice = default(decimal?), decimal? vatRate = default(decimal?), bool? isVatDeductible = default(bool?), bool? isNegotiable = default(bool?), bool? isPriceOnRequest = default(bool?), bool? isFinalPrice = default(bool?), decimal? medianPrice = default(decimal?), int? priceEvaluation = default(int?), Dictionary<string, Object> priceDetails = default(Dictionary<string, Object>), Dictionary<string, Object> prices = default(Dictionary<string, Object>), Dictionary<string, Object> superDeal = default(Dictionary<string, Object>), string make = default(string), string model = default(string), string variant = default(string), string varVersion = default(string), int? mileageKm = default(int?), string firstRegistration = default(string), int? registrationYear = default(int?), int? registrationMonth = default(int?), decimal? powerKw = default(decimal?), decimal? powerHp = default(decimal?), int? displacementCc = default(int?), string transmission = default(string), string bodyType = default(string), string fuel = default(string), string fuelType = default(string), int? seats = default(int?), int? doors = default(int?), Dictionary<string, Object> vehicle = default(Dictionary<string, Object>), Dictionary<string, List<Object>> equipment = default(Dictionary<string, List<Object>>), List<string> images = default(List<string>), string headerImage = default(string), string imageAltText = default(string), bool? isCoverImagePlaceholder = default(bool?), decimal? coverImageAttractiveness = default(decimal?), string youtubeLink = default(string), string twinnerUrl = default(string), bool? has360View = default(bool?), Object threeSixty = default(Object), Object vehicleReport = default(Object), List<Dictionary<string, Object>> partnerIntegrations = default(List<Dictionary<string, Object>>), Dictionary<string, Object> seller = default(Dictionary<string, Object>), Dictionary<string, Object> location = default(Dictionary<string, Object>), Dictionary<string, Object> ratings = default(Dictionary<string, Object>), decimal? rating = default(decimal?), int? ratingCount = default(int?), decimal? recommendPercentage = default(decimal?), string whatsappNumber = default(string), Dictionary<string, Object> identifier = default(Dictionary<string, Object>), string articleType = default(string), string vehicleType = default(string), bool? isNew = default(bool?), bool? isDeliverable = default(bool?), Dictionary<string, Object> availability = default(Dictionary<string, Object>), string availableAt = default(string), decimal? availableUtc = default(decimal?), string createdAt = default(string), decimal? createdUtc = default(decimal?), Object leasingDetails = default(Object), Object warranty = default(Object), bool? hasWarranty = default(bool?), Object financingFlags = default(Object), Object financingAndInsurance = default(Object), Object onlinePurchase = default(Object), List<Object> seals = default(List<Object>), List<Object> specialConditions = default(List<Object>), string searchResultType = default(string), string adTier = default(string), string appliedAdTier = default(string), bool? hasPremiumListingTreatment = default(bool?), bool? isTrending = default(bool?), bool? isListingBoost = default(bool?), Dictionary<string, Object> statistics = default(Dictionary<string, Object>), Dictionary<string, Object> interactionStatistics = default(Dictionary<string, Object>))
+        public AutoScout24ListingDetail(string id = default(string), string title = default(string), string url = default(string), string description = default(string), string descriptionHtml = default(string), string status = default(string), string currency = @"EUR", double? price = default(double?), string priceFormatted = default(string), double? netPrice = default(double?), double? vatRate = default(double?), bool? isVatDeductible = default(bool?), bool? isNegotiable = default(bool?), bool? isPriceOnRequest = default(bool?), bool? isFinalPrice = default(bool?), double? medianPrice = default(double?), long? priceEvaluation = default(long?), Dictionary<string, Object> priceDetails = default(Dictionary<string, Object>), Dictionary<string, Object> prices = default(Dictionary<string, Object>), Dictionary<string, Object> superDeal = default(Dictionary<string, Object>), string make = default(string), string model = default(string), string variant = default(string), string varVersion = default(string), long? mileageKm = default(long?), string firstRegistration = default(string), long? registrationYear = default(long?), long? registrationMonth = default(long?), double? powerKw = default(double?), double? powerHp = default(double?), long? displacementCc = default(long?), string transmission = default(string), string bodyType = default(string), string fuel = default(string), string fuelType = default(string), long? seats = default(long?), long? doors = default(long?), Dictionary<string, Object> vehicle = default(Dictionary<string, Object>), Dictionary<string, List<Object>> equipment = default(Dictionary<string, List<Object>>), List<string> images = default(List<string>), string headerImage = default(string), string imageAltText = default(string), bool? isCoverImagePlaceholder = default(bool?), double? coverImageAttractiveness = default(double?), string youtubeLink = default(string), string twinnerUrl = default(string), bool? has360View = default(bool?), Object threeSixty = default(Object), Object vehicleReport = default(Object), List<Dictionary<string, Object>> partnerIntegrations = default(List<Dictionary<string, Object>>), Dictionary<string, Object> seller = default(Dictionary<string, Object>), Dictionary<string, Object> location = default(Dictionary<string, Object>), Dictionary<string, Object> ratings = default(Dictionary<string, Object>), double? rating = default(double?), long? ratingCount = default(long?), double? recommendPercentage = default(double?), string whatsappNumber = default(string), Dictionary<string, Object> identifier = default(Dictionary<string, Object>), string articleType = default(string), string vehicleType = default(string), bool? isNew = default(bool?), bool? isDeliverable = default(bool?), Dictionary<string, Object> availability = default(Dictionary<string, Object>), string availableAt = default(string), double? availableUtc = default(double?), string createdAt = default(string), double? createdUtc = default(double?), Object leasingDetails = default(Object), Object warranty = default(Object), bool? hasWarranty = default(bool?), Object financingFlags = default(Object), Object financingAndInsurance = default(Object), Object onlinePurchase = default(Object), List<Object> seals = default(List<Object>), List<Object> specialConditions = default(List<Object>), string searchResultType = default(string), string adTier = default(string), string appliedAdTier = default(string), bool? hasPremiumListingTreatment = default(bool?), bool? isTrending = default(bool?), bool? isListingBoost = default(bool?), Dictionary<string, Object> statistics = default(Dictionary<string, Object>), Dictionary<string, Object> interactionStatistics = default(Dictionary<string, Object>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -272,7 +272,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Price
         /// </summary>
         [DataMember(Name = "price", EmitDefaultValue = true)]
-        public decimal? Price { get; set; }
+        public double? Price { get; set; }
 
         /// <summary>
         /// Gets or Sets PriceFormatted
@@ -284,13 +284,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets NetPrice
         /// </summary>
         [DataMember(Name = "net_price", EmitDefaultValue = true)]
-        public decimal? NetPrice { get; set; }
+        public double? NetPrice { get; set; }
 
         /// <summary>
         /// Gets or Sets VatRate
         /// </summary>
         [DataMember(Name = "vat_rate", EmitDefaultValue = true)]
-        public decimal? VatRate { get; set; }
+        public double? VatRate { get; set; }
 
         /// <summary>
         /// Gets or Sets IsVatDeductible
@@ -320,13 +320,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets MedianPrice
         /// </summary>
         [DataMember(Name = "median_price", EmitDefaultValue = true)]
-        public decimal? MedianPrice { get; set; }
+        public double? MedianPrice { get; set; }
 
         /// <summary>
         /// Gets or Sets PriceEvaluation
         /// </summary>
         [DataMember(Name = "price_evaluation", EmitDefaultValue = true)]
-        public int? PriceEvaluation { get; set; }
+        public long? PriceEvaluation { get; set; }
 
         /// <summary>
         /// Gets or Sets PriceDetails
@@ -374,11 +374,12 @@ namespace ScrapeBadger.Model
         /// Gets or Sets MileageKm
         /// </summary>
         [DataMember(Name = "mileage_km", EmitDefaultValue = true)]
-        public int? MileageKm { get; set; }
+        public long? MileageKm { get; set; }
 
         /// <summary>
-        /// Gets or Sets FirstRegistration
+        /// Month precision, YYYY-MM; no invented day or timestamp.
         /// </summary>
+        /// <value>Month precision, YYYY-MM; no invented day or timestamp.</value>
         [DataMember(Name = "first_registration", EmitDefaultValue = true)]
         public string FirstRegistration { get; set; }
 
@@ -386,31 +387,31 @@ namespace ScrapeBadger.Model
         /// Gets or Sets RegistrationYear
         /// </summary>
         [DataMember(Name = "registration_year", EmitDefaultValue = true)]
-        public int? RegistrationYear { get; set; }
+        public long? RegistrationYear { get; set; }
 
         /// <summary>
         /// Gets or Sets RegistrationMonth
         /// </summary>
         [DataMember(Name = "registration_month", EmitDefaultValue = true)]
-        public int? RegistrationMonth { get; set; }
+        public long? RegistrationMonth { get; set; }
 
         /// <summary>
         /// Gets or Sets PowerKw
         /// </summary>
         [DataMember(Name = "power_kw", EmitDefaultValue = true)]
-        public decimal? PowerKw { get; set; }
+        public double? PowerKw { get; set; }
 
         /// <summary>
         /// Gets or Sets PowerHp
         /// </summary>
         [DataMember(Name = "power_hp", EmitDefaultValue = true)]
-        public decimal? PowerHp { get; set; }
+        public double? PowerHp { get; set; }
 
         /// <summary>
         /// Gets or Sets DisplacementCc
         /// </summary>
         [DataMember(Name = "displacement_cc", EmitDefaultValue = true)]
-        public int? DisplacementCc { get; set; }
+        public long? DisplacementCc { get; set; }
 
         /// <summary>
         /// Gets or Sets Transmission
@@ -440,13 +441,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Seats
         /// </summary>
         [DataMember(Name = "seats", EmitDefaultValue = true)]
-        public int? Seats { get; set; }
+        public long? Seats { get; set; }
 
         /// <summary>
         /// Gets or Sets Doors
         /// </summary>
         [DataMember(Name = "doors", EmitDefaultValue = true)]
-        public int? Doors { get; set; }
+        public long? Doors { get; set; }
 
         /// <summary>
         /// Complete useful native specifications, including rawData, energy and history.
@@ -489,7 +490,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CoverImageAttractiveness
         /// </summary>
         [DataMember(Name = "cover_image_attractiveness", EmitDefaultValue = true)]
-        public decimal? CoverImageAttractiveness { get; set; }
+        public double? CoverImageAttractiveness { get; set; }
 
         /// <summary>
         /// Gets or Sets YoutubeLink
@@ -549,19 +550,19 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Rating
         /// </summary>
         [DataMember(Name = "rating", EmitDefaultValue = true)]
-        public decimal? Rating { get; set; }
+        public double? Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets RatingCount
         /// </summary>
         [DataMember(Name = "rating_count", EmitDefaultValue = true)]
-        public int? RatingCount { get; set; }
+        public long? RatingCount { get; set; }
 
         /// <summary>
         /// Gets or Sets RecommendPercentage
         /// </summary>
         [DataMember(Name = "recommend_percentage", EmitDefaultValue = true)]
-        public decimal? RecommendPercentage { get; set; }
+        public double? RecommendPercentage { get; set; }
 
         /// <summary>
         /// Gets or Sets WhatsappNumber
@@ -615,7 +616,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets AvailableUtc
         /// </summary>
         [DataMember(Name = "available_utc", EmitDefaultValue = true)]
-        public decimal? AvailableUtc { get; set; }
+        public double? AvailableUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedAt
@@ -627,7 +628,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreatedUtc
         /// </summary>
         [DataMember(Name = "created_utc", EmitDefaultValue = true)]
-        public decimal? CreatedUtc { get; set; }
+        public double? CreatedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets LeasingDetails
@@ -654,14 +655,16 @@ namespace ScrapeBadger.Model
         public Object FinancingFlags { get; set; }
 
         /// <summary>
-        /// Gets or Sets FinancingAndInsurance
+        /// Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).
         /// </summary>
+        /// <value>Summary of the financing, insurance and leasing offers shown on the listing (no tracking links).</value>
         [DataMember(Name = "financing_and_insurance", EmitDefaultValue = true)]
         public Object FinancingAndInsurance { get; set; }
 
         /// <summary>
-        /// Gets or Sets OnlinePurchase
+        /// Online-purchase (smyle) details; null for ordinary dealer listings.
         /// </summary>
+        /// <value>Online-purchase (smyle) details; null for ordinary dealer listings.</value>
         [DataMember(Name = "online_purchase", EmitDefaultValue = true)]
         public Object OnlinePurchase { get; set; }
 

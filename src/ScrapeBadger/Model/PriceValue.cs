@@ -37,7 +37,7 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="value">value.</param>
         /// <param name="text">text.</param>
-        public PriceValue(decimal? value = default(decimal?), string text = default(string))
+        public PriceValue(double? value = default(double?), string text = default(string))
         {
             this.Value = value;
             this.Text = text;
@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Value
         /// </summary>
         [DataMember(Name = "value", EmitDefaultValue = true)]
-        public decimal? Value { get; set; }
+        public double? Value { get; set; }
 
         /// <summary>
         /// Gets or Sets Text

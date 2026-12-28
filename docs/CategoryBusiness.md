@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **TrustpilotUrl** | **string** |  | 
 **WebsiteUrl** | **string** |  | [optional] 
 **LogoUrl** | **string** |  | [optional] 
-**TrustScore** | **decimal?** |  | [optional] 
-**Stars** | **decimal?** |  | [optional] 
-**ReviewCount** | **int** |  | 
+**TrustScore** | **double?** |  | [optional] 
+**Stars** | **double?** |  | [optional] 
+**ReviewCount** | **long** |  | 
 **Location** | [**Location**](Location.md) |  | 
 **Phone** | **string** |  | [optional] 
 **Email** | **string** |  | [optional] 

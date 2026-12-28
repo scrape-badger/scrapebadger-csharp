@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="percentage">percentage.</param>
         /// <param name="color">color.</param>
         /// <param name="bytes">bytes.</param>
-        public GitHubRepositoryLanguage(string name = default(string), decimal? percentage = default(decimal?), string color = default(string), int? bytes = default(int?))
+        public GitHubRepositoryLanguage(string name = default(string), double? percentage = default(double?), string color = default(string), long? bytes = default(long?))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -71,7 +71,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Percentage
         /// </summary>
         [DataMember(Name = "percentage", EmitDefaultValue = true)]
-        public decimal? Percentage { get; set; }
+        public double? Percentage { get; set; }
 
         /// <summary>
         /// Gets or Sets Color
@@ -83,7 +83,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Bytes
         /// </summary>
         [DataMember(Name = "bytes", EmitDefaultValue = true)]
-        public int? Bytes { get; set; }
+        public long? Bytes { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

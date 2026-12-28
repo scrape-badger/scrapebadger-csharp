@@ -44,7 +44,7 @@ namespace ScrapeBadger.Model
         /// <param name="login">login (required).</param>
         /// <param name="photoUrl">photoUrl.</param>
         /// <param name="business">business (default to false).</param>
-        public VintedUserSummary(int id = default(int), string login = default(string), string photoUrl = default(string), bool business = false)
+        public VintedUserSummary(long id = default(long), string login = default(string), string photoUrl = default(string), bool business = false)
         {
             this.Id = id;
             // to ensure "login" is required (not null)
@@ -61,7 +61,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Login

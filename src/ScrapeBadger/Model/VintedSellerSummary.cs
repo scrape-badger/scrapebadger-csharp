@@ -45,12 +45,12 @@ namespace ScrapeBadger.Model
         /// <param name="photoUrl">photoUrl.</param>
         /// <param name="business">business (default to false).</param>
         /// <param name="feedbackCount">feedbackCount (default to 0).</param>
-        /// <param name="feedbackReputation">feedbackReputation (default to 0.0M).</param>
+        /// <param name="feedbackReputation">feedbackReputation (default to 0.0D).</param>
         /// <param name="itemCount">itemCount (default to 0).</param>
         /// <param name="location">location.</param>
         /// <param name="lastSeen">lastSeen.</param>
         /// <param name="badges">badges.</param>
-        public VintedSellerSummary(int id = default(int), string login = @"", string photoUrl = default(string), bool business = false, int feedbackCount = 0, decimal feedbackReputation = 0.0M, int itemCount = 0, string location = default(string), string lastSeen = default(string), List<string> badges = default(List<string>))
+        public VintedSellerSummary(long id = default(long), string login = @"", string photoUrl = default(string), bool business = false, long feedbackCount = 0, double feedbackReputation = 0.0D, long itemCount = 0, string location = default(string), string lastSeen = default(string), List<string> badges = default(List<string>))
         {
             this.Id = id;
             // use default value if no "login" provided
@@ -69,7 +69,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Login
@@ -93,19 +93,19 @@ namespace ScrapeBadger.Model
         /// Gets or Sets FeedbackCount
         /// </summary>
         [DataMember(Name = "feedback_count", EmitDefaultValue = false)]
-        public int FeedbackCount { get; set; }
+        public long FeedbackCount { get; set; }
 
         /// <summary>
         /// Gets or Sets FeedbackReputation
         /// </summary>
         [DataMember(Name = "feedback_reputation", EmitDefaultValue = false)]
-        public decimal FeedbackReputation { get; set; }
+        public double FeedbackReputation { get; set; }
 
         /// <summary>
         /// Gets or Sets ItemCount
         /// </summary>
         [DataMember(Name = "item_count", EmitDefaultValue = false)]
-        public int ItemCount { get; set; }
+        public long ItemCount { get; set; }
 
         /// <summary>
         /// Gets or Sets Location

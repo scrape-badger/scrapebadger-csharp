@@ -52,7 +52,7 @@ namespace ScrapeBadger.Model
         /// <param name="cons">cons (required).</param>
         /// <param name="flags">flags (required).</param>
         /// <param name="helpful">helpful (required).</param>
-        public AllegroReview(decimal rating = default(decimal), string body = default(string), string publishedAt = default(string), decimal publishedUtc = default(decimal), string id = default(string), string source = default(string), string seller = default(string), string language = default(string), string pros = default(string), string cons = default(string), List<string> flags = default(List<string>), int? helpful = default(int?))
+        public AllegroReview(double rating = default(double), string body = default(string), string publishedAt = default(string), double publishedUtc = default(double), string id = default(string), string source = default(string), string seller = default(string), string language = default(string), string pros = default(string), string cons = default(string), List<string> flags = default(List<string>), long? helpful = default(long?))
         {
             this.Rating = rating;
             // to ensure "body" is required (not null)
@@ -122,7 +122,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Rating
         /// </summary>
         [DataMember(Name = "rating", IsRequired = true, EmitDefaultValue = true)]
-        public decimal Rating { get; set; }
+        public double Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets Body
@@ -140,7 +140,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PublishedUtc
         /// </summary>
         [DataMember(Name = "published_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal PublishedUtc { get; set; }
+        public double PublishedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets Id
@@ -188,7 +188,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Helpful
         /// </summary>
         [DataMember(Name = "helpful", IsRequired = true, EmitDefaultValue = true)]
-        public int? Helpful { get; set; }
+        public long? Helpful { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

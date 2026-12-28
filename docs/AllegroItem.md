@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **Seller** | **string** |  | 
 **SellerId** | **string** |  | 
 **SuperSeller** | **bool?** |  | 
-**Rating** | **decimal?** |  | 
-**RatingCount** | **int?** |  | 
+**Rating** | **double?** |  | 
+**RatingCount** | **long?** |  | 
 **Parameters** | **Dictionary&lt;string, List&lt;string&gt;&gt;** |  | 
 **LargeImage** | **string** |  | [optional] [default to ""]
 **BundleLabel** | **string** |  | [optional] [default to ""]
@@ -34,11 +34,11 @@ Name | Type | Description | Notes
 **UnitPrices** | **List&lt;string&gt;** |  | 
 **Badges** | **Dictionary&lt;string, List&lt;string&gt;&gt;** |  | 
 **PopularityTooltip** | **string** |  | 
-**Position** | **int** |  | 
+**Position** | **long** |  | 
 **Images** | **List&lt;string&gt;** |  | 
 **Company** | **bool?** |  | 
 **SellerUrl** | **string** |  | 
-**PositiveFeedbackPercent** | **decimal?** |  | 
+**PositiveFeedbackPercent** | **double?** |  | 
 **CategoryId** | **string** |  | 
 **CategoryPath** | **List&lt;string&gt;** |  | 
 **NavigationCategoryId** | **string** |  | 
@@ -51,7 +51,7 @@ Name | Type | Description | Notes
 **PriceWithDelivery** | **string** |  | 
 **Delivery** | **string** |  | 
 **Popularity** | **string** |  | 
-**OfferCount** | **int?** |  | 
+**OfferCount** | **long?** |  | 
 **Sponsored** | **bool** |  | 
 **Promoted** | **bool** |  | 
 

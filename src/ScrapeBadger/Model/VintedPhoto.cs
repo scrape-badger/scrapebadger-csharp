@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="width">width.</param>
         /// <param name="height">height.</param>
         /// <param name="fullSizeUrl">fullSizeUrl.</param>
-        public VintedPhoto(int id = default(int), string url = default(string), string dominantColor = default(string), bool isMain = false, int? width = default(int?), int? height = default(int?), string fullSizeUrl = default(string))
+        public VintedPhoto(long id = default(long), string url = default(string), string dominantColor = default(string), bool isMain = false, long? width = default(long?), long? height = default(long?), string fullSizeUrl = default(string))
         {
             this.Id = id;
             // to ensure "url" is required (not null)
@@ -67,7 +67,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Url
@@ -91,13 +91,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Width
         /// </summary>
         [DataMember(Name = "width", EmitDefaultValue = true)]
-        public int? Width { get; set; }
+        public long? Width { get; set; }
 
         /// <summary>
         /// Gets or Sets Height
         /// </summary>
         [DataMember(Name = "height", EmitDefaultValue = true)]
-        public int? Height { get; set; }
+        public long? Height { get; set; }
 
         /// <summary>
         /// Gets or Sets FullSizeUrl

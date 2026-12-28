@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Login** | **string** |  | 
 **Link** | **string** |  | [optional] 
-**Id** | **int?** |  | [optional] 
+**Id** | **long?** |  | [optional] 
 **AvatarUrl** | **string** |  | [optional] 
 **NodeId** | **string** |  | [optional] 
 **Name** | **string** |  | [optional] 

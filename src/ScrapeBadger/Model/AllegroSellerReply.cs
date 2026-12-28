@@ -46,7 +46,7 @@ namespace ScrapeBadger.Model
         /// <param name="translationLanguage">translationLanguage (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="createdUtc">createdUtc (required).</param>
-        public AllegroSellerReply(string text = default(string), string language = default(string), string translatedText = default(string), string translationLanguage = default(string), string createdAt = default(string), decimal? createdUtc = default(decimal?))
+        public AllegroSellerReply(string text = default(string), string language = default(string), string translatedText = default(string), string translationLanguage = default(string), string createdAt = default(string), double? createdUtc = default(double?))
         {
             // to ensure "text" is required (not null)
             if (text == null)
@@ -120,7 +120,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreatedUtc
         /// </summary>
         [DataMember(Name = "created_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal? CreatedUtc { get; set; }
+        public double? CreatedUtc { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

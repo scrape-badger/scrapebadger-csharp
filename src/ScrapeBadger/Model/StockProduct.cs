@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="productPrice">productPrice.</param>
         /// <param name="isInStock">isInStock (required).</param>
         /// <param name="variants">variants.</param>
-        public StockProduct(int productId = default(int), Price productPrice = default(Price), bool isInStock = default(bool), List<Variant> variants = default(List<Variant>))
+        public StockProduct(long productId = default(long), Price productPrice = default(Price), bool isInStock = default(bool), List<Variant> variants = default(List<Variant>))
         {
             this.ProductId = productId;
             this.IsInStock = isInStock;
@@ -60,7 +60,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ProductId
         /// </summary>
         [DataMember(Name = "productId", IsRequired = true, EmitDefaultValue = true)]
-        public int ProductId { get; set; }
+        public long ProductId { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductPrice

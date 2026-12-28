@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="id">id (required).</param>
         /// <param name="title">title (required).</param>
-        public VintedStatus(int id = default(int), string title = default(string))
+        public VintedStatus(long id = default(long), string title = default(string))
         {
             this.Id = id;
             // to ensure "title" is required (not null)
@@ -57,7 +57,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Title

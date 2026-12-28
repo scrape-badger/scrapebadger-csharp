@@ -82,12 +82,12 @@ namespace ScrapeBadger.Model
         /// <param name="requestId">requestId (required).</param>
         /// <param name="state">&#x60;pending&#x60;: the call is still running. &#x60;delivering&#x60;: an attempt is under way or the next retry is due at &#x60;next_attempt_at&#x60;. &#x60;delivered&#x60;: the endpoint answered 2xx. &#x60;failed&#x60;: every attempt failed, a final status (not 408/429/5xx) came back, or a gateway restart interrupted the delivery (&#x60;last_error&#x60; \&quot;interrupted (gateway restart)\&quot;). (required).</param>
         /// <param name="attempts">attempts (required).</param>
-        /// <param name="lastStatus">lastStatus.</param>
-        /// <param name="lastError">lastError.</param>
-        /// <param name="nextAttemptAt">nextAttemptAt.</param>
-        /// <param name="deliveredAt">deliveredAt.</param>
+        /// <param name="lastStatus">HTTP status of the last attempt..</param>
+        /// <param name="lastError">Short error class of the last attempt, e.g. &#x60;HTTP 503&#x60;, &#x60;timeout&#x60;..</param>
+        /// <param name="nextAttemptAt">Unix time of the next retry..</param>
+        /// <param name="deliveredAt">Unix time..</param>
         /// <param name="callbackHost">Host of the callback URL only (never its path or query). (required).</param>
-        public AsyncCallbackStatus(string requestId = default(string), StateEnum state = default(StateEnum), int attempts = default(int), int? lastStatus = default(int?), string lastError = default(string), int? nextAttemptAt = default(int?), int? deliveredAt = default(int?), string callbackHost = default(string))
+        public AsyncCallbackStatus(string requestId = default(string), StateEnum state = default(StateEnum), long attempts = default(long), long? lastStatus = default(long?), string lastError = default(string), long? nextAttemptAt = default(long?), long? deliveredAt = default(long?), string callbackHost = default(string))
         {
             // to ensure "requestId" is required (not null)
             if (requestId == null)
@@ -119,31 +119,35 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Attempts
         /// </summary>
         [DataMember(Name = "attempts", IsRequired = true, EmitDefaultValue = true)]
-        public int Attempts { get; set; }
+        public long Attempts { get; set; }
 
         /// <summary>
-        /// Gets or Sets LastStatus
+        /// HTTP status of the last attempt.
         /// </summary>
+        /// <value>HTTP status of the last attempt.</value>
         [DataMember(Name = "last_status", EmitDefaultValue = true)]
-        public int? LastStatus { get; set; }
+        public long? LastStatus { get; set; }
 
         /// <summary>
-        /// Gets or Sets LastError
+        /// Short error class of the last attempt, e.g. &#x60;HTTP 503&#x60;, &#x60;timeout&#x60;.
         /// </summary>
+        /// <value>Short error class of the last attempt, e.g. &#x60;HTTP 503&#x60;, &#x60;timeout&#x60;.</value>
         [DataMember(Name = "last_error", EmitDefaultValue = true)]
         public string LastError { get; set; }
 
         /// <summary>
-        /// Gets or Sets NextAttemptAt
+        /// Unix time of the next retry.
         /// </summary>
+        /// <value>Unix time of the next retry.</value>
         [DataMember(Name = "next_attempt_at", EmitDefaultValue = true)]
-        public int? NextAttemptAt { get; set; }
+        public long? NextAttemptAt { get; set; }
 
         /// <summary>
-        /// Gets or Sets DeliveredAt
+        /// Unix time.
         /// </summary>
+        /// <value>Unix time.</value>
         [DataMember(Name = "delivered_at", EmitDefaultValue = true)]
-        public int? DeliveredAt { get; set; }
+        public long? DeliveredAt { get; set; }
 
         /// <summary>
         /// Host of the callback URL only (never its path or query).

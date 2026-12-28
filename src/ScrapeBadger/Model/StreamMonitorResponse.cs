@@ -53,7 +53,7 @@ namespace ScrapeBadger.Model
         /// <param name="pricingTier">pricingTier (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public StreamMonitorResponse(string id = default(string), string name = default(string), List<string> usernames = default(List<string>), string status = default(string), string statusReason = default(string), string webhookUrl = default(string), bool webhookSecretSet = default(bool), List<string> filterTypes = default(List<string>), decimal creditsPerAccountPerDay = default(decimal), decimal estimatedCreditsPerDay = default(decimal), string pricingTier = default(string), DateTime createdAt = default(DateTime), DateTime updatedAt = default(DateTime))
+        public StreamMonitorResponse(string id = default(string), string name = default(string), List<string> usernames = default(List<string>), string status = default(string), string statusReason = default(string), string webhookUrl = default(string), bool webhookSecretSet = default(bool), List<string> filterTypes = default(List<string>), double creditsPerAccountPerDay = default(double), double estimatedCreditsPerDay = default(double), string pricingTier = default(string), DateTime createdAt = default(DateTime), DateTime updatedAt = default(DateTime))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -162,13 +162,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreditsPerAccountPerDay
         /// </summary>
         [DataMember(Name = "credits_per_account_per_day", IsRequired = true, EmitDefaultValue = true)]
-        public decimal CreditsPerAccountPerDay { get; set; }
+        public double CreditsPerAccountPerDay { get; set; }
 
         /// <summary>
         /// Gets or Sets EstimatedCreditsPerDay
         /// </summary>
         [DataMember(Name = "estimated_credits_per_day", IsRequired = true, EmitDefaultValue = true)]
-        public decimal EstimatedCreditsPerDay { get; set; }
+        public double EstimatedCreditsPerDay { get; set; }
 
         /// <summary>
         /// Gets or Sets PricingTier

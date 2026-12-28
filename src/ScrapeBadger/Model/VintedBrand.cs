@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="favouriteCount">favouriteCount (default to 0).</param>
         /// <param name="isLuxury">isLuxury (default to false).</param>
         /// <param name="url">url.</param>
-        public VintedBrand(int id = default(int), string title = default(string), string slug = default(string), int itemCount = 0, int favouriteCount = 0, bool isLuxury = false, string url = default(string))
+        public VintedBrand(long id = default(long), string title = default(string), string slug = default(string), long itemCount = 0, long favouriteCount = 0, bool isLuxury = false, string url = default(string))
         {
             this.Id = id;
             // to ensure "title" is required (not null)
@@ -72,7 +72,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Title
@@ -90,13 +90,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ItemCount
         /// </summary>
         [DataMember(Name = "item_count", EmitDefaultValue = false)]
-        public int ItemCount { get; set; }
+        public long ItemCount { get; set; }
 
         /// <summary>
         /// Gets or Sets FavouriteCount
         /// </summary>
         [DataMember(Name = "favourite_count", EmitDefaultValue = false)]
-        public int FavouriteCount { get; set; }
+        public long FavouriteCount { get; set; }
 
         /// <summary>
         /// Gets or Sets IsLuxury

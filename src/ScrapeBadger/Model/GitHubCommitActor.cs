@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// <param name="avatarUrl">avatarUrl.</param>
         /// <param name="id">id.</param>
         /// <param name="isGithub">isGithub.</param>
-        public GitHubCommitActor(string login = default(string), string name = default(string), string profileName = default(string), string link = default(string), string avatarUrl = default(string), int? id = default(int?), bool? isGithub = default(bool?))
+        public GitHubCommitActor(string login = default(string), string name = default(string), string profileName = default(string), string link = default(string), string avatarUrl = default(string), long? id = default(long?), bool? isGithub = default(bool?))
         {
             this.Login = login;
             this.Name = name;
@@ -88,7 +88,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public int? Id { get; set; }
+        public long? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets IsGithub

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ahead** | **int** |  | 
-**Behind** | **int** |  | 
+**Ahead** | **long** |  | 
+**Behind** | **long** |  | 
 **BaseBranch** | **string** |  | 
 **CurrentRef** | **string** |  | 
 **IsTrackingBranch** | **bool?** |  | [optional] 

@@ -93,7 +93,7 @@ namespace ScrapeBadger.Test.Api
         public void AccountWebhookDeliveriesTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
-            //int? limit = null;
+            //long? limit = null;
             //var response = instance.AccountWebhookDeliveries(limit);
             //Assert.IsType<WebhookDeliveries>(response);
         }

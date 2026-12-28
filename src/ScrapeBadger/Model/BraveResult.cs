@@ -85,7 +85,7 @@ namespace ScrapeBadger.Model
         /// <param name="familyFriendly">familyFriendly.</param>
         /// <param name="confidence">confidence.</param>
         /// <param name="source">source.</param>
-        public BraveResult(int position = default(int), string title = default(string), string url = default(string), Snippet snippet = default(Snippet), Description description = default(Description), DisplayUrl displayUrl = default(DisplayUrl), SiteName siteName = default(SiteName), Language1 language = default(Language1), Type type = default(Type), Subtype subtype = default(Subtype), IsLive isLive = default(IsLive), Profile profile = default(Profile), MetaUrl metaUrl = default(MetaUrl), Thumbnail thumbnail = default(Thumbnail), Age age = default(Age), PageAge pageAge = default(PageAge), PublishedAt publishedAt = default(PublishedAt), PublishedUtc publishedUtc = default(PublishedUtc), PageFetched pageFetched = default(PageFetched), PageFetchedAt pageFetchedAt = default(PageFetchedAt), PageFetchedUtc pageFetchedUtc = default(PageFetchedUtc), List<Dictionary<string, Object>> sitelinks = default(List<Dictionary<string, Object>>), Article article = default(Article), Book book = default(Book), Organization organization = default(Organization), Location1 location = default(Location1), Product1 product = default(Product1), ProductCluster productCluster = default(ProductCluster), Rating rating = default(Rating), Recipe recipe = default(Recipe), Review1 review = default(Review1), Software software = default(Software), Faq faq = default(Faq), Qa qa = default(Qa), DeepResults deepResults = default(DeepResults), Cluster cluster = default(Cluster), Video video = default(Video), Properties properties = default(Properties), Data data = default(Data), FamilyFriendly familyFriendly = default(FamilyFriendly), Confidence confidence = default(Confidence), Source source = default(Source))
+        public BraveResult(long position = default(long), string title = default(string), string url = default(string), string snippet = default(string), string description = default(string), string displayUrl = default(string), string siteName = default(string), string language = default(string), string type = default(string), string subtype = default(string), bool? isLive = default(bool?), Dictionary<string, Object> profile = default(Dictionary<string, Object>), Dictionary<string, Object> metaUrl = default(Dictionary<string, Object>), Dictionary<string, Object> thumbnail = default(Dictionary<string, Object>), string age = default(string), string pageAge = default(string), string publishedAt = default(string), double? publishedUtc = default(double?), string pageFetched = default(string), string pageFetchedAt = default(string), double? pageFetchedUtc = default(double?), List<Dictionary<string, Object>> sitelinks = default(List<Dictionary<string, Object>>), Dictionary<string, Object> article = default(Dictionary<string, Object>), Dictionary<string, Object> book = default(Dictionary<string, Object>), Dictionary<string, Object> organization = default(Dictionary<string, Object>), Dictionary<string, Object> location = default(Dictionary<string, Object>), Dictionary<string, Object> product = default(Dictionary<string, Object>), List<Dictionary<string, Object>> productCluster = default(List<Dictionary<string, Object>>), Dictionary<string, Object> rating = default(Dictionary<string, Object>), Dictionary<string, Object> recipe = default(Dictionary<string, Object>), Dictionary<string, Object> review = default(Dictionary<string, Object>), Dictionary<string, Object> software = default(Dictionary<string, Object>), Object faq = default(Object), Dictionary<string, Object> qa = default(Dictionary<string, Object>), Dictionary<string, Object> deepResults = default(Dictionary<string, Object>), List<Dictionary<string, Object>> cluster = default(List<Dictionary<string, Object>>), Dictionary<string, Object> video = default(Dictionary<string, Object>), Dictionary<string, Object> properties = default(Dictionary<string, Object>), Dictionary<string, Object> data = default(Dictionary<string, Object>), bool? familyFriendly = default(bool?), string confidence = default(string), string source = default(string))
         {
             this.Position = position;
             // to ensure "title" is required (not null)
@@ -146,7 +146,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Position
         /// </summary>
         [DataMember(Name = "position", IsRequired = true, EmitDefaultValue = true)]
-        public int Position { get; set; }
+        public long Position { get; set; }
 
         /// <summary>
         /// Gets or Sets Title
@@ -163,110 +163,110 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Gets or Sets Snippet
         /// </summary>
-        [DataMember(Name = "snippet", EmitDefaultValue = false)]
-        public Snippet Snippet { get; set; }
+        [DataMember(Name = "snippet", EmitDefaultValue = true)]
+        public string Snippet { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
         /// </summary>
         [DataMember(Name = "description", EmitDefaultValue = true)]
-        public Description Description { get; set; }
+        public string Description { get; set; }
 
         /// <summary>
         /// Gets or Sets DisplayUrl
         /// </summary>
-        [DataMember(Name = "display_url", EmitDefaultValue = false)]
-        public DisplayUrl DisplayUrl { get; set; }
+        [DataMember(Name = "display_url", EmitDefaultValue = true)]
+        public string DisplayUrl { get; set; }
 
         /// <summary>
         /// Gets or Sets SiteName
         /// </summary>
-        [DataMember(Name = "site_name", EmitDefaultValue = false)]
-        public SiteName SiteName { get; set; }
+        [DataMember(Name = "site_name", EmitDefaultValue = true)]
+        public string SiteName { get; set; }
 
         /// <summary>
         /// Gets or Sets Language
         /// </summary>
-        [DataMember(Name = "language", EmitDefaultValue = false)]
-        public Language1 Language { get; set; }
+        [DataMember(Name = "language", EmitDefaultValue = true)]
+        public string Language { get; set; }
 
         /// <summary>
         /// Gets or Sets Type
         /// </summary>
-        [DataMember(Name = "type", EmitDefaultValue = false)]
-        public Type Type { get; set; }
+        [DataMember(Name = "type", EmitDefaultValue = true)]
+        public string Type { get; set; }
 
         /// <summary>
         /// Gets or Sets Subtype
         /// </summary>
-        [DataMember(Name = "subtype", EmitDefaultValue = false)]
-        public Subtype Subtype { get; set; }
+        [DataMember(Name = "subtype", EmitDefaultValue = true)]
+        public string Subtype { get; set; }
 
         /// <summary>
         /// Gets or Sets IsLive
         /// </summary>
-        [DataMember(Name = "is_live", EmitDefaultValue = false)]
-        public IsLive IsLive { get; set; }
+        [DataMember(Name = "is_live", EmitDefaultValue = true)]
+        public bool? IsLive { get; set; }
 
         /// <summary>
         /// Gets or Sets Profile
         /// </summary>
-        [DataMember(Name = "profile", EmitDefaultValue = false)]
-        public Profile Profile { get; set; }
+        [DataMember(Name = "profile", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Profile { get; set; }
 
         /// <summary>
         /// Gets or Sets MetaUrl
         /// </summary>
-        [DataMember(Name = "meta_url", EmitDefaultValue = false)]
-        public MetaUrl MetaUrl { get; set; }
+        [DataMember(Name = "meta_url", EmitDefaultValue = true)]
+        public Dictionary<string, Object> MetaUrl { get; set; }
 
         /// <summary>
         /// Gets or Sets Thumbnail
         /// </summary>
-        [DataMember(Name = "thumbnail", EmitDefaultValue = false)]
-        public Thumbnail Thumbnail { get; set; }
+        [DataMember(Name = "thumbnail", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Thumbnail { get; set; }
 
         /// <summary>
         /// Gets or Sets Age
         /// </summary>
-        [DataMember(Name = "age", EmitDefaultValue = false)]
-        public Age Age { get; set; }
+        [DataMember(Name = "age", EmitDefaultValue = true)]
+        public string Age { get; set; }
 
         /// <summary>
         /// Gets or Sets PageAge
         /// </summary>
-        [DataMember(Name = "page_age", EmitDefaultValue = false)]
-        public PageAge PageAge { get; set; }
+        [DataMember(Name = "page_age", EmitDefaultValue = true)]
+        public string PageAge { get; set; }
 
         /// <summary>
         /// Gets or Sets PublishedAt
         /// </summary>
-        [DataMember(Name = "published_at", EmitDefaultValue = false)]
-        public PublishedAt PublishedAt { get; set; }
+        [DataMember(Name = "published_at", EmitDefaultValue = true)]
+        public string PublishedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets PublishedUtc
         /// </summary>
-        [DataMember(Name = "published_utc", EmitDefaultValue = false)]
-        public PublishedUtc PublishedUtc { get; set; }
+        [DataMember(Name = "published_utc", EmitDefaultValue = true)]
+        public double? PublishedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets PageFetched
         /// </summary>
-        [DataMember(Name = "page_fetched", EmitDefaultValue = false)]
-        public PageFetched PageFetched { get; set; }
+        [DataMember(Name = "page_fetched", EmitDefaultValue = true)]
+        public string PageFetched { get; set; }
 
         /// <summary>
         /// Gets or Sets PageFetchedAt
         /// </summary>
-        [DataMember(Name = "page_fetched_at", EmitDefaultValue = false)]
-        public PageFetchedAt PageFetchedAt { get; set; }
+        [DataMember(Name = "page_fetched_at", EmitDefaultValue = true)]
+        public string PageFetchedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets PageFetchedUtc
         /// </summary>
-        [DataMember(Name = "page_fetched_utc", EmitDefaultValue = false)]
-        public PageFetchedUtc PageFetchedUtc { get; set; }
+        [DataMember(Name = "page_fetched_utc", EmitDefaultValue = true)]
+        public double? PageFetchedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets Sitelinks
@@ -277,122 +277,122 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Gets or Sets Article
         /// </summary>
-        [DataMember(Name = "article", EmitDefaultValue = false)]
-        public Article Article { get; set; }
+        [DataMember(Name = "article", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Article { get; set; }
 
         /// <summary>
         /// Gets or Sets Book
         /// </summary>
-        [DataMember(Name = "book", EmitDefaultValue = false)]
-        public Book Book { get; set; }
+        [DataMember(Name = "book", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Book { get; set; }
 
         /// <summary>
         /// Gets or Sets Organization
         /// </summary>
-        [DataMember(Name = "organization", EmitDefaultValue = false)]
-        public Organization Organization { get; set; }
+        [DataMember(Name = "organization", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Organization { get; set; }
 
         /// <summary>
         /// Gets or Sets Location
         /// </summary>
-        [DataMember(Name = "location", EmitDefaultValue = false)]
-        public Location1 Location { get; set; }
+        [DataMember(Name = "location", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Location { get; set; }
 
         /// <summary>
         /// Gets or Sets Product
         /// </summary>
-        [DataMember(Name = "product", EmitDefaultValue = false)]
-        public Product1 Product { get; set; }
+        [DataMember(Name = "product", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Product { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductCluster
         /// </summary>
-        [DataMember(Name = "product_cluster", EmitDefaultValue = false)]
-        public ProductCluster ProductCluster { get; set; }
+        [DataMember(Name = "product_cluster", EmitDefaultValue = true)]
+        public List<Dictionary<string, Object>> ProductCluster { get; set; }
 
         /// <summary>
         /// Gets or Sets Rating
         /// </summary>
-        [DataMember(Name = "rating", EmitDefaultValue = false)]
-        public Rating Rating { get; set; }
+        [DataMember(Name = "rating", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets Recipe
         /// </summary>
-        [DataMember(Name = "recipe", EmitDefaultValue = false)]
-        public Recipe Recipe { get; set; }
+        [DataMember(Name = "recipe", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Recipe { get; set; }
 
         /// <summary>
         /// Gets or Sets Review
         /// </summary>
-        [DataMember(Name = "review", EmitDefaultValue = false)]
-        public Review1 Review { get; set; }
+        [DataMember(Name = "review", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Review { get; set; }
 
         /// <summary>
         /// Gets or Sets Software
         /// </summary>
-        [DataMember(Name = "software", EmitDefaultValue = false)]
-        public Software Software { get; set; }
+        [DataMember(Name = "software", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Software { get; set; }
 
         /// <summary>
         /// Gets or Sets Faq
         /// </summary>
-        [DataMember(Name = "faq", EmitDefaultValue = false)]
-        public Faq Faq { get; set; }
+        [DataMember(Name = "faq", EmitDefaultValue = true)]
+        public Object Faq { get; set; }
 
         /// <summary>
         /// Gets or Sets Qa
         /// </summary>
-        [DataMember(Name = "qa", EmitDefaultValue = false)]
-        public Qa Qa { get; set; }
+        [DataMember(Name = "qa", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Qa { get; set; }
 
         /// <summary>
         /// Gets or Sets DeepResults
         /// </summary>
-        [DataMember(Name = "deep_results", EmitDefaultValue = false)]
-        public DeepResults DeepResults { get; set; }
+        [DataMember(Name = "deep_results", EmitDefaultValue = true)]
+        public Dictionary<string, Object> DeepResults { get; set; }
 
         /// <summary>
         /// Gets or Sets Cluster
         /// </summary>
-        [DataMember(Name = "cluster", EmitDefaultValue = false)]
-        public Cluster Cluster { get; set; }
+        [DataMember(Name = "cluster", EmitDefaultValue = true)]
+        public List<Dictionary<string, Object>> Cluster { get; set; }
 
         /// <summary>
         /// Gets or Sets Video
         /// </summary>
-        [DataMember(Name = "video", EmitDefaultValue = false)]
-        public Video Video { get; set; }
+        [DataMember(Name = "video", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Video { get; set; }
 
         /// <summary>
         /// Gets or Sets Properties
         /// </summary>
-        [DataMember(Name = "properties", EmitDefaultValue = false)]
-        public Properties Properties { get; set; }
+        [DataMember(Name = "properties", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Properties { get; set; }
 
         /// <summary>
         /// Gets or Sets Data
         /// </summary>
-        [DataMember(Name = "data", EmitDefaultValue = false)]
-        public Data Data { get; set; }
+        [DataMember(Name = "data", EmitDefaultValue = true)]
+        public Dictionary<string, Object> Data { get; set; }
 
         /// <summary>
         /// Gets or Sets FamilyFriendly
         /// </summary>
-        [DataMember(Name = "family_friendly", EmitDefaultValue = false)]
-        public FamilyFriendly FamilyFriendly { get; set; }
+        [DataMember(Name = "family_friendly", EmitDefaultValue = true)]
+        public bool? FamilyFriendly { get; set; }
 
         /// <summary>
         /// Gets or Sets Confidence
         /// </summary>
-        [DataMember(Name = "confidence", EmitDefaultValue = false)]
-        public Confidence Confidence { get; set; }
+        [DataMember(Name = "confidence", EmitDefaultValue = true)]
+        public string Confidence { get; set; }
 
         /// <summary>
         /// Gets or Sets Source
         /// </summary>
-        [DataMember(Name = "source", EmitDefaultValue = false)]
-        public Source Source { get; set; }
+        [DataMember(Name = "source", EmitDefaultValue = true)]
+        public string Source { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

@@ -5,11 +5,11 @@ A brand, as the brand search returns it.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int** |  | 
+**Id** | **long** |  | 
 **Title** | **string** |  | 
 **Slug** | **string** |  | 
-**ItemCount** | **int** |  | [optional] [default to 0]
-**FavouriteCount** | **int** |  | [optional] [default to 0]
+**ItemCount** | **long** |  | [optional] [default to 0]
+**FavouriteCount** | **long** |  | [optional] [default to 0]
 **IsLuxury** | **bool** |  | [optional] [default to false]
 **Url** | **string** |  | [optional] 
 

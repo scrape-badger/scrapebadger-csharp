@@ -10,10 +10,10 @@ Name | Type | Description | Notes
 **TrustpilotUrl** | **string** |  | 
 **WebsiteUrl** | **string** |  | [optional] 
 **LogoUrl** | **string** |  | [optional] 
-**TrustScore** | **decimal?** |  | [optional] 
-**Stars** | **decimal?** |  | [optional] 
-**ReviewCount** | **int** |  | 
-**ReviewCountLast12Months** | **int?** |  | [optional] 
+**TrustScore** | **double?** | TrustScore, 1.0-5.0. | [optional] 
+**Stars** | **double?** | Star rating shown, in half stars. | [optional] 
+**ReviewCount** | **long** |  | 
+**ReviewCountLast12Months** | **long?** |  | [optional] 
 **RatingDistribution** | [**RatingDistribution**](RatingDistribution.md) |  | [optional] 
 **Categories** | [**List&lt;Category&gt;**](Category.md) |  | 
 **CategoryPath** | [**List&lt;CategoryLevel&gt;**](CategoryLevel.md) | The primary category&#39;s path, top level first. | 

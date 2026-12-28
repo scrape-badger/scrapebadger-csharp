@@ -50,7 +50,7 @@ namespace ScrapeBadger.Model
         /// <param name="nodeId">nodeId.</param>
         /// <param name="name">name.</param>
         /// <param name="type">type.</param>
-        public GitHubRepositoryAccount(string login = default(string), string link = default(string), int? id = default(int?), string avatarUrl = default(string), string nodeId = default(string), string name = default(string), string type = default(string))
+        public GitHubRepositoryAccount(string login = default(string), string link = default(string), long? id = default(long?), string avatarUrl = default(string), string nodeId = default(string), string name = default(string), string type = default(string))
         {
             // to ensure "login" is required (not null)
             if (login == null)
@@ -83,7 +83,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public int? Id { get; set; }
+        public long? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets AvatarUrl

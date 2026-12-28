@@ -51,11 +51,11 @@ namespace ScrapeBadger.Model
         /// <param name="latestRelease">latestRelease.</param>
         /// <param name="contributors">contributors.</param>
         /// <param name="contributorsTruncated">contributorsTruncated.</param>
-        /// <param name="dependents">dependents.</param>
+        /// <param name="dependents">Dependent owner account preview; not a repository or dependency tree..</param>
         /// <param name="dependentsTruncated">dependentsTruncated.</param>
         /// <param name="funding">funding.</param>
         /// <param name="communityFiles">communityFiles.</param>
-        /// <param name="metadataAvailable">metadataAvailable.</param>
+        /// <param name="metadataAvailable">Whether supplemental public REST metadata was available..</param>
         public GitHubRepositoryResponse(GitHubRepositoryIdentity repository = default(GitHubRepositoryIdentity), GitHubLatestCommit latestCommit = default(GitHubLatestCommit), GitHubRepositoryReadme readme = default(GitHubRepositoryReadme), List<GitHubRepositoryFile> files = default(List<GitHubRepositoryFile>), List<GitHubRepositoryLanguage> languages = default(List<GitHubRepositoryLanguage>), GitHubRepositoryRelease latestRelease = default(GitHubRepositoryRelease), List<GitHubRepositoryAccount> contributors = default(List<GitHubRepositoryAccount>), bool? contributorsTruncated = default(bool?), List<GitHubRepositoryAccount> dependents = default(List<GitHubRepositoryAccount>), bool? dependentsTruncated = default(bool?), GitHubRepositoryFunding funding = default(GitHubRepositoryFunding), List<GitHubCommunityFile> communityFiles = default(List<GitHubCommunityFile>), bool? metadataAvailable = default(bool?))
         {
             // to ensure "repository" is required (not null)
@@ -128,8 +128,9 @@ namespace ScrapeBadger.Model
         public bool? ContributorsTruncated { get; set; }
 
         /// <summary>
-        /// Gets or Sets Dependents
+        /// Dependent owner account preview; not a repository or dependency tree.
         /// </summary>
+        /// <value>Dependent owner account preview; not a repository or dependency tree.</value>
         [DataMember(Name = "dependents", EmitDefaultValue = true)]
         public List<GitHubRepositoryAccount> Dependents { get; set; }
 
@@ -152,8 +153,9 @@ namespace ScrapeBadger.Model
         public List<GitHubCommunityFile> CommunityFiles { get; set; }
 
         /// <summary>
-        /// Gets or Sets MetadataAvailable
+        /// Whether supplemental public REST metadata was available.
         /// </summary>
+        /// <value>Whether supplemental public REST metadata was available.</value>
         [DataMember(Name = "metadata_available", EmitDefaultValue = true)]
         public bool? MetadataAvailable { get; set; }
 

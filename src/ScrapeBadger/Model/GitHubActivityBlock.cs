@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="summary">summary (required).</param>
         /// <param name="count">count.</param>
         /// <param name="rows">rows (required).</param>
-        public GitHubActivityBlock(string type = default(string), string summary = default(string), int? count = default(int?), List<GitHubActivityRow> rows = default(List<GitHubActivityRow>))
+        public GitHubActivityBlock(string type = default(string), string summary = default(string), long? count = default(long?), List<GitHubActivityRow> rows = default(List<GitHubActivityRow>))
         {
             // to ensure "type" is required (not null)
             if (type == null)
@@ -87,7 +87,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Count
         /// </summary>
         [DataMember(Name = "count", EmitDefaultValue = true)]
-        public int? Count { get; set; }
+        public long? Count { get; set; }
 
         /// <summary>
         /// Gets or Sets Rows

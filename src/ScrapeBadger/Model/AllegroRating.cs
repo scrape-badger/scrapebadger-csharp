@@ -59,7 +59,7 @@ namespace ScrapeBadger.Model
         /// <param name="createdUtc">createdUtc (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
         /// <param name="updatedUtc">updatedUtc (required).</param>
-        public AllegroRating(string translatedComment = @"", string translationLanguage = @"", AllegroSellerReply sellerReply = default(AllegroSellerReply), string editedAt = default(string), decimal? editedUtc = default(decimal?), string exclusionCode = @"", string exclusionDescription = @"", string id = default(string), bool recommended = default(bool), string comment = default(string), string language = default(string), bool ratedAgain = default(bool), bool excluded = default(bool), List<string> reasons = default(List<string>), List<AllegroRatedOffer> offers = default(List<AllegroRatedOffer>), string createdAt = default(string), decimal createdUtc = default(decimal), string updatedAt = default(string), decimal? updatedUtc = default(decimal?))
+        public AllegroRating(string translatedComment = @"", string translationLanguage = @"", AllegroSellerReply sellerReply = default(AllegroSellerReply), string editedAt = default(string), double? editedUtc = default(double?), string exclusionCode = @"", string exclusionDescription = @"", string id = default(string), bool recommended = default(bool), string comment = default(string), string language = default(string), bool ratedAgain = default(bool), bool excluded = default(bool), List<string> reasons = default(List<string>), List<AllegroRatedOffer> offers = default(List<AllegroRatedOffer>), string createdAt = default(string), double createdUtc = default(double), string updatedAt = default(string), double? updatedUtc = default(double?))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -154,7 +154,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets EditedUtc
         /// </summary>
         [DataMember(Name = "edited_utc", EmitDefaultValue = true)]
-        public decimal? EditedUtc { get; set; }
+        public double? EditedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets ExclusionCode
@@ -226,7 +226,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreatedUtc
         /// </summary>
         [DataMember(Name = "created_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal CreatedUtc { get; set; }
+        public double CreatedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets UpdatedAt
@@ -238,7 +238,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets UpdatedUtc
         /// </summary>
         [DataMember(Name = "updated_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal? UpdatedUtc { get; set; }
+        public double? UpdatedUtc { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

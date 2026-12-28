@@ -41,7 +41,7 @@ namespace ScrapeBadger.Model
         /// <param name="country">country.</param>
         /// <param name="latitude">latitude.</param>
         /// <param name="longitude">longitude.</param>
-        public Address(string street = default(string), string city = default(string), string zipCode = default(string), string country = default(string), decimal? latitude = default(decimal?), decimal? longitude = default(decimal?))
+        public Address(string street = default(string), string city = default(string), string zipCode = default(string), string country = default(string), double? latitude = default(double?), double? longitude = default(double?))
         {
             this.Street = street;
             this.City = city;
@@ -80,13 +80,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Latitude
         /// </summary>
         [DataMember(Name = "latitude", EmitDefaultValue = true)]
-        public decimal? Latitude { get; set; }
+        public double? Latitude { get; set; }
 
         /// <summary>
         /// Gets or Sets Longitude
         /// </summary>
         [DataMember(Name = "longitude", EmitDefaultValue = true)]
-        public decimal? Longitude { get; set; }
+        public double? Longitude { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

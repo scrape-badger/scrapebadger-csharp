@@ -61,17 +61,17 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="varEvent">varEvent (required).</param>
         /// <param name="requestId">requestId (required).</param>
-        /// <param name="batchId">batchId (required).</param>
+        /// <param name="batchId">Set for an item of &#x60;POST /v1/batch&#x60;. (required).</param>
         /// <param name="status">The call&#39;s own HTTP status. (required).</param>
         /// <param name="headers">The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms). (required).</param>
         /// <param name="resultUrl">resultUrl (required).</param>
         /// <param name="resultExpiresAt">Unix time. (required).</param>
         /// <param name="bodySize">bodySize (required).</param>
-        /// <param name="body">body (required).</param>
+        /// <param name="body">The call&#39;s body: parsed JSON for a JSON response, else text; null when omitted. (required).</param>
         /// <param name="bodyOmitted">Present (true) when the body was over 1 MB: fetch &#x60;result_url&#x60;..</param>
         /// <param name="attempt">attempt (required).</param>
         /// <param name="sentAt">Unix time of this attempt. (required).</param>
-        public WebhookEvent(EventEnum varEvent = default(EventEnum), string requestId = default(string), string batchId = default(string), int status = default(int), Dictionary<string, string> headers = default(Dictionary<string, string>), string resultUrl = default(string), int resultExpiresAt = default(int), int? bodySize = default(int?), Object body = default(Object), bool bodyOmitted = default(bool), int? attempt = default(int?), int sentAt = default(int))
+        public WebhookEvent(EventEnum varEvent = default(EventEnum), string requestId = default(string), string batchId = default(string), long status = default(long), Dictionary<string, string> headers = default(Dictionary<string, string>), string resultUrl = default(string), long resultExpiresAt = default(long), long bodySize = default(long), Object body = default(Object), bool bodyOmitted = default(bool), long attempt = default(long), long sentAt = default(long))
         {
             this.Event = varEvent;
             // to ensure "requestId" is required (not null)
@@ -100,11 +100,6 @@ namespace ScrapeBadger.Model
             }
             this.ResultUrl = resultUrl;
             this.ResultExpiresAt = resultExpiresAt;
-            // to ensure "bodySize" is required (not null)
-            if (bodySize == null)
-            {
-                throw new ArgumentNullException("bodySize is a required property for WebhookEvent and cannot be null");
-            }
             this.BodySize = bodySize;
             // to ensure "body" is required (not null)
             if (body == null)
@@ -112,11 +107,6 @@ namespace ScrapeBadger.Model
                 throw new ArgumentNullException("body is a required property for WebhookEvent and cannot be null");
             }
             this.Body = body;
-            // to ensure "attempt" is required (not null)
-            if (attempt == null)
-            {
-                throw new ArgumentNullException("attempt is a required property for WebhookEvent and cannot be null");
-            }
             this.Attempt = attempt;
             this.SentAt = sentAt;
             this.BodyOmitted = bodyOmitted;
@@ -129,8 +119,9 @@ namespace ScrapeBadger.Model
         public string RequestId { get; set; }
 
         /// <summary>
-        /// Gets or Sets BatchId
+        /// Set for an item of &#x60;POST /v1/batch&#x60;.
         /// </summary>
+        /// <value>Set for an item of &#x60;POST /v1/batch&#x60;.</value>
         [DataMember(Name = "batch_id", IsRequired = true, EmitDefaultValue = true)]
         public string BatchId { get; set; }
 
@@ -139,7 +130,7 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <value>The call&#39;s own HTTP status.</value>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
-        public int Status { get; set; }
+        public long Status { get; set; }
 
         /// <summary>
         /// The call&#39;s kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms).
@@ -159,17 +150,18 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <value>Unix time.</value>
         [DataMember(Name = "result_expires_at", IsRequired = true, EmitDefaultValue = true)]
-        public int ResultExpiresAt { get; set; }
+        public long ResultExpiresAt { get; set; }
 
         /// <summary>
         /// Gets or Sets BodySize
         /// </summary>
         [DataMember(Name = "body_size", IsRequired = true, EmitDefaultValue = true)]
-        public int? BodySize { get; set; }
+        public long BodySize { get; set; }
 
         /// <summary>
-        /// Gets or Sets Body
+        /// The call&#39;s body: parsed JSON for a JSON response, else text; null when omitted.
         /// </summary>
+        /// <value>The call&#39;s body: parsed JSON for a JSON response, else text; null when omitted.</value>
         [DataMember(Name = "body", IsRequired = true, EmitDefaultValue = true)]
         public Object Body { get; set; }
 
@@ -184,14 +176,14 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Attempt
         /// </summary>
         [DataMember(Name = "attempt", IsRequired = true, EmitDefaultValue = true)]
-        public int? Attempt { get; set; }
+        public long Attempt { get; set; }
 
         /// <summary>
         /// Unix time of this attempt.
         /// </summary>
         /// <value>Unix time of this attempt.</value>
         [DataMember(Name = "sent_at", IsRequired = true, EmitDefaultValue = true)]
-        public int SentAt { get; set; }
+        public long SentAt { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

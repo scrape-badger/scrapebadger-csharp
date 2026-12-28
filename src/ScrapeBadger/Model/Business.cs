@@ -49,8 +49,8 @@ namespace ScrapeBadger.Model
         /// <param name="trustpilotUrl">trustpilotUrl (required).</param>
         /// <param name="websiteUrl">websiteUrl.</param>
         /// <param name="logoUrl">logoUrl.</param>
-        /// <param name="trustScore">trustScore.</param>
-        /// <param name="stars">stars.</param>
+        /// <param name="trustScore">TrustScore, 1.0-5.0..</param>
+        /// <param name="stars">Star rating shown, in half stars..</param>
         /// <param name="reviewCount">reviewCount (required).</param>
         /// <param name="reviewCountLast12Months">reviewCountLast12Months.</param>
         /// <param name="ratingDistribution">ratingDistribution.</param>
@@ -65,7 +65,7 @@ namespace ScrapeBadger.Model
         /// <param name="verification">verification (required).</param>
         /// <param name="replyBehavior">replyBehavior.</param>
         /// <param name="contact">contact (required).</param>
-        public Business(string id = default(string), string name = default(string), string domain = default(string), string trustpilotUrl = default(string), string websiteUrl = default(string), string logoUrl = default(string), decimal? trustScore = default(decimal?), decimal? stars = default(decimal?), int reviewCount = default(int), int? reviewCountLast12Months = default(int?), RatingDistribution ratingDistribution = default(RatingDistribution), List<Category> categories = default(List<Category>), List<CategoryLevel> categoryPath = default(List<CategoryLevel>), string countryCode = default(string), bool isClaimed = default(bool), string claimedAt = default(string), bool isClosed = default(bool), bool isTemporarilyClosed = default(bool), bool isCollectingReviews = default(bool), Verification verification = default(Verification), ReplyBehavior replyBehavior = default(ReplyBehavior), Contact contact = default(Contact))
+        public Business(string id = default(string), string name = default(string), string domain = default(string), string trustpilotUrl = default(string), string websiteUrl = default(string), string logoUrl = default(string), double? trustScore = default(double?), double? stars = default(double?), long reviewCount = default(long), long? reviewCountLast12Months = default(long?), RatingDistribution ratingDistribution = default(RatingDistribution), List<Category> categories = default(List<Category>), List<CategoryLevel> categoryPath = default(List<CategoryLevel>), string countryCode = default(string), bool isClaimed = default(bool), string claimedAt = default(string), bool isClosed = default(bool), bool isTemporarilyClosed = default(bool), bool isCollectingReviews = default(bool), Verification verification = default(Verification), ReplyBehavior replyBehavior = default(ReplyBehavior), Contact contact = default(Contact))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -171,28 +171,30 @@ namespace ScrapeBadger.Model
         public string LogoUrl { get; set; }
 
         /// <summary>
-        /// Gets or Sets TrustScore
+        /// TrustScore, 1.0-5.0.
         /// </summary>
+        /// <value>TrustScore, 1.0-5.0.</value>
         [DataMember(Name = "trust_score", EmitDefaultValue = true)]
-        public decimal? TrustScore { get; set; }
+        public double? TrustScore { get; set; }
 
         /// <summary>
-        /// Gets or Sets Stars
+        /// Star rating shown, in half stars.
         /// </summary>
+        /// <value>Star rating shown, in half stars.</value>
         [DataMember(Name = "stars", EmitDefaultValue = true)]
-        public decimal? Stars { get; set; }
+        public double? Stars { get; set; }
 
         /// <summary>
         /// Gets or Sets ReviewCount
         /// </summary>
         [DataMember(Name = "review_count", IsRequired = true, EmitDefaultValue = true)]
-        public int ReviewCount { get; set; }
+        public long ReviewCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ReviewCountLast12Months
         /// </summary>
         [DataMember(Name = "review_count_last_12_months", EmitDefaultValue = true)]
-        public int? ReviewCountLast12Months { get; set; }
+        public long? ReviewCountLast12Months { get; set; }
 
         /// <summary>
         /// Gets or Sets RatingDistribution

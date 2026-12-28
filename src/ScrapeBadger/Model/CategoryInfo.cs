@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// <param name="parentId">parentId.</param>
         /// <param name="businessCount">businessCount.</param>
         /// <param name="subcategories">subcategories (required).</param>
-        public CategoryInfo(string id = default(string), string name = default(string), string parentId = default(string), int? businessCount = default(int?), List<CategoryLevel> subcategories = default(List<CategoryLevel>))
+        public CategoryInfo(string id = default(string), string name = default(string), string parentId = default(string), long? businessCount = default(long?), List<CategoryLevel> subcategories = default(List<CategoryLevel>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -95,7 +95,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets BusinessCount
         /// </summary>
         [DataMember(Name = "business_count", EmitDefaultValue = true)]
-        public int? BusinessCount { get; set; }
+        public long? BusinessCount { get; set; }
 
         /// <summary>
         /// Gets or Sets Subcategories

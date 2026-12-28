@@ -58,7 +58,7 @@ namespace ScrapeBadger.Model
         /// <param name="excluded">excluded (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="createdUtc">createdUtc (required).</param>
-        public AllegroSellerSummary(string market = default(string), string sellerId = default(string), string login = default(string), bool? company = default(bool?), bool? superSeller = default(bool?), int recommended = default(int), int notRecommended = default(int), int uniqueRecommended = default(int), int uniqueNotRecommended = default(int), decimal? recommendedPercent = default(decimal?), int received = default(int), int removed = default(int), int? removedByAdmin = default(int?), int? removedByBuyer = default(int?), int? removedAfterCompensation = default(int?), int excluded = default(int), string createdAt = default(string), decimal? createdUtc = default(decimal?))
+        public AllegroSellerSummary(string market = default(string), string sellerId = default(string), string login = default(string), bool? company = default(bool?), bool? superSeller = default(bool?), long recommended = default(long), long notRecommended = default(long), long uniqueRecommended = default(long), long uniqueNotRecommended = default(long), double? recommendedPercent = default(double?), long received = default(long), long removed = default(long), long? removedByAdmin = default(long?), long? removedByBuyer = default(long?), long? removedAfterCompensation = default(long?), long excluded = default(long), string createdAt = default(string), double? createdUtc = default(double?))
         {
             // to ensure "market" is required (not null)
             if (market == null)
@@ -169,67 +169,67 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Recommended
         /// </summary>
         [DataMember(Name = "recommended", IsRequired = true, EmitDefaultValue = true)]
-        public int Recommended { get; set; }
+        public long Recommended { get; set; }
 
         /// <summary>
         /// Gets or Sets NotRecommended
         /// </summary>
         [DataMember(Name = "not_recommended", IsRequired = true, EmitDefaultValue = true)]
-        public int NotRecommended { get; set; }
+        public long NotRecommended { get; set; }
 
         /// <summary>
         /// Gets or Sets UniqueRecommended
         /// </summary>
         [DataMember(Name = "unique_recommended", IsRequired = true, EmitDefaultValue = true)]
-        public int UniqueRecommended { get; set; }
+        public long UniqueRecommended { get; set; }
 
         /// <summary>
         /// Gets or Sets UniqueNotRecommended
         /// </summary>
         [DataMember(Name = "unique_not_recommended", IsRequired = true, EmitDefaultValue = true)]
-        public int UniqueNotRecommended { get; set; }
+        public long UniqueNotRecommended { get; set; }
 
         /// <summary>
         /// Gets or Sets RecommendedPercent
         /// </summary>
         [DataMember(Name = "recommended_percent", IsRequired = true, EmitDefaultValue = true)]
-        public decimal? RecommendedPercent { get; set; }
+        public double? RecommendedPercent { get; set; }
 
         /// <summary>
         /// Gets or Sets Received
         /// </summary>
         [DataMember(Name = "received", IsRequired = true, EmitDefaultValue = true)]
-        public int Received { get; set; }
+        public long Received { get; set; }
 
         /// <summary>
         /// Gets or Sets Removed
         /// </summary>
         [DataMember(Name = "removed", IsRequired = true, EmitDefaultValue = true)]
-        public int Removed { get; set; }
+        public long Removed { get; set; }
 
         /// <summary>
         /// Gets or Sets RemovedByAdmin
         /// </summary>
         [DataMember(Name = "removed_by_admin", IsRequired = true, EmitDefaultValue = true)]
-        public int? RemovedByAdmin { get; set; }
+        public long? RemovedByAdmin { get; set; }
 
         /// <summary>
         /// Gets or Sets RemovedByBuyer
         /// </summary>
         [DataMember(Name = "removed_by_buyer", IsRequired = true, EmitDefaultValue = true)]
-        public int? RemovedByBuyer { get; set; }
+        public long? RemovedByBuyer { get; set; }
 
         /// <summary>
         /// Gets or Sets RemovedAfterCompensation
         /// </summary>
         [DataMember(Name = "removed_after_compensation", IsRequired = true, EmitDefaultValue = true)]
-        public int? RemovedAfterCompensation { get; set; }
+        public long? RemovedAfterCompensation { get; set; }
 
         /// <summary>
         /// Gets or Sets Excluded
         /// </summary>
         [DataMember(Name = "excluded", IsRequired = true, EmitDefaultValue = true)]
-        public int Excluded { get; set; }
+        public long Excluded { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedAt
@@ -241,7 +241,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CreatedUtc
         /// </summary>
         [DataMember(Name = "created_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal? CreatedUtc { get; set; }
+        public double? CreatedUtc { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

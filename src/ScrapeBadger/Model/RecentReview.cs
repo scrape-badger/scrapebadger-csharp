@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// <param name="text">text (required).</param>
         /// <param name="publishedAt">publishedAt.</param>
         /// <param name="consumerName">consumerName (required).</param>
-        public RecentReview(string id = default(string), int rating = default(int), string text = default(string), string publishedAt = default(string), string consumerName = default(string))
+        public RecentReview(string id = default(string), long rating = default(long), string text = default(string), string publishedAt = default(string), string consumerName = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -83,7 +83,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Rating
         /// </summary>
         [DataMember(Name = "rating", IsRequired = true, EmitDefaultValue = true)]
-        public int Rating { get; set; }
+        public long Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets Text

@@ -61,7 +61,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>AutoScout24ListingResponse</returns>
-        AutoScout24ListingResponse Autoscout24GetListing(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        AutoScout24ListingResponse Autoscout24GetListing(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Get listing
@@ -81,7 +81,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of AutoScout24ListingResponse</returns>
-        ApiResponse<AutoScout24ListingResponse> Autoscout24GetListingWithHttpInfo(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<AutoScout24ListingResponse> Autoscout24GetListingWithHttpInfo(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// List markets
         /// </summary>
@@ -97,7 +97,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>AutoScout24MarketsResponse</returns>
-        AutoScout24MarketsResponse Autoscout24ListMarkets(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        AutoScout24MarketsResponse Autoscout24ListMarkets(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// List markets
@@ -114,7 +114,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of AutoScout24MarketsResponse</returns>
-        ApiResponse<AutoScout24MarketsResponse> Autoscout24ListMarketsWithHttpInfo(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<AutoScout24MarketsResponse> Autoscout24ListMarketsWithHttpInfo(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// List search filters
         /// </summary>
@@ -132,7 +132,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>AutoScout24FiltersResponse</returns>
-        AutoScout24FiltersResponse Autoscout24ListSearchFilters(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        AutoScout24FiltersResponse Autoscout24ListSearchFilters(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// List search filters
@@ -151,7 +151,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of AutoScout24FiltersResponse</returns>
-        ApiResponse<AutoScout24FiltersResponse> Autoscout24ListSearchFiltersWithHttpInfo(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<AutoScout24FiltersResponse> Autoscout24ListSearchFiltersWithHttpInfo(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search vehicles
         /// </summary>
@@ -187,7 +187,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>AutoScout24SearchResponse</returns>
-        AutoScout24SearchResponse Autoscout24SearchVehicles(string market = default(string), string make = default(string), string model = default(string), int? priceMin = default(int?), int? priceMax = default(int?), int? mileageMin = default(int?), int? mileageMax = default(int?), int? yearMin = default(int?), int? yearMax = default(int?), int? powerMin = default(int?), int? powerMax = default(int?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), int? radius = default(int?), string sortBy = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        AutoScout24SearchResponse Autoscout24SearchVehicles(string market = default(string), string make = default(string), string model = default(string), long? priceMin = default(long?), long? priceMax = default(long?), long? mileageMin = default(long?), long? mileageMax = default(long?), long? yearMin = default(long?), long? yearMax = default(long?), long? powerMin = default(long?), long? powerMax = default(long?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), long? radius = default(long?), string sortBy = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search vehicles
@@ -224,7 +224,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of AutoScout24SearchResponse</returns>
-        ApiResponse<AutoScout24SearchResponse> Autoscout24SearchVehiclesWithHttpInfo(string market = default(string), string make = default(string), string model = default(string), int? priceMin = default(int?), int? priceMax = default(int?), int? mileageMin = default(int?), int? mileageMax = default(int?), int? yearMin = default(int?), int? yearMax = default(int?), int? powerMin = default(int?), int? powerMax = default(int?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), int? radius = default(int?), string sortBy = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<AutoScout24SearchResponse> Autoscout24SearchVehiclesWithHttpInfo(string market = default(string), string make = default(string), string model = default(string), long? priceMin = default(long?), long? priceMax = default(long?), long? mileageMin = default(long?), long? mileageMax = default(long?), long? yearMin = default(long?), long? yearMax = default(long?), long? powerMin = default(long?), long? powerMax = default(long?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), long? radius = default(long?), string sortBy = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         #endregion Synchronous Operations
     }
 
@@ -274,7 +274,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AutoScout24ListingResponse</returns>
-        System.Threading.Tasks.Task<AutoScout24ListingResponse> Autoscout24GetListingAsync(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<AutoScout24ListingResponse> Autoscout24GetListingAsync(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Get listing
@@ -295,7 +295,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AutoScout24ListingResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AutoScout24ListingResponse>> Autoscout24GetListingWithHttpInfoAsync(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<AutoScout24ListingResponse>> Autoscout24GetListingWithHttpInfoAsync(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// List markets
         /// </summary>
@@ -312,7 +312,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AutoScout24MarketsResponse</returns>
-        System.Threading.Tasks.Task<AutoScout24MarketsResponse> Autoscout24ListMarketsAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<AutoScout24MarketsResponse> Autoscout24ListMarketsAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// List markets
@@ -330,7 +330,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AutoScout24MarketsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AutoScout24MarketsResponse>> Autoscout24ListMarketsWithHttpInfoAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<AutoScout24MarketsResponse>> Autoscout24ListMarketsWithHttpInfoAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// List search filters
         /// </summary>
@@ -349,7 +349,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AutoScout24FiltersResponse</returns>
-        System.Threading.Tasks.Task<AutoScout24FiltersResponse> Autoscout24ListSearchFiltersAsync(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<AutoScout24FiltersResponse> Autoscout24ListSearchFiltersAsync(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// List search filters
@@ -369,7 +369,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AutoScout24FiltersResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AutoScout24FiltersResponse>> Autoscout24ListSearchFiltersWithHttpInfoAsync(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<AutoScout24FiltersResponse>> Autoscout24ListSearchFiltersWithHttpInfoAsync(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search vehicles
         /// </summary>
@@ -406,7 +406,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AutoScout24SearchResponse</returns>
-        System.Threading.Tasks.Task<AutoScout24SearchResponse> Autoscout24SearchVehiclesAsync(string market = default(string), string make = default(string), string model = default(string), int? priceMin = default(int?), int? priceMax = default(int?), int? mileageMin = default(int?), int? mileageMax = default(int?), int? yearMin = default(int?), int? yearMax = default(int?), int? powerMin = default(int?), int? powerMax = default(int?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), int? radius = default(int?), string sortBy = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<AutoScout24SearchResponse> Autoscout24SearchVehiclesAsync(string market = default(string), string make = default(string), string model = default(string), long? priceMin = default(long?), long? priceMax = default(long?), long? mileageMin = default(long?), long? mileageMax = default(long?), long? yearMin = default(long?), long? yearMax = default(long?), long? powerMin = default(long?), long? powerMax = default(long?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), long? radius = default(long?), string sortBy = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search vehicles
@@ -444,7 +444,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AutoScout24SearchResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AutoScout24SearchResponse>> Autoscout24SearchVehiclesWithHttpInfoAsync(string market = default(string), string make = default(string), string model = default(string), int? priceMin = default(int?), int? priceMax = default(int?), int? mileageMin = default(int?), int? mileageMax = default(int?), int? yearMin = default(int?), int? yearMax = default(int?), int? powerMin = default(int?), int? powerMax = default(int?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), int? radius = default(int?), string sortBy = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<AutoScout24SearchResponse>> Autoscout24SearchVehiclesWithHttpInfoAsync(string market = default(string), string make = default(string), string model = default(string), long? priceMin = default(long?), long? priceMax = default(long?), long? mileageMin = default(long?), long? mileageMax = default(long?), long? yearMin = default(long?), long? yearMax = default(long?), long? powerMin = default(long?), long? powerMax = default(long?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), long? radius = default(long?), string sortBy = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         #endregion Asynchronous Operations
     }
 
@@ -784,7 +784,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>AutoScout24ListingResponse</returns>
-        public AutoScout24ListingResponse Autoscout24GetListing(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public AutoScout24ListingResponse Autoscout24GetListing(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<AutoScout24ListingResponse> localVarResponse = Autoscout24GetListingWithHttpInfo(url, listingId, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -805,7 +805,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of AutoScout24ListingResponse</returns>
-        public ScrapeBadger.Client.ApiResponse<AutoScout24ListingResponse> Autoscout24GetListingWithHttpInfo(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<AutoScout24ListingResponse> Autoscout24GetListingWithHttpInfo(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -898,7 +898,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AutoScout24ListingResponse</returns>
-        public async System.Threading.Tasks.Task<AutoScout24ListingResponse> Autoscout24GetListingAsync(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<AutoScout24ListingResponse> Autoscout24GetListingAsync(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<AutoScout24ListingResponse> localVarResponse = await Autoscout24GetListingWithHttpInfoAsync(url, listingId, market, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -920,7 +920,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AutoScout24ListingResponse)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<AutoScout24ListingResponse>> Autoscout24GetListingWithHttpInfoAsync(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<AutoScout24ListingResponse>> Autoscout24GetListingWithHttpInfoAsync(string url = default(string), string listingId = default(string), string market = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -1012,7 +1012,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>AutoScout24MarketsResponse</returns>
-        public AutoScout24MarketsResponse Autoscout24ListMarkets(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public AutoScout24MarketsResponse Autoscout24ListMarkets(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<AutoScout24MarketsResponse> localVarResponse = Autoscout24ListMarketsWithHttpInfo(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1030,7 +1030,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of AutoScout24MarketsResponse</returns>
-        public ScrapeBadger.Client.ApiResponse<AutoScout24MarketsResponse> Autoscout24ListMarketsWithHttpInfo(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<AutoScout24MarketsResponse> Autoscout24ListMarketsWithHttpInfo(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -1108,7 +1108,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AutoScout24MarketsResponse</returns>
-        public async System.Threading.Tasks.Task<AutoScout24MarketsResponse> Autoscout24ListMarketsAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<AutoScout24MarketsResponse> Autoscout24ListMarketsAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<AutoScout24MarketsResponse> localVarResponse = await Autoscout24ListMarketsWithHttpInfoAsync(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1127,7 +1127,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AutoScout24MarketsResponse)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<AutoScout24MarketsResponse>> Autoscout24ListMarketsWithHttpInfoAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<AutoScout24MarketsResponse>> Autoscout24ListMarketsWithHttpInfoAsync(string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -1209,7 +1209,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>AutoScout24FiltersResponse</returns>
-        public AutoScout24FiltersResponse Autoscout24ListSearchFilters(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public AutoScout24FiltersResponse Autoscout24ListSearchFilters(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<AutoScout24FiltersResponse> localVarResponse = Autoscout24ListSearchFiltersWithHttpInfo(market, make, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1229,7 +1229,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of AutoScout24FiltersResponse</returns>
-        public ScrapeBadger.Client.ApiResponse<AutoScout24FiltersResponse> Autoscout24ListSearchFiltersWithHttpInfo(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<AutoScout24FiltersResponse> Autoscout24ListSearchFiltersWithHttpInfo(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -1317,7 +1317,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AutoScout24FiltersResponse</returns>
-        public async System.Threading.Tasks.Task<AutoScout24FiltersResponse> Autoscout24ListSearchFiltersAsync(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<AutoScout24FiltersResponse> Autoscout24ListSearchFiltersAsync(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<AutoScout24FiltersResponse> localVarResponse = await Autoscout24ListSearchFiltersWithHttpInfoAsync(market, make, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1338,7 +1338,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AutoScout24FiltersResponse)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<AutoScout24FiltersResponse>> Autoscout24ListSearchFiltersWithHttpInfoAsync(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<AutoScout24FiltersResponse>> Autoscout24ListSearchFiltersWithHttpInfoAsync(string market = default(string), string make = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
@@ -1446,7 +1446,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>AutoScout24SearchResponse</returns>
-        public AutoScout24SearchResponse Autoscout24SearchVehicles(string market = default(string), string make = default(string), string model = default(string), int? priceMin = default(int?), int? priceMax = default(int?), int? mileageMin = default(int?), int? mileageMax = default(int?), int? yearMin = default(int?), int? yearMax = default(int?), int? powerMin = default(int?), int? powerMax = default(int?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), int? radius = default(int?), string sortBy = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public AutoScout24SearchResponse Autoscout24SearchVehicles(string market = default(string), string make = default(string), string model = default(string), long? priceMin = default(long?), long? priceMax = default(long?), long? mileageMin = default(long?), long? mileageMax = default(long?), long? yearMin = default(long?), long? yearMax = default(long?), long? powerMin = default(long?), long? powerMax = default(long?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), long? radius = default(long?), string sortBy = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.ApiResponse<AutoScout24SearchResponse> localVarResponse = Autoscout24SearchVehiclesWithHttpInfo(market, make, model, priceMin, priceMax, mileageMin, mileageMax, yearMin, yearMax, powerMin, powerMax, fuelType, transmission, bodyType, sellerType, condition, zip, radius, sortBy, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
@@ -1484,7 +1484,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of AutoScout24SearchResponse</returns>
-        public ScrapeBadger.Client.ApiResponse<AutoScout24SearchResponse> Autoscout24SearchVehiclesWithHttpInfo(string market = default(string), string make = default(string), string model = default(string), int? priceMin = default(int?), int? priceMax = default(int?), int? mileageMin = default(int?), int? mileageMax = default(int?), int? yearMin = default(int?), int? yearMax = default(int?), int? powerMin = default(int?), int? powerMax = default(int?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), int? radius = default(int?), string sortBy = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<AutoScout24SearchResponse> Autoscout24SearchVehiclesWithHttpInfo(string market = default(string), string make = default(string), string model = default(string), long? priceMin = default(long?), long? priceMax = default(long?), long? mileageMin = default(long?), long? mileageMax = default(long?), long? yearMin = default(long?), long? yearMax = default(long?), long? powerMin = default(long?), long? powerMax = default(long?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), long? radius = default(long?), string sortBy = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();
 
@@ -1662,7 +1662,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AutoScout24SearchResponse</returns>
-        public async System.Threading.Tasks.Task<AutoScout24SearchResponse> Autoscout24SearchVehiclesAsync(string market = default(string), string make = default(string), string model = default(string), int? priceMin = default(int?), int? priceMax = default(int?), int? mileageMin = default(int?), int? mileageMax = default(int?), int? yearMin = default(int?), int? yearMax = default(int?), int? powerMin = default(int?), int? powerMax = default(int?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), int? radius = default(int?), string sortBy = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<AutoScout24SearchResponse> Autoscout24SearchVehiclesAsync(string market = default(string), string make = default(string), string model = default(string), long? priceMin = default(long?), long? priceMax = default(long?), long? mileageMin = default(long?), long? mileageMax = default(long?), long? yearMin = default(long?), long? yearMax = default(long?), long? powerMin = default(long?), long? powerMax = default(long?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), long? radius = default(long?), string sortBy = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             ScrapeBadger.Client.ApiResponse<AutoScout24SearchResponse> localVarResponse = await Autoscout24SearchVehiclesWithHttpInfoAsync(market, make, model, priceMin, priceMax, mileageMin, mileageMax, yearMin, yearMax, powerMin, powerMax, fuelType, transmission, bodyType, sellerType, condition, zip, radius, sortBy, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -1701,7 +1701,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AutoScout24SearchResponse)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<AutoScout24SearchResponse>> Autoscout24SearchVehiclesWithHttpInfoAsync(string market = default(string), string make = default(string), string model = default(string), int? priceMin = default(int?), int? priceMax = default(int?), int? mileageMin = default(int?), int? mileageMax = default(int?), int? yearMin = default(int?), int? yearMax = default(int?), int? powerMin = default(int?), int? powerMax = default(int?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), int? radius = default(int?), string sortBy = default(string), int? page = default(int?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), int? asyncWait = default(int?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<AutoScout24SearchResponse>> Autoscout24SearchVehiclesWithHttpInfoAsync(string market = default(string), string make = default(string), string model = default(string), long? priceMin = default(long?), long? priceMax = default(long?), long? mileageMin = default(long?), long? mileageMax = default(long?), long? yearMin = default(long?), long? yearMax = default(long?), long? powerMin = default(long?), long? powerMax = default(long?), string fuelType = default(string), string transmission = default(string), string bodyType = default(string), string sellerType = default(string), string condition = default(string), string zip = default(string), long? radius = default(long?), string sortBy = default(string), long? page = default(long?), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
 
             ScrapeBadger.Client.RequestOptions localVarRequestOptions = new ScrapeBadger.Client.RequestOptions();

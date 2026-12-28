@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **TrustpilotUrl** | **string** |  | 
 **WebsiteUrl** | **string** |  | [optional] 
 **LogoUrl** | **string** |  | [optional] 
-**TrustScore** | **decimal?** |  | [optional] 
-**Stars** | **decimal?** |  | [optional] 
-**ReviewCount** | **int** |  | 
+**TrustScore** | **double?** |  | [optional] 
+**Stars** | **double?** |  | [optional] 
+**ReviewCount** | **long** |  | 
 **CountryCode** | **string** |  | [optional] 
 **IsVerified** | **bool** |  | 
 **Categories** | [**List&lt;Category&gt;**](Category.md) |  | 

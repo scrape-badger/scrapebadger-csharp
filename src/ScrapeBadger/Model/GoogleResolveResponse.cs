@@ -41,8 +41,8 @@ namespace ScrapeBadger.Model
         /// Initializes a new instance of the <see cref="GoogleResolveResponse" /> class.
         /// </summary>
         /// <param name="results">One row for each result sent, in the order sent. (required).</param>
-        /// <param name="retryAfterSeconds">retryAfterSeconds.</param>
-        public GoogleResolveResponse(List<GoogleResolveRow> results = default(List<GoogleResolveRow>), int? retryAfterSeconds = default(int?))
+        /// <param name="retryAfterSeconds">The smallest &#x60;retry_after_seconds&#x60; among the rows that are not ready. Null when every row is resolved or failed..</param>
+        public GoogleResolveResponse(List<GoogleResolveRow> results = default(List<GoogleResolveRow>), long? retryAfterSeconds = default(long?))
         {
             // to ensure "results" is required (not null)
             if (results == null)
@@ -61,10 +61,11 @@ namespace ScrapeBadger.Model
         public List<GoogleResolveRow> Results { get; set; }
 
         /// <summary>
-        /// Gets or Sets RetryAfterSeconds
+        /// The smallest &#x60;retry_after_seconds&#x60; among the rows that are not ready. Null when every row is resolved or failed.
         /// </summary>
+        /// <value>The smallest &#x60;retry_after_seconds&#x60; among the rows that are not ready. Null when every row is resolved or failed.</value>
         [DataMember(Name = "retry_after_seconds", EmitDefaultValue = true)]
-        public int? RetryAfterSeconds { get; set; }
+        public long? RetryAfterSeconds { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

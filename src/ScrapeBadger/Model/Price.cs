@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// <param name="isMarkedDown">isMarkedDown (default to false).</param>
         /// <param name="isOutletPrice">isOutletPrice (default to false).</param>
         /// <param name="discountPercentage">discountPercentage.</param>
-        public Price(PriceValue current = default(PriceValue), PriceValue previous = default(PriceValue), PriceValue rrp = default(PriceValue), string currency = default(string), bool isMarkedDown = false, bool isOutletPrice = false, decimal? discountPercentage = default(decimal?))
+        public Price(PriceValue current = default(PriceValue), PriceValue previous = default(PriceValue), PriceValue rrp = default(PriceValue), string currency = default(string), bool isMarkedDown = false, bool isOutletPrice = false, double? discountPercentage = default(double?))
         {
             this.Current = current;
             this.Previous = previous;
@@ -94,7 +94,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets DiscountPercentage
         /// </summary>
         [DataMember(Name = "discountPercentage", EmitDefaultValue = true)]
-        public decimal? DiscountPercentage { get; set; }
+        public double? DiscountPercentage { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

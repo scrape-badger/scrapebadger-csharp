@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <param name="count">count (required).</param>
         /// <param name="percent">percent (required).</param>
-        public AllegroRatingBucket(int count = default(int), int percent = default(int))
+        public AllegroRatingBucket(long count = default(long), long percent = default(long))
         {
             this.Count = count;
             this.Percent = percent;
@@ -52,13 +52,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Count
         /// </summary>
         [DataMember(Name = "count", IsRequired = true, EmitDefaultValue = true)]
-        public int Count { get; set; }
+        public long Count { get; set; }
 
         /// <summary>
         /// Gets or Sets Percent
         /// </summary>
         [DataMember(Name = "percent", IsRequired = true, EmitDefaultValue = true)]
-        public int Percent { get; set; }
+        public long Percent { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

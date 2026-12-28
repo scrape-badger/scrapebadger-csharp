@@ -44,7 +44,7 @@ namespace ScrapeBadger.Model
         /// <param name="title">title (required).</param>
         /// <param name="hex">hex (required).</param>
         /// <param name="code">code (required).</param>
-        public VintedColor(int id = default(int), string title = default(string), string hex = default(string), string code = default(string))
+        public VintedColor(long id = default(long), string title = default(string), string hex = default(string), string code = default(string))
         {
             this.Id = id;
             // to ensure "title" is required (not null)
@@ -71,7 +71,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Title

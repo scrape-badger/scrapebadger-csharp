@@ -51,16 +51,16 @@ namespace ScrapeBadger.Model
         /// <param name="url">url (required).</param>
         /// <param name="rating">rating.</param>
         /// <param name="reviewCount">reviewCount.</param>
-        /// <param name="price">price.</param>
+        /// <param name="price">Price symbols as shown, e.g. $$..</param>
         /// <param name="priceLevel">priceLevel.</param>
         /// <param name="categories">categories.</param>
         /// <param name="neighborhoods">neighborhoods.</param>
-        /// <param name="address">address.</param>
+        /// <param name="address">Street line as shown on the card..</param>
         /// <param name="city">city.</param>
-        /// <param name="phone">phone.</param>
+        /// <param name="phone">Shown on sponsored cards only..</param>
         /// <param name="timezone">timezone.</param>
         /// <param name="openingHours">openingHours.</param>
-        /// <param name="snippet">snippet.</param>
+        /// <param name="snippet">Short excerpt, not a full review..</param>
         /// <param name="snippetType">snippetType.</param>
         /// <param name="highlights">highlights.</param>
         /// <param name="tags">tags.</param>
@@ -69,8 +69,8 @@ namespace ScrapeBadger.Model
         /// <param name="isServiceAreaBusiness">isServiceAreaBusiness.</param>
         /// <param name="isYelpGuaranteed">isYelpGuaranteed.</param>
         /// <param name="hasVerifiedLicense">hasVerifiedLicense.</param>
-        /// <param name="adPlacement">adPlacement.</param>
-        public YelpBusiness(int position = default(int), bool isAd = default(bool), string id = default(string), string alias = default(string), string name = default(string), string url = default(string), decimal? rating = default(decimal?), int? reviewCount = default(int?), string price = default(string), int? priceLevel = default(int?), List<YelpCategory> categories = default(List<YelpCategory>), List<string> neighborhoods = default(List<string>), string address = default(string), string city = default(string), string phone = default(string), string timezone = default(string), List<YelpHours> openingHours = default(List<YelpHours>), string snippet = default(string), string snippetType = default(string), List<string> highlights = default(List<string>), List<string> tags = default(List<string>), List<string> photos = default(List<string>), List<string> alternateNames = default(List<string>), bool? isServiceAreaBusiness = default(bool?), bool? isYelpGuaranteed = default(bool?), bool? hasVerifiedLicense = default(bool?), string adPlacement = default(string))
+        /// <param name="adPlacement">Ads only: Yelp&#39;s ad slot..</param>
+        public YelpBusiness(long position = default(long), bool isAd = default(bool), string id = default(string), string alias = default(string), string name = default(string), string url = default(string), double? rating = default(double?), long? reviewCount = default(long?), string price = default(string), long? priceLevel = default(long?), List<YelpCategory> categories = default(List<YelpCategory>), List<string> neighborhoods = default(List<string>), string address = default(string), string city = default(string), string phone = default(string), string timezone = default(string), List<YelpHours> openingHours = default(List<YelpHours>), string snippet = default(string), string snippetType = default(string), List<string> highlights = default(List<string>), List<string> tags = default(List<string>), List<string> photos = default(List<string>), List<string> alternateNames = default(List<string>), bool? isServiceAreaBusiness = default(bool?), bool? isYelpGuaranteed = default(bool?), bool? hasVerifiedLicense = default(bool?), string adPlacement = default(string))
         {
             this.Position = position;
             this.IsAd = isAd;
@@ -127,7 +127,7 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <value>1-based place in Yelp&#39;s organic order across pages (page 2 starts at 11): Yelp&#39;s own number where it numbers the results; services searches are unnumbered and keep Yelp&#39;s order. For ads, the slot order.</value>
         [DataMember(Name = "position", IsRequired = true, EmitDefaultValue = true)]
-        public int Position { get; set; }
+        public long Position { get; set; }
 
         /// <summary>
         /// Gets or Sets IsAd
@@ -165,17 +165,18 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Rating
         /// </summary>
         [DataMember(Name = "rating", EmitDefaultValue = true)]
-        public decimal? Rating { get; set; }
+        public double? Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets ReviewCount
         /// </summary>
         [DataMember(Name = "review_count", EmitDefaultValue = true)]
-        public int? ReviewCount { get; set; }
+        public long? ReviewCount { get; set; }
 
         /// <summary>
-        /// Gets or Sets Price
+        /// Price symbols as shown, e.g. $$.
         /// </summary>
+        /// <value>Price symbols as shown, e.g. $$.</value>
         [DataMember(Name = "price", EmitDefaultValue = true)]
         public string Price { get; set; }
 
@@ -183,7 +184,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PriceLevel
         /// </summary>
         [DataMember(Name = "price_level", EmitDefaultValue = true)]
-        public int? PriceLevel { get; set; }
+        public long? PriceLevel { get; set; }
 
         /// <summary>
         /// Gets or Sets Categories
@@ -198,8 +199,9 @@ namespace ScrapeBadger.Model
         public List<string> Neighborhoods { get; set; }
 
         /// <summary>
-        /// Gets or Sets Address
+        /// Street line as shown on the card.
         /// </summary>
+        /// <value>Street line as shown on the card.</value>
         [DataMember(Name = "address", EmitDefaultValue = true)]
         public string Address { get; set; }
 
@@ -210,8 +212,9 @@ namespace ScrapeBadger.Model
         public string City { get; set; }
 
         /// <summary>
-        /// Gets or Sets Phone
+        /// Shown on sponsored cards only.
         /// </summary>
+        /// <value>Shown on sponsored cards only.</value>
         [DataMember(Name = "phone", EmitDefaultValue = true)]
         public string Phone { get; set; }
 
@@ -228,8 +231,9 @@ namespace ScrapeBadger.Model
         public List<YelpHours> OpeningHours { get; set; }
 
         /// <summary>
-        /// Gets or Sets Snippet
+        /// Short excerpt, not a full review.
         /// </summary>
+        /// <value>Short excerpt, not a full review.</value>
         [DataMember(Name = "snippet", EmitDefaultValue = true)]
         public string Snippet { get; set; }
 
@@ -282,8 +286,9 @@ namespace ScrapeBadger.Model
         public bool? HasVerifiedLicense { get; set; }
 
         /// <summary>
-        /// Gets or Sets AdPlacement
+        /// Ads only: Yelp&#39;s ad slot.
         /// </summary>
+        /// <value>Ads only: Yelp&#39;s ad slot.</value>
         [DataMember(Name = "ad_placement", EmitDefaultValue = true)]
         public string AdPlacement { get; set; }
 

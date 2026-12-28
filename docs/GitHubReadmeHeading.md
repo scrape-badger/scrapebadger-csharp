@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Level** | **int** |  | 
+**Level** | **long** |  | 
 **Text** | **string** |  | 
 **Anchor** | **string** |  | 
 

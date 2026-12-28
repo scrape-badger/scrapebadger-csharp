@@ -60,7 +60,7 @@ namespace ScrapeBadger.Model
         /// <param name="seller">seller (required).</param>
         /// <param name="helpful">helpful (required).</param>
         /// <param name="unhelpful">unhelpful (required).</param>
-        public AllegroOpinion(decimal rating = default(decimal), string body = default(string), string publishedAt = default(string), decimal publishedUtc = default(decimal), List<AllegroFeatureMention> featureMentions = default(List<AllegroFeatureMention>), decimal? helpfulPercent = default(decimal?), decimal? unhelpfulPercent = default(decimal?), List<string> flags = default(List<string>), string translatedBody = default(string), string translatedPros = default(string), string translatedCons = default(string), string id = default(string), int ratingPercent = default(int), string pros = default(string), string cons = default(string), string language = default(string), string source = default(string), string seller = default(string), int helpful = default(int), int unhelpful = default(int))
+        public AllegroOpinion(double rating = default(double), string body = default(string), string publishedAt = default(string), double publishedUtc = default(double), List<AllegroFeatureMention> featureMentions = default(List<AllegroFeatureMention>), double? helpfulPercent = default(double?), double? unhelpfulPercent = default(double?), List<string> flags = default(List<string>), string translatedBody = default(string), string translatedPros = default(string), string translatedCons = default(string), string id = default(string), long ratingPercent = default(long), string pros = default(string), string cons = default(string), string language = default(string), string source = default(string), string seller = default(string), long helpful = default(long), long unhelpful = default(long))
         {
             this.Rating = rating;
             // to ensure "body" is required (not null)
@@ -148,7 +148,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Rating
         /// </summary>
         [DataMember(Name = "rating", IsRequired = true, EmitDefaultValue = true)]
-        public decimal Rating { get; set; }
+        public double Rating { get; set; }
 
         /// <summary>
         /// Gets or Sets Body
@@ -166,7 +166,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets PublishedUtc
         /// </summary>
         [DataMember(Name = "published_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal PublishedUtc { get; set; }
+        public double PublishedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets FeatureMentions
@@ -178,13 +178,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets HelpfulPercent
         /// </summary>
         [DataMember(Name = "helpful_percent", EmitDefaultValue = true)]
-        public decimal? HelpfulPercent { get; set; }
+        public double? HelpfulPercent { get; set; }
 
         /// <summary>
         /// Gets or Sets UnhelpfulPercent
         /// </summary>
         [DataMember(Name = "unhelpful_percent", EmitDefaultValue = true)]
-        public decimal? UnhelpfulPercent { get; set; }
+        public double? UnhelpfulPercent { get; set; }
 
         /// <summary>
         /// Gets or Sets Flags
@@ -220,7 +220,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets RatingPercent
         /// </summary>
         [DataMember(Name = "rating_percent", IsRequired = true, EmitDefaultValue = true)]
-        public int RatingPercent { get; set; }
+        public long RatingPercent { get; set; }
 
         /// <summary>
         /// Gets or Sets Pros
@@ -256,13 +256,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Helpful
         /// </summary>
         [DataMember(Name = "helpful", IsRequired = true, EmitDefaultValue = true)]
-        public int Helpful { get; set; }
+        public long Helpful { get; set; }
 
         /// <summary>
         /// Gets or Sets Unhelpful
         /// </summary>
         [DataMember(Name = "unhelpful", IsRequired = true, EmitDefaultValue = true)]
-        public int Unhelpful { get; set; }
+        public long Unhelpful { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **FullName** | **string** |  | 
 **Link** | **string** |  | 
-**Id** | **int?** |  | [optional] 
+**Id** | **long?** |  | [optional] 
 **Owner** | [**GitHubRepositoryAccount**](GitHubRepositoryAccount.md) |  | [optional] 
 **Description** | **string** |  | [optional] 
 **DefaultBranch** | **string** |  | [optional] 

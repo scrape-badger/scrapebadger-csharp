@@ -56,7 +56,7 @@ namespace ScrapeBadger.Model
         /// <param name="page">page (required).</param>
         /// <param name="hasNext">hasNext (required).</param>
         /// <param name="nextPage">nextPage.</param>
-        public BravePagedResponse(string query = default(string), string country = default(string), string uiLanguage = default(string), string safeSearch = default(string), int resultCount = default(int), List<BraveResult> results = default(List<BraveResult>), Dictionary<string, Object> queryInfo = default(Dictionary<string, Object>), string sourceUrl = default(string), string fetchedAt = default(string), decimal fetchedUtc = default(decimal), int page = default(int), bool hasNext = default(bool), NextPage nextPage = default(NextPage))
+        public BravePagedResponse(string query = default(string), string country = default(string), string uiLanguage = default(string), string safeSearch = default(string), long resultCount = default(long), List<BraveResult> results = default(List<BraveResult>), Dictionary<string, Object> queryInfo = default(Dictionary<string, Object>), string sourceUrl = default(string), string fetchedAt = default(string), double fetchedUtc = default(double), long page = default(long), bool hasNext = default(bool), long? nextPage = default(long?))
         {
             // to ensure "query" is required (not null)
             if (query == null)
@@ -142,7 +142,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ResultCount
         /// </summary>
         [DataMember(Name = "result_count", IsRequired = true, EmitDefaultValue = true)]
-        public int ResultCount { get; set; }
+        public long ResultCount { get; set; }
 
         /// <summary>
         /// Gets or Sets Results
@@ -174,13 +174,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets FetchedUtc
         /// </summary>
         [DataMember(Name = "fetched_utc", IsRequired = true, EmitDefaultValue = true)]
-        public decimal FetchedUtc { get; set; }
+        public double FetchedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", IsRequired = true, EmitDefaultValue = true)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Gets or Sets HasNext
@@ -192,7 +192,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets NextPage
         /// </summary>
         [DataMember(Name = "next_page", EmitDefaultValue = true)]
-        public NextPage NextPage { get; set; }
+        public long? NextPage { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

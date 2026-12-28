@@ -50,7 +50,7 @@ namespace ScrapeBadger.Model
         /// <param name="imageUrl">imageUrl.</param>
         /// <param name="isVerified">isVerified (required).</param>
         /// <param name="profileUrl">profileUrl (required).</param>
-        public Consumer(string id = default(string), string name = default(string), string countryCode = default(string), int? reviewCount = default(int?), string imageUrl = default(string), bool isVerified = default(bool), string profileUrl = default(string))
+        public Consumer(string id = default(string), string name = default(string), string countryCode = default(string), long? reviewCount = default(long?), string imageUrl = default(string), bool isVerified = default(bool), string profileUrl = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -99,7 +99,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ReviewCount
         /// </summary>
         [DataMember(Name = "review_count", EmitDefaultValue = true)]
-        public int? ReviewCount { get; set; }
+        public long? ReviewCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ImageUrl

@@ -67,7 +67,7 @@ namespace ScrapeBadger.Model
         /// <param name="participation">participation.</param>
         /// <param name="updatedAt">updatedAt.</param>
         /// <param name="updatedUtc">updatedUtc.</param>
-        public GitHubRepository(int position = default(int), string name = default(string), string fullName = default(string), GitHubAccountPreview owner = default(GitHubAccountPreview), string link = default(string), int? id = default(int?), string description = default(string), string language = default(string), string languageColor = default(string), int? stars = default(int?), int? forks = default(int?), int? issues = default(int?), int? pullRequests = default(int?), bool? starsApproximate = default(bool?), bool? forksApproximate = default(bool?), bool? issuesApproximate = default(bool?), bool? pullRequestsApproximate = default(bool?), string visibility = default(string), bool? isFork = default(bool?), string license = default(string), List<string> topics = default(List<string>), List<int> participation = default(List<int>), string updatedAt = default(string), decimal? updatedUtc = default(decimal?))
+        public GitHubRepository(long position = default(long), string name = default(string), string fullName = default(string), GitHubAccountPreview owner = default(GitHubAccountPreview), string link = default(string), long? id = default(long?), string description = default(string), string language = default(string), string languageColor = default(string), long? stars = default(long?), long? forks = default(long?), long? issues = default(long?), long? pullRequests = default(long?), bool? starsApproximate = default(bool?), bool? forksApproximate = default(bool?), bool? issuesApproximate = default(bool?), bool? pullRequestsApproximate = default(bool?), string visibility = default(string), bool? isFork = default(bool?), string license = default(string), List<string> topics = default(List<string>), List<long> participation = default(List<long>), DateTime? updatedAt = default(DateTime?), double? updatedUtc = default(double?))
         {
             this.Position = position;
             // to ensure "name" is required (not null)
@@ -120,7 +120,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Position
         /// </summary>
         [DataMember(Name = "position", IsRequired = true, EmitDefaultValue = true)]
-        public int Position { get; set; }
+        public long Position { get; set; }
 
         /// <summary>
         /// Gets or Sets Name
@@ -150,7 +150,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public int? Id { get; set; }
+        public long? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Description
@@ -174,25 +174,25 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Stars
         /// </summary>
         [DataMember(Name = "stars", EmitDefaultValue = true)]
-        public int? Stars { get; set; }
+        public long? Stars { get; set; }
 
         /// <summary>
         /// Gets or Sets Forks
         /// </summary>
         [DataMember(Name = "forks", EmitDefaultValue = true)]
-        public int? Forks { get; set; }
+        public long? Forks { get; set; }
 
         /// <summary>
         /// Gets or Sets Issues
         /// </summary>
         [DataMember(Name = "issues", EmitDefaultValue = true)]
-        public int? Issues { get; set; }
+        public long? Issues { get; set; }
 
         /// <summary>
         /// Gets or Sets PullRequests
         /// </summary>
         [DataMember(Name = "pull_requests", EmitDefaultValue = true)]
-        public int? PullRequests { get; set; }
+        public long? PullRequests { get; set; }
 
         /// <summary>
         /// Gets or Sets StarsApproximate
@@ -246,19 +246,19 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Participation
         /// </summary>
         [DataMember(Name = "participation", EmitDefaultValue = true)]
-        public List<int> Participation { get; set; }
+        public List<long> Participation { get; set; }
 
         /// <summary>
         /// Gets or Sets UpdatedAt
         /// </summary>
         [DataMember(Name = "updated_at", EmitDefaultValue = true)]
-        public string UpdatedAt { get; set; }
+        public DateTime? UpdatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets UpdatedUtc
         /// </summary>
         [DataMember(Name = "updated_utc", EmitDefaultValue = true)]
-        public decimal? UpdatedUtc { get; set; }
+        public double? UpdatedUtc { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

@@ -51,7 +51,7 @@ namespace ScrapeBadger.Model
         /// <param name="description">description.</param>
         /// <param name="defaultBranch">defaultBranch.</param>
         /// <param name="language">language.</param>
-        public GitHubRepositoryReference(string name = default(string), string fullName = default(string), string link = default(string), int? id = default(int?), GitHubRepositoryAccount owner = default(GitHubRepositoryAccount), string description = default(string), string defaultBranch = default(string), string language = default(string))
+        public GitHubRepositoryReference(string name = default(string), string fullName = default(string), string link = default(string), long? id = default(long?), GitHubRepositoryAccount owner = default(GitHubRepositoryAccount), string description = default(string), string defaultBranch = default(string), string language = default(string))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -101,7 +101,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public int? Id { get; set; }
+        public long? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Owner

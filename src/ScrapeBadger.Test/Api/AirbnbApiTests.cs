@@ -83,16 +83,16 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string roomId = null;
-            //int? month = null;
-            //int? year = null;
-            //int? months = null;
+            //long? month = null;
+            //long? year = null;
+            //long? months = null;
             //string currency = null;
             //string locale = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AirbnbGetAvailabilityCalendar(roomId, month, year, months, currency, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -107,16 +107,16 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string experienceId = null;
-            //int? adults = null;
-            //int? children = null;
-            //int? infants = null;
+            //long? adults = null;
+            //long? children = null;
+            //long? infants = null;
             //string currency = null;
             //string locale = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AirbnbGetExperienceDetail(experienceId, adults, children, infants, currency, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -131,14 +131,14 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string roomId = null;
-            //int? adults = null;
+            //long? adults = null;
             //string currency = null;
             //string locale = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AirbnbGetListingDetail(roomId, adults, currency, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -153,8 +153,8 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string roomId = null;
-            //int? limit = null;
-            //int? offset = null;
+            //long? limit = null;
+            //long? offset = null;
             //string sort = null;
             //string currency = null;
             //string locale = null;
@@ -162,7 +162,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AirbnbGetListingReviews(roomId, limit, offset, sort, currency, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -184,7 +184,7 @@ namespace ScrapeBadger.Test.Api
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AirbnbSearchExperiences(location, cursor, currency, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
@@ -199,31 +199,31 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string location = null;
-            //decimal? neLat = null;
-            //decimal? neLng = null;
-            //decimal? swLat = null;
-            //decimal? swLng = null;
+            //double? neLat = null;
+            //double? neLng = null;
+            //double? swLat = null;
+            //double? swLng = null;
             //string checkIn = null;
             //string checkOut = null;
-            //int? adults = null;
-            //int? children = null;
-            //int? infants = null;
-            //int? pets = null;
-            //int? priceMin = null;
-            //int? priceMax = null;
-            //int? minBedrooms = null;
-            //int? minBeds = null;
-            //int? minBathrooms = null;
+            //long? adults = null;
+            //long? children = null;
+            //long? infants = null;
+            //long? pets = null;
+            //long? priceMin = null;
+            //long? priceMax = null;
+            //long? minBedrooms = null;
+            //long? minBeds = null;
+            //long? minBathrooms = null;
             //string roomType = null;
             //string cursor = null;
-            //int? limit = null;
+            //long? limit = null;
             //string currency = null;
             //string locale = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
             //bool? async = null;
-            //int? asyncWait = null;
+            //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.AirbnbSearchStays(location, neLat, neLng, swLat, swLng, checkIn, checkOut, adults, children, infants, pets, priceMin, priceMax, minBedrooms, minBeds, minBathrooms, roomType, cursor, limit, currency, locale, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);

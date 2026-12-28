@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// <param name="codeReviewPercentage">codeReviewPercentage.</param>
         /// <param name="pullRequestsPercentage">pullRequestsPercentage.</param>
         /// <param name="issuesPercentage">issuesPercentage.</param>
-        public GitHubActivityOverview(string summary = default(string), string description = default(string), List<GitHubNamedLink> repositories = default(List<GitHubNamedLink>), int? commitsPercentage = default(int?), int? codeReviewPercentage = default(int?), int? pullRequestsPercentage = default(int?), int? issuesPercentage = default(int?))
+        public GitHubActivityOverview(string summary = default(string), string description = default(string), List<GitHubNamedLink> repositories = default(List<GitHubNamedLink>), long? commitsPercentage = default(long?), long? codeReviewPercentage = default(long?), long? pullRequestsPercentage = default(long?), long? issuesPercentage = default(long?))
         {
             this.Summary = summary;
             this.Description = description;
@@ -76,25 +76,25 @@ namespace ScrapeBadger.Model
         /// Gets or Sets CommitsPercentage
         /// </summary>
         [DataMember(Name = "commits_percentage", EmitDefaultValue = true)]
-        public int? CommitsPercentage { get; set; }
+        public long? CommitsPercentage { get; set; }
 
         /// <summary>
         /// Gets or Sets CodeReviewPercentage
         /// </summary>
         [DataMember(Name = "code_review_percentage", EmitDefaultValue = true)]
-        public int? CodeReviewPercentage { get; set; }
+        public long? CodeReviewPercentage { get; set; }
 
         /// <summary>
         /// Gets or Sets PullRequestsPercentage
         /// </summary>
         [DataMember(Name = "pull_requests_percentage", EmitDefaultValue = true)]
-        public int? PullRequestsPercentage { get; set; }
+        public long? PullRequestsPercentage { get; set; }
 
         /// <summary>
         /// Gets or Sets IssuesPercentage
         /// </summary>
         [DataMember(Name = "issues_percentage", EmitDefaultValue = true)]
-        public int? IssuesPercentage { get; set; }
+        public long? IssuesPercentage { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

@@ -44,7 +44,7 @@ namespace ScrapeBadger.Model
         /// <param name="sourceUrl">sourceUrl (required).</param>
         /// <param name="listing">listing (required).</param>
         /// <param name="latencyMs">latencyMs (required).</param>
-        public AutoScout24ListingResponse(string market = default(string), string sourceUrl = default(string), AutoScout24ListingDetail listing = default(AutoScout24ListingDetail), int latencyMs = default(int))
+        public AutoScout24ListingResponse(string market = default(string), string sourceUrl = default(string), AutoScout24ListingDetail listing = default(AutoScout24ListingDetail), long latencyMs = default(long))
         {
             // to ensure "market" is required (not null)
             if (market == null)
@@ -89,7 +89,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets LatencyMs
         /// </summary>
         [DataMember(Name = "latency_ms", IsRequired = true, EmitDefaultValue = true)]
-        public int LatencyMs { get; set; }
+        public long LatencyMs { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

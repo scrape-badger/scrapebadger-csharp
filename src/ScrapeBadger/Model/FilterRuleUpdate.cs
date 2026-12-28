@@ -42,7 +42,7 @@ namespace ScrapeBadger.Model
         /// <param name="status">status.</param>
         /// <param name="webhookUrl">webhookUrl.</param>
         /// <param name="webhookSecret">webhookSecret.</param>
-        public FilterRuleUpdate(string tag = default(string), string query = default(string), decimal? intervalSeconds = default(decimal?), int? maxResultsPerPoll = default(int?), string status = default(string), string webhookUrl = default(string), string webhookSecret = default(string))
+        public FilterRuleUpdate(string tag = default(string), string query = default(string), double? intervalSeconds = default(double?), long? maxResultsPerPoll = default(long?), string status = default(string), string webhookUrl = default(string), string webhookSecret = default(string))
         {
             this.Tag = tag;
             this.Query = query;
@@ -69,13 +69,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets IntervalSeconds
         /// </summary>
         [DataMember(Name = "interval_seconds", EmitDefaultValue = true)]
-        public decimal? IntervalSeconds { get; set; }
+        public double? IntervalSeconds { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxResultsPerPoll
         /// </summary>
         [DataMember(Name = "max_results_per_poll", EmitDefaultValue = true)]
-        public int? MaxResultsPerPoll { get; set; }
+        public long? MaxResultsPerPoll { get; set; }
 
         /// <summary>
         /// Gets or Sets Status
@@ -154,26 +154,26 @@ namespace ScrapeBadger.Model
                 yield return new ValidationResult("Invalid value for Query, length must be greater than 1.", new [] { "Query" });
             }
 
-            // IntervalSeconds (decimal?) maximum
-            if (this.IntervalSeconds > (decimal?)86400.0)
+            // IntervalSeconds (double?) maximum
+            if (this.IntervalSeconds > (double?)86400.0)
             {
                 yield return new ValidationResult("Invalid value for IntervalSeconds, must be a value less than or equal to 86400.0.", new [] { "IntervalSeconds" });
             }
 
-            // IntervalSeconds (decimal?) minimum
-            if (this.IntervalSeconds < (decimal?)0.1)
+            // IntervalSeconds (double?) minimum
+            if (this.IntervalSeconds < (double?)0.1)
             {
                 yield return new ValidationResult("Invalid value for IntervalSeconds, must be a value greater than or equal to 0.1.", new [] { "IntervalSeconds" });
             }
 
-            // MaxResultsPerPoll (int?) maximum
-            if (this.MaxResultsPerPoll > (int?)100)
+            // MaxResultsPerPoll (long?) maximum
+            if (this.MaxResultsPerPoll > (long?)100)
             {
                 yield return new ValidationResult("Invalid value for MaxResultsPerPoll, must be a value less than or equal to 100.", new [] { "MaxResultsPerPoll" });
             }
 
-            // MaxResultsPerPoll (int?) minimum
-            if (this.MaxResultsPerPoll < (int?)1)
+            // MaxResultsPerPoll (long?) minimum
+            if (this.MaxResultsPerPoll < (long?)1)
             {
                 yield return new ValidationResult("Invalid value for MaxResultsPerPoll, must be a value greater than or equal to 1.", new [] { "MaxResultsPerPoll" });
             }

@@ -54,7 +54,7 @@ namespace ScrapeBadger.Model
         /// <param name="totalPages">totalPages (required).</param>
         /// <param name="nextPage">nextPage (required).</param>
         /// <param name="items">items (required).</param>
-        public AllegroPage(List<AllegroCategoryNode> suggestedCategoryPath = default(List<AllegroCategoryNode>), string searchPhrase = default(string), string order = default(string), int? availableCount = default(int?), int? productsCount = default(int?), int? appliedFiltersCount = default(int?), bool? productsListing = default(bool?), bool? resultSetTooLarge = default(bool?), string market = default(string), int page = default(int), int totalResults = default(int), int totalPages = default(int), int? nextPage = default(int?), List<AllegroItem> items = default(List<AllegroItem>))
+        public AllegroPage(List<AllegroCategoryNode> suggestedCategoryPath = default(List<AllegroCategoryNode>), string searchPhrase = default(string), string order = default(string), long? availableCount = default(long?), long? productsCount = default(long?), long? appliedFiltersCount = default(long?), bool? productsListing = default(bool?), bool? resultSetTooLarge = default(bool?), string market = default(string), long page = default(long), long totalResults = default(long), long totalPages = default(long), long? nextPage = default(long?), List<AllegroItem> items = default(List<AllegroItem>))
         {
             // to ensure "searchPhrase" is required (not null)
             if (searchPhrase == null)
@@ -145,19 +145,19 @@ namespace ScrapeBadger.Model
         /// Gets or Sets AvailableCount
         /// </summary>
         [DataMember(Name = "available_count", IsRequired = true, EmitDefaultValue = true)]
-        public int? AvailableCount { get; set; }
+        public long? AvailableCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductsCount
         /// </summary>
         [DataMember(Name = "products_count", IsRequired = true, EmitDefaultValue = true)]
-        public int? ProductsCount { get; set; }
+        public long? ProductsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets AppliedFiltersCount
         /// </summary>
         [DataMember(Name = "applied_filters_count", IsRequired = true, EmitDefaultValue = true)]
-        public int? AppliedFiltersCount { get; set; }
+        public long? AppliedFiltersCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ProductsListing
@@ -181,25 +181,25 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", IsRequired = true, EmitDefaultValue = true)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalResults
         /// </summary>
         [DataMember(Name = "total_results", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalResults { get; set; }
+        public long TotalResults { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalPages
         /// </summary>
         [DataMember(Name = "total_pages", IsRequired = true, EmitDefaultValue = true)]
-        public int TotalPages { get; set; }
+        public long TotalPages { get; set; }
 
         /// <summary>
         /// Gets or Sets NextPage
         /// </summary>
         [DataMember(Name = "next_page", IsRequired = true, EmitDefaultValue = true)]
-        public int? NextPage { get; set; }
+        public long? NextPage { get; set; }
 
         /// <summary>
         /// Gets or Sets Items

@@ -88,7 +88,7 @@ namespace ScrapeBadger.Model
         /// <param name="createdAt">Unix time the call was submitted. (required).</param>
         /// <param name="deliveredAt">deliveredAt.</param>
         /// <param name="callbackHost">callbackHost (required).</param>
-        public WebhookDelivery(string requestId = default(string), string endpoint = default(string), StateEnum state = default(StateEnum), int attempts = default(int), int? lastStatus = default(int?), string lastError = default(string), int createdAt = default(int), int? deliveredAt = default(int?), string callbackHost = default(string))
+        public WebhookDelivery(string requestId = default(string), string endpoint = default(string), StateEnum state = default(StateEnum), long attempts = default(long), long? lastStatus = default(long?), string lastError = default(string), long createdAt = default(long), long? deliveredAt = default(long?), string callbackHost = default(string))
         {
             // to ensure "requestId" is required (not null)
             if (requestId == null)
@@ -133,13 +133,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Attempts
         /// </summary>
         [DataMember(Name = "attempts", IsRequired = true, EmitDefaultValue = true)]
-        public int Attempts { get; set; }
+        public long Attempts { get; set; }
 
         /// <summary>
         /// Gets or Sets LastStatus
         /// </summary>
         [DataMember(Name = "last_status", EmitDefaultValue = true)]
-        public int? LastStatus { get; set; }
+        public long? LastStatus { get; set; }
 
         /// <summary>
         /// Gets or Sets LastError
@@ -152,13 +152,13 @@ namespace ScrapeBadger.Model
         /// </summary>
         /// <value>Unix time the call was submitted.</value>
         [DataMember(Name = "created_at", IsRequired = true, EmitDefaultValue = true)]
-        public int CreatedAt { get; set; }
+        public long CreatedAt { get; set; }
 
         /// <summary>
         /// Gets or Sets DeliveredAt
         /// </summary>
         [DataMember(Name = "delivered_at", EmitDefaultValue = true)]
-        public int? DeliveredAt { get; set; }
+        public long? DeliveredAt { get; set; }
 
         /// <summary>
         /// Gets or Sets CallbackHost

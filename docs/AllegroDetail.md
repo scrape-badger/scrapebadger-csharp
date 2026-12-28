@@ -13,14 +13,14 @@ Name | Type | Description | Notes
 **Seller** | **string** |  | 
 **SellerId** | **string** |  | 
 **SuperSeller** | **bool?** |  | 
-**Rating** | **decimal?** |  | 
-**RatingCount** | **int?** |  | 
+**Rating** | **double?** |  | 
+**RatingCount** | **long?** |  | 
 **Parameters** | **Dictionary&lt;string, List&lt;string&gt;&gt;** |  | 
 **OfferStatus** | **string** |  | [optional] [default to ""]
 **OriginalTitle** | **string** |  | [optional] [default to ""]
 **BuyNow** | **bool?** |  | [optional] 
-**BuyerCount** | **int?** |  | [optional] 
-**OfferCount** | **int?** |  | [optional] 
+**BuyerCount** | **long?** |  | [optional] 
+**OfferCount** | **long?** |  | [optional] 
 **ProductOffersUrl** | **string** |  | [optional] [default to ""]
 **DispatchCountry** | **string** |  | [optional] [default to ""]
 **DispatchCountryName** | **string** |  | [optional] [default to ""]
@@ -35,16 +35,16 @@ Name | Type | Description | Notes
 **WithdrawalPeriodLabel** | **string** |  | [optional] [default to ""]
 **ReturnCostLabel** | **string** |  | [optional] [default to ""]
 **SellerCompanyVerified** | **bool?** |  | [optional] 
-**SellerPositiveCountLastYear** | **int?** |  | [optional] 
-**SellerNegativeCountLastYear** | **int?** |  | [optional] 
-**SellerPositivePercentLastYear** | **decimal?** |  | [optional] 
-**SellerNegativePercentLastYear** | **decimal?** |  | [optional] 
+**SellerPositiveCountLastYear** | **long?** |  | [optional] 
+**SellerNegativeCountLastYear** | **long?** |  | [optional] 
+**SellerPositivePercentLastYear** | **double?** |  | [optional] 
+**SellerNegativePercentLastYear** | **double?** |  | [optional] 
 **StartedAt** | **string** |  | [optional] 
-**StartedUtc** | **decimal?** |  | [optional] 
+**StartedUtc** | **double?** |  | [optional] 
 **EndingAt** | **string** |  | [optional] 
-**EndingUtc** | **decimal?** |  | [optional] 
+**EndingUtc** | **double?** |  | [optional] 
 **EndedAt** | **string** |  | [optional] 
-**EndedUtc** | **decimal?** |  | [optional] 
+**EndedUtc** | **double?** |  | [optional] 
 **ProductName** | **string** |  | [optional] [default to ""]
 **SellerLogo** | **string** |  | [optional] [default to ""]
 **Pharmacy** | **bool?** |  | [optional] 
@@ -62,11 +62,11 @@ Name | Type | Description | Notes
 **StockLabel** | **string** |  | 
 **StockType** | **string** |  | 
 **StockHidden** | **bool?** |  | 
-**PurchaseLimit** | **int?** |  | 
+**PurchaseLimit** | **long?** |  | 
 **VerifiedInternationalSeller** | **bool?** |  | 
 **RatingLabel** | **string** |  | 
-**ReviewCount** | **int?** |  | 
-**DeletedRatingCount** | **int?** |  | 
+**ReviewCount** | **long?** |  | 
+**DeletedRatingCount** | **long?** |  | 
 **RatingDistribution** | [**Dictionary&lt;string, AllegroRatingBucket&gt;**](AllegroRatingBucket.md) |  | 
 **Features** | [**List&lt;AllegroFeature&gt;**](AllegroFeature.md) |  | 
 **Breadcrumbs** | [**List&lt;AllegroBreadcrumb&gt;**](AllegroBreadcrumb.md) |  | 
@@ -80,8 +80,8 @@ Name | Type | Description | Notes
 **Images** | **List&lt;string&gt;** |  | 
 **Condition** | **string** |  | 
 **Availability** | **string** |  | 
-**Stock** | **int?** |  | 
-**ReturnDays** | **int?** |  | 
+**Stock** | **long?** |  | 
+**ReturnDays** | **long?** |  | 
 **SellerRating** | **string** |  | 
 **Reviews** | [**List&lt;AllegroReview&gt;**](AllegroReview.md) |  | 
 

@@ -35,22 +35,22 @@ namespace ScrapeBadger.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="VintedImageSearchRequest" /> class.
         /// </summary>
-        /// <param name="imageUrl">imageUrl.</param>
-        /// <param name="imageBase64">imageBase64.</param>
+        /// <param name="imageUrl">Public HTTP(S) image URL. Supply exactly one of image_url or image_base64..</param>
+        /// <param name="imageBase64">JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL..</param>
         /// <param name="market">Vinted market code; uk aliases gb (default to &quot;fr&quot;).</param>
         /// <param name="page">page (default to 1).</param>
         /// <param name="perPage">perPage (default to 20).</param>
         /// <param name="priceFrom">priceFrom.</param>
         /// <param name="priceTo">priceTo.</param>
-        /// <param name="brandIds">brandIds.</param>
-        /// <param name="catalogIds">catalogIds.</param>
-        /// <param name="colorIds">colorIds.</param>
-        /// <param name="sizeIds">sizeIds.</param>
-        /// <param name="materialIds">materialIds.</param>
-        /// <param name="statusIds">statusIds.</param>
-        /// <param name="time">time.</param>
-        /// <param name="searchSessionId">searchSessionId.</param>
-        public VintedImageSearchRequest(string imageUrl = default(string), string imageBase64 = default(string), string market = @"fr", int page = 1, int perPage = 20, decimal? priceFrom = default(decimal?), decimal? priceTo = default(decimal?), string brandIds = default(string), string catalogIds = default(string), string colorIds = default(string), string sizeIds = default(string), string materialIds = default(string), string statusIds = default(string), int? time = default(int?), string searchSessionId = default(string))
+        /// <param name="brandIds">Comma-separated brand IDs.</param>
+        /// <param name="catalogIds">Comma-separated category IDs.</param>
+        /// <param name="colorIds">Comma-separated color IDs.</param>
+        /// <param name="sizeIds">Comma-separated size IDs.</param>
+        /// <param name="materialIds">Comma-separated material IDs.</param>
+        /// <param name="statusIds">Comma-separated condition IDs.</param>
+        /// <param name="time">Pagination time from the preceding page.</param>
+        /// <param name="searchSessionId">Reuse across pages of one search.</param>
+        public VintedImageSearchRequest(string imageUrl = default(string), string imageBase64 = default(string), string market = @"fr", long page = 1, long perPage = 20, double? priceFrom = default(double?), double? priceTo = default(double?), string brandIds = default(string), string catalogIds = default(string), string colorIds = default(string), string sizeIds = default(string), string materialIds = default(string), string statusIds = default(string), long? time = default(long?), string searchSessionId = default(string))
         {
             this.ImageUrl = imageUrl;
             this.ImageBase64 = imageBase64;
@@ -68,18 +68,19 @@ namespace ScrapeBadger.Model
             this.StatusIds = statusIds;
             this.Time = time;
             this.SearchSessionId = searchSessionId;
-            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
-        /// Gets or Sets ImageUrl
+        /// Public HTTP(S) image URL. Supply exactly one of image_url or image_base64.
         /// </summary>
+        /// <value>Public HTTP(S) image URL. Supply exactly one of image_url or image_base64.</value>
         [DataMember(Name = "image_url", EmitDefaultValue = true)]
         public string ImageUrl { get; set; }
 
         /// <summary>
-        /// Gets or Sets ImageBase64
+        /// JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL.
         /// </summary>
+        /// <value>JPEG, PNG or WebP, at most 5 MiB decoded. Bare base64 or a data:image/...;base64 URL.</value>
         [DataMember(Name = "image_base64", EmitDefaultValue = true)]
         public string ImageBase64 { get; set; }
 
@@ -94,79 +95,81 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Page
         /// </summary>
         [DataMember(Name = "page", EmitDefaultValue = false)]
-        public int Page { get; set; }
+        public long Page { get; set; }
 
         /// <summary>
         /// Gets or Sets PerPage
         /// </summary>
         [DataMember(Name = "per_page", EmitDefaultValue = false)]
-        public int PerPage { get; set; }
+        public long PerPage { get; set; }
 
         /// <summary>
         /// Gets or Sets PriceFrom
         /// </summary>
         [DataMember(Name = "price_from", EmitDefaultValue = true)]
-        public decimal? PriceFrom { get; set; }
+        public double? PriceFrom { get; set; }
 
         /// <summary>
         /// Gets or Sets PriceTo
         /// </summary>
         [DataMember(Name = "price_to", EmitDefaultValue = true)]
-        public decimal? PriceTo { get; set; }
+        public double? PriceTo { get; set; }
 
         /// <summary>
-        /// Gets or Sets BrandIds
+        /// Comma-separated brand IDs
         /// </summary>
+        /// <value>Comma-separated brand IDs</value>
         [DataMember(Name = "brand_ids", EmitDefaultValue = true)]
         public string BrandIds { get; set; }
 
         /// <summary>
-        /// Gets or Sets CatalogIds
+        /// Comma-separated category IDs
         /// </summary>
+        /// <value>Comma-separated category IDs</value>
         [DataMember(Name = "catalog_ids", EmitDefaultValue = true)]
         public string CatalogIds { get; set; }
 
         /// <summary>
-        /// Gets or Sets ColorIds
+        /// Comma-separated color IDs
         /// </summary>
+        /// <value>Comma-separated color IDs</value>
         [DataMember(Name = "color_ids", EmitDefaultValue = true)]
         public string ColorIds { get; set; }
 
         /// <summary>
-        /// Gets or Sets SizeIds
+        /// Comma-separated size IDs
         /// </summary>
+        /// <value>Comma-separated size IDs</value>
         [DataMember(Name = "size_ids", EmitDefaultValue = true)]
         public string SizeIds { get; set; }
 
         /// <summary>
-        /// Gets or Sets MaterialIds
+        /// Comma-separated material IDs
         /// </summary>
+        /// <value>Comma-separated material IDs</value>
         [DataMember(Name = "material_ids", EmitDefaultValue = true)]
         public string MaterialIds { get; set; }
 
         /// <summary>
-        /// Gets or Sets StatusIds
+        /// Comma-separated condition IDs
         /// </summary>
+        /// <value>Comma-separated condition IDs</value>
         [DataMember(Name = "status_ids", EmitDefaultValue = true)]
         public string StatusIds { get; set; }
 
         /// <summary>
-        /// Gets or Sets Time
+        /// Pagination time from the preceding page
         /// </summary>
+        /// <value>Pagination time from the preceding page</value>
         [DataMember(Name = "time", EmitDefaultValue = true)]
-        public int? Time { get; set; }
+        public long? Time { get; set; }
 
         /// <summary>
-        /// Gets or Sets SearchSessionId
+        /// Reuse across pages of one search
         /// </summary>
+        /// <value>Reuse across pages of one search</value>
         [DataMember(Name = "search_session_id", EmitDefaultValue = true)]
         public string SearchSessionId { get; set; }
-
-        /// <summary>
-        /// Gets or Sets additional properties
-        /// </summary>
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -191,7 +194,6 @@ namespace ScrapeBadger.Model
             sb.Append("  StatusIds: ").Append(StatusIds).Append("\n");
             sb.Append("  Time: ").Append(Time).Append("\n");
             sb.Append("  SearchSessionId: ").Append(SearchSessionId).Append("\n");
-            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -224,32 +226,32 @@ namespace ScrapeBadger.Model
                 yield return new ValidationResult("Invalid value for ImageBase64, length must be less than 7100000.", new [] { "ImageBase64" });
             }
 
-            // Page (int) minimum
-            if (this.Page < (int)1)
+            // Page (long) minimum
+            if (this.Page < (long)1)
             {
                 yield return new ValidationResult("Invalid value for Page, must be a value greater than or equal to 1.", new [] { "Page" });
             }
 
-            // PerPage (int) maximum
-            if (this.PerPage > (int)96)
+            // PerPage (long) maximum
+            if (this.PerPage > (long)96)
             {
                 yield return new ValidationResult("Invalid value for PerPage, must be a value less than or equal to 96.", new [] { "PerPage" });
             }
 
-            // PerPage (int) minimum
-            if (this.PerPage < (int)1)
+            // PerPage (long) minimum
+            if (this.PerPage < (long)1)
             {
                 yield return new ValidationResult("Invalid value for PerPage, must be a value greater than or equal to 1.", new [] { "PerPage" });
             }
 
-            // PriceFrom (decimal?) minimum
-            if (this.PriceFrom < (decimal?)0.0)
+            // PriceFrom (double?) minimum
+            if (this.PriceFrom < (double?)0.0)
             {
                 yield return new ValidationResult("Invalid value for PriceFrom, must be a value greater than or equal to 0.0.", new [] { "PriceFrom" });
             }
 
-            // PriceTo (decimal?) minimum
-            if (this.PriceTo < (decimal?)0.0)
+            // PriceTo (double?) minimum
+            if (this.PriceTo < (double?)0.0)
             {
                 yield return new ValidationResult("Invalid value for PriceTo, must be a value greater than or equal to 0.0.", new [] { "PriceTo" });
             }
@@ -344,8 +346,8 @@ namespace ScrapeBadger.Model
                 }
             }
 
-            // Time (int?) minimum
-            if (this.Time < (int?)0)
+            // Time (long?) minimum
+            if (this.Time < (long?)0)
             {
                 yield return new ValidationResult("Invalid value for Time, must be a value greater than or equal to 0.", new [] { "Time" });
             }

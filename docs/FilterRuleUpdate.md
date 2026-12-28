@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Tag** | **string** |  | [optional] 
 **Query** | **string** |  | [optional] 
-**IntervalSeconds** | **decimal?** |  | [optional] 
-**MaxResultsPerPoll** | **int?** |  | [optional] 
+**IntervalSeconds** | **double?** |  | [optional] 
+**MaxResultsPerPoll** | **long?** |  | [optional] 
 **Status** | **string** |  | [optional] 
 **WebhookUrl** | **string** |  | [optional] 
 **WebhookSecret** | **string** |  | [optional] 

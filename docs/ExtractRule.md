@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Selector** | **string** | CSS or XPath selector. | 
-**Type** | **string** |  | [optional] 
+**Type** | **string** | Selector language; inferred from the selector when unset. | [optional] 
 **All** | **bool** | Return every match as a list, not just the first. | [optional] [default to false]
 **Output** | **string** | An element&#39;s text content, or its outer HTML. | [optional] [default to OutputEnum.Text]
 

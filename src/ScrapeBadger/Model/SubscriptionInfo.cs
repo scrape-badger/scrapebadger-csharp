@@ -52,7 +52,7 @@ namespace ScrapeBadger.Model
         /// <param name="pendingPlanCode">pendingPlanCode.</param>
         /// <param name="pendingPlanTitle">pendingPlanTitle.</param>
         /// <param name="pendingChangeEffectiveAt">pendingChangeEffectiveAt.</param>
-        public SubscriptionInfo(string planCode = default(string), string planTitle = default(string), string billingCadence = default(string), string status = default(string), DateTime? currentPeriodStart = default(DateTime?), DateTime? currentPeriodEnd = default(DateTime?), bool cancelAtPeriodEnd = false, DateTime? cancelEffectiveAt = default(DateTime?), int monthlyCredits = 0, string pendingPlanCode = default(string), string pendingPlanTitle = default(string), DateTime? pendingChangeEffectiveAt = default(DateTime?))
+        public SubscriptionInfo(string planCode = default(string), string planTitle = default(string), string billingCadence = default(string), string status = default(string), DateTime? currentPeriodStart = default(DateTime?), DateTime? currentPeriodEnd = default(DateTime?), bool cancelAtPeriodEnd = false, DateTime? cancelEffectiveAt = default(DateTime?), long monthlyCredits = 0, string pendingPlanCode = default(string), string pendingPlanTitle = default(string), DateTime? pendingChangeEffectiveAt = default(DateTime?))
         {
             // to ensure "planCode" is required (not null)
             if (planCode == null)
@@ -140,7 +140,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets MonthlyCredits
         /// </summary>
         [DataMember(Name = "monthly_credits", EmitDefaultValue = false)]
-        public int MonthlyCredits { get; set; }
+        public long MonthlyCredits { get; set; }
 
         /// <summary>
         /// Gets or Sets PendingPlanCode

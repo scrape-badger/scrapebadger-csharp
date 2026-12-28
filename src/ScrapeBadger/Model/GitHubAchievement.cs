@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="image">image.</param>
         /// <param name="link">link.</param>
         /// <param name="count">count.</param>
-        public GitHubAchievement(string name = default(string), string image = default(string), string link = default(string), int? count = default(int?))
+        public GitHubAchievement(string name = default(string), string image = default(string), string link = default(string), long? count = default(long?))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -83,7 +83,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Count
         /// </summary>
         [DataMember(Name = "count", EmitDefaultValue = true)]
-        public int? Count { get; set; }
+        public long? Count { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

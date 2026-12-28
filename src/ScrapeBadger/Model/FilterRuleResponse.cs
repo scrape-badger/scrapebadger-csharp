@@ -52,7 +52,7 @@ namespace ScrapeBadger.Model
         /// <param name="totalCreditsBurned">totalCreditsBurned (required).</param>
         /// <param name="createdAt">createdAt (required).</param>
         /// <param name="updatedAt">updatedAt (required).</param>
-        public FilterRuleResponse(string id = default(string), string tag = default(string), string query = default(string), decimal intervalSeconds = default(decimal), int maxResultsPerPoll = default(int), string status = default(string), string statusReason = default(string), string webhookUrl = default(string), bool webhookSecretSet = default(bool), decimal totalCreditsBurned = default(decimal), DateTime createdAt = default(DateTime), DateTime updatedAt = default(DateTime))
+        public FilterRuleResponse(string id = default(string), string tag = default(string), string query = default(string), double intervalSeconds = default(double), long maxResultsPerPoll = default(long), string status = default(string), string statusReason = default(string), string webhookUrl = default(string), bool webhookSecretSet = default(bool), double totalCreditsBurned = default(double), DateTime createdAt = default(DateTime), DateTime updatedAt = default(DateTime))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -120,13 +120,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets IntervalSeconds
         /// </summary>
         [DataMember(Name = "interval_seconds", IsRequired = true, EmitDefaultValue = true)]
-        public decimal IntervalSeconds { get; set; }
+        public double IntervalSeconds { get; set; }
 
         /// <summary>
         /// Gets or Sets MaxResultsPerPoll
         /// </summary>
         [DataMember(Name = "max_results_per_poll", IsRequired = true, EmitDefaultValue = true)]
-        public int MaxResultsPerPoll { get; set; }
+        public long MaxResultsPerPoll { get; set; }
 
         /// <summary>
         /// Gets or Sets Status
@@ -156,7 +156,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets TotalCreditsBurned
         /// </summary>
         [DataMember(Name = "total_credits_burned", IsRequired = true, EmitDefaultValue = true)]
-        public decimal TotalCreditsBurned { get; set; }
+        public double TotalCreditsBurned { get; set; }
 
         /// <summary>
         /// Gets or Sets CreatedAt

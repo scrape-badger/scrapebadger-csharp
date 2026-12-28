@@ -54,7 +54,7 @@ namespace ScrapeBadger.Model
         /// <param name="additionalSponsoringCount">additionalSponsoringCount.</param>
         /// <param name="achievements">achievements.</param>
         /// <param name="highlights">highlights.</param>
-        /// <param name="contributions">contributions.</param>
+        /// <param name="contributions">Public user overview only; omitted for organizations and other tabs..</param>
         /// <param name="repositories">repositories.</param>
         /// <param name="starredRepositories">starredRepositories.</param>
         /// <param name="starLists">starLists.</param>
@@ -63,7 +63,7 @@ namespace ScrapeBadger.Model
         /// <param name="topics">topics.</param>
         /// <param name="people">people.</param>
         /// <param name="verifiedDomains">verifiedDomains.</param>
-        public GitHubProfileResponse(GitHubProfile profile = default(GitHubProfile), List<GitHubRepository> pinnedRepositories = default(List<GitHubRepository>), List<GitHubRepository> popularRepositories = default(List<GitHubRepository>), GitHubReadme readme = default(GitHubReadme), List<GitHubAccountPreview> organizations = default(List<GitHubAccountPreview>), List<GitHubAccountPreview> sponsors = default(List<GitHubAccountPreview>), List<GitHubAccountPreview> sponsoring = default(List<GitHubAccountPreview>), int? additionalSponsorsCount = default(int?), int? additionalSponsoringCount = default(int?), List<GitHubAchievement> achievements = default(List<GitHubAchievement>), List<GitHubTextLink> highlights = default(List<GitHubTextLink>), GitHubContributions contributions = default(GitHubContributions), List<GitHubRepository> repositories = default(List<GitHubRepository>), List<GitHubRepository> starredRepositories = default(List<GitHubRepository>), List<GitHubNamedLink> starLists = default(List<GitHubNamedLink>), GitHubPagination pagination = default(GitHubPagination), List<GitHubLanguage> topLanguages = default(List<GitHubLanguage>), List<string> topics = default(List<string>), List<GitHubAccountPreview> people = default(List<GitHubAccountPreview>), List<string> verifiedDomains = default(List<string>))
+        public GitHubProfileResponse(GitHubProfile profile = default(GitHubProfile), List<GitHubRepository> pinnedRepositories = default(List<GitHubRepository>), List<GitHubRepository> popularRepositories = default(List<GitHubRepository>), GitHubReadme readme = default(GitHubReadme), List<GitHubAccountPreview> organizations = default(List<GitHubAccountPreview>), List<GitHubAccountPreview> sponsors = default(List<GitHubAccountPreview>), List<GitHubAccountPreview> sponsoring = default(List<GitHubAccountPreview>), long? additionalSponsorsCount = default(long?), long? additionalSponsoringCount = default(long?), List<GitHubAchievement> achievements = default(List<GitHubAchievement>), List<GitHubTextLink> highlights = default(List<GitHubTextLink>), GitHubContributions contributions = default(GitHubContributions), List<GitHubRepository> repositories = default(List<GitHubRepository>), List<GitHubRepository> starredRepositories = default(List<GitHubRepository>), List<GitHubNamedLink> starLists = default(List<GitHubNamedLink>), GitHubPagination pagination = default(GitHubPagination), List<GitHubLanguage> topLanguages = default(List<GitHubLanguage>), List<string> topics = default(List<string>), List<GitHubAccountPreview> people = default(List<GitHubAccountPreview>), List<string> verifiedDomains = default(List<string>))
         {
             // to ensure "profile" is required (not null)
             if (profile == null)
@@ -139,13 +139,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets AdditionalSponsorsCount
         /// </summary>
         [DataMember(Name = "additional_sponsors_count", EmitDefaultValue = true)]
-        public int? AdditionalSponsorsCount { get; set; }
+        public long? AdditionalSponsorsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets AdditionalSponsoringCount
         /// </summary>
         [DataMember(Name = "additional_sponsoring_count", EmitDefaultValue = true)]
-        public int? AdditionalSponsoringCount { get; set; }
+        public long? AdditionalSponsoringCount { get; set; }
 
         /// <summary>
         /// Gets or Sets Achievements
@@ -160,8 +160,9 @@ namespace ScrapeBadger.Model
         public List<GitHubTextLink> Highlights { get; set; }
 
         /// <summary>
-        /// Gets or Sets Contributions
+        /// Public user overview only; omitted for organizations and other tabs.
         /// </summary>
+        /// <value>Public user overview only; omitted for organizations and other tabs.</value>
         [DataMember(Name = "contributions", EmitDefaultValue = true)]
         public GitHubContributions Contributions { get; set; }
 

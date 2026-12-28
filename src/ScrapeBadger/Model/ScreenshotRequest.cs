@@ -69,21 +69,18 @@ namespace ScrapeBadger.Model
         /// Initializes a new instance of the <see cref="ScreenshotRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected ScreenshotRequest()
-        {
-            this.AdditionalProperties = new Dictionary<string, object>();
-        }
+        protected ScreenshotRequest() { }
         /// <summary>
         /// Initializes a new instance of the <see cref="ScreenshotRequest" /> class.
         /// </summary>
         /// <param name="url">The page to fetch. (required).</param>
-        /// <param name="waitFor">waitFor.</param>
-        /// <param name="country">country.</param>
+        /// <param name="waitFor">CSS selector to wait for before capturing (browser render)..</param>
+        /// <param name="country">Proxy exit country (ISO code)..</param>
         /// <param name="proxyTier">Proxy pool: simple, premium or ultra. (default to ProxyTierEnum.Simple).</param>
         /// <param name="fullPage">Capture the whole scrollable page instead of the viewport. (default to false).</param>
-        /// <param name="width">width.</param>
-        /// <param name="height">height.</param>
-        public ScreenshotRequest(string url = default(string), string waitFor = default(string), string country = default(string), ProxyTierEnum? proxyTier = ProxyTierEnum.Simple, bool fullPage = false, int? width = default(int?), int? height = default(int?))
+        /// <param name="width">Viewport width in pixels..</param>
+        /// <param name="height">Viewport height in pixels..</param>
+        public ScreenshotRequest(string url = default(string), string waitFor = default(string), string country = default(string), ProxyTierEnum? proxyTier = ProxyTierEnum.Simple, bool fullPage = false, long? width = default(long?), long? height = default(long?))
         {
             // to ensure "url" is required (not null)
             if (url == null)
@@ -97,7 +94,6 @@ namespace ScrapeBadger.Model
             this.FullPage = fullPage;
             this.Width = width;
             this.Height = height;
-            this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
@@ -108,14 +104,16 @@ namespace ScrapeBadger.Model
         public string Url { get; set; }
 
         /// <summary>
-        /// Gets or Sets WaitFor
+        /// CSS selector to wait for before capturing (browser render).
         /// </summary>
+        /// <value>CSS selector to wait for before capturing (browser render).</value>
         [DataMember(Name = "wait_for", EmitDefaultValue = true)]
         public string WaitFor { get; set; }
 
         /// <summary>
-        /// Gets or Sets Country
+        /// Proxy exit country (ISO code).
         /// </summary>
+        /// <value>Proxy exit country (ISO code).</value>
         [DataMember(Name = "country", EmitDefaultValue = true)]
         public string Country { get; set; }
 
@@ -127,22 +125,18 @@ namespace ScrapeBadger.Model
         public bool FullPage { get; set; }
 
         /// <summary>
-        /// Gets or Sets Width
+        /// Viewport width in pixels.
         /// </summary>
+        /// <value>Viewport width in pixels.</value>
         [DataMember(Name = "width", EmitDefaultValue = true)]
-        public int? Width { get; set; }
+        public long? Width { get; set; }
 
         /// <summary>
-        /// Gets or Sets Height
+        /// Viewport height in pixels.
         /// </summary>
+        /// <value>Viewport height in pixels.</value>
         [DataMember(Name = "height", EmitDefaultValue = true)]
-        public int? Height { get; set; }
-
-        /// <summary>
-        /// Gets or Sets additional properties
-        /// </summary>
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties { get; set; }
+        public long? Height { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -159,7 +153,6 @@ namespace ScrapeBadger.Model
             sb.Append("  FullPage: ").Append(FullPage).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
-            sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -180,26 +173,26 @@ namespace ScrapeBadger.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Width (int?) maximum
-            if (this.Width > (int?)3840)
+            // Width (long?) maximum
+            if (this.Width > (long?)3840)
             {
                 yield return new ValidationResult("Invalid value for Width, must be a value less than or equal to 3840.", new [] { "Width" });
             }
 
-            // Width (int?) minimum
-            if (this.Width < (int?)320)
+            // Width (long?) minimum
+            if (this.Width < (long?)320)
             {
                 yield return new ValidationResult("Invalid value for Width, must be a value greater than or equal to 320.", new [] { "Width" });
             }
 
-            // Height (int?) maximum
-            if (this.Height > (int?)4320)
+            // Height (long?) maximum
+            if (this.Height > (long?)4320)
             {
                 yield return new ValidationResult("Invalid value for Height, must be a value less than or equal to 4320.", new [] { "Height" });
             }
 
-            // Height (int?) minimum
-            if (this.Height < (int?)240)
+            // Height (long?) minimum
+            if (this.Height < (long?)240)
             {
                 yield return new ValidationResult("Invalid value for Height, must be a value greater than or equal to 240.", new [] { "Height" });
             }

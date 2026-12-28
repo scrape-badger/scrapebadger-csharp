@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **WebhookUrl** | **string** |  | 
 **WebhookSecretSet** | **bool** |  | 
 **FilterTypes** | **List&lt;string&gt;** |  | 
-**CreditsPerAccountPerDay** | **decimal** |  | 
-**EstimatedCreditsPerDay** | **decimal** |  | 
+**CreditsPerAccountPerDay** | **double** |  | 
+**EstimatedCreditsPerDay** | **double** |  | 
 **PricingTier** | **string** |  | 
 **CreatedAt** | **DateTime** |  | 
 **UpdatedAt** | **DateTime** |  | 

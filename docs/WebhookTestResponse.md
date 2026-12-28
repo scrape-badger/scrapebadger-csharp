@@ -6,9 +6,9 @@ Test webhook delivery result.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Success** | **bool** |  | 
-**StatusCode** | **int?** |  | [optional] 
-**ResponseTimeMs** | **decimal** | Round-trip time in milliseconds | 
-**Error** | **string** |  | [optional] 
+**StatusCode** | **long?** | HTTP status code from the webhook URL | [optional] 
+**ResponseTimeMs** | **double** | Round-trip time in milliseconds | 
+**Error** | **string** | Error message if delivery failed | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="link">link.</param>
         /// <param name="id">id.</param>
         /// <param name="avatarUrl">avatarUrl.</param>
-        public GitHubAccountPreview(string login = default(string), string link = default(string), int? id = default(int?), string avatarUrl = default(string))
+        public GitHubAccountPreview(string login = default(string), string link = default(string), long? id = default(long?), string avatarUrl = default(string))
         {
             // to ensure "login" is required (not null)
             if (login == null)
@@ -77,7 +77,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public int? Id { get; set; }
+        public long? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets AvatarUrl

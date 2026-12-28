@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// <param name="baseBranch">baseBranch (required).</param>
         /// <param name="currentRef">currentRef (required).</param>
         /// <param name="isTrackingBranch">isTrackingBranch.</param>
-        public GitHubForkComparison(int ahead = default(int), int behind = default(int), string baseBranch = default(string), string currentRef = default(string), bool? isTrackingBranch = default(bool?))
+        public GitHubForkComparison(long ahead = default(long), long behind = default(long), string baseBranch = default(string), string currentRef = default(string), bool? isTrackingBranch = default(bool?))
         {
             this.Ahead = ahead;
             this.Behind = behind;
@@ -72,13 +72,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Ahead
         /// </summary>
         [DataMember(Name = "ahead", IsRequired = true, EmitDefaultValue = true)]
-        public int Ahead { get; set; }
+        public long Ahead { get; set; }
 
         /// <summary>
         /// Gets or Sets Behind
         /// </summary>
         [DataMember(Name = "behind", IsRequired = true, EmitDefaultValue = true)]
-        public int Behind { get; set; }
+        public long Behind { get; set; }
 
         /// <summary>
         /// Gets or Sets BaseBranch

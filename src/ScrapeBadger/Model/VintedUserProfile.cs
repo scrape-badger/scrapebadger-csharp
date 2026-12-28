@@ -47,7 +47,7 @@ namespace ScrapeBadger.Model
         /// <param name="countryCode">countryCode.</param>
         /// <param name="city">city.</param>
         /// <param name="feedbackCount">feedbackCount (default to 0).</param>
-        /// <param name="feedbackReputation">feedbackReputation (default to 0.0M).</param>
+        /// <param name="feedbackReputation">feedbackReputation (default to 0.0D).</param>
         /// <param name="positiveFeedbackCount">positiveFeedbackCount (default to 0).</param>
         /// <param name="neutralFeedbackCount">neutralFeedbackCount (default to 0).</param>
         /// <param name="negativeFeedbackCount">negativeFeedbackCount (default to 0).</param>
@@ -60,7 +60,7 @@ namespace ScrapeBadger.Model
         /// <param name="lastLogedOnTs">lastLogedOnTs.</param>
         /// <param name="profileUrl">profileUrl.</param>
         /// <param name="locale">locale.</param>
-        public VintedUserProfile(int id = default(int), string login = default(string), string photoUrl = default(string), bool business = false, string countryCode = default(string), string city = default(string), int feedbackCount = 0, decimal feedbackReputation = 0.0M, int positiveFeedbackCount = 0, int neutralFeedbackCount = 0, int negativeFeedbackCount = 0, int itemCount = 0, int totalItemsCount = 0, int followersCount = 0, int followingCount = 0, bool isOnline = false, bool isOnHoliday = false, string lastLogedOnTs = default(string), string profileUrl = default(string), string locale = default(string))
+        public VintedUserProfile(long id = default(long), string login = default(string), string photoUrl = default(string), bool business = false, string countryCode = default(string), string city = default(string), long feedbackCount = 0, double feedbackReputation = 0.0D, long positiveFeedbackCount = 0, long neutralFeedbackCount = 0, long negativeFeedbackCount = 0, long itemCount = 0, long totalItemsCount = 0, long followersCount = 0, long followingCount = 0, bool isOnline = false, bool isOnHoliday = false, string lastLogedOnTs = default(string), string profileUrl = default(string), string locale = default(string))
         {
             this.Id = id;
             // to ensure "login" is required (not null)
@@ -93,7 +93,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Login
@@ -129,55 +129,55 @@ namespace ScrapeBadger.Model
         /// Gets or Sets FeedbackCount
         /// </summary>
         [DataMember(Name = "feedback_count", EmitDefaultValue = false)]
-        public int FeedbackCount { get; set; }
+        public long FeedbackCount { get; set; }
 
         /// <summary>
         /// Gets or Sets FeedbackReputation
         /// </summary>
         [DataMember(Name = "feedback_reputation", EmitDefaultValue = false)]
-        public decimal FeedbackReputation { get; set; }
+        public double FeedbackReputation { get; set; }
 
         /// <summary>
         /// Gets or Sets PositiveFeedbackCount
         /// </summary>
         [DataMember(Name = "positive_feedback_count", EmitDefaultValue = false)]
-        public int PositiveFeedbackCount { get; set; }
+        public long PositiveFeedbackCount { get; set; }
 
         /// <summary>
         /// Gets or Sets NeutralFeedbackCount
         /// </summary>
         [DataMember(Name = "neutral_feedback_count", EmitDefaultValue = false)]
-        public int NeutralFeedbackCount { get; set; }
+        public long NeutralFeedbackCount { get; set; }
 
         /// <summary>
         /// Gets or Sets NegativeFeedbackCount
         /// </summary>
         [DataMember(Name = "negative_feedback_count", EmitDefaultValue = false)]
-        public int NegativeFeedbackCount { get; set; }
+        public long NegativeFeedbackCount { get; set; }
 
         /// <summary>
         /// Gets or Sets ItemCount
         /// </summary>
         [DataMember(Name = "item_count", EmitDefaultValue = false)]
-        public int ItemCount { get; set; }
+        public long ItemCount { get; set; }
 
         /// <summary>
         /// Gets or Sets TotalItemsCount
         /// </summary>
         [DataMember(Name = "total_items_count", EmitDefaultValue = false)]
-        public int TotalItemsCount { get; set; }
+        public long TotalItemsCount { get; set; }
 
         /// <summary>
         /// Gets or Sets FollowersCount
         /// </summary>
         [DataMember(Name = "followers_count", EmitDefaultValue = false)]
-        public int FollowersCount { get; set; }
+        public long FollowersCount { get; set; }
 
         /// <summary>
         /// Gets or Sets FollowingCount
         /// </summary>
         [DataMember(Name = "following_count", EmitDefaultValue = false)]
-        public int FollowingCount { get; set; }
+        public long FollowingCount { get; set; }
 
         /// <summary>
         /// Gets or Sets IsOnline

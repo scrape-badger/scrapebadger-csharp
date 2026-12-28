@@ -46,7 +46,7 @@ namespace ScrapeBadger.Model
         /// <param name="code">code (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="reviewCount">reviewCount (required).</param>
-        public Language(string code = default(string), string name = default(string), int reviewCount = default(int))
+        public Language(string code = default(string), string name = default(string), long reviewCount = default(long))
         {
             // to ensure "code" is required (not null)
             if (code == null)
@@ -80,7 +80,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ReviewCount
         /// </summary>
         [DataMember(Name = "review_count", IsRequired = true, EmitDefaultValue = true)]
-        public int ReviewCount { get; set; }
+        public long ReviewCount { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties

@@ -48,7 +48,7 @@ namespace ScrapeBadger.Model
         /// <param name="isLowInStock">isLowInStock.</param>
         /// <param name="isRestockingSoon">isRestockingSoon.</param>
         /// <param name="price">price.</param>
-        public Variant(int? variantId = default(int?), int? id = default(int?), string size = default(string), string brandSize = default(string), int? sizeId = default(int?), string colour = default(string), int? colourWayId = default(int?), string sku = default(string), bool? isAvailable = default(bool?), bool? isInStock = default(bool?), bool? isLowInStock = default(bool?), bool? isRestockingSoon = default(bool?), Price price = default(Price))
+        public Variant(long? variantId = default(long?), long? id = default(long?), string size = default(string), string brandSize = default(string), long? sizeId = default(long?), string colour = default(string), long? colourWayId = default(long?), string sku = default(string), bool? isAvailable = default(bool?), bool? isInStock = default(bool?), bool? isLowInStock = default(bool?), bool? isRestockingSoon = default(bool?), Price price = default(Price))
         {
             this.VariantId = variantId;
             this.Id = id;
@@ -70,13 +70,13 @@ namespace ScrapeBadger.Model
         /// Gets or Sets VariantId
         /// </summary>
         [DataMember(Name = "variantId", EmitDefaultValue = true)]
-        public int? VariantId { get; set; }
+        public long? VariantId { get; set; }
 
         /// <summary>
         /// Gets or Sets Id
         /// </summary>
         [DataMember(Name = "id", EmitDefaultValue = true)]
-        public int? Id { get; set; }
+        public long? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Size
@@ -94,7 +94,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets SizeId
         /// </summary>
         [DataMember(Name = "sizeId", EmitDefaultValue = true)]
-        public int? SizeId { get; set; }
+        public long? SizeId { get; set; }
 
         /// <summary>
         /// Gets or Sets Colour
@@ -106,7 +106,7 @@ namespace ScrapeBadger.Model
         /// Gets or Sets ColourWayId
         /// </summary>
         [DataMember(Name = "colourWayId", EmitDefaultValue = true)]
-        public int? ColourWayId { get; set; }
+        public long? ColourWayId { get; set; }
 
         /// <summary>
         /// Gets or Sets Sku

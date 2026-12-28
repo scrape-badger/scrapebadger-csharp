@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | **string** |  | 
 **Name** | **string** |  | 
 **CountryCode** | **string** |  | [optional] 
-**ReviewCount** | **int?** |  | [optional] 
+**ReviewCount** | **long?** |  | [optional] 
 **ImageUrl** | **string** |  | [optional] 
 **IsVerified** | **bool** |  | 
 **ProfileUrl** | **string** |  | 
