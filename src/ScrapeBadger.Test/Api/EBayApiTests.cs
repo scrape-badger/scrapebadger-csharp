@@ -139,6 +139,7 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string itemId = null;
             //string domain = null;
+            //string postalCode = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -146,7 +147,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.EbayGetItemDetail(itemId, domain, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.EbayGetItemDetail(itemId, domain, postalCode, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 

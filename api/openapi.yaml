@@ -23088,6 +23088,18 @@ paths:
           title: Domain
           type: string
         style: form
+      - description: "Buyer's postal code, in the marketplace's own country, that\
+          \ delivery is priced for"
+        explode: true
+        in: query
+        name: postal_code
+        required: false
+        schema:
+          description: "Buyer's postal code, in the marketplace's own country, that\
+            \ delivery is priced for"
+          title: Postal Code
+          type: string
+        style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
           \ it has not finished after `wait` seconds (0-120, default 25) the answer\
           \ is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its\
