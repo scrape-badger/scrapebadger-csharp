@@ -175,6 +175,28 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test LinkedinGetPeopleWhoWorkAtACompany
+        /// </summary>
+        [Fact]
+        public void LinkedinGetPeopleWhoWorkAtACompanyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string universalName = null;
+            //string title = null;
+            //string location = null;
+            //long? page = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.LinkedinGetPeopleWhoWorkAtACompany(universalName, title, location, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test LinkedinGetPublicProfile
         /// </summary>
         [Fact]
