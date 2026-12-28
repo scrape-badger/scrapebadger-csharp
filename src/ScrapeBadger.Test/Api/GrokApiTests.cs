@@ -82,6 +82,7 @@ namespace ScrapeBadger.Test.Api
         public void GrokAskGrokAQuestionPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //GrokAskRequest grokAskRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -89,7 +90,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.GrokAskGrokAQuestionPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.GrokAskGrokAQuestionPost(grokAskRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -183,6 +184,7 @@ namespace ScrapeBadger.Test.Api
         public void GrokMeasureBrandVisibilityInGrokPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //GrokBrandVisibilityRequest grokBrandVisibilityRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -190,7 +192,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.GrokMeasureBrandVisibilityInGrokPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.GrokMeasureBrandVisibilityInGrokPost(grokBrandVisibilityRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
     }

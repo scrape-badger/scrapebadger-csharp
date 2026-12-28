@@ -60,6 +60,7 @@ namespace ScrapeBadger.Test.Api
         public void WebDetectAntiBotAndCaptchaSystemsTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //WebDetectRequest webDetectRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -67,7 +68,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.WebDetectAntiBotAndCaptchaSystems(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.WebDetectAntiBotAndCaptchaSystems(webDetectRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -109,6 +110,7 @@ namespace ScrapeBadger.Test.Api
         public void WebScrapeAUrlTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //WebScrapeRequest webScrapeRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -116,7 +118,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.WebScrapeAUrl(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.WebScrapeAUrl(webScrapeRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 

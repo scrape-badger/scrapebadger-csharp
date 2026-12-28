@@ -82,6 +82,7 @@ namespace ScrapeBadger.Test.Api
         public void GeminiAskGeminiAQuestionPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //GeminiAskRequest geminiAskRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -89,7 +90,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.GeminiAskGeminiAQuestionPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.GeminiAskGeminiAQuestionPost(geminiAskRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -147,6 +148,7 @@ namespace ScrapeBadger.Test.Api
         public void GeminiMeasureABrandSVisibilityInAGeminiAnswerPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //GeminiBrandVisibilityRequest geminiBrandVisibilityRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -154,7 +156,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.GeminiMeasureABrandSVisibilityInAGeminiAnswerPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.GeminiMeasureABrandSVisibilityInAGeminiAnswerPost(geminiBrandVisibilityRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
     }

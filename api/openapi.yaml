@@ -183,7 +183,6 @@ paths:
         required: false
         schema:
           description: next_page_cursor from a prior response
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -192,7 +191,6 @@ paths:
         name: currency
         required: false
         schema:
-          nullable: true
           title: Currency
           type: string
         style: form
@@ -201,7 +199,6 @@ paths:
         name: locale
         required: false
         schema:
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -394,7 +391,6 @@ paths:
         name: currency
         required: false
         schema:
-          nullable: true
           title: Currency
           type: string
         style: form
@@ -403,7 +399,6 @@ paths:
         name: locale
         required: false
         schema:
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -605,7 +600,6 @@ paths:
         name: currency
         required: false
         schema:
-          nullable: true
           title: Currency
           type: string
         style: form
@@ -614,7 +608,6 @@ paths:
         name: locale
         required: false
         schema:
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -793,7 +786,6 @@ paths:
           format: int64
           maximum: 2100
           minimum: 2020
-          nullable: true
           title: Year
           type: integer
         style: form
@@ -816,7 +808,6 @@ paths:
         name: currency
         required: false
         schema:
-          nullable: true
           title: Currency
           type: string
         style: form
@@ -825,7 +816,6 @@ paths:
         name: locale
         required: false
         schema:
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -1020,7 +1010,6 @@ paths:
         name: currency
         required: false
         schema:
-          nullable: true
           title: Currency
           type: string
         style: form
@@ -1029,7 +1018,6 @@ paths:
         name: locale
         required: false
         schema:
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -1183,7 +1171,6 @@ paths:
         required: false
         schema:
           description: "Free-text place, e.g. 'Paris, France'"
-          nullable: true
           title: Location
           type: string
         style: form
@@ -1195,7 +1182,6 @@ paths:
         schema:
           description: Map bounding-box NE latitude
           format: double
-          nullable: true
           title: Ne Lat
           type: number
         style: form
@@ -1207,7 +1193,6 @@ paths:
         schema:
           description: Map bounding-box NE longitude
           format: double
-          nullable: true
           title: Ne Lng
           type: number
         style: form
@@ -1219,7 +1204,6 @@ paths:
         schema:
           description: Map bounding-box SW latitude
           format: double
-          nullable: true
           title: Sw Lat
           type: number
         style: form
@@ -1231,7 +1215,6 @@ paths:
         schema:
           description: Map bounding-box SW longitude
           format: double
-          nullable: true
           title: Sw Lng
           type: number
         style: form
@@ -1242,7 +1225,6 @@ paths:
         required: false
         schema:
           description: Check-in date YYYY-MM-DD
-          nullable: true
           title: Check In
           type: string
         style: form
@@ -1253,7 +1235,6 @@ paths:
         required: false
         schema:
           description: Check-out date YYYY-MM-DD
-          nullable: true
           title: Check Out
           type: string
         style: form
@@ -1308,7 +1289,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Min
           type: integer
         style: form
@@ -1319,7 +1299,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Max
           type: integer
         style: form
@@ -1330,7 +1309,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Min Bedrooms
           type: integer
         style: form
@@ -1341,7 +1319,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Min Beds
           type: integer
         style: form
@@ -1352,7 +1329,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Min Bathrooms
           type: integer
         style: form
@@ -1363,7 +1339,6 @@ paths:
         required: false
         schema:
           description: "e.g. 'Entire home/apt', 'Private room'"
-          nullable: true
           title: Room Type
           type: string
         style: form
@@ -1374,7 +1349,6 @@ paths:
         required: false
         schema:
           description: next_page_cursor from a prior response
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -1397,7 +1371,6 @@ paths:
         required: false
         schema:
           description: "ISO currency, e.g. USD, EUR"
-          nullable: true
           title: Currency
           type: string
         style: form
@@ -1408,7 +1381,6 @@ paths:
         required: false
         schema:
           description: "Locale, e.g. en, fr"
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -2292,7 +2264,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -2303,7 +2274,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -3061,7 +3031,6 @@ paths:
           - price_desc
           - newest
           - popularity
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -3070,7 +3039,6 @@ paths:
         name: min_price
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
           title: Min Price
           type: string
@@ -3080,7 +3048,6 @@ paths:
         name: max_price
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
           title: Max Price
           type: string
@@ -3774,7 +3741,6 @@ paths:
           format: int64
           maximum: 5
           minimum: 1
-          nullable: true
           title: Rating
           type: integer
         style: form
@@ -3786,7 +3752,6 @@ paths:
           enum:
           - newest
           - most_helpful
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -3795,7 +3760,6 @@ paths:
         name: feature_id
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,20}$"
           title: Feature Id
           type: string
@@ -3809,7 +3773,6 @@ paths:
           - positive
           - negative
           - neutral
-          nullable: true
           title: Sentiment
           type: string
         style: form
@@ -4003,7 +3966,6 @@ paths:
           - price_desc
           - newest
           - popularity
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -4012,7 +3974,6 @@ paths:
         name: min_price
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
           title: Min Price
           type: string
@@ -4022,7 +3983,6 @@ paths:
         name: max_price
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
           title: Max Price
           type: string
@@ -4208,7 +4168,6 @@ paths:
           - price_desc
           - newest
           - popularity
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -4217,7 +4176,6 @@ paths:
         name: min_price
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
           title: Min Price
           type: string
@@ -4227,7 +4185,6 @@ paths:
         name: max_price
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
           title: Max Price
           type: string
@@ -4434,7 +4391,6 @@ paths:
           - price_desc
           - newest
           - popularity
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -4443,7 +4399,6 @@ paths:
         name: min_price
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
           title: Min Price
           type: string
@@ -4453,7 +4408,6 @@ paths:
         name: max_price
         required: false
         schema:
-          nullable: true
           pattern: "^[0-9]{1,12}(\\.[0-9]{1,2})?$"
           title: Max Price
           type: string
@@ -4979,7 +4933,6 @@ paths:
           enum:
           - "true"
           - "false"
-          nullable: true
           title: Recommend
           type: string
         style: form
@@ -5468,7 +5421,6 @@ paths:
         required: false
         schema:
           description: Bestsellers node id or slug
-          nullable: true
           title: Category
           type: string
         style: form
@@ -5811,7 +5763,6 @@ paths:
         name: sort_by
         required: false
         schema:
-          nullable: true
           title: Sort By
           type: string
         style: form
@@ -5970,7 +5921,6 @@ paths:
         name: category
         required: false
         schema:
-          nullable: true
           title: Category
           type: string
         style: form
@@ -6306,7 +6256,6 @@ paths:
         name: category
         required: false
         schema:
-          nullable: true
           title: Category
           type: string
         style: form
@@ -6488,7 +6437,6 @@ paths:
         required: false
         schema:
           description: Delivery postal/zip for localized buybox
-          nullable: true
           title: Zip
           type: string
         style: form
@@ -6497,7 +6445,6 @@ paths:
         name: language
         required: false
         schema:
-          nullable: true
           title: Language
           type: string
         style: form
@@ -6664,7 +6611,6 @@ paths:
         name: zip
         required: false
         schema:
-          nullable: true
           title: Zip
           type: string
         style: form
@@ -6890,7 +6836,6 @@ paths:
         required: false
         schema:
           description: 1-5 | one_star..five_star | positive | critical | all_stars
-          nullable: true
           title: Star
           type: string
         style: form
@@ -6960,7 +6905,6 @@ paths:
           format: int64
           maximum: 1000
           minimum: 1
-          nullable: true
           title: Limit
           type: integer
         style: form
@@ -6971,7 +6915,6 @@ paths:
         required: false
         schema:
           description: "Ignored (belonged to mode=full, no longer available)"
-          nullable: true
           title: Woot Offer
           type: string
         style: form
@@ -7158,7 +7101,6 @@ paths:
         schema:
           description: relevance | price_low_to_high | price_high_to_low | avg_review
             | newest
-          nullable: true
           title: Sort By
           type: string
         style: form
@@ -7169,7 +7111,6 @@ paths:
         required: false
         schema:
           description: Department/category alias (i= param)
-          nullable: true
           title: Category
           type: string
         style: form
@@ -7180,7 +7121,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -7191,7 +7131,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -7202,7 +7141,6 @@ paths:
         required: false
         schema:
           description: Delivery postal/zip code for localized pricing
-          nullable: true
           title: Zip
           type: string
         style: form
@@ -7213,7 +7151,6 @@ paths:
         required: false
         schema:
           description: "Locale for results, e.g. en_US, fr_FR"
-          nullable: true
           title: Language
           type: string
         style: form
@@ -8230,7 +8167,6 @@ paths:
           format: int64
           maximum: 4
           minimum: 0
-          nullable: true
           title: Beds
           type: integer
         style: form
@@ -8242,7 +8178,6 @@ paths:
           format: int64
           maximum: 20000
           minimum: 100
-          nullable: true
           title: Min Price
           type: integer
         style: form
@@ -8254,7 +8189,6 @@ paths:
           format: int64
           maximum: 20000
           minimum: 100
-          nullable: true
           title: Max Price
           type: integer
         style: form
@@ -8427,7 +8361,6 @@ paths:
         required: false
         schema:
           description: "Result language, e.g. 'en_us'"
-          nullable: true
           title: Lang
           type: string
         style: form
@@ -8798,7 +8731,6 @@ paths:
         schema:
           description: "Apple genre id (optional), e.g. 6014"
           format: int64
-          nullable: true
           title: Genre
           type: integer
         style: form
@@ -9458,7 +9390,6 @@ paths:
         required: false
         schema:
           description: "Language, e.g. 'en_us'"
-          nullable: true
           title: Lang
           type: string
         style: form
@@ -9631,7 +9562,6 @@ paths:
         required: false
         schema:
           description: "Override store, e.g. COM or US"
-          nullable: true
           pattern: "^[A-Z]{2,3}$"
           title: Store
           type: string
@@ -9643,7 +9573,6 @@ paths:
         required: false
         schema:
           description: ISO country override
-          nullable: true
           pattern: "^[A-Z]{2}$"
           title: Country
           type: string
@@ -9655,7 +9584,6 @@ paths:
         required: false
         schema:
           description: Currency override
-          nullable: true
           pattern: "^[A-Z]{3}$"
           title: Currency
           type: string
@@ -9667,7 +9595,6 @@ paths:
         required: false
         schema:
           description: "Locale override, e.g. en-GB"
-          nullable: true
           pattern: "^[a-z]{2}-[A-Z]{2}$"
           title: Language
           type: string
@@ -9843,7 +9770,6 @@ paths:
         required: false
         schema:
           description: "Override store, e.g. COM or US"
-          nullable: true
           pattern: "^[A-Z]{2,3}$"
           title: Store
           type: string
@@ -9855,7 +9781,6 @@ paths:
         required: false
         schema:
           description: ISO country override
-          nullable: true
           pattern: "^[A-Z]{2}$"
           title: Country
           type: string
@@ -9867,7 +9792,6 @@ paths:
         required: false
         schema:
           description: Currency override
-          nullable: true
           pattern: "^[A-Z]{3}$"
           title: Currency
           type: string
@@ -9879,7 +9803,6 @@ paths:
         required: false
         schema:
           description: "Locale override, e.g. en-GB"
-          nullable: true
           pattern: "^[a-z]{2}-[A-Z]{2}$"
           title: Language
           type: string
@@ -10032,7 +9955,6 @@ paths:
         required: false
         schema:
           minLength: 1
-          nullable: true
           title: Query
           type: string
         style: form
@@ -10044,7 +9966,6 @@ paths:
           exclusiveMinimum: true
           format: int64
           minimum: 0
-          nullable: true
           title: Category Id
           type: integer
         style: form
@@ -10066,7 +9987,6 @@ paths:
         required: false
         schema:
           description: "Override store, e.g. COM or US"
-          nullable: true
           pattern: "^[A-Z]{2,3}$"
           title: Store
           type: string
@@ -10078,7 +9998,6 @@ paths:
         required: false
         schema:
           description: ISO country override
-          nullable: true
           pattern: "^[A-Z]{2}$"
           title: Country
           type: string
@@ -10090,7 +10009,6 @@ paths:
         required: false
         schema:
           description: Currency override
-          nullable: true
           pattern: "^[A-Z]{3}$"
           title: Currency
           type: string
@@ -10102,7 +10020,6 @@ paths:
         required: false
         schema:
           description: "Locale override, e.g. en-GB"
-          nullable: true
           pattern: "^[a-z]{2}-[A-Z]{2}$"
           title: Language
           type: string
@@ -10410,7 +10327,6 @@ paths:
         required: false
         schema:
           description: "Override store, e.g. COM or US"
-          nullable: true
           pattern: "^[A-Z]{2,3}$"
           title: Store
           type: string
@@ -10422,7 +10338,6 @@ paths:
         required: false
         schema:
           description: ISO country override
-          nullable: true
           pattern: "^[A-Z]{2}$"
           title: Country
           type: string
@@ -10434,7 +10349,6 @@ paths:
         required: false
         schema:
           description: Currency override
-          nullable: true
           pattern: "^[A-Z]{3}$"
           title: Currency
           type: string
@@ -10446,7 +10360,6 @@ paths:
         required: false
         schema:
           description: "Locale override, e.g. en-GB"
-          nullable: true
           pattern: "^[a-z]{2}-[A-Z]{2}$"
           title: Language
           type: string
@@ -10602,7 +10515,6 @@ paths:
           description: "Keyword, e.g. shoes"
           maxLength: 200
           minLength: 1
-          nullable: true
           title: Query
           type: string
         style: form
@@ -10616,7 +10528,6 @@ paths:
           exclusiveMinimum: true
           format: int64
           minimum: 0
-          nullable: true
           title: Category Id
           type: integer
         style: form
@@ -10665,7 +10576,6 @@ paths:
         required: false
         schema:
           description: Comma-separated brand facet ids
-          nullable: true
           pattern: "^\\d+(,\\d+)*$"
           title: Brand
           type: string
@@ -10677,7 +10587,6 @@ paths:
         required: false
         schema:
           description: Comma-separated colour facet ids
-          nullable: true
           pattern: "^\\d+(,\\d+)*$"
           title: Colour
           type: string
@@ -10689,7 +10598,6 @@ paths:
         required: false
         schema:
           description: Comma-separated size facet ids
-          nullable: true
           pattern: "^\\d+(,\\d+)*$"
           title: Size
           type: string
@@ -10701,7 +10609,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -10712,7 +10619,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -10734,7 +10640,6 @@ paths:
         required: false
         schema:
           description: "Override store, e.g. COM or US"
-          nullable: true
           pattern: "^[A-Z]{2,3}$"
           title: Store
           type: string
@@ -10746,7 +10651,6 @@ paths:
         required: false
         schema:
           description: ISO country override
-          nullable: true
           pattern: "^[A-Z]{2}$"
           title: Country
           type: string
@@ -10758,7 +10662,6 @@ paths:
         required: false
         schema:
           description: Currency override
-          nullable: true
           pattern: "^[A-Z]{3}$"
           title: Currency
           type: string
@@ -10770,7 +10673,6 @@ paths:
         required: false
         schema:
           description: "Locale override, e.g. en-GB"
-          nullable: true
           pattern: "^[a-z]{2}-[A-Z]{2}$"
           title: Language
           type: string
@@ -10946,7 +10848,6 @@ paths:
         required: false
         schema:
           description: "Override store, e.g. COM or US"
-          nullable: true
           pattern: "^[A-Z]{2,3}$"
           title: Store
           type: string
@@ -10958,7 +10859,6 @@ paths:
         required: false
         schema:
           description: ISO country override
-          nullable: true
           pattern: "^[A-Z]{2}$"
           title: Country
           type: string
@@ -10970,7 +10870,6 @@ paths:
         required: false
         schema:
           description: Currency override
-          nullable: true
           pattern: "^[A-Z]{3}$"
           title: Currency
           type: string
@@ -10982,7 +10881,6 @@ paths:
         required: false
         schema:
           description: "Locale override, e.g. en-GB"
-          nullable: true
           pattern: "^[a-z]{2}-[A-Z]{2}$"
           title: Language
           type: string
@@ -11152,7 +11050,6 @@ paths:
         name: make
         required: false
         schema:
-          nullable: true
           title: Make
           type: string
         style: form
@@ -11328,7 +11225,6 @@ paths:
           description: "Full HTTPS listing URL from search results, including online-purchase\
             \ `/smyle/details/<uuid>/` URLs. Supply url or listing_id, not both."
           maxLength: 2048
-          nullable: true
           title: Url
           type: string
         style: form
@@ -11341,7 +11237,6 @@ paths:
           description: Listing UUID from search results; requires no SEO slug.
           maxLength: 36
           minLength: 36
-          nullable: true
           title: Listing Id
           type: string
         style: form
@@ -11363,7 +11258,6 @@ paths:
           - it
           - lu
           - nl
-          nullable: true
           title: Market
           type: string
         style: form
@@ -11674,7 +11568,6 @@ paths:
         required: false
         schema:
           description: "Native make slug, e.g. volkswagen or bmw."
-          nullable: true
           title: Make
           type: string
         style: form
@@ -11685,7 +11578,6 @@ paths:
         required: false
         schema:
           description: "Native model slug, e.g. golf. Requires make."
-          nullable: true
           title: Model
           type: string
         style: form
@@ -11696,7 +11588,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Min
           type: integer
         style: form
@@ -11707,7 +11598,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Max
           type: integer
         style: form
@@ -11720,7 +11610,6 @@ paths:
           description: Kilometres.
           format: int64
           minimum: 0
-          nullable: true
           title: Mileage Min
           type: integer
         style: form
@@ -11731,7 +11620,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Mileage Max
           type: integer
         style: form
@@ -11743,7 +11631,6 @@ paths:
           format: int64
           maximum: 2100
           minimum: 1900
-          nullable: true
           title: Year Min
           type: integer
         style: form
@@ -11755,7 +11642,6 @@ paths:
           format: int64
           maximum: 2100
           minimum: 1900
-          nullable: true
           title: Year Max
           type: integer
         style: form
@@ -11768,7 +11654,6 @@ paths:
           description: Engine power in kW.
           format: int64
           minimum: 0
-          nullable: true
           title: Power Min
           type: integer
         style: form
@@ -11779,7 +11664,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Power Max
           type: integer
         style: form
@@ -11799,7 +11683,6 @@ paths:
           - lpg
           - ethanol
           - other
-          nullable: true
           title: Fuel Type
           type: string
         style: form
@@ -11812,7 +11695,6 @@ paths:
           - automatic
           - manual
           - semi_automatic
-          nullable: true
           title: Transmission
           type: string
         style: form
@@ -11831,7 +11713,6 @@ paths:
           - van
           - transporter
           - other
-          nullable: true
           title: Body Type
           type: string
         style: form
@@ -11843,7 +11724,6 @@ paths:
           enum:
           - dealer
           - private
-          nullable: true
           title: Seller Type
           type: string
         style: form
@@ -11859,7 +11739,6 @@ paths:
           - classic
           - demo
           - day_registration
-          nullable: true
           title: Condition
           type: string
         style: form
@@ -11871,7 +11750,6 @@ paths:
         schema:
           description: Postal code in the requested market.
           maxLength: 10
-          nullable: true
           title: Zip
           type: string
         style: form
@@ -11885,7 +11763,6 @@ paths:
           format: int64
           maximum: 400
           minimum: 1
-          nullable: true
           title: Radius
           type: integer
         style: form
@@ -12657,7 +12534,6 @@ paths:
           description: Only pages Baidu dates at or after this Unix time (seconds).
           format: int64
           minimum: 0
-          nullable: true
           title: Time From
           type: integer
         style: form
@@ -12672,7 +12548,6 @@ paths:
             \ Default: now."
           format: int64
           minimum: 0
-          nullable: true
           title: Time To
           type: integer
         style: form
@@ -14694,7 +14569,6 @@ paths:
         required: false
         schema:
           description: off | moderate | strict
-          nullable: true
           title: Safe Search
           type: string
         style: form
@@ -15002,7 +14876,6 @@ paths:
         required: false
         schema:
           description: day | week | month — restrict to recent articles
-          nullable: true
           title: Freshness
           type: string
         style: form
@@ -15210,7 +15083,6 @@ paths:
         required: false
         schema:
           description: off | moderate | strict (default moderate)
-          nullable: true
           title: Safe Search
           type: string
         style: form
@@ -15398,7 +15270,6 @@ paths:
         required: false
         schema:
           description: off | moderate | strict
-          nullable: true
           title: Safe Search
           type: string
         style: form
@@ -15574,7 +15445,6 @@ paths:
         required: false
         schema:
           description: "Locale, e.g. en-us, fr"
-          nullable: true
           title: Language
           type: string
         style: form
@@ -15811,7 +15681,6 @@ paths:
         required: false
         schema:
           description: "Locale, e.g. en-us, fr"
-          nullable: true
           title: Language
           type: string
         style: form
@@ -16023,7 +15892,6 @@ paths:
         required: false
         schema:
           description: "Only reviews written in this language, e.g. 'fr'"
-          nullable: true
           title: Review Language
           type: string
         style: form
@@ -16034,7 +15902,6 @@ paths:
         required: false
         schema:
           description: FAMILIES | COUPLES | GROUP_OF_FRIENDS | SOLO_TRAVELLERS | BUSINESS_TRAVELLERS
-          nullable: true
           title: Guest Type
           type: string
         style: form
@@ -16045,7 +15912,6 @@ paths:
         required: false
         schema:
           description: "Locale for labels, e.g. en-us"
-          nullable: true
           title: Language
           type: string
         style: form
@@ -16258,7 +16124,6 @@ paths:
         required: false
         schema:
           description: "Comma-separated children ages, e.g. '4,9'"
-          nullable: true
           title: Children
           type: string
         style: form
@@ -16281,7 +16146,6 @@ paths:
         required: false
         schema:
           description: "ISO currency, e.g. EUR, USD, GBP"
-          nullable: true
           title: Currency
           type: string
         style: form
@@ -16292,7 +16156,6 @@ paths:
         required: false
         schema:
           description: "Locale, e.g. en-us, fr, de"
-          nullable: true
           title: Language
           type: string
         style: form
@@ -16450,7 +16313,6 @@ paths:
         required: false
         schema:
           description: "Free-text destination, e.g. 'Rome'"
-          nullable: true
           title: Location
           type: string
         style: form
@@ -16462,7 +16324,6 @@ paths:
         schema:
           description: Exact destination id (ufi) from /destinations
           format: int64
-          nullable: true
           title: Dest Id
           type: integer
         style: form
@@ -16484,7 +16345,6 @@ paths:
         required: false
         schema:
           description: Check-in date YYYY-MM-DD
-          nullable: true
           title: Checkin
           type: string
         style: form
@@ -16495,7 +16355,6 @@ paths:
         required: false
         schema:
           description: Check-out date YYYY-MM-DD
-          nullable: true
           title: Checkout
           type: string
         style: form
@@ -16518,7 +16377,6 @@ paths:
         required: false
         schema:
           description: "Comma-separated children ages, e.g. '4,9'"
-          nullable: true
           title: Children
           type: string
         style: form
@@ -16570,7 +16428,6 @@ paths:
         schema:
           description: popularity | price | class_descending | class_ascending | distance_from_search
             | bayesian_review_score | review_score_and_price | upsort_bh
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -16587,7 +16444,6 @@ paths:
             \ A filter Booking does not apply is a 400, never an unfiltered result.\
             \ class takes 1 to 5: Booking has no unrated filter (unrated properties\
             \ have a null star_rating)"
-          nullable: true
           title: Filters
           type: string
         style: form
@@ -16598,7 +16454,6 @@ paths:
         required: false
         schema:
           description: "ISO currency, e.g. EUR, USD, GBP"
-          nullable: true
           title: Currency
           type: string
         style: form
@@ -16609,7 +16464,6 @@ paths:
         required: false
         schema:
           description: "Locale, e.g. en-us, fr, de, es"
-          nullable: true
           title: Language
           type: string
         style: form
@@ -18332,7 +18186,6 @@ paths:
         required: false
         schema:
           description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
-          nullable: true
           title: Country
           type: string
         style: form
@@ -18362,7 +18215,6 @@ paths:
           description: Public http(s) URL of an image to attach to the prompt. ChatGPT
             reads it and answers about it. POST also accepts `image_base64`. Exactly
             one of the two.
-          nullable: true
           title: Image Url
           type: string
         style: form
@@ -18594,6 +18446,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatGPTAskRequest'
+        required: true
       responses:
         "200":
           content:
@@ -18669,7 +18527,6 @@ paths:
         required: false
         schema:
           description: "Brand domain, for citation matching."
-          nullable: true
           title: Domain
           type: string
         style: form
@@ -18680,7 +18537,6 @@ paths:
         required: false
         schema:
           description: Comma-separated alternative names.
-          nullable: true
           title: Aliases
           type: string
         style: form
@@ -18691,7 +18547,6 @@ paths:
         required: false
         schema:
           description: Comma-separated competitor names.
-          nullable: true
           title: Competitors
           type: string
         style: form
@@ -18702,7 +18557,6 @@ paths:
         required: false
         schema:
           description: ISO-3166 alpha-2 country to ask from.
-          nullable: true
           title: Country
           type: string
         style: form
@@ -18945,6 +18799,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatGPTBrandVisibilityRequest'
+        required: true
       responses:
         "200":
           content:
@@ -19031,7 +18891,6 @@ paths:
         required: false
         schema:
           description: ISO-3166 alpha-2 country to ask from.
-          nullable: true
           title: Country
           type: string
         style: form
@@ -19196,7 +19055,6 @@ paths:
         schema:
           description: "ISO-3166 alpha-2 country to ask from, e.g. 'JP', 'US', 'KR'.\
             \ Also selects the initial Bing market unless you specify one."
-          nullable: true
           title: Country
           type: string
         style: form
@@ -19213,7 +19071,6 @@ paths:
             \ is missing, Copilot may retry in the same language on the US market.\
             \ Check the returned `market`. Set `country`, `market` and `strict_country=true`\
             \ to require an exact market."
-          nullable: true
           title: Market
           type: string
         style: form
@@ -19459,6 +19316,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CopilotAskRequest'
+        required: true
       responses:
         "200":
           content:
@@ -19534,7 +19397,6 @@ paths:
         required: false
         schema:
           description: "Brand domain, for citation matching."
-          nullable: true
           title: Domain
           type: string
         style: form
@@ -19545,7 +19407,6 @@ paths:
         required: false
         schema:
           description: Comma-separated alternative names.
-          nullable: true
           title: Aliases
           type: string
         style: form
@@ -19556,7 +19417,6 @@ paths:
         required: false
         schema:
           description: Comma-separated competitor names.
-          nullable: true
           title: Competitors
           type: string
         style: form
@@ -19569,7 +19429,6 @@ paths:
         schema:
           description: "ISO-3166 alpha-2 country to ask from, e.g. 'JP', 'US', 'KR'.\
             \ Also selects the initial Bing market unless you specify one."
-          nullable: true
           title: Country
           type: string
         style: form
@@ -19586,7 +19445,6 @@ paths:
             \ is missing, Copilot may retry in the same language on the US market.\
             \ Check the returned `market`. Set `country`, `market` and `strict_country=true`\
             \ to require an exact market."
-          nullable: true
           title: Market
           type: string
         style: form
@@ -19832,6 +19690,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CopilotBrandVisibilityRequest'
+        required: true
       responses:
         "200":
           content:
@@ -20432,7 +20296,6 @@ paths:
         required: false
         schema:
           description: "`meta.next_cursor` of the previous page, to get the next one"
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -20445,7 +20308,6 @@ paths:
           description: Minimum price
           format: double
           minimum: 0
-          nullable: true
           title: Price Min
           type: number
         style: form
@@ -20458,7 +20320,6 @@ paths:
           description: Maximum price
           format: double
           minimum: 0
-          nullable: true
           title: Price Max
           type: number
         style: form
@@ -20469,7 +20330,6 @@ paths:
         required: false
         schema:
           description: Comma-separated brand IDs
-          nullable: true
           title: Brands
           type: string
         style: form
@@ -20480,7 +20340,6 @@ paths:
         required: false
         schema:
           description: "Comma-separated colour slugs, e.g. 'black,red'"
-          nullable: true
           title: Colours
           type: string
         style: form
@@ -20491,7 +20350,6 @@ paths:
         required: false
         schema:
           description: Comma-separated size IDs
-          nullable: true
           title: Sizes
           type: string
         style: form
@@ -20504,7 +20362,6 @@ paths:
         schema:
           description: "Comma-separated condition slugs (brand_new, used_excellent,\
             \ ...)"
-          nullable: true
           title: Conditions
           type: string
         style: form
@@ -20515,7 +20372,6 @@ paths:
         required: false
         schema:
           description: male | female
-          nullable: true
           title: Gender
           type: string
         style: form
@@ -20526,7 +20382,6 @@ paths:
         required: false
         schema:
           description: relevance (default) | priceAscending | priceDescending
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -20885,7 +20740,6 @@ paths:
         required: false
         schema:
           description: "`meta.next_cursor` of the previous page, to get the next one"
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -22703,7 +22557,6 @@ paths:
           format: int64
           maximum: 240
           minimum: 1
-          nullable: true
           title: Per Page
           type: integer
         style: form
@@ -22725,7 +22578,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -22736,7 +22588,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -22912,7 +22763,6 @@ paths:
         required: false
         schema:
           description: Search keywords. Optional when `seller` is set.
-          nullable: true
           title: Query
           type: string
         style: form
@@ -22925,7 +22775,6 @@ paths:
         schema:
           description: Only this seller's sold listings (eBay username). Works without
             `query`.
-          nullable: true
           title: Seller
           type: string
         style: form
@@ -22947,7 +22796,6 @@ paths:
         required: false
         schema:
           description: Restrict to a category id
-          nullable: true
           title: Category Id
           type: string
         style: form
@@ -22973,7 +22821,6 @@ paths:
           format: int64
           maximum: 240
           minimum: 1
-          nullable: true
           title: Per Page
           type: integer
         style: form
@@ -22995,7 +22842,6 @@ paths:
         required: false
         schema:
           description: new|open_box|refurbished|used|for_parts|graded|ungraded
-          nullable: true
           title: Condition
           type: string
         style: form
@@ -23006,7 +22852,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -23017,7 +22862,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -23028,7 +22872,6 @@ paths:
         required: false
         schema:
           description: domestic|worldwide
-          nullable: true
           title: Location
           type: string
         style: form
@@ -23039,7 +22882,6 @@ paths:
         required: false
         schema:
           description: english|japanese|chinese|korean
-          nullable: true
           title: Language
           type: string
         style: form
@@ -23720,7 +23562,6 @@ paths:
         required: false
         schema:
           description: Restrict to a category id
-          nullable: true
           title: Category Id
           type: string
         style: form
@@ -23746,7 +23587,6 @@ paths:
           format: int64
           maximum: 240
           minimum: 1
-          nullable: true
           title: Per Page
           type: integer
         style: form
@@ -23768,7 +23608,6 @@ paths:
         required: false
         schema:
           description: new|open_box|refurbished|used|for_parts|graded|ungraded
-          nullable: true
           title: Condition
           type: string
         style: form
@@ -23779,7 +23618,6 @@ paths:
         required: false
         schema:
           description: auction|buy_it_now|best_offer
-          nullable: true
           title: Buying Format
           type: string
         style: form
@@ -23790,7 +23628,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -23801,7 +23638,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -23821,7 +23657,6 @@ paths:
         required: false
         schema:
           description: domestic|worldwide
-          nullable: true
           title: Location
           type: string
         style: form
@@ -23832,7 +23667,6 @@ paths:
         required: false
         schema:
           description: english|japanese|chinese|korean
-          nullable: true
           title: Language
           type: string
         style: form
@@ -24485,7 +24319,6 @@ paths:
         name: query
         required: false
         schema:
-          nullable: true
           title: Query
           type: string
         style: form
@@ -24509,7 +24342,6 @@ paths:
           format: int64
           maximum: 240
           minimum: 1
-          nullable: true
           title: Per Page
           type: integer
         style: form
@@ -25460,7 +25292,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -25471,7 +25302,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -26539,7 +26369,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -27015,7 +26844,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -27335,7 +27163,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Min Price
           type: integer
         style: form
@@ -27345,7 +27172,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Max Price
           type: integer
         style: form
@@ -27354,7 +27180,6 @@ paths:
         name: sort_by
         required: false
         schema:
-          nullable: true
           title: Sort By
           type: string
         style: form
@@ -27366,7 +27191,6 @@ paths:
         schema:
           description: "Radius around the location (km, or miles in the US)"
           format: int64
-          nullable: true
           title: Radius
           type: integer
         style: form
@@ -27375,7 +27199,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -27820,7 +27643,6 @@ paths:
         required: false
         schema:
           description: "Town, city, postcode or address (e.g. 'Durham', 'DH1 3LE')"
-          nullable: true
           title: Query
           type: string
         style: form
@@ -27832,7 +27654,6 @@ paths:
         schema:
           description: Resolve this exact point instead
           format: double
-          nullable: true
           title: Latitude
           type: number
         style: form
@@ -27842,7 +27663,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: Longitude
           type: number
         style: form
@@ -27853,7 +27673,6 @@ paths:
         required: false
         schema:
           description: ISO country code hint for an ambiguous name (e.g. gb)
-          nullable: true
           title: Country
           type: string
         style: form
@@ -28036,7 +27855,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Min Price
           type: integer
         style: form
@@ -28046,7 +27864,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Max Price
           type: integer
         style: form
@@ -28056,7 +27873,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Days Since Listed
           type: integer
         style: form
@@ -28065,7 +27881,6 @@ paths:
         name: sort_by
         required: false
         schema:
-          nullable: true
           title: Sort By
           type: string
         style: form
@@ -28074,7 +27889,6 @@ paths:
         name: item_condition
         required: false
         schema:
-          nullable: true
           title: Item Condition
           type: string
         style: form
@@ -28083,7 +27897,6 @@ paths:
         name: delivery_method
         required: false
         schema:
-          nullable: true
           title: Delivery Method
           type: string
         style: form
@@ -28095,7 +27908,6 @@ paths:
         schema:
           description: "Search radius around the location (km, or miles in the US)"
           format: int64
-          nullable: true
           title: Radius
           type: integer
         style: form
@@ -28104,7 +27916,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -28438,7 +28249,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -28602,7 +28412,6 @@ paths:
         required: false
         schema:
           description: Full post permalink/reel URL — overrides post_id
-          nullable: true
           title: Url
           type: string
         style: form
@@ -28767,7 +28576,6 @@ paths:
         required: false
         schema:
           description: Full post permalink/reel URL — overrides post_id
-          nullable: true
           title: Url
           type: string
         style: form
@@ -28776,7 +28584,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -29095,7 +28902,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -29257,7 +29063,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -29415,7 +29220,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -29573,7 +29377,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -29731,7 +29534,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -29889,7 +29691,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -30047,7 +29848,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -30205,7 +30005,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -30398,7 +30197,6 @@ paths:
         required: false
         schema:
           description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
-          nullable: true
           title: Country
           type: string
         style: form
@@ -30428,7 +30226,6 @@ paths:
           description: "UNAVAILABLE: Gemini does not answer image questions through\
             \ this API, so this returns 422 immediately (not billed). Use /v1/chatgpt/ask\
             \ for image input."
-          nullable: true
           title: Image Url
           type: string
         style: form
@@ -30660,6 +30457,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeminiAskRequest'
+        required: true
       responses:
         "200":
           content:
@@ -30735,7 +30538,6 @@ paths:
         required: false
         schema:
           description: "Brand domain, for citation matching."
-          nullable: true
           title: Domain
           type: string
         style: form
@@ -30746,7 +30548,6 @@ paths:
         required: false
         schema:
           description: Comma-separated alternative names.
-          nullable: true
           title: Aliases
           type: string
         style: form
@@ -30757,7 +30558,6 @@ paths:
         required: false
         schema:
           description: Comma-separated competitor names.
-          nullable: true
           title: Competitors
           type: string
         style: form
@@ -30768,7 +30568,6 @@ paths:
         required: false
         schema:
           description: ISO-3166 alpha-2 country to ask from.
-          nullable: true
           title: Country
           type: string
         style: form
@@ -31011,6 +30810,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeminiBrandVisibilityRequest'
+        required: true
       responses:
         "200":
           content:
@@ -31128,7 +30933,6 @@ paths:
             \ is December or current month"
           format: int64
           minimum: 1970
-          nullable: true
           title: Year
           type: integer
         style: form
@@ -31141,7 +30945,6 @@ paths:
           description: "Repositories only: page number, 30 rows per page"
           format: int64
           minimum: 1
-          nullable: true
           title: Page
           type: integer
         style: form
@@ -31153,7 +30956,6 @@ paths:
         schema:
           description: "Stars only: previous pagination.next_page_token"
           maxLength: 1024
-          nullable: true
           title: Next Page Token
           type: string
         style: form
@@ -31872,7 +31674,6 @@ paths:
         required: false
         schema:
           description: Pagination token
-          nullable: true
           title: Page Token
           type: string
         style: form
@@ -33066,7 +32867,6 @@ paths:
         required: false
         schema:
           description: free | paid | all
-          nullable: true
           title: Price
           type: string
         style: form
@@ -33283,7 +33083,6 @@ paths:
             \ name (e.g. `Wonju-si,Gangwon-do,South Korea`), a Google criteria ID,\
             \ or an unambiguous short name within `gl`. Use only one of location,\
             \ uule, or lat/lon."
-          nullable: true
           title: Location
           type: string
         style: form
@@ -33296,7 +33095,6 @@ paths:
         schema:
           description: A Google UULE value in its `w+` (canonical name) or `j+` (coordinates)
             form.
-          nullable: true
           title: Uule
           type: string
         style: form
@@ -33310,7 +33108,6 @@ paths:
           format: double
           maximum: 90
           minimum: -90
-          nullable: true
           title: Lat
           type: number
         style: form
@@ -33324,7 +33121,6 @@ paths:
           format: double
           maximum: 180
           minimum: -180
-          nullable: true
           title: Lon
           type: number
         style: form
@@ -34050,7 +33846,6 @@ paths:
           format: int64
           maximum: 60
           minimum: 0
-          nullable: true
           title: Trip Length Days
           type: integer
         style: form
@@ -34065,7 +33860,6 @@ paths:
           description: "Date-grid mode: first return date. With return_date_to, returns\
             \ the full outbound x return matrix (each range at most 14 days). Round-trip\
             \ only."
-          nullable: true
           title: Return Date From
           type: string
         style: form
@@ -34076,7 +33870,6 @@ paths:
         required: false
         schema:
           description: "Date-grid mode: last return date"
-          nullable: true
           title: Return Date To
           type: string
         style: form
@@ -34344,7 +34137,6 @@ paths:
         required: false
         schema:
           description: Return date (round-trip only)
-          nullable: true
           title: Return Date
           type: string
         style: form
@@ -34461,7 +34253,6 @@ paths:
         schema:
           format: int64
           minimum: 1
-          nullable: true
           title: Max Price
           type: integer
         style: form
@@ -34488,7 +34279,6 @@ paths:
         schema:
           description: A round-trip offer's departure_token; returns the return-leg
             flights for that selected outbound (round-trip only).
-          nullable: true
           title: Departure Token
           type: string
         style: form
@@ -34992,7 +34782,6 @@ paths:
           - price_low
           - rating_high
           - most_reviewed
-          nullable: true
           title: Sort By
           type: string
         style: form
@@ -35006,7 +34795,6 @@ paths:
           format: int64
           maximum: 100000000
           minimum: 0
-          nullable: true
           title: Min Price
           type: integer
         style: form
@@ -35022,7 +34810,6 @@ paths:
           format: int64
           maximum: 100000000
           minimum: 0
-          nullable: true
           title: Max Price
           type: integer
         style: form
@@ -35035,7 +34822,6 @@ paths:
         schema:
           description: "Star classes to keep, 2 to 5: one (`4`) or a comma-separated\
             \ list (`4,5`)"
-          nullable: true
           pattern: "^[2-5](,[2-5])*$"
           title: Hotel Class
           type: string
@@ -35220,7 +35006,6 @@ paths:
         required: false
         schema:
           description: Time/filter string (e.g. qdr:d)
-          nullable: true
           title: Tbs
           type: string
         style: form
@@ -35231,7 +35016,6 @@ paths:
         required: false
         schema:
           description: "Image size: l, m, i, xXl"
-          nullable: true
           title: Imgsz
           type: string
         style: form
@@ -35242,7 +35026,6 @@ paths:
         required: false
         schema:
           description: Image color filter
-          nullable: true
           title: Imgcolor
           type: string
         style: form
@@ -35253,7 +35036,6 @@ paths:
         required: false
         schema:
           description: "Image type: face, photo, clipart"
-          nullable: true
           title: Imgtype
           type: string
         style: form
@@ -35438,7 +35220,6 @@ paths:
         name: location
         required: false
         schema:
-          nullable: true
           title: Location
           type: string
         style: form
@@ -35469,7 +35250,6 @@ paths:
         required: false
         schema:
           description: Result language; overrides `hl`
-          nullable: true
           title: Language
           type: string
         style: form
@@ -35480,7 +35260,6 @@ paths:
         required: false
         schema:
           description: Country code; overrides `gl`
-          nullable: true
           title: Country
           type: string
         style: form
@@ -35502,7 +35281,6 @@ paths:
         required: false
         schema:
           description: FULLTIME | PARTTIME | CONTRACTOR | INTERN
-          nullable: true
           title: Job Type
           type: string
         style: form
@@ -35513,7 +35291,6 @@ paths:
         required: false
         schema:
           description: today | 3days | week | month
-          nullable: true
           title: Date Posted
           type: string
         style: form
@@ -35524,7 +35301,6 @@ paths:
         required: false
         schema:
           description: "Work location: remote | work_from_home | hybrid | onsite"
-          nullable: true
           title: Ltype
           type: string
         style: form
@@ -35535,7 +35311,6 @@ paths:
         required: false
         schema:
           description: "Google Jobs filter chips, comma-separated"
-          nullable: true
           title: Chips
           type: string
         style: form
@@ -35546,7 +35321,6 @@ paths:
         required: false
         schema:
           description: A filter's `uds` token from the `filters` of a previous response
-          nullable: true
           title: Uds
           type: string
         style: form
@@ -35557,7 +35331,6 @@ paths:
         required: false
         schema:
           description: Google UULE location
-          nullable: true
           title: Uule
           type: string
         style: form
@@ -35568,7 +35341,6 @@ paths:
         required: false
         schema:
           description: Search radius around the location
-          nullable: true
           title: Lrad
           type: string
         style: form
@@ -35597,7 +35369,6 @@ paths:
         required: false
         schema:
           description: '`pagination.next` from the previous page'
-          nullable: true
           title: Next Page Token
           type: string
         style: form
@@ -35781,7 +35552,6 @@ paths:
         required: false
         schema:
           description: Optional text refinement (e.g. 'pizza')
-          nullable: true
           title: Query
           type: string
         style: form
@@ -35792,7 +35562,6 @@ paths:
         required: false
         schema:
           description: ISO country code (alias for gl)
-          nullable: true
           title: Country
           type: string
         style: form
@@ -35803,7 +35572,6 @@ paths:
         required: false
         schema:
           description: Language code (alias for hl)
-          nullable: true
           title: Language
           type: string
         style: form
@@ -36114,7 +35882,6 @@ paths:
         required: false
         schema:
           description: City-level geo-targeting
-          nullable: true
           title: Location
           type: string
         style: form
@@ -36125,7 +35892,6 @@ paths:
         required: false
         schema:
           description: Encoded location
-          nullable: true
           title: Uule
           type: string
         style: form
@@ -36136,7 +35902,6 @@ paths:
         required: false
         schema:
           description: Language restrict (e.g. lang_en)
-          nullable: true
           title: Lr
           type: string
         style: form
@@ -36147,7 +35912,6 @@ paths:
         required: false
         schema:
           description: Time filter (e.g. qdr:d)
-          nullable: true
           title: Tbs
           type: string
         style: form
@@ -36170,7 +35934,6 @@ paths:
           format: int64
           maximum: 1
           minimum: 0
-          nullable: true
           title: Filter
           type: integer
         style: form
@@ -36222,7 +35985,6 @@ paths:
         schema:
           description: Original query sent to Google. Defaults to q; an empty string
             omits it.
-          nullable: true
           title: Oq
           type: string
         style: form
@@ -36236,7 +35998,6 @@ paths:
           default: chrome
           description: Google source identifier. Defaults to chrome; an empty string
             omits it.
-          nullable: true
           title: Sourceid
           type: string
         style: form
@@ -36250,7 +36011,6 @@ paths:
           default: UTF-8
           description: Google input encoding hint. Defaults to UTF-8; an empty string
             omits it.
-          nullable: true
           title: Ie
           type: string
         style: form
@@ -36263,7 +36023,6 @@ paths:
         schema:
           description: Alias for domain; Google requests use google.com with country
             targeting.
-          nullable: true
           title: Google Domain
           type: string
         style: form
@@ -36277,7 +36036,6 @@ paths:
           format: double
           maximum: 90
           minimum: -90
-          nullable: true
           title: Lat
           type: number
         style: form
@@ -36291,7 +36049,6 @@ paths:
           format: double
           maximum: 180
           minimum: -180
-          nullable: true
           title: Lon
           type: number
         style: form
@@ -36307,7 +36064,6 @@ paths:
           format: double
           maximum: 1000
           minimum: 1
-          nullable: true
           title: Radius
           type: number
         style: form
@@ -36321,7 +36077,6 @@ paths:
           enum:
           - light
           - dark
-          nullable: true
           title: Color Scheme
           type: string
         style: form
@@ -36344,7 +36099,6 @@ paths:
           - shop
           - pts
           - bks
-          nullable: true
           title: Tbm
           type: string
         style: form
@@ -36357,7 +36111,6 @@ paths:
         schema:
           description: Only 14 or web (web results) is accepted; any other value answers
             422.
-          nullable: true
           pattern: "^(web|[0-9]{1,3})$"
           title: Udm
           type: string
@@ -36380,7 +36133,6 @@ paths:
         required: false
         schema:
           description: "Site restriction mode: i includes, e excludes as_sitesearch."
-          nullable: true
           pattern: "^[ie]$"
           title: As Dt
           type: string
@@ -36392,7 +36144,6 @@ paths:
         required: false
         schema:
           description: Exact phrase.
-          nullable: true
           title: As Epq
           type: string
         style: form
@@ -36403,7 +36154,6 @@ paths:
         required: false
         schema:
           description: Words to exclude.
-          nullable: true
           title: As Eq
           type: string
         style: form
@@ -36414,7 +36164,6 @@ paths:
         required: false
         schema:
           description: Find pages linking to this URL; availability depends on Google.
-          nullable: true
           title: As Lq
           type: string
         style: form
@@ -36425,7 +36174,6 @@ paths:
         required: false
         schema:
           description: Numeric range minimum.
-          nullable: true
           title: As Nlo
           type: string
         style: form
@@ -36436,7 +36184,6 @@ paths:
         required: false
         schema:
           description: Numeric range maximum.
-          nullable: true
           title: As Nhi
           type: string
         style: form
@@ -36447,7 +36194,6 @@ paths:
         required: false
         schema:
           description: Match any of these words.
-          nullable: true
           title: As Oq
           type: string
         style: form
@@ -36458,7 +36204,6 @@ paths:
         required: false
         schema:
           description: Additional query words.
-          nullable: true
           title: As Q
           type: string
         style: form
@@ -36469,7 +36214,6 @@ paths:
         required: false
         schema:
           description: "Time range, such as d, w, m or y1."
-          nullable: true
           title: As Qdr
           type: string
         style: form
@@ -36480,7 +36224,6 @@ paths:
         required: false
         schema:
           description: Related URL; availability depends on Google.
-          nullable: true
           title: As Rq
           type: string
         style: form
@@ -36491,7 +36234,6 @@ paths:
         required: false
         schema:
           description: Restrict results to a site.
-          nullable: true
           title: As Sitesearch
           type: string
         style: form
@@ -36504,7 +36246,6 @@ paths:
         schema:
           description: Accepted and echoed in `search_metadata.requested_device`.
             Does not change Light results.
-          nullable: true
           title: Device
           type: string
         style: form
@@ -36517,7 +36258,6 @@ paths:
         schema:
           description: Accepted; `search_metadata.custom_user_agent` says whether
             it was sent. Does not change Light results.
-          nullable: true
           title: User Agent
           type: string
         style: form
@@ -36528,7 +36268,6 @@ paths:
         required: false
         schema:
           description: Country restrict.
-          nullable: true
           title: Cr
           type: string
         style: form
@@ -36539,7 +36278,6 @@ paths:
         required: false
         schema:
           description: "Place CID. Not supported on Light: answers 422."
-          nullable: true
           title: Ludocid
           type: string
         style: form
@@ -36550,7 +36288,6 @@ paths:
         required: false
         schema:
           description: "Map view ID. Not supported on Light: answers 422."
-          nullable: true
           title: Lsig
           type: string
         style: form
@@ -36562,7 +36299,6 @@ paths:
         schema:
           description: "Knowledge Graph entity ID. Not supported on Light: answers\
             \ 422."
-          nullable: true
           title: Kgmid
           type: string
         style: form
@@ -36573,7 +36309,6 @@ paths:
         required: false
         schema:
           description: Cached Google parameters.
-          nullable: true
           title: Si
           type: string
         style: form
@@ -36584,7 +36319,6 @@ paths:
         required: false
         schema:
           description: "Layout control. Not supported on Light: answers 422."
-          nullable: true
           title: Ibp
           type: string
         style: form
@@ -36595,7 +36329,6 @@ paths:
         required: false
         schema:
           description: "Google filter string. Not supported on Light: answers 422."
-          nullable: true
           title: Uds
           type: string
         style: form
@@ -36763,7 +36496,6 @@ paths:
         name: next_page_token
         required: false
         schema:
-          nullable: true
           title: Next Page Token
           type: string
         style: form
@@ -36912,7 +36644,6 @@ paths:
         name: place_id
         required: false
         schema:
-          nullable: true
           title: Place Id
           type: string
         style: form
@@ -36921,7 +36652,6 @@ paths:
         name: data_id
         required: false
         schema:
-          nullable: true
           title: Data Id
           type: string
         style: form
@@ -37098,7 +36828,6 @@ paths:
         name: next_page_token
         required: false
         schema:
-          nullable: true
           title: Next Page Token
           type: string
         style: form
@@ -37281,7 +37010,6 @@ paths:
         schema:
           description: Cursor from the previous response's pagination.next; omit for
             page 1.
-          nullable: true
           title: Next Page Token
           type: string
         style: form
@@ -37452,7 +37180,6 @@ paths:
         name: ll
         required: false
         schema:
-          nullable: true
           title: Ll
           type: string
         style: form
@@ -37496,7 +37223,6 @@ paths:
             \ start. pagination.next is the next page's number, null on the last page."
           format: int64
           minimum: 1
-          nullable: true
           title: Page
           type: integer
         style: form
@@ -38361,7 +38087,6 @@ paths:
         required: false
         schema:
           description: '''new'' or ''old'''
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -38372,7 +38097,6 @@ paths:
         required: false
         schema:
           description: "Inventor name(s), comma-separated"
-          nullable: true
           title: Inventor
           type: string
         style: form
@@ -38383,7 +38107,6 @@ paths:
         required: false
         schema:
           description: "Assignee / company name(s), comma-separated"
-          nullable: true
           title: Assignee
           type: string
         style: form
@@ -38394,7 +38117,6 @@ paths:
         required: false
         schema:
           description: "Country code(s), comma-separated (US, EP, WO, …)"
-          nullable: true
           title: Country
           type: string
         style: form
@@ -38407,7 +38129,6 @@ paths:
         schema:
           description: "Patent language: ENGLISH, GERMAN, CHINESE, FRENCH, JAPANESE,\
             \ KOREAN, SPANISH"
-          nullable: true
           title: Language
           type: string
         style: form
@@ -38418,7 +38139,6 @@ paths:
         required: false
         schema:
           description: GRANT or APPLICATION
-          nullable: true
           title: Status
           type: string
         style: form
@@ -38429,7 +38149,6 @@ paths:
         required: false
         schema:
           description: PATENT or DESIGN
-          nullable: true
           title: Patent Type
           type: string
         style: form
@@ -38442,7 +38161,6 @@ paths:
         schema:
           description: "Before date: YYYYMMDD (the priority date), or prefixed with\
             \ priority:, filing: or publication:, e.g. publication:20200101"
-          nullable: true
           title: Before
           type: string
         style: form
@@ -38455,7 +38173,6 @@ paths:
         schema:
           description: "After date: YYYYMMDD (the priority date), or prefixed with\
             \ priority:, filing: or publication:, e.g. publication:20200101"
-          nullable: true
           title: After
           type: string
         style: form
@@ -38611,7 +38328,6 @@ paths:
           description: "The ``page_token`` of a ``/shopping/search`` result (also\
             \ in its ``scrapebadger_product_detail_link``). Carries the product, query\
             \ and market, so ``product_id`` and ``q`` are not needed with it."
-          nullable: true
           title: Page Token
           type: string
         style: form
@@ -38624,7 +38340,6 @@ paths:
         schema:
           description: Google Shopping ``gpcid`` — the product_id returned on ``/shopping/search``
             tiles. Required unless ``page_token`` is given.
-          nullable: true
           title: Product Id
           type: string
         style: form
@@ -38637,7 +38352,6 @@ paths:
         schema:
           description: Original search query that surfaced the product. Required with
             ``product_id``.
-          nullable: true
           title: Q
           type: string
         style: form
@@ -38672,7 +38386,6 @@ paths:
         schema:
           description: Optional ``catalogid`` from the Shopping tile (more complete
             results).
-          nullable: true
           title: Catalog Id
           type: string
         style: form
@@ -38683,7 +38396,6 @@ paths:
         required: false
         schema:
           description: Optional ``imageDocid`` for higher-fidelity images.
-          nullable: true
           title: Image Docid
           type: string
         style: form
@@ -38694,7 +38406,6 @@ paths:
         required: false
         schema:
           description: Optional ``headlineOfferDocid`` to pin the featured seller.
-          nullable: true
           title: Headline Offer Docid
           type: string
         style: form
@@ -38705,7 +38416,6 @@ paths:
         required: false
         schema:
           description: Optional Google Knowledge-Graph ``mid``.
-          nullable: true
           title: Mid
           type: string
         style: form
@@ -39479,7 +39189,6 @@ paths:
         required: false
         schema:
           description: Next-page token from a previous response
-          nullable: true
           title: After Author
           type: string
         style: form
@@ -39490,7 +39199,6 @@ paths:
         required: false
         schema:
           description: Previous-page token from a previous response
-          nullable: true
           title: Before Author
           type: string
         style: form
@@ -39673,7 +39381,6 @@ paths:
         schema:
           description: Year from (e.g. 2020)
           format: int64
-          nullable: true
           title: As Ylo
           type: integer
         style: form
@@ -39685,7 +39392,6 @@ paths:
         schema:
           description: Year to (e.g. 2024)
           format: int64
-          nullable: true
           title: As Yhi
           type: integer
         style: form
@@ -39962,7 +39668,6 @@ paths:
         schema:
           description: Custom User-Agent (overrides device)
           maxLength: 512
-          nullable: true
           pattern: "^[^\\r\\n]*$"
           title: User Agent
           type: string
@@ -40005,7 +39710,6 @@ paths:
         required: false
         schema:
           description: City-level geo-targeting
-          nullable: true
           title: Location
           type: string
         style: form
@@ -40016,7 +39720,6 @@ paths:
         required: false
         schema:
           description: Language restrict (e.g. lang_en)
-          nullable: true
           title: Lr
           type: string
         style: form
@@ -40027,7 +39730,6 @@ paths:
         required: false
         schema:
           description: Time filter (e.g. qdr:d)
-          nullable: true
           title: Tbs
           type: string
         style: form
@@ -40047,7 +39749,6 @@ paths:
         required: false
         schema:
           description: UULE encoded location
-          nullable: true
           title: Uule
           type: string
         style: form
@@ -40059,7 +39760,6 @@ paths:
         schema:
           description: Show omitted results
           format: int64
-          nullable: true
           title: Filter
           type: integer
         style: form
@@ -40082,7 +39782,6 @@ paths:
         required: false
         schema:
           description: Country restrict
-          nullable: true
           title: Cr
           type: string
         style: form
@@ -40093,7 +39792,6 @@ paths:
         required: false
         schema:
           description: Google Place CID
-          nullable: true
           title: Ludocid
           type: string
         style: form
@@ -40104,7 +39802,6 @@ paths:
         required: false
         schema:
           description: Knowledge Graph map ID
-          nullable: true
           title: Lsig
           type: string
         style: form
@@ -40115,7 +39812,6 @@ paths:
         required: false
         schema:
           description: Knowledge Graph entity ID
-          nullable: true
           title: Kgmid
           type: string
         style: form
@@ -40126,7 +39822,6 @@ paths:
         required: false
         schema:
           description: Cached search params
-          nullable: true
           title: Si
           type: string
         style: form
@@ -40137,7 +39832,6 @@ paths:
         required: false
         schema:
           description: Layout control
-          nullable: true
           title: Ibp
           type: string
         style: form
@@ -40148,7 +39842,6 @@ paths:
         required: false
         schema:
           description: Google filter string
-          nullable: true
           title: Uds
           type: string
         style: form
@@ -40186,7 +39879,6 @@ paths:
         required: false
         schema:
           description: Open all People Also Ask answers (true) or the first N (0-99).
-          nullable: true
           pattern: "^(true|false|[0-9]{1,2})$"
           title: Expand Related Questions
           type: string
@@ -40200,7 +39892,6 @@ paths:
         schema:
           description: Original query sent to Google. Defaults to q; an empty string
             omits it.
-          nullable: true
           title: Oq
           type: string
         style: form
@@ -40214,7 +39905,6 @@ paths:
           default: chrome
           description: Google source identifier. Defaults to chrome; an empty string
             omits it.
-          nullable: true
           title: Sourceid
           type: string
         style: form
@@ -40228,7 +39918,6 @@ paths:
           default: UTF-8
           description: Google input encoding hint. Defaults to UTF-8; an empty string
             omits it.
-          nullable: true
           title: Ie
           type: string
         style: form
@@ -40241,7 +39930,6 @@ paths:
         schema:
           description: Alias for domain; Google requests use google.com with country
             targeting.
-          nullable: true
           title: Google Domain
           type: string
         style: form
@@ -40255,7 +39943,6 @@ paths:
           format: double
           maximum: 90
           minimum: -90
-          nullable: true
           title: Lat
           type: number
         style: form
@@ -40269,7 +39956,6 @@ paths:
           format: double
           maximum: 180
           minimum: -180
-          nullable: true
           title: Lon
           type: number
         style: form
@@ -40285,7 +39971,6 @@ paths:
           format: double
           maximum: 1000
           minimum: 1
-          nullable: true
           title: Radius
           type: number
         style: form
@@ -40299,7 +39984,6 @@ paths:
           enum:
           - light
           - dark
-          nullable: true
           title: Color Scheme
           type: string
         style: form
@@ -40320,7 +40004,6 @@ paths:
           - shop
           - pts
           - bks
-          nullable: true
           title: Tbm
           type: string
         style: form
@@ -40333,7 +40016,6 @@ paths:
         schema:
           description: "Google result filter: web or 14 for web, 18 for forums. Other\
             \ verticals require output=html."
-          nullable: true
           pattern: "^(web|[0-9]{1,3})$"
           title: Udm
           type: string
@@ -40356,7 +40038,6 @@ paths:
         required: false
         schema:
           description: "Site restriction mode: i includes, e excludes as_sitesearch."
-          nullable: true
           pattern: "^[ie]$"
           title: As Dt
           type: string
@@ -40368,7 +40049,6 @@ paths:
         required: false
         schema:
           description: Exact phrase.
-          nullable: true
           title: As Epq
           type: string
         style: form
@@ -40379,7 +40059,6 @@ paths:
         required: false
         schema:
           description: Words to exclude.
-          nullable: true
           title: As Eq
           type: string
         style: form
@@ -40390,7 +40069,6 @@ paths:
         required: false
         schema:
           description: Find pages linking to this URL; availability depends on Google.
-          nullable: true
           title: As Lq
           type: string
         style: form
@@ -40401,7 +40079,6 @@ paths:
         required: false
         schema:
           description: Numeric range minimum.
-          nullable: true
           title: As Nlo
           type: string
         style: form
@@ -40412,7 +40089,6 @@ paths:
         required: false
         schema:
           description: Numeric range maximum.
-          nullable: true
           title: As Nhi
           type: string
         style: form
@@ -40423,7 +40099,6 @@ paths:
         required: false
         schema:
           description: Match any of these words.
-          nullable: true
           title: As Oq
           type: string
         style: form
@@ -40434,7 +40109,6 @@ paths:
         required: false
         schema:
           description: Additional query words.
-          nullable: true
           title: As Q
           type: string
         style: form
@@ -40445,7 +40119,6 @@ paths:
         required: false
         schema:
           description: "Time range, such as d, w, m or y1."
-          nullable: true
           title: As Qdr
           type: string
         style: form
@@ -40456,7 +40129,6 @@ paths:
         required: false
         schema:
           description: Related URL; availability depends on Google.
-          nullable: true
           title: As Rq
           type: string
         style: form
@@ -40467,7 +40139,6 @@ paths:
         required: false
         schema:
           description: Restrict results to a site.
-          nullable: true
           title: As Sitesearch
           type: string
         style: form
@@ -40622,7 +40293,6 @@ paths:
         required: false
         schema:
           description: Product barcode — GTIN-8 / UPC-A / EAN-13 / GTIN-14
-          nullable: true
           title: Barcode
           type: string
         style: form
@@ -40637,7 +40307,6 @@ paths:
           description: "Google Shopping catalogid (the `catalog_id` on /shopping/search\
             \ tiles, or `prds=catalogid:<id>` in a Google Shopping URL). Alternative\
             \ to `barcode`; exactly one of the two is required"
-          nullable: true
           title: Catalog Id
           type: string
         style: form
@@ -40648,7 +40317,6 @@ paths:
         required: false
         schema:
           description: Country code (ISO 3166 alpha-2)
-          nullable: true
           title: Gl
           type: string
         style: form
@@ -40841,7 +40509,6 @@ paths:
         schema:
           description: Minimum price
           format: int64
-          nullable: true
           title: Min Price
           type: integer
         style: form
@@ -40853,7 +40520,6 @@ paths:
         schema:
           description: Maximum price; below `min_price` is a 422
           format: int64
-          nullable: true
           title: Max Price
           type: integer
         style: form
@@ -40864,7 +40530,6 @@ paths:
         required: false
         schema:
           description: price_low | price_high | rating
-          nullable: true
           title: Sort By
           type: string
         style: form
@@ -42071,7 +41736,6 @@ paths:
         required: false
         schema:
           description: Time filter (e.g. qdr:d)
-          nullable: true
           title: Tbs
           type: string
         style: form
@@ -42260,7 +41924,6 @@ paths:
         schema:
           description: "The `conversation_id` of an earlier answer, to continue that\
             \ conversation."
-          nullable: true
           title: Conversation Id
           type: string
         style: form
@@ -42515,6 +42178,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GrokAskRequest'
+        required: true
       responses:
         "200":
           content:
@@ -42600,7 +42269,6 @@ paths:
         required: false
         schema:
           description: Brand domain for citation rank.
-          nullable: true
           title: Brand Domain
           type: string
         style: form
@@ -42855,6 +42523,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GrokBrandVisibilityRequest'
+        required: true
       responses:
         "200":
           content:
@@ -43396,7 +43070,6 @@ paths:
         schema:
           description: "Category id to list the children of (default: all)"
           format: int64
-          nullable: true
           title: Parent Id
           type: integer
         style: form
@@ -43963,7 +43636,6 @@ paths:
         schema:
           description: "Location id to list the children of (default: the whole country)"
           format: int64
-          nullable: true
           title: Parent Id
           type: integer
         style: form
@@ -44449,7 +44121,6 @@ paths:
         required: false
         schema:
           description: "Search keywords, e.g. 'mountain bike'"
-          nullable: true
           title: Query
           type: string
         style: form
@@ -44481,7 +44152,6 @@ paths:
             \ 1AA'). au/za: numeric location id, e.g. '3003435' (au Sydney) or '3100003'\
             \ (za Gauteng). Use /locations/autocomplete to resolve one. Default: the\
             \ whole country."
-          nullable: true
           title: Location
           type: string
         style: form
@@ -44502,7 +44172,6 @@ paths:
           format: double
           maximum: 1000
           minimum: 0
-          nullable: true
           title: Distance
           type: number
         style: form
@@ -44517,7 +44186,6 @@ paths:
             \ not 'all')"
           format: int64
           minimum: 0
-          nullable: true
           title: Min Price
           type: integer
         style: form
@@ -44532,7 +44200,6 @@ paths:
             \ not 'all')"
           format: int64
           minimum: 0
-          nullable: true
           title: Max Price
           type: integer
         style: form
@@ -44551,7 +44218,6 @@ paths:
           - price_asc
           - price_desc
           - distance
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -44567,7 +44233,6 @@ paths:
           enum:
           - private
           - trade
-          nullable: true
           title: Seller Type
           type: string
         style: form
@@ -44608,7 +44273,6 @@ paths:
             \ (uk), 'cars.carmake_s:toyota,cars.forsaleby_s:ownr' (au) or 'ma:toyota,fu:petrol,max_km:100000'\
             \ (za). Range filters take min_<key>/max_<key>. Discover keys and values\
             \ with /search/filters for the same market."
-          nullable: true
           title: Filters
           type: string
         style: form
@@ -44815,7 +44479,6 @@ paths:
             \ 1AA'). au/za: numeric location id, e.g. '3003435' (au Sydney) or '3100003'\
             \ (za Gauteng). Use /locations/autocomplete to resolve one. Default: the\
             \ whole country."
-          nullable: true
           title: Location
           type: string
         style: form
@@ -44826,7 +44489,6 @@ paths:
         required: false
         schema:
           description: Optional keywords to scope the counts
-          nullable: true
           title: Query
           type: string
         style: form
@@ -44839,7 +44501,6 @@ paths:
         schema:
           description: "za only: filters already applied (e.g. 'ma:toyota' to list\
             \ Toyota models)"
-          nullable: true
           title: Filters
           type: string
         style: form
@@ -45030,7 +44691,6 @@ paths:
         required: false
         schema:
           description: sale|rent
-          nullable: true
           title: Operation
           type: string
         style: form
@@ -45041,7 +44701,6 @@ paths:
         required: false
         schema:
           description: homes|offices|premises|garages|newDevelopments|lands|storageRooms|buildings|bedrooms
-          nullable: true
           title: Property Type
           type: string
         style: form
@@ -45245,7 +44904,6 @@ paths:
         required: false
         schema:
           description: sale|rent
-          nullable: true
           title: Operation
           type: string
         style: form
@@ -45256,7 +44914,6 @@ paths:
         required: false
         schema:
           description: homes|offices|premises|garages|newDevelopments|lands|storageRooms|buildings|bedrooms
-          nullable: true
           title: Property Type
           type: string
         style: form
@@ -46023,7 +45680,6 @@ paths:
         required: false
         schema:
           description: distance|size|rooms|floor|ratioeurm2|price|street|photos|modificationDate|publicationDate|weigh|priceDown|preservationTypeAndPrice|privateAds
-          nullable: true
           title: Sort By
           type: string
         style: form
@@ -46045,7 +45701,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -46056,7 +45711,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -46067,7 +45721,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Size
           type: number
         style: form
@@ -46078,7 +45731,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Size
           type: number
         style: form
@@ -46089,7 +45741,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Min Rooms
           type: integer
         style: form
@@ -46100,7 +45751,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Max Rooms
           type: integer
         style: form
@@ -46111,7 +45761,6 @@ paths:
         required: false
         schema:
           description: "Response language (en, es, it, pt)"
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -46320,7 +45969,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -46331,7 +45979,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -46342,7 +45989,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Size
           type: number
         style: form
@@ -46353,7 +45999,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Size
           type: number
         style: form
@@ -46364,7 +46009,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Min Rooms
           type: integer
         style: form
@@ -46375,7 +46019,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Max Rooms
           type: integer
         style: form
@@ -46386,7 +46029,6 @@ paths:
         required: false
         schema:
           description: "Response language (en, es, it, pt)"
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -46581,7 +46223,6 @@ paths:
         required: false
         schema:
           description: "Response language (en, es, it, pt)"
-          nullable: true
           title: Locale
           type: string
         style: form
@@ -47453,7 +47094,6 @@ paths:
         required: false
         schema:
           description: "Province id, e.g. 'MI'"
-          nullable: true
           title: Province Id
           type: string
         style: form
@@ -47464,7 +47104,6 @@ paths:
         required: false
         schema:
           description: City id (idComune)
-          nullable: true
           title: City Id
           type: string
         style: form
@@ -47908,7 +47547,6 @@ paths:
         required: false
         schema:
           description: Free-text place (auto-resolved)
-          nullable: true
           title: Location
           type: string
         style: form
@@ -47919,7 +47557,6 @@ paths:
         required: false
         schema:
           description: fkRegione (from /autocomplete)
-          nullable: true
           title: Region Id
           type: string
         style: form
@@ -47930,7 +47567,6 @@ paths:
         required: false
         schema:
           description: idProvincia (from /autocomplete)
-          nullable: true
           title: Province Id
           type: string
         style: form
@@ -47941,7 +47577,6 @@ paths:
         required: false
         schema:
           description: idComune (from /autocomplete)
-          nullable: true
           title: City Id
           type: string
         style: form
@@ -47974,7 +47609,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Min
           type: integer
         style: form
@@ -47985,7 +47619,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Max
           type: integer
         style: form
@@ -47996,7 +47629,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Surface Min
           type: integer
         style: form
@@ -48007,7 +47639,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Surface Max
           type: integer
         style: form
@@ -48018,7 +47649,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Rooms Min
           type: integer
         style: form
@@ -48029,7 +47659,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Rooms Max
           type: integer
         style: form
@@ -48040,7 +47669,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Bathrooms Min
           type: integer
         style: form
@@ -48532,7 +48160,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -48705,7 +48332,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -49201,7 +48827,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -49663,7 +49288,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -50282,7 +49906,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -50293,7 +49916,6 @@ paths:
         required: false
         schema:
           description: date_followed_latest | date_followed_earliest
-          nullable: true
           title: Order
           type: string
         style: form
@@ -50463,7 +50085,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -50783,7 +50404,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -50953,7 +50573,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -51422,7 +51041,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -52018,7 +51636,6 @@ paths:
         name: region_id
         required: false
         schema:
-          nullable: true
           title: Region Id
           type: string
         style: form
@@ -52619,7 +52236,6 @@ paths:
         required: false
         schema:
           description: Free-text query
-          nullable: true
           title: Text
           type: string
         style: form
@@ -52632,7 +52248,6 @@ paths:
         schema:
           description: "Category id, key or label from /categories, e.g. 2 or voitures\
             \ (cars). A value Leboncoin cannot filter by is a 422."
-          nullable: true
           title: Category
           type: string
         style: form
@@ -52643,7 +52258,6 @@ paths:
         required: false
         schema:
           description: "Region id, key or name from /regions, e.g. 12 or Ile-de-France"
-          nullable: true
           title: Region Id
           type: string
         style: form
@@ -52658,7 +52272,6 @@ paths:
           description: "Department id or name from /departments, e.g. 75 or Paris.\
             \ An overseas department searches its region; Leboncoin has no departments\
             \ in Corsica (use region_id=9)."
-          nullable: true
           title: Department Id
           type: string
         style: form
@@ -52667,7 +52280,6 @@ paths:
         name: city
         required: false
         schema:
-          nullable: true
           title: City
           type: string
         style: form
@@ -52676,7 +52288,6 @@ paths:
         name: zipcode
         required: false
         schema:
-          nullable: true
           title: Zipcode
           type: string
         style: form
@@ -52687,7 +52298,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Min
           type: integer
         style: form
@@ -52698,7 +52308,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Max
           type: integer
         style: form
@@ -53921,7 +53530,6 @@ paths:
         required: false
         schema:
           description: Job title / keywords
-          nullable: true
           title: Keywords
           type: string
         style: form
@@ -53932,7 +53540,6 @@ paths:
         required: false
         schema:
           description: "Location text, e.g. 'New York'"
-          nullable: true
           title: Location
           type: string
         style: form
@@ -53943,7 +53550,6 @@ paths:
         required: false
         schema:
           description: LinkedIn numeric geo id (overrides location)
-          nullable: true
           title: Geo Id
           type: string
         style: form
@@ -53954,7 +53560,6 @@ paths:
         required: false
         schema:
           description: Restrict to a company (numeric id)
-          nullable: true
           title: Company Id
           type: string
         style: form
@@ -53965,7 +53570,6 @@ paths:
         required: false
         schema:
           description: past_24h | past_week | past_month | any
-          nullable: true
           title: Date Posted
           type: string
         style: form
@@ -53976,7 +53580,6 @@ paths:
         required: false
         schema:
           description: internship|entry|associate|mid_senior|director|executive (comma-separated)
-          nullable: true
           title: Experience
           type: string
         style: form
@@ -53987,7 +53590,6 @@ paths:
         required: false
         schema:
           description: full_time|part_time|contract|temporary|internship|volunteer|other
-          nullable: true
           title: Job Type
           type: string
         style: form
@@ -53998,7 +53600,6 @@ paths:
         required: false
         schema:
           description: onsite|remote|hybrid (comma-separated)
-          nullable: true
           title: Workplace
           type: string
         style: form
@@ -54009,7 +53610,6 @@ paths:
         required: false
         schema:
           description: relevant | recent
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -55655,7 +55255,6 @@ paths:
         required: false
         schema:
           description: Slug from /property-types
-          nullable: true
           title: Property Type
           type: string
         style: form
@@ -55678,7 +55277,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Min Price
           type: integer
         style: form
@@ -55689,7 +55287,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Max Price
           type: integer
         style: form
@@ -55700,7 +55297,6 @@ paths:
         required: false
         schema:
           description: unit | sf | acre
-          nullable: true
           title: Price Type
           type: string
         style: form
@@ -55711,7 +55307,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Min Size
           type: integer
         style: form
@@ -55722,7 +55317,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Max Size
           type: integer
         style: form
@@ -55885,7 +55479,6 @@ paths:
         required: false
         schema:
           description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
-          nullable: true
           title: Country
           type: string
         style: form
@@ -56117,6 +55710,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MetaAIAskRequest'
+        required: true
       responses:
         "200":
           content:
@@ -56202,7 +55801,6 @@ paths:
         required: false
         schema:
           description: ISO-3166 alpha-2 country to ask from.
-          nullable: true
           title: Country
           type: string
         style: form
@@ -57403,7 +57001,6 @@ paths:
           description: Longitude to rank and measure `distance` from (with `y`). Without
             it `distance` is null.
           format: double
-          nullable: true
           title: X
           type: number
         style: form
@@ -57415,7 +57012,6 @@ paths:
         schema:
           description: Latitude to rank and measure from
           format: double
-          nullable: true
           title: "Y"
           type: number
         style: form
@@ -57931,7 +57527,6 @@ paths:
         required: false
         schema:
           description: '`next_cursor` from the previous page'
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -58095,7 +57690,6 @@ paths:
         required: false
         schema:
           description: '`next_cursor` from the previous page'
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -58623,7 +58217,6 @@ paths:
         required: false
         schema:
           description: Storefront channel key; required for `host=smartstore`
-          nullable: true
           title: Channel Uid
           type: string
         style: form
@@ -58803,7 +58396,6 @@ paths:
         schema:
           description: "The product's most specific category id. Pass it: without\
             \ it the summary usually cannot be found."
-          nullable: true
           title: Leaf Category Id
           type: string
         style: form
@@ -59004,7 +58596,6 @@ paths:
         required: false
         schema:
           description: Storefront channel key
-          nullable: true
           title: Channel Uid
           type: string
         style: form
@@ -59017,7 +58608,6 @@ paths:
           description: "SmartStore only: the seller's merchant number, when known"
           format: int64
           minimum: 1
-          nullable: true
           title: Checkout Merchant No
           type: integer
         style: form
@@ -59225,7 +58815,6 @@ paths:
         required: false
         schema:
           description: Storefront slug; required when `channel_uid` is omitted
-          nullable: true
           title: Store Url
           type: string
         style: form
@@ -59236,7 +58825,6 @@ paths:
         required: false
         schema:
           description: Storefront channel key
-          nullable: true
           title: Channel Uid
           type: string
         style: form
@@ -59249,7 +58837,6 @@ paths:
         schema:
           description: "SmartStore only: a Shopping Live broadcast that lists this\
             \ product, to fill fields the product page does not show"
-          nullable: true
           title: Broadcast Id
           type: string
         style: form
@@ -59260,7 +58847,6 @@ paths:
         required: false
         schema:
           description: "SmartStore only: the store's Shopping Live channel id"
-          nullable: true
           title: Live Channel Id
           type: string
         style: form
@@ -59271,7 +58857,6 @@ paths:
         required: false
         schema:
           description: "SmartStore only: a search term that finds this product"
-          nullable: true
           title: Query
           type: string
         style: form
@@ -59936,7 +59521,6 @@ paths:
             \ per page, pages 1-10) with `start`, `next_start` and `has_more`."
           enum:
           - more
-          nullable: true
           title: View
           type: string
         style: form
@@ -60445,7 +60029,6 @@ paths:
         schema:
           description: An 8-digit top-level category id to list its children; omit
             for the top level
-          nullable: true
           pattern: "^[0-9]{8}$"
           title: Parent Id
           type: string
@@ -60930,7 +60513,6 @@ paths:
         schema:
           description: A top-level category id to list its children; omit for the
             top level
-          nullable: true
           pattern: "^[0-9A-Za-z]{1,12}$"
           title: Parent Id
           type: string
@@ -62300,7 +61882,6 @@ paths:
           enum:
           - MAIN
           - SUB
-          nullable: true
           title: Attachment Type
           type: string
         style: form
@@ -62465,7 +62046,6 @@ paths:
           description: 0-based page; omit for the first
           format: int64
           minimum: 0
-          nullable: true
           title: Page
           type: integer
         style: form
@@ -62479,7 +62059,6 @@ paths:
           format: int64
           maximum: 200
           minimum: 1
-          nullable: true
           title: Size
           type: integer
         style: form
@@ -63123,7 +62702,6 @@ paths:
         required: false
         schema:
           description: '`next` from the previous page'
-          nullable: true
           pattern: "^\\d{1,25}$"
           title: Next
           type: string
@@ -63138,7 +62716,6 @@ paths:
           format: int64
           maximum: 100
           minimum: 1
-          nullable: true
           title: Size
           type: integer
         style: form
@@ -63305,7 +62882,6 @@ paths:
           - LATEST
           - VIEW
           - RECOMMEND
-          nullable: true
           title: Sort Type
           type: string
         style: form
@@ -63316,7 +62892,6 @@ paths:
         required: false
         schema:
           description: '`next` from the previous page'
-          nullable: true
           pattern: "^\\d{1,25}$"
           title: Next
           type: string
@@ -63331,7 +62906,6 @@ paths:
           format: int64
           maximum: 100
           minimum: 1
-          nullable: true
           title: Size
           type: integer
         style: form
@@ -63786,7 +63360,6 @@ paths:
           enum:
           - MAIN
           - SUB
-          nullable: true
           title: Attachment Type
           type: string
         style: form
@@ -63799,7 +63372,6 @@ paths:
           description: 0-based page
           format: int64
           minimum: 0
-          nullable: true
           title: Page
           type: integer
         style: form
@@ -63813,7 +63385,6 @@ paths:
           format: int64
           maximum: 100
           minimum: 1
-          nullable: true
           title: Size
           type: integer
         style: form
@@ -63827,7 +63398,6 @@ paths:
           enum:
           - RECOMMEND
           - POPULAR
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -64340,7 +63910,6 @@ paths:
         required: false
         schema:
           description: A brand value id from /shopping/search-filters
-          nullable: true
           pattern: "^[0-9]{1,12}$"
           title: Brand Id
           type: string
@@ -64352,7 +63921,6 @@ paths:
         required: false
         schema:
           description: An attribute value id from /shopping/search-filters (`<id>|<id>`)
-          nullable: true
           pattern: "^M?[0-9]{1,12}\\|M?[0-9]{1,12}$"
           title: Attribute Id
           type: string
@@ -65581,7 +65149,6 @@ paths:
           description: POPULARITY | RECENT | LOW_PRICE | HIGH_PRICE | REVIEW | SALE_COUNT.
             SmartStore stores serve page 1 sorted by POPULARITY only; other values
             are rejected (422).
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -65592,7 +65159,6 @@ paths:
         required: false
         schema:
           description: "Storefront channel key; optional, found from the slug"
-          nullable: true
           title: Channel Uid
           type: string
         style: form
@@ -66443,7 +66009,6 @@ paths:
         required: false
         schema:
           description: "'Austin, TX', a ZIP, 'Toronto, ON'…"
-          nullable: true
           title: Location
           type: string
         style: form
@@ -66476,7 +66041,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Price Min
           type: number
         style: form
@@ -66487,7 +66051,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Price Max
           type: number
         style: form
@@ -66498,7 +66061,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Beds Min
           type: integer
         style: form
@@ -66509,7 +66071,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Baths Min
           type: integer
         style: form
@@ -66522,7 +66083,6 @@ paths:
           description: US only
           format: int64
           minimum: 0
-          nullable: true
           title: Sqft Min
           type: integer
         style: form
@@ -66535,7 +66095,6 @@ paths:
           description: US only
           format: int64
           minimum: 0
-          nullable: true
           title: Sqft Max
           type: integer
         style: form
@@ -66546,7 +66105,6 @@ paths:
         required: false
         schema:
           description: "US only, CSV of property types"
-          nullable: true
           title: Property Type
           type: string
         style: form
@@ -66583,7 +66141,6 @@ paths:
           format: int64
           maximum: 200
           minimum: 1
-          nullable: true
           title: Limit
           type: integer
         style: form
@@ -66595,7 +66152,6 @@ paths:
         schema:
           description: CA bbox south
           format: double
-          nullable: true
           title: Lat Min
           type: number
         style: form
@@ -66607,7 +66163,6 @@ paths:
         schema:
           description: CA bbox north
           format: double
-          nullable: true
           title: Lat Max
           type: number
         style: form
@@ -66619,7 +66174,6 @@ paths:
         schema:
           description: CA bbox west
           format: double
-          nullable: true
           title: Lng Min
           type: number
         style: form
@@ -66631,7 +66185,6 @@ paths:
         schema:
           description: CA bbox east
           format: double
-          nullable: true
           title: Lng Max
           type: number
         style: form
@@ -66819,7 +66372,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -67033,7 +66585,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -67366,7 +66917,6 @@ paths:
           format: int64
           maximum: 10
           minimum: 0
-          nullable: true
           title: Depth
           type: integer
         style: form
@@ -67537,7 +67087,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -67710,7 +67259,6 @@ paths:
         required: false
         schema:
           description: "Restrict to a subreddit, or several joined with + (sales+startups)"
-          nullable: true
           title: Subreddit
           type: string
         style: form
@@ -67753,7 +67301,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -67931,7 +67478,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -68108,7 +67654,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -68270,7 +67815,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -68432,7 +67976,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -68774,7 +68317,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -69569,7 +69111,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -69908,7 +69449,6 @@ paths:
         name: after
         required: false
         schema:
-          nullable: true
           title: After
           type: string
         style: form
@@ -70210,7 +69750,6 @@ paths:
         required: false
         schema:
           description: Full Redfin /realestateagents/ URL
-          nullable: true
           title: Url
           type: string
         style: form
@@ -70221,7 +69760,6 @@ paths:
         required: false
         schema:
           description: Redfin agent id
-          nullable: true
           title: Agent Id
           type: string
         style: form
@@ -71015,7 +70553,6 @@ paths:
         required: false
         schema:
           description: relevant|newest|price_high_to_low|price_low_to_high|square_feet|lot_size|price_per_sqft|beds|baths
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -71026,7 +70563,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Min
           type: integer
         style: form
@@ -71037,7 +70573,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Max
           type: integer
         style: form
@@ -71049,7 +70584,6 @@ paths:
           format: int64
           maximum: 10
           minimum: 0
-          nullable: true
           title: Beds Min
           type: integer
         style: form
@@ -71061,7 +70595,6 @@ paths:
           format: double
           maximum: 10
           minimum: 0
-          nullable: true
           title: Baths Min
           type: number
         style: form
@@ -71072,7 +70605,6 @@ paths:
         required: false
         schema:
           description: house|condo|townhouse|multi_family|land|mobile|coop|other
-          nullable: true
           title: Home Type
           type: string
         style: form
@@ -71083,7 +70615,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Sqft Min
           type: integer
         style: form
@@ -71094,7 +70625,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Sqft Max
           type: integer
         style: form
@@ -71105,7 +70635,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Lot Min
           type: integer
         style: form
@@ -71116,7 +70645,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Lot Max
           type: integer
         style: form
@@ -71127,7 +70655,6 @@ paths:
         schema:
           format: int64
           minimum: 1800
-          nullable: true
           title: Year Built Min
           type: integer
         style: form
@@ -71138,7 +70665,6 @@ paths:
         schema:
           format: int64
           minimum: 1800
-          nullable: true
           title: Year Built Max
           type: integer
         style: form
@@ -71149,7 +70675,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Max Days On Market
           type: integer
         style: form
@@ -71161,7 +70686,6 @@ paths:
         schema:
           description: Map bounds for tiling past the cap
           format: double
-          nullable: true
           title: North
           type: number
         style: form
@@ -71171,7 +70695,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: South
           type: number
         style: form
@@ -71181,7 +70704,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: East
           type: number
         style: form
@@ -71191,7 +70713,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: West
           type: number
         style: form
@@ -73909,7 +73430,6 @@ paths:
         required: false
         schema:
           description: Pagination cursor from a prior page's pagination.cursor
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -74249,7 +73769,6 @@ paths:
         required: false
         schema:
           description: Pagination cursor from a prior page's pagination.cursor
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -74466,7 +73985,6 @@ paths:
         schema:
           description: '`next_cursor` of the previous poll. Leave it out on the first
             poll.'
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -74837,7 +74355,6 @@ paths:
         required: false
         schema:
           description: Pagination cursor from a prior page's pagination.cursor
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -75336,7 +74853,6 @@ paths:
         required: false
         schema:
           description: Opaque continuation cursor from a prior page's pagination.cursor
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -75519,7 +75035,6 @@ paths:
         required: false
         schema:
           description: Opaque continuation cursor from a prior page's pagination.cursor
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -75702,7 +75217,6 @@ paths:
         required: false
         schema:
           description: Opaque continuation cursor from a prior page's pagination.cursor
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -75885,7 +75399,6 @@ paths:
         required: false
         schema:
           description: Opaque continuation cursor from a prior page's pagination.cursor
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -76052,7 +75565,6 @@ paths:
         name: category_id
         required: false
         schema:
-          nullable: true
           pattern: "^[1-9][0-9]{0,18}$"
           title: Category Id
           type: string
@@ -76762,7 +76274,6 @@ paths:
         name: page_token
         required: false
         schema:
-          nullable: true
           pattern: "^[a-f0-9]{32}$"
           title: Page Token
           type: string
@@ -77139,7 +76650,6 @@ paths:
           format: int64
           maximum: 5
           minimum: 1
-          nullable: true
           title: Rating
           type: integer
         style: form
@@ -77539,7 +77049,6 @@ paths:
         name: page_token
         required: false
         schema:
-          nullable: true
           pattern: "^[a-f0-9]{32}$"
           title: Page Token
           type: string
@@ -77900,7 +77409,6 @@ paths:
         schema:
           description: Historical windows are unavailable; omit period
           format: int64
-          nullable: true
           title: Period
           type: integer
         style: form
@@ -78074,7 +77582,6 @@ paths:
         schema:
           description: Historical windows are unavailable; omit period
           format: int64
-          nullable: true
           title: Period
           type: integer
         style: form
@@ -78589,7 +78096,6 @@ paths:
         required: false
         schema:
           description: Continuation cursor from the previous page
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -78772,7 +78278,6 @@ paths:
         required: false
         schema:
           description: Continuation cursor from the previous page
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -78954,7 +78459,6 @@ paths:
         required: false
         schema:
           description: Continuation cursor from the previous page
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -79135,7 +78639,6 @@ paths:
         required: false
         schema:
           description: Continuation cursor from the previous page
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -79319,7 +78822,6 @@ paths:
         schema:
           description: Pagination cursor from a prior page's `pagination.cursor` (opaque;
             expires after 15 minutes).
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -79654,7 +79156,6 @@ paths:
         required: false
         schema:
           description: Author handle (skips oEmbed lookup)
-          nullable: true
           title: Username
           type: string
         style: form
@@ -79835,7 +79336,6 @@ paths:
         required: false
         schema:
           description: Pagination cursor from a prior page's pagination.cursor
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -80017,7 +79517,6 @@ paths:
         required: false
         schema:
           description: Continuation cursor from the previous page
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -80519,7 +80018,6 @@ paths:
         required: false
         schema:
           description: "Comma-separated star ratings to keep, e.g. 1,2."
-          nullable: true
           pattern: "^[1-5](,[1-5]){0,4}$"
           title: Stars
           type: string
@@ -80562,7 +80060,6 @@ paths:
           - last3months
           - last6months
           - last12months
-          nullable: true
           title: Date
           type: string
         style: form
@@ -80596,7 +80093,6 @@ paths:
         schema:
           description: Only reviews containing this text.
           maxLength: 100
-          nullable: true
           title: Search
           type: string
         style: form
@@ -80609,7 +80105,6 @@ paths:
         schema:
           description: "Comma-separated topic ids (see topics in the business), e.g.\
             \ delivery_service."
-          nullable: true
           pattern: "^[a-z0-9_]{1,80}(,[a-z0-9_]{1,80}){0,4}$"
           title: Topics
           type: string
@@ -80957,7 +80452,6 @@ paths:
           - "3"
           - "4"
           - "4.5"
-          nullable: true
           title: Min Stars
           type: string
         style: form
@@ -81469,7 +80963,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -81633,7 +81126,6 @@ paths:
         name: tweet_type
         required: false
         schema:
-          nullable: true
           title: Tweet Type
           type: string
         style: form
@@ -81643,7 +81135,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Count
           type: integer
         style: form
@@ -81652,7 +81143,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -81961,7 +81451,6 @@ paths:
         name: tweet_type
         required: false
         schema:
-          nullable: true
           title: Tweet Type
           type: string
         style: form
@@ -81970,7 +81459,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -82270,7 +81758,6 @@ paths:
         name: query
         required: false
         schema:
-          nullable: true
           title: Query
           type: string
         style: form
@@ -82280,7 +81767,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: Lat
           type: number
         style: form
@@ -82290,7 +81776,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: Long
           type: number
         style: form
@@ -82645,7 +82130,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -82804,7 +82288,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -83254,7 +82737,6 @@ paths:
         name: monitor_id
         required: false
         schema:
-          nullable: true
           title: Monitor Id
           type: string
         style: form
@@ -83309,7 +82791,6 @@ paths:
         name: status
         required: false
         schema:
-          nullable: true
           title: Status
           type: string
         style: form
@@ -83605,7 +83086,6 @@ paths:
         name: status
         required: false
         schema:
-          nullable: true
           title: Status
           type: string
         style: form
@@ -83781,7 +83261,6 @@ paths:
         name: monitor_id
         required: false
         schema:
-          nullable: true
           title: Monitor Id
           type: string
         style: form
@@ -83904,7 +83383,6 @@ paths:
         name: category
         required: false
         schema:
-          nullable: true
           title: Category
           type: string
         style: form
@@ -83914,7 +83392,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Count
           type: integer
         style: form
@@ -84370,7 +83847,6 @@ paths:
         name: query_type
         required: false
         schema:
-          nullable: true
           title: Query Type
           type: string
         style: form
@@ -84380,7 +83856,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Count
           type: integer
         style: form
@@ -84389,7 +83864,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -84698,7 +84172,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -85156,7 +84629,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -85315,7 +84787,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -85474,7 +84945,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -85633,7 +85103,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -86241,7 +85710,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -86399,7 +85867,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -86707,7 +86174,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -87016,7 +86482,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -87175,7 +86640,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -87334,7 +86798,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -87494,7 +86957,6 @@ paths:
         required: false
         schema:
           format: int64
-          nullable: true
           title: Count
           type: integer
         style: form
@@ -87503,7 +86965,6 @@ paths:
         name: cursor
         required: false
         schema:
-          nullable: true
           title: Cursor
           type: string
         style: form
@@ -88626,7 +88087,6 @@ paths:
             \ country filter, so each item is enriched with its seller's country and\
             \ non-matching ones are dropped. Adds 1 credit per uncached seller looked\
             \ up (cached for 7 days)."
-          nullable: true
           title: Seller Country
           type: string
         style: form
@@ -88659,7 +88119,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: Price From
           type: number
         style: form
@@ -88669,7 +88128,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: Price To
           type: number
         style: form
@@ -88678,7 +88136,6 @@ paths:
         name: brand_ids
         required: false
         schema:
-          nullable: true
           title: Brand Ids
           type: string
         style: form
@@ -88695,7 +88152,6 @@ paths:
             \ the search to, e.g. '1904' or '1904,79'. Vinted applies this before\
             \ searching, so pagination totals reflect the filtered set. A catalog\
             \ ID is the `catalog[]` value in a Vinted category URL (vinted.fr/catalog?catalog[]=1904)."
-          nullable: true
           title: Catalog Ids
           type: string
         style: form
@@ -88706,7 +88162,6 @@ paths:
         required: false
         schema:
           description: Comma-separated color IDs
-          nullable: true
           title: Color Ids
           type: string
         style: form
@@ -88717,7 +88172,6 @@ paths:
         required: false
         schema:
           description: Comma-separated size IDs
-          nullable: true
           title: Size Ids
           type: string
         style: form
@@ -88728,7 +88182,6 @@ paths:
         required: false
         schema:
           description: Comma-separated material IDs
-          nullable: true
           title: Material Ids
           type: string
         style: form
@@ -88741,7 +88194,6 @@ paths:
           description: Pagination time returned by the preceding page
           format: int64
           minimum: 0
-          nullable: true
           title: Time
           type: integer
         style: form
@@ -88752,7 +88204,6 @@ paths:
         required: false
         schema:
           description: Reuse across pages of one search
-          nullable: true
           title: Search Session Id
           type: string
         style: form
@@ -88763,7 +88214,6 @@ paths:
         required: false
         schema:
           description: Comma-separated condition/status IDs
-          nullable: true
           title: Status Ids
           type: string
         style: form
@@ -88772,7 +88222,6 @@ paths:
         name: order
         required: false
         schema:
-          nullable: true
           title: Order
           type: string
         style: form
@@ -89888,7 +89337,6 @@ paths:
         schema:
           description: Category the filters apply to
           format: int64
-          nullable: true
           title: Category Id
           type: integer
         style: form
@@ -89899,7 +89347,6 @@ paths:
         required: false
         schema:
           description: Comma-separated subcategory ids (needs their category_id)
-          nullable: true
           title: Subcategory Ids
           type: string
         style: form
@@ -89910,7 +89357,6 @@ paths:
         required: false
         schema:
           description: Search text the filters apply to
-          nullable: true
           title: Query
           type: string
         style: form
@@ -90082,7 +89528,6 @@ paths:
         schema:
           description: Category to scope options to
           format: int64
-          nullable: true
           title: Category Id
           type: integer
         style: form
@@ -90093,7 +89538,6 @@ paths:
         required: false
         schema:
           description: Comma-separated subcategory ids (needs their category_id)
-          nullable: true
           title: Subcategory Ids
           type: string
         style: form
@@ -90104,7 +89548,6 @@ paths:
         required: false
         schema:
           description: Search text to scope options to
-          nullable: true
           title: Query
           type: string
         style: form
@@ -90596,7 +90039,6 @@ paths:
         required: false
         schema:
           description: "Search text, e.g. 'iphone 14'"
-          nullable: true
           title: Query
           type: string
         style: form
@@ -90619,7 +90061,6 @@ paths:
         schema:
           description: Search centre latitude (defaults to the market capital)
           format: double
-          nullable: true
           title: Latitude
           type: number
         style: form
@@ -90631,7 +90072,6 @@ paths:
         schema:
           description: Search centre longitude
           format: double
-          nullable: true
           title: Longitude
           type: number
         style: form
@@ -90645,7 +90085,6 @@ paths:
           format: int64
           maximum: 500
           minimum: 1
-          nullable: true
           title: Distance Km
           type: integer
         style: form
@@ -90657,7 +90096,6 @@ paths:
         schema:
           description: Category id from /categories
           format: int64
-          nullable: true
           title: Category Id
           type: integer
         style: form
@@ -90670,7 +90108,6 @@ paths:
         schema:
           description: "Comma-separated subcategory ids from /categories (any level\
             \ of the tree), e.g. 9447 (Smartphones) or 9447,10310"
-          nullable: true
           title: Subcategory Ids
           type: string
         style: form
@@ -90683,7 +90120,6 @@ paths:
           description: Minimum price (EUR)
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -90696,7 +90132,6 @@ paths:
           description: Maximum price (EUR)
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -90709,7 +90144,6 @@ paths:
         schema:
           description: "Comma-separated: un_opened, in_box, new, as_good_as_new, good,\
             \ fair, has_given_it_all"
-          nullable: true
           title: Condition
           type: string
         style: form
@@ -90720,7 +90154,6 @@ paths:
         required: false
         schema:
           description: "Brand, e.g. Apple"
-          nullable: true
           title: Brand
           type: string
         style: form
@@ -90731,7 +90164,6 @@ paths:
         required: false
         schema:
           description: "Model, e.g. iPhone 14"
-          nullable: true
           title: Model
           type: string
         style: form
@@ -90742,7 +90174,6 @@ paths:
         required: false
         schema:
           description: "Colour id, e.g. black"
-          nullable: true
           title: Color
           type: string
         style: form
@@ -90757,7 +90188,6 @@ paths:
           - today
           - lastWeek
           - lastMonth
-          nullable: true
           title: Time Filter
           type: string
         style: form
@@ -90802,7 +90232,6 @@ paths:
         schema:
           description: "Cars: earliest model year"
           format: int64
-          nullable: true
           title: Min Year
           type: integer
         style: form
@@ -90814,7 +90243,6 @@ paths:
         schema:
           description: "Cars: latest model year"
           format: int64
-          nullable: true
           title: Max Year
           type: integer
         style: form
@@ -90827,7 +90255,6 @@ paths:
           description: "Cars: minimum mileage"
           format: int64
           minimum: 0
-          nullable: true
           title: Min Km
           type: integer
         style: form
@@ -90840,7 +90267,6 @@ paths:
           description: "Cars: maximum mileage"
           format: int64
           minimum: 0
-          nullable: true
           title: Max Km
           type: integer
         style: form
@@ -90854,7 +90280,6 @@ paths:
           enum:
           - manual
           - automatic
-          nullable: true
           title: Gearbox
           type: string
         style: form
@@ -90867,7 +90292,6 @@ paths:
           description: "Cars: minimum power"
           format: int64
           minimum: 0
-          nullable: true
           title: Min Horsepower
           type: integer
         style: form
@@ -90880,7 +90304,6 @@ paths:
           description: "Cars: maximum power"
           format: int64
           minimum: 0
-          nullable: true
           title: Max Horsepower
           type: integer
         style: form
@@ -90910,7 +90333,6 @@ paths:
         schema:
           description: Cursor from the previous page's next_page; other parameters
             are then ignored
-          nullable: true
           title: Next Page
           type: string
         style: form
@@ -91242,7 +90664,6 @@ paths:
         required: false
         schema:
           description: Cursor from the previous page's next_page
-          nullable: true
           title: Next Page
           type: string
         style: form
@@ -91413,7 +90834,6 @@ paths:
         required: false
         schema:
           description: Cursor from the previous page's next_page
-          nullable: true
           title: Next Page
           type: string
         style: form
@@ -91742,7 +91162,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -91753,7 +91172,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -91762,7 +91180,6 @@ paths:
         name: facet
         required: false
         schema:
-          nullable: true
           title: Facet
           type: string
         style: form
@@ -91926,7 +91343,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -91937,7 +91353,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -92431,7 +91846,6 @@ paths:
         schema:
           description: relevancy | submission-desc | submission-asc | rating-desc
             | rating-asc | helpful
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -92611,7 +92025,6 @@ paths:
         schema:
           description: best_match | best_seller | price_low | price_high | rating_high
             | new
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -92622,7 +92035,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Min Price
           type: number
         style: form
@@ -92633,7 +92045,6 @@ paths:
         schema:
           format: double
           minimum: 0
-          nullable: true
           title: Max Price
           type: number
         style: form
@@ -92644,7 +92055,6 @@ paths:
         required: false
         schema:
           description: "Facet filter, e.g. 'brand:HP'"
-          nullable: true
           title: Facet
           type: string
         style: form
@@ -92985,7 +92395,6 @@ paths:
         name: sort
         required: false
         schema:
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -93375,6 +92784,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebDetectRequest'
+        required: true
       responses:
         "200":
           content:
@@ -93722,6 +93137,12 @@ paths:
           type: string
         style: form
         x-scrapebadger-async: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebScrapeRequest'
+        required: true
       responses:
         "200":
           content:
@@ -94668,7 +94089,6 @@ paths:
         required: false
         schema:
           description: off | moderate | strict (default moderate)
-          nullable: true
           title: Safe Search
           type: string
         style: form
@@ -95552,7 +94972,6 @@ paths:
         schema:
           description: "Yandex region id, e.g. 213=Moscow, 84=USA"
           format: int64
-          nullable: true
           title: Lr
           type: integer
         style: form
@@ -95565,7 +94984,6 @@ paths:
         schema:
           description: "Only results in this language: ru, en, tr, be, kk, uk. Not\
             \ a UI language; omit it (the default) for results in any language."
-          nullable: true
           title: Lang
           type: string
         style: form
@@ -95873,7 +95291,6 @@ paths:
           description: "What to search for (e.g. pizza, plumbers). Optional when category\
             \ is set."
           maxLength: 128
-          nullable: true
           title: Query
           type: string
         style: form
@@ -95898,7 +95315,6 @@ paths:
         required: false
         schema:
           description: "Yelp category alias, e.g. pizza, coffee, plumbing."
-          nullable: true
           pattern: "^[a-z0-9_-]{1,64}$"
           title: Category
           type: string
@@ -95923,7 +95339,6 @@ paths:
         required: false
         schema:
           description: Comma-separated price levels 1-4 ($ to $$$$).
-          nullable: true
           pattern: "^[1-4](,[1-4]){0,3}$"
           title: Price
           type: string
@@ -95937,7 +95352,6 @@ paths:
         schema:
           description: "Comma-separated refinements: delivery, takeout, reservations,\
             \ outdoor_seating, good_for_kids, dogs_allowed, free_wifi, wheelchair_accessible."
-          nullable: true
           title: Features
           type: string
         style: form
@@ -96111,7 +95525,6 @@ paths:
         name: gl
         required: false
         schema:
-          nullable: true
           title: Gl
           type: string
         style: form
@@ -96120,7 +95533,6 @@ paths:
         name: hl
         required: false
         schema:
-          nullable: true
           title: Hl
           type: string
         style: form
@@ -96418,7 +95830,6 @@ paths:
         name: handle
         required: false
         schema:
-          nullable: true
           title: Handle
           type: string
         style: form
@@ -96427,7 +95838,6 @@ paths:
         name: url
         required: false
         schema:
-          nullable: true
           title: Url
           type: string
         style: form
@@ -96585,7 +95995,6 @@ paths:
         name: gl
         required: false
         schema:
-          nullable: true
           title: Gl
           type: string
         style: form
@@ -96594,7 +96003,6 @@ paths:
         name: hl
         required: false
         schema:
-          nullable: true
           title: Hl
           type: string
         style: form
@@ -99715,7 +99123,6 @@ paths:
         required: false
         schema:
           description: video|channel|playlist|movie|all
-          nullable: true
           title: Type
           type: string
         style: form
@@ -99730,7 +99137,6 @@ paths:
           description: "relevance|views (YouTube's Popularity order). YouTube no longer\
             \ sorts search by upload date or rating: date and rating return the relevance\
             \ order; use upload_date for recent uploads"
-          nullable: true
           title: Sort By
           type: string
         style: form
@@ -99741,7 +99147,6 @@ paths:
         required: false
         schema:
           description: hour|today|week|month|year
-          nullable: true
           title: Upload Date
           type: string
         style: form
@@ -99752,7 +99157,6 @@ paths:
         required: false
         schema:
           description: short|medium|long
-          nullable: true
           title: Duration
           type: string
         style: form
@@ -99763,7 +99167,6 @@ paths:
         required: false
         schema:
           description: "hd,4k,360,vr180,3d,hdr,cc,subtitles,live"
-          nullable: true
           title: Features
           type: string
         style: form
@@ -99774,7 +99177,6 @@ paths:
         required: false
         schema:
           description: "Content region (US, GB, DE…)"
-          nullable: true
           title: Gl
           type: string
         style: form
@@ -99785,7 +99187,6 @@ paths:
         required: false
         schema:
           description: UI language
-          nullable: true
           title: Hl
           type: string
         style: form
@@ -99794,7 +99195,6 @@ paths:
         name: continuation
         required: false
         schema:
-          nullable: true
           title: Continuation
           type: string
         style: form
@@ -100240,7 +99640,6 @@ paths:
         name: gl
         required: false
         schema:
-          nullable: true
           title: Gl
           type: string
         style: form
@@ -100694,7 +100093,6 @@ paths:
         name: gl
         required: false
         schema:
-          nullable: true
           title: Gl
           type: string
         style: form
@@ -100703,7 +100101,6 @@ paths:
         name: hl
         required: false
         schema:
-          nullable: true
           title: Hl
           type: string
         style: form
@@ -101020,7 +100417,6 @@ paths:
         name: continuation
         required: false
         schema:
-          nullable: true
           title: Continuation
           type: string
         style: form
@@ -101345,7 +100741,6 @@ paths:
         name: continuation
         required: false
         schema:
-          nullable: true
           title: Continuation
           type: string
         style: form
@@ -101826,7 +101221,6 @@ paths:
         required: false
         schema:
           description: BCP-47 language code
-          nullable: true
           title: Language
           type: string
         style: form
@@ -101979,7 +101373,6 @@ paths:
         required: false
         schema:
           description: Zillow profile username
-          nullable: true
           title: Username
           type: string
         style: form
@@ -101990,7 +101383,6 @@ paths:
         required: false
         schema:
           description: Full Zillow /profile/... URL
-          nullable: true
           title: Url
           type: string
         style: form
@@ -102948,7 +102340,6 @@ paths:
         required: false
         schema:
           description: homes_for_you|newest|price_high_to_low|price_low_to_high|bedrooms|bathrooms|square_feet|lot_size|year_built
-          nullable: true
           title: Sort
           type: string
         style: form
@@ -102959,7 +102350,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Min
           type: integer
         style: form
@@ -102970,7 +102360,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Price Max
           type: integer
         style: form
@@ -102982,7 +102371,6 @@ paths:
           format: int64
           maximum: 10
           minimum: 0
-          nullable: true
           title: Beds Min
           type: integer
         style: form
@@ -102994,7 +102382,6 @@ paths:
           format: double
           maximum: 10
           minimum: 0
-          nullable: true
           title: Baths Min
           type: number
         style: form
@@ -103005,7 +102392,6 @@ paths:
         required: false
         schema:
           description: houses|condos|townhomes|apartments|manufactured|lots|multi_family
-          nullable: true
           title: Home Type
           type: string
         style: form
@@ -103016,7 +102402,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Sqft Min
           type: integer
         style: form
@@ -103027,7 +102412,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Sqft Max
           type: integer
         style: form
@@ -103038,7 +102422,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Lot Min
           type: integer
         style: form
@@ -103049,7 +102432,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Lot Max
           type: integer
         style: form
@@ -103060,7 +102442,6 @@ paths:
         schema:
           format: int64
           minimum: 1800
-          nullable: true
           title: Year Built Min
           type: integer
         style: form
@@ -103071,7 +102452,6 @@ paths:
         schema:
           format: int64
           minimum: 1800
-          nullable: true
           title: Year Built Max
           type: integer
         style: form
@@ -103082,7 +102462,6 @@ paths:
         schema:
           format: int64
           minimum: 0
-          nullable: true
           title: Hoa Max
           type: integer
         style: form
@@ -103091,7 +102470,6 @@ paths:
         name: keywords
         required: false
         schema:
-          nullable: true
           title: Keywords
           type: string
         style: form
@@ -103100,7 +102478,6 @@ paths:
         name: days_on
         required: false
         schema:
-          nullable: true
           title: Days On
           type: string
         style: form
@@ -103112,7 +102489,6 @@ paths:
         schema:
           description: Map bounds for tiling past the 820 cap
           format: double
-          nullable: true
           title: North
           type: number
         style: form
@@ -103122,7 +102498,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: South
           type: number
         style: form
@@ -103132,7 +102507,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: East
           type: number
         style: form
@@ -103142,7 +102516,6 @@ paths:
         required: false
         schema:
           format: double
-          nullable: true
           title: West
           type: number
         style: form
@@ -109518,6 +108891,104 @@ components:
       - total_results
       title: CategoryResponse
       type: object
+    ChatGPTAskRequest:
+      description: The question.
+      example:
+        country: country
+        web_search: auto
+        image_base64: image_base64
+        image_url: image_url
+        prompt: prompt
+      properties:
+        prompt:
+          description: The prompt to send to ChatGPT (max 4096 characters).
+          title: Prompt
+          type: string
+        country:
+          description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
+          nullable: true
+          title: Country
+          type: string
+        web_search:
+          default: auto
+          description: auto (let ChatGPT decide) | force (ask it to browse) | off
+            (answer from memory). `web_search_triggered` in the response always reports
+            what actually happened.
+          title: Web Search
+          type: string
+        image_url:
+          description: Public http(s) URL of an image to attach to the prompt. ChatGPT
+            reads it and answers about it. POST also accepts `image_base64`. Exactly
+            one of the two.
+          nullable: true
+          title: Image Url
+          type: string
+        image_base64:
+          description: "The picture to attach, base64-encoded, instead of image_url."
+          nullable: true
+          title: Image Base64
+          type: string
+      required:
+      - prompt
+      title: ChatGPTAskRequest
+      type: object
+    ChatGPTBrandVisibilityRequest:
+      description: The prompt and the brand to look for.
+      example:
+        country: country
+        competitors:
+        - competitors
+        - competitors
+        aliases:
+        - aliases
+        - aliases
+        web_search: force
+        domain: domain
+        prompt: prompt
+        brand: brand
+      properties:
+        prompt:
+          description: The prompt to ask ChatGPT.
+          title: Prompt
+          type: string
+        brand:
+          description: Brand name to look for in the answer.
+          title: Brand
+          type: string
+        domain:
+          description: "Brand domain, for citation matching."
+          nullable: true
+          title: Domain
+          type: string
+        aliases:
+          description: Other names of the brand to count as mentions.
+          items:
+            type: string
+          nullable: true
+          title: Aliases
+          type: array
+        competitors:
+          description: Competitor brand names to compare with.
+          items:
+            type: string
+          nullable: true
+          title: Competitors
+          type: array
+        country:
+          description: ISO-3166 alpha-2 country to ask from.
+          nullable: true
+          title: Country
+          type: string
+        web_search:
+          default: force
+          description: auto | force | off
+          title: Web Search
+          type: string
+      required:
+      - brand
+      - prompt
+      title: ChatGPTBrandVisibilityRequest
+      type: object
     ColorsResponse:
       description: Envelope returned by the colour reference endpoint.
       example:
@@ -109618,6 +109089,112 @@ components:
           title: Country
           type: string
       title: Contact
+      type: object
+    CopilotAskRequest:
+      description: The question.
+      example:
+        market: market
+        country: country
+        strict_country: false
+        prompt: prompt
+      properties:
+        prompt:
+          description: The prompt to send to Copilot (max 2000 characters).
+          title: Prompt
+          type: string
+        country:
+          description: "ISO-3166 alpha-2 country to ask from, e.g. 'JP', 'US', 'KR'.\
+            \ Also selects the initial Bing market unless you specify one."
+          nullable: true
+          title: Country
+          type: string
+        market:
+          description: "Initial Bing market, e.g. 'ja-JP'. If Bing's regional page\
+            \ is missing, Copilot may retry in the same language on the US market.\
+            \ Check the returned `market`. Set `country`, `market` and `strict_country=true`\
+            \ to require an exact market."
+          nullable: true
+          title: Market
+          type: string
+        strict_country:
+          default: false
+          description: Keep the request in the specified `country` (required). Set
+            `market` too to require both. An unavailable country returns an unbilled
+            503 `country_unavailable`.
+          title: Strict Country
+          type: boolean
+      required:
+      - prompt
+      title: CopilotAskRequest
+      type: object
+    CopilotBrandVisibilityRequest:
+      description: The prompt and the brand to look for.
+      example:
+        market: market
+        country: country
+        competitors:
+        - competitors
+        - competitors
+        aliases:
+        - aliases
+        - aliases
+        domain: domain
+        strict_country: false
+        prompt: prompt
+        brand: brand
+      properties:
+        prompt:
+          description: The prompt to ask Copilot.
+          title: Prompt
+          type: string
+        brand:
+          description: Brand name to look for in the answer.
+          title: Brand
+          type: string
+        domain:
+          description: "Brand domain, for citation matching."
+          nullable: true
+          title: Domain
+          type: string
+        aliases:
+          description: Other names of the brand to count as mentions.
+          items:
+            type: string
+          nullable: true
+          title: Aliases
+          type: array
+        competitors:
+          description: Competitor brand names to compare with.
+          items:
+            type: string
+          nullable: true
+          title: Competitors
+          type: array
+        country:
+          description: "ISO-3166 alpha-2 country to ask from, e.g. 'JP', 'US', 'KR'.\
+            \ Also selects the initial Bing market unless you specify one."
+          nullable: true
+          title: Country
+          type: string
+        market:
+          description: "Initial Bing market, e.g. 'ja-JP'. If Bing's regional page\
+            \ is missing, Copilot may retry in the same language on the US market.\
+            \ Check the returned `market`. Set `country`, `market` and `strict_country=true`\
+            \ to require an exact market."
+          nullable: true
+          title: Market
+          type: string
+        strict_country:
+          default: false
+          description: Keep the request in the specified `country` (required). Set
+            `market` too to require both. An unavailable country returns an unbilled
+            503 `country_unavailable`.
+          title: Strict Country
+          type: boolean
+      required:
+      - brand
+      - prompt
+      title: CopilotBrandVisibilityRequest
       type: object
     ExtractRequest:
       additionalProperties: false
@@ -110033,6 +109610,98 @@ components:
       - query
       - valid
       title: FilterRuleValidateResponse
+      type: object
+    GeminiAskRequest:
+      description: The question.
+      example:
+        country: country
+        web_search: auto
+        image_url: image_url
+        prompt: prompt
+      properties:
+        prompt:
+          description: The prompt to send to Gemini (max 4096 characters).
+          title: Prompt
+          type: string
+        country:
+          description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
+          nullable: true
+          title: Country
+          type: string
+        web_search:
+          default: auto
+          description: auto (let Gemini decide) | force (ask it to browse) | off (answer
+            from memory). `web_search_triggered` in the response always reports what
+            actually happened.
+          title: Web Search
+          type: string
+        image_url:
+          description: "UNAVAILABLE: Gemini does not answer image questions through\
+            \ this API, so this returns 422 immediately (not billed). Use /v1/chatgpt/ask\
+            \ for image input."
+          nullable: true
+          title: Image Url
+          type: string
+      required:
+      - prompt
+      title: GeminiAskRequest
+      type: object
+    GeminiBrandVisibilityRequest:
+      description: The prompt and the brand to look for.
+      example:
+        country: country
+        competitors:
+        - competitors
+        - competitors
+        aliases:
+        - aliases
+        - aliases
+        web_search: force
+        domain: domain
+        prompt: prompt
+        brand: brand
+      properties:
+        prompt:
+          description: The prompt to ask Gemini.
+          title: Prompt
+          type: string
+        brand:
+          description: Brand name to look for in the answer.
+          title: Brand
+          type: string
+        domain:
+          description: "Brand domain, for citation matching."
+          nullable: true
+          title: Domain
+          type: string
+        aliases:
+          description: Other names of the brand to count as mentions.
+          items:
+            type: string
+          nullable: true
+          title: Aliases
+          type: array
+        competitors:
+          description: Competitor brand names to compare with.
+          items:
+            type: string
+          nullable: true
+          title: Competitors
+          type: array
+        country:
+          description: ISO-3166 alpha-2 country to ask from.
+          nullable: true
+          title: Country
+          type: string
+        web_search:
+          default: force
+          description: auto | force | off
+          title: Web Search
+          type: string
+      required:
+      - brand
+      - prompt
+      title: GeminiBrandVisibilityRequest
       type: object
     GitHubAccountPreview:
       additionalProperties: true
@@ -112665,6 +112334,86 @@ components:
           type: string
       title: GoogleResolveRow
       type: object
+    GrokAskRequest:
+      description: The question.
+      example:
+        mode: auto
+        web_search: auto
+        conversation_id: conversation_id
+        prompt: prompt
+      properties:
+        prompt:
+          description: Prompt to send to Grok (max 4000 characters).
+          title: Prompt
+          type: string
+        conversation_id:
+          description: "The `conversation_id` of an earlier answer, to continue that\
+            \ conversation."
+          nullable: true
+          title: Conversation Id
+          type: string
+        mode:
+          default: auto
+          description: "Assistant mode: auto (answers in fast mode), fast, or expert.\
+            \ expert can answer 503 (not billed) asking you to retry with mode=fast."
+          title: Mode
+          type: string
+        web_search:
+          default: auto
+          description: "Web and X search: auto, force, or off."
+          title: Web Search
+          type: string
+      required:
+      - prompt
+      title: GrokAskRequest
+      type: object
+    GrokBrandVisibilityRequest:
+      description: The prompt and the brand to look for.
+      example:
+        mode: auto
+        brand_domain: brand_domain
+        competitors:
+        - competitors
+        - competitors
+        web_search: force
+        prompt: prompt
+        brand: brand
+      properties:
+        prompt:
+          description: Buyer or category prompt to send to Grok.
+          title: Prompt
+          type: string
+        brand:
+          description: Brand name to measure.
+          title: Brand
+          type: string
+        competitors:
+          description: Competitor brand names.
+          items:
+            type: string
+          title: Competitors
+          type: array
+        brand_domain:
+          description: Brand domain for citation rank.
+          nullable: true
+          title: Brand Domain
+          type: string
+        mode:
+          default: auto
+          description: "Assistant mode: auto (answers in fast mode), fast, or expert.\
+            \ expert can answer 503 (not billed) asking you to retry with mode=fast."
+          title: Mode
+          type: string
+        web_search:
+          default: force
+          description: Web and X search mode.
+          title: Web Search
+          type: string
+      required:
+      - brand
+      - prompt
+      title: GrokBrandVisibilityRequest
+      type: object
     HTTPValidationError:
       example:
         detail:
@@ -112827,6 +112576,25 @@ components:
       required:
       - markets
       title: MarketsResponse
+      type: object
+    MetaAIAskRequest:
+      description: The question.
+      example:
+        country: country
+        prompt: prompt
+      properties:
+        prompt:
+          description: The prompt to send to Meta AI (max 4000 characters).
+          title: Prompt
+          type: string
+        country:
+          description: "ISO-3166 alpha-2 country to ask from, e.g. 'US', 'GB', 'DE'."
+          nullable: true
+          title: Country
+          type: string
+      required:
+      - prompt
+      title: MetaAIAskRequest
       type: object
     Price:
       additionalProperties: true
@@ -115392,6 +115160,232 @@ components:
       - id
       - login
       title: VintedUserSummary
+      type: object
+    WebDetectRequest:
+      description: The URL to check for anti-bot and CAPTCHA systems.
+      example:
+        country: country
+        url: url
+        timeout: 0
+      properties:
+        url:
+          description: The URL to analyze.
+          title: Url
+          type: string
+        timeout:
+          description: "Request timeout in milliseconds. Default: 15000."
+          format: int64
+          title: Timeout
+          type: integer
+        country:
+          description: "ISO 3166-1 alpha-2 country code for the proxy exit; the request\
+            \ goes out from an IP in that country (default US). Any alpha-2 code is\
+            \ accepted, with no allow-list. Targeting is country-level, not city-level.\
+            \ If no exit is available in that country the scrape fails (HTTP 200,\
+            \ success=false, error=fetch_failed) and is not billed; it never falls\
+            \ back to another country. A per-host override that pins a country takes\
+            \ precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries"
+          title: Country
+          type: string
+      required:
+      - url
+      title: WebDetectRequest
+      type: object
+    WebScrapeRequest:
+      description: "What to scrape, and how."
+      example:
+        country: country
+        max_cost: 5
+        proxy_tier: simple
+        ai_prompt: ai_prompt
+        wait_timeout: 0
+        screenshot: false
+        video: false
+        ai_extract: false
+        escalate: false
+        retry_on_block: true
+        anti_bot: false
+        content_type: content_type
+        engine: auto
+        retry_count: 1
+        wait_for: wait_for
+        js_scenario:
+        - key: ""
+        - key: ""
+        method: GET
+        format: html
+        session_id: session_id
+        url: url
+        request_body: request_body
+        render_js: false
+        eval_js: eval_js
+        wait_after_load: 6
+        custom_headers:
+          key: custom_headers
+      properties:
+        url:
+          description: The URL to scrape. Must be a valid HTTP or HTTPS URL.
+          title: Url
+          type: string
+        method:
+          description: "HTTP method. POST/PUT/PATCH require request_body. Default:\
+            \ GET."
+          enum:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - HEAD
+          - OPTIONS
+          title: Method
+          type: string
+        request_body:
+          description: "Raw body for POST/PUT/PATCH, as a string. There is no form_data\
+            \ parameter — set content_type to match."
+          title: Request Body
+          type: string
+        content_type:
+          description: Content-Type for request_body. Defaults to application/json
+            when a body is present.
+          title: Content Type
+          type: string
+        proxy_tier:
+          description: "Proxy pool to route through: simple = standard shared pool\
+            \ (cheapest, fewest guarantees about IP type), premium = residential IPs,\
+            \ ultra = residential IPs from our highest-trust providers. Its surcharge\
+            \ is added to EVERY request: simple +1, premium +3, ultra +8 credits.\
+            \ Default: simple."
+          enum:
+          - simple
+          - premium
+          - ultra
+          title: Proxy Tier
+          type: string
+        eval_js:
+          description: "JavaScript evaluated in the loaded page after navigation and\
+            \ waits; its return value replaces the page HTML in content. Browser engines\
+            \ only. Blocking is judged on the page as the script left it (a challenge\
+            \ page is a 422 blocking_page_detected); with wait_for set it runs only\
+            \ once the selector appeared; one that does not finish in the time the\
+            \ render has left fails with 422 eval_js_timeout. Nothing is charged for\
+            \ any of these. Use it to read what the HTML does not carry, e.g. document.cookie\
+            \ (non-HttpOnly cookies only, and anti-bot cookies are bound to the IP\
+            \ and TLS fingerprint that minted them)."
+          title: Eval Js
+          type: string
+        engine:
+          description: "Scraping engine tier to use. Default: auto."
+          enum:
+          - auto
+          - browser
+          title: Engine
+          type: string
+        format:
+          description: "Output format for the scraped content. Default: html."
+          enum:
+          - html
+          - markdown
+          - text
+          title: Format
+          type: string
+        render_js:
+          default: false
+          description: "Force JavaScript rendering. Default: false."
+          title: Render Js
+          type: boolean
+        wait_for:
+          description: CSS selector or XPath to wait for before extracting.
+          title: Wait For
+          type: string
+        wait_timeout:
+          description: "Max wait time in ms for wait_for selector. Default: 30000."
+          format: int64
+          title: Wait Timeout
+          type: integer
+        wait_after_load:
+          description: Additional ms to wait after page load.
+          format: int64
+          title: Wait After Load
+          type: integer
+        js_scenario:
+          description: Browser actions to perform before extracting.
+          items:
+            additionalProperties: true
+            type: object
+          title: Js Scenario
+          type: array
+        session_id:
+          description: "Your name for a browsing session: requests with the same session_id\
+            \ share one exit IP, fingerprint, cookies and browser storage. Scoped\
+            \ to your API key; lasts 30 minutes after its last successful request;\
+            \ a blocked IP moves the session to a new one."
+          title: Session Id
+          type: string
+        retry_count:
+          description: "Max retry attempts on blocking detection. Default: 3."
+          format: int64
+          title: Retry Count
+          type: integer
+        retry_on_block:
+          default: true
+          description: "Auto-retry on blocking page detection. Default: true."
+          title: Retry On Block
+          type: boolean
+        country:
+          description: "ISO 3166-1 alpha-2 country code for the proxy exit; the request\
+            \ goes out from an IP in that country (default US). Any alpha-2 code is\
+            \ accepted, with no allow-list. Targeting is country-level, not city-level.\
+            \ If no exit is available in that country the scrape fails (HTTP 200,\
+            \ success=false, error=fetch_failed) and is not billed; it never falls\
+            \ back to another country. A per-host override that pins a country takes\
+            \ precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries"
+          title: Country
+          type: string
+        custom_headers:
+          additionalProperties:
+            type: string
+          description: Additional HTTP headers for the target request.
+          title: Custom Headers
+          type: object
+        screenshot:
+          default: false
+          description: "Capture a full-page PNG screenshot. Default: false."
+          title: Screenshot
+          type: boolean
+        video:
+          default: false
+          description: "Record browser session as animated GIF. No extra charge. Default:\
+            \ false."
+          title: Video
+          type: boolean
+        anti_bot:
+          default: false
+          description: "Attempt anti-bot bypass when blocking detected. Default: false."
+          title: Anti Bot
+          type: boolean
+        escalate:
+          default: false
+          description: "Allow auto-escalation to stronger engines. Default: false."
+          title: Escalate
+          type: boolean
+        max_cost:
+          description: Maximum credits budget for this request.
+          format: int64
+          title: Max Cost
+          type: integer
+        ai_extract:
+          default: false
+          description: "Run AI extraction on scraped content. Default: false."
+          title: Ai Extract
+          type: boolean
+        ai_prompt:
+          description: Natural language instruction for AI extraction.
+          title: Ai Prompt
+          type: string
+      required:
+      - url
+      title: WebScrapeRequest
       type: object
     WebhookCreate:
       description: Configure webhook on a monitor.

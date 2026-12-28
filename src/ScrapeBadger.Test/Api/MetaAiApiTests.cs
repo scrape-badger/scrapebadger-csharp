@@ -80,6 +80,7 @@ namespace ScrapeBadger.Test.Api
         public void MetaAiAskMetaAiAQuestionPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //MetaAIAskRequest metaAIAskRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -87,7 +88,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.MetaAiAskMetaAiAQuestionPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.MetaAiAskMetaAiAQuestionPost(metaAIAskRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 

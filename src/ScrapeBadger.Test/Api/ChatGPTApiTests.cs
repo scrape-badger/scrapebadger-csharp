@@ -82,6 +82,7 @@ namespace ScrapeBadger.Test.Api
         public void ChatgptAskChatgptAQuestionPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //ChatGPTAskRequest chatGPTAskRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -89,7 +90,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.ChatgptAskChatgptAQuestionPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.ChatgptAskChatgptAQuestionPost(chatGPTAskRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -166,6 +167,7 @@ namespace ScrapeBadger.Test.Api
         public void ChatgptMeasureABrandSVisibilityInAChatgptAnswerPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //ChatGPTBrandVisibilityRequest chatGPTBrandVisibilityRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -173,7 +175,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.ChatgptMeasureABrandSVisibilityInAChatgptAnswerPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.ChatgptMeasureABrandSVisibilityInAChatgptAnswerPost(chatGPTBrandVisibilityRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
     }

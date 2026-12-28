@@ -82,6 +82,7 @@ namespace ScrapeBadger.Test.Api
         public void CopilotAskCopilotAQuestionPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //CopilotAskRequest copilotAskRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -89,7 +90,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.CopilotAskCopilotAQuestionPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.CopilotAskCopilotAQuestionPost(copilotAskRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -166,6 +167,7 @@ namespace ScrapeBadger.Test.Api
         public void CopilotMeasureABrandSVisibilityInACopilotAnswerPostTest()
         {
             // TODO uncomment below to test the method and replace null with proper value
+            //CopilotBrandVisibilityRequest copilotBrandVisibilityRequest = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -173,7 +175,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.CopilotMeasureABrandSVisibilityInACopilotAnswerPost(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.CopilotMeasureABrandSVisibilityInACopilotAnswerPost(copilotBrandVisibilityRequest, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
     }
