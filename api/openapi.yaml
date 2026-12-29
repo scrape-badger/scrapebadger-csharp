@@ -120606,6 +120606,7 @@ components:
       example:
         mode: none
         host: host
+        rendering: ""
         preset: ""
         requests: 6
         locked:
@@ -120641,6 +120642,12 @@ components:
           allOf:
           - $ref: '#/components/schemas/WebPresetSettings'
           description: "The recommended settings, or null when there is no preset."
+          nullable: true
+        rendering:
+          allOf:
+          - $ref: '#/components/schemas/WebPresetSettings'
+          description: "What a request that renders runs on instead, on a host whose\
+            \ preset is a plain request; null when nothing special is known."
           nullable: true
         success_rate:
           description: "Share of recent requests with this preset that returned the\

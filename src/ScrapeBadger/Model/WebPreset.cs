@@ -108,9 +108,10 @@ namespace ScrapeBadger.Model
         /// <param name="mode">none: no preset. recommended: your own parameters win over it. enforced: the settings in locked always apply. (required).</param>
         /// <param name="locked">The groups of settings a request cannot change on this host. (required).</param>
         /// <param name="preset">The recommended settings, or null when there is no preset. (required).</param>
+        /// <param name="rendering">What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known..</param>
         /// <param name="successRate">Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few. (required).</param>
         /// <param name="requests">How many recent requests success_rate is over; 0 when it is null. (required).</param>
-        public WebPreset(string host = default(string), ModeEnum mode = default(ModeEnum), List<LockedEnum> locked = default(List<LockedEnum>), WebPresetSettings preset = default(WebPresetSettings), double? successRate = default(double?), long requests = default(long))
+        public WebPreset(string host = default(string), ModeEnum mode = default(ModeEnum), List<LockedEnum> locked = default(List<LockedEnum>), WebPresetSettings preset = default(WebPresetSettings), WebPresetSettings rendering = default(WebPresetSettings), double? successRate = default(double?), long requests = default(long))
         {
             // to ensure "host" is required (not null)
             if (host == null)
@@ -138,6 +139,7 @@ namespace ScrapeBadger.Model
             }
             this.SuccessRate = successRate;
             this.Requests = requests;
+            this.Rendering = rendering;
         }
 
         /// <summary>
@@ -160,6 +162,13 @@ namespace ScrapeBadger.Model
         /// <value>The recommended settings, or null when there is no preset.</value>
         [DataMember(Name = "preset", IsRequired = true, EmitDefaultValue = true)]
         public WebPresetSettings Preset { get; set; }
+
+        /// <summary>
+        /// What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.
+        /// </summary>
+        /// <value>What a request that renders runs on instead, on a host whose preset is a plain request; null when nothing special is known.</value>
+        [DataMember(Name = "rendering", EmitDefaultValue = true)]
+        public WebPresetSettings Rendering { get; set; }
 
         /// <summary>
         /// Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few.
@@ -187,6 +196,7 @@ namespace ScrapeBadger.Model
             sb.Append("  Mode: ").Append(Mode).Append("\n");
             sb.Append("  Locked: ").Append(Locked).Append("\n");
             sb.Append("  Preset: ").Append(Preset).Append("\n");
+            sb.Append("  Rendering: ").Append(Rendering).Append("\n");
             sb.Append("  SuccessRate: ").Append(SuccessRate).Append("\n");
             sb.Append("  Requests: ").Append(Requests).Append("\n");
             sb.Append("}\n");

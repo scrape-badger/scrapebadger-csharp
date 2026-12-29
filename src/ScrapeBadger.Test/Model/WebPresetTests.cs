@@ -91,6 +91,15 @@ namespace ScrapeBadger.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Rendering'
+        /// </summary>
+        [Fact]
+        public void RenderingTest()
+        {
+            // TODO unit test for the property 'Rendering'
+        }
+
+        /// <summary>
         /// Test the property 'SuccessRate'
         /// </summary>
         [Fact]
