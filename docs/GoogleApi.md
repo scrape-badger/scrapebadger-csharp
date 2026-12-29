@@ -2713,7 +2713,7 @@ catch (ApiException e)
 
 <a id="googlegooglewebsearch"></a>
 # **GoogleGoogleWebSearch**
-> Object GoogleGoogleWebSearch (string q, string gl = null, string hl = null, long? num = null, long? start = null, string domain = null, string device = null, string userAgent = null, bool? requireResolvedLinks = null, string output = null, string location = null, string lr = null, string tbs = null, string safe = null, string uule = null, long? filter = null, long? nfpr = null, string cr = null, string ludocid = null, string lsig = null, string kgmid = null, string si = null, string ibp = null, string uds = null, bool? aiOverview = null, string mode = null, string expandRelatedQuestions = null, string oq = null, string sourceid = null, string ie = null, string googleDomain = null, double? lat = null, double? lon = null, double? radius = null, string colorScheme = null, string tbm = null, string udm = null, bool? noCache = null, string asDt = null, string asEpq = null, string asEq = null, string asLq = null, string asNlo = null, string asNhi = null, string asOq = null, string asQ = null, string asQdr = null, string asRq = null, string asSitesearch = null, long? pages = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, long? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
+> Object GoogleGoogleWebSearch (string q, string gl = null, string hl = null, long? num = null, long? start = null, string domain = null, string device = null, string userAgent = null, bool? requireResolvedLinks = null, string output = null, string location = null, string lr = null, string tbs = null, string safe = null, string uule = null, long? filter = null, long? nfpr = null, string cr = null, string ludocid = null, string lsig = null, string kgmid = null, string si = null, string ibp = null, string uds = null, bool? aiOverview = null, bool? includeAds = null, string mode = null, string expandRelatedQuestions = null, string oq = null, string sourceid = null, string ie = null, string googleDomain = null, double? lat = null, double? lon = null, double? radius = null, string colorScheme = null, string tbm = null, string udm = null, bool? noCache = null, string asDt = null, string asEpq = null, string asEq = null, string asLq = null, string asNlo = null, string asNhi = null, string asOq = null, string asQ = null, string asQdr = null, string asRq = null, string asSitesearch = null, long? pages = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, long? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
 
 Google web search
 
@@ -2770,6 +2770,7 @@ namespace Example
             var ibp = "ibp_example";  // string | Layout control (optional) 
             var uds = "uds_example";  // string | Google filter string (optional) 
             var aiOverview = false;  // bool? | Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. (optional)  (default to false)
+            var includeAds = false;  // bool? | When the results page has no text ads, read them from Google's ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. (optional)  (default to false)
             var mode = "full";  // string |  (optional)  (default to full)
             var expandRelatedQuestions = "expandRelatedQuestions_example";  // string | Open all People Also Ask answers (true) or the first N (0-99). (optional) 
             var oq = "oq_example";  // string | Original query sent to Google. Defaults to q; an empty string omits it. (optional) 
@@ -2806,7 +2807,7 @@ namespace Example
             try
             {
                 // Google web search
-                Object result = apiInstance.GoogleGoogleWebSearch(q, gl, hl, num, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, pages, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+                Object result = apiInstance.GoogleGoogleWebSearch(q, gl, hl, num, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, includeAds, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, pages, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -2827,7 +2828,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Google web search
-    ApiResponse<Object> response = apiInstance.GoogleGoogleWebSearchWithHttpInfo(q, gl, hl, num, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, pages, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+    ApiResponse<Object> response = apiInstance.GoogleGoogleWebSearchWithHttpInfo(q, gl, hl, num, start, domain, device, userAgent, requireResolvedLinks, output, location, lr, tbs, safe, uule, filter, nfpr, cr, ludocid, lsig, kgmid, si, ibp, uds, aiOverview, includeAds, mode, expandRelatedQuestions, oq, sourceid, ie, googleDomain, lat, lon, radius, colorScheme, tbm, udm, noCache, asDt, asEpq, asEq, asLq, asNlo, asNhi, asOq, asQ, asQdr, asRq, asSitesearch, pages, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -2869,6 +2870,7 @@ catch (ApiException e)
 | **ibp** | **string** | Layout control | [optional]  |
 | **uds** | **string** | Google filter string | [optional]  |
 | **aiOverview** | **bool?** | Chase deferred AI Overview page_token with a follow-up fetch and merge the result. Adds ~1s when the SERP defers the overview; the request price is unchanged. | [optional] [default to false] |
+| **includeAds** | **bool?** | When the results page has no text ads, read them from Google&#39;s ad preview for the same search, country and location. search_metadata.ads_status says present, absent (Google sent the preview and it had no ads) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page of JSON results only. | [optional] [default to false] |
 | **mode** | **string** |  | [optional] [default to full] |
 | **expandRelatedQuestions** | **string** | Open all People Also Ask answers (true) or the first N (0-99). | [optional]  |
 | **oq** | **string** | Original query sent to Google. Defaults to q; an empty string omits it. | [optional]  |

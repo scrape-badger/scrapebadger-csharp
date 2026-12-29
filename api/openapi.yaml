@@ -41066,6 +41066,25 @@ paths:
           title: Ai Overview
           type: boolean
         style: form
+      - description: "When the results page has no text ads, read them from Google's\
+          \ ad preview for the same search, country and location. search_metadata.ads_status\
+          \ says present, absent (Google sent the preview and it had no ads) or unavailable\
+          \ (a retry may return them). Adds a few seconds when the preview is needed.\
+          \ First page of JSON results only."
+        explode: true
+        in: query
+        name: include_ads
+        required: false
+        schema:
+          default: false
+          description: "When the results page has no text ads, read them from Google's\
+            \ ad preview for the same search, country and location. search_metadata.ads_status\
+            \ says present, absent (Google sent the preview and it had no ads) or\
+            \ unavailable (a retry may return them). Adds a few seconds when the preview\
+            \ is needed. First page of JSON results only."
+          title: Include Ads
+          type: boolean
+        style: form
       - explode: true
         in: query
         name: mode
