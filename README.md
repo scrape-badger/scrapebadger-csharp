@@ -814,6 +814,7 @@ Class | Method | HTTP request | Description
 *WalmartApi* | [**WalmartWalmartScraperHealthCheckHead**](docs/WalmartApi.md#walmartwalmartscraperhealthcheckhead) | **HEAD** /v1/walmart/health | Walmart scraper health check
 *WebApi* | [**WebDetectAntiBotAndCaptchaSystems**](docs/WebApi.md#webdetectantibotandcaptchasystems) | **POST** /v1/web/detect | Detect anti-bot and CAPTCHA systems
 *WebApi* | [**WebExtractStructuredData**](docs/WebApi.md#webextractstructureddata) | **POST** /v1/web/extract | Extract structured data
+*WebApi* | [**WebGetAHostSPreset**](docs/WebApi.md#webgetahostspreset) | **GET** /v1/web/presets/{host} | Get a host's preset
 *WebApi* | [**WebPollAnAutoUnblockDiscoveryJob**](docs/WebApi.md#webpollanautounblockdiscoveryjob) | **GET** /v1/web/unblock/{job_id} | Poll an auto-unblock discovery job
 *WebApi* | [**WebScrapeAUrl**](docs/WebApi.md#webscrapeaurl) | **POST** /v1/web/scrape | Scrape a URL
 *WebApi* | [**WebTakeAScreenshot**](docs/WebApi.md#webtakeascreenshot) | **POST** /v1/web/screenshot | Take a screenshot
@@ -1063,6 +1064,8 @@ Class | Method | HTTP request | Description
  - [Model.VintedUserProfile](docs/VintedUserProfile.md)
  - [Model.VintedUserSummary](docs/VintedUserSummary.md)
  - [Model.WebDetectRequest](docs/WebDetectRequest.md)
+ - [Model.WebPreset](docs/WebPreset.md)
+ - [Model.WebPresetSettings](docs/WebPresetSettings.md)
  - [Model.WebScrapeRequest](docs/WebScrapeRequest.md)
  - [Model.WebhookCreate](docs/WebhookCreate.md)
  - [Model.WebhookDeliveries](docs/WebhookDeliveries.md)

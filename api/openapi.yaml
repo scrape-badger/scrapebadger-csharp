@@ -97702,20 +97702,61 @@ paths:
       summary: Web scraper health check
       tags:
       - Web
+  /v1/web/presets/{host}:
+    get:
+      description: |-
+        The engine, proxy tier and country we recommend for a host, what a request with
+        them costs, and which settings are enforced there. Free: it fetches nothing.
+
+        A host without a preset answers 200 with ``mode: none``.
+      operationId: web_get_a_host_s_preset
+      parameters:
+      - description: "Hostname, e.g. www.example.com."
+        explode: false
+        in: path
+        name: host
+        required: true
+        schema:
+          title: Host
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebPreset'
+          description: Successful Response
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      security:
+      - ApiKeyAuth: []
+      summary: Get a host's preset
+      tags:
+      - Web
   /v1/web/scrape:
     post:
       description: |-
         Scrape a URL and return its content.
 
-        Callers pick their own request parameters (engine, proxy tier, country, JS
-        rendering, …). When a host has a per-origin override, its access settings
-        (engine chain, proxy tier/type/country, warm-up, injected headers) are used
-        instead of the caller's, and the response's ``X-Proxy-Tier-Effective`` header
-        names the tier billed; output settings (``render_js``, ``wait_for``,
-        ``js_scenario``, ``format``, …) stay the caller's. A blocked target returns
+        Some hosts have a preset: the engine, proxy tier and country that work best
+        there. A parameter you set yourself wins over a recommended preset; an
+        enforced preset always applies. ``preset`` in the request changes this
+        (``auto`` | ``prefer`` | ``off``), and ``preset`` in the response says what
+        was used, which of your parameters were ignored, and what we recommend. With
+        ``raw_content`` the same is in the ``X-Preset-*`` headers.
+
+        The URL is fetched as you send it. ``requested_url``, ``initial_status_code``
+        and ``redirects`` report the redirects that were followed.
+
+        A blocked target returns
         422 ``blocking_page_detected`` at once, with ``block_kind``, ``vendor`` and,
         for a CAPTCHA wall, the gating ``captcha``. Repeated blocks on a host with
-        no override start a background search for a working configuration, reported
+        no preset start a background search for a working configuration, reported
         as ``unblock`` / ``X-Unblock`` (``discovering`` | ``cooldown`` | ``none``);
         once found it applies to later requests automatically.
 
@@ -120560,24 +120601,132 @@ components:
       - url
       title: WebDetectRequest
       type: object
+    WebPreset:
+      description: A host's preset.
+      example:
+        mode: none
+        host: host
+        preset: ""
+        requests: 6
+        locked:
+        - engine
+        - engine
+        success_rate: 0.8008281904610115
+      properties:
+        host:
+          description: The host the preset is for.
+          title: Host
+          type: string
+        mode:
+          description: "none: no preset. recommended: your own parameters win over\
+            \ it. enforced: the settings in locked always apply."
+          enum:
+          - none
+          - recommended
+          - enforced
+          title: Mode
+          type: string
+        locked:
+          description: The groups of settings a request cannot change on this host.
+          items:
+            enum:
+            - engine
+            - proxy
+            - country
+            - headers
+            type: string
+          title: Locked
+          type: array
+        preset:
+          allOf:
+          - $ref: '#/components/schemas/WebPresetSettings'
+          description: "The recommended settings, or null when there is no preset."
+          nullable: true
+        success_rate:
+          description: "Share of recent requests with this preset that returned the\
+            \ page (0 to 1), or null when there were too few."
+          format: double
+          nullable: true
+          title: Success Rate
+          type: number
+        requests:
+          description: How many recent requests success_rate is over; 0 when it is
+            null.
+          format: int64
+          title: Requests
+          type: integer
+      required:
+      - host
+      - locked
+      - mode
+      - preset
+      - requests
+      - success_rate
+      title: WebPreset
+      type: object
+    WebPresetSettings:
+      description: The settings recommended for a host.
+      properties:
+        engine:
+          description: http is a plain request; browser renders the page.
+          enum:
+          - auto
+          - http
+          - browser
+          title: Engine
+          type: string
+        proxy_tier:
+          description: Proxy tier.
+          enum:
+          - simple
+          - premium
+          - ultra
+          title: Proxy Tier
+          type: string
+        country:
+          description: "ISO 3166-1 alpha-2 proxy country, or null when any works."
+          nullable: true
+          title: Country
+          type: string
+        anti_bot:
+          description: Whether anti-bot bypass is on.
+          title: Anti Bot
+          type: boolean
+        credits:
+          description: What a plain request with these settings usually costs.
+          format: int64
+          title: Credits
+          type: integer
+      required:
+      - anti_bot
+      - country
+      - credits
+      - engine
+      - proxy_tier
+      title: WebPresetSettings
+      type: object
     WebScrapeRequest:
       description: "What to scrape, and how."
       example:
         country: country
+        block_detection: true
         max_cost: 5
         proxy_tier: simple
         ai_prompt: ai_prompt
         wait_timeout: 0
         screenshot: false
         video: false
+        preset: auto
         ai_extract: false
         escalate: false
         retry_on_block: true
         anti_bot: false
         content_type: content_type
+        wait_until: commit
         engine: auto
         retry_count: 1
         wait_for: wait_for
+        follow_redirects: true
         js_scenario:
         - key: ""
         - key: ""
@@ -120660,7 +120809,7 @@ components:
           type: string
         render_js:
           default: false
-          description: "Force JavaScript rendering. Default: false."
+          description: "Render the page in a browser. Default: false."
           title: Render Js
           type: boolean
         wait_for:
@@ -120707,8 +120856,9 @@ components:
             \ accepted, with no allow-list. Targeting is country-level, not city-level.\
             \ If no exit is available in that country the scrape fails (HTTP 200,\
             \ success=false, error=fetch_failed) and is not billed; it never falls\
-            \ back to another country. A per-host override that pins a country takes\
-            \ precedence. Measured coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries"
+            \ back to another country. A host whose preset enforces a country keeps\
+            \ it; the response's preset.used.country is the country used. Measured\
+            \ coverage per proxy tier: https://docs.scrapebadger.com/web-scraping/proxy-countries"
           title: Country
           type: string
         custom_headers:
@@ -120751,6 +120901,48 @@ components:
         ai_prompt:
           description: Natural language instruction for AI extraction.
           title: Ai Prompt
+          type: string
+        wait_until:
+          description: "Browser rendering only (set render_js: true): the page event\
+            \ to wait for before reading the page. networkidle waits until the page\
+            \ has made no network request for 500 ms, for pages that load their content\
+            \ late; it is the slowest. Default: domcontentloaded."
+          enum:
+          - commit
+          - domcontentloaded
+          - load
+          - networkidle
+          title: Wait Until
+          type: string
+        follow_redirects:
+          default: true
+          description: "false returns the target's first answer (a 301 or 302 with\
+            \ its Location header) instead of following it. It is always an HTTP fetch,\
+            \ so it cannot be combined with render_js or other browser options. Default:\
+            \ true."
+          title: Follow Redirects
+          type: boolean
+        block_detection:
+          default: true
+          description: "false returns whatever the target answered, including a page\
+            \ that looks blocked or empty, as a normal billed result. Use it for a\
+            \ site whose real pages are mistaken for a block. Default: true."
+          title: Block Detection
+          type: boolean
+        preset:
+          default: auto
+          description: "How to use the host's preset, the settings we found to work\
+            \ best there (GET /v1/web/presets/{host} shows them). auto: parameters\
+            \ you set to something other than their default win, the preset fills\
+            \ in the rest. prefer: the preset wins over your engine, render_js, proxy_tier,\
+            \ country and headers. off: only your own parameters. On a host whose\
+            \ preset is enforced the enforced settings always apply; the response's\
+            \ preset.ignored lists the parameters that were not used. Default: auto."
+          enum:
+          - auto
+          - prefer
+          - "off"
+          title: Preset
           type: string
       required:
       - url

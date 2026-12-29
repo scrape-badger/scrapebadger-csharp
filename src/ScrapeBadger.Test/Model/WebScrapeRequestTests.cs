@@ -278,5 +278,41 @@ namespace ScrapeBadger.Test.Model
         {
             // TODO unit test for the property 'AiPrompt'
         }
+
+        /// <summary>
+        /// Test the property 'WaitUntil'
+        /// </summary>
+        [Fact]
+        public void WaitUntilTest()
+        {
+            // TODO unit test for the property 'WaitUntil'
+        }
+
+        /// <summary>
+        /// Test the property 'FollowRedirects'
+        /// </summary>
+        [Fact]
+        public void FollowRedirectsTest()
+        {
+            // TODO unit test for the property 'FollowRedirects'
+        }
+
+        /// <summary>
+        /// Test the property 'BlockDetection'
+        /// </summary>
+        [Fact]
+        public void BlockDetectionTest()
+        {
+            // TODO unit test for the property 'BlockDetection'
+        }
+
+        /// <summary>
+        /// Test the property 'Preset'
+        /// </summary>
+        [Fact]
+        public void PresetTest()
+        {
+            // TODO unit test for the property 'Preset'
+        }
     }
 }

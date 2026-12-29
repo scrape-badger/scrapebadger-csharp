@@ -229,6 +229,8 @@ docs/WallapopApi.md
 docs/WalmartApi.md
 docs/WebApi.md
 docs/WebDetectRequest.md
+docs/WebPreset.md
+docs/WebPresetSettings.md
 docs/WebScrapeRequest.md
 docs/WebhookCreate.md
 docs/WebhookDeliveries.md
@@ -486,6 +488,8 @@ src/ScrapeBadger.Test/Model/VintedStatusTests.cs
 src/ScrapeBadger.Test/Model/VintedUserProfileTests.cs
 src/ScrapeBadger.Test/Model/VintedUserSummaryTests.cs
 src/ScrapeBadger.Test/Model/WebDetectRequestTests.cs
+src/ScrapeBadger.Test/Model/WebPresetSettingsTests.cs
+src/ScrapeBadger.Test/Model/WebPresetTests.cs
 src/ScrapeBadger.Test/Model/WebScrapeRequestTests.cs
 src/ScrapeBadger.Test/Model/WebhookCreateTests.cs
 src/ScrapeBadger.Test/Model/WebhookDeliveriesTests.cs
@@ -756,6 +760,8 @@ src/ScrapeBadger/Model/VintedStatus.cs
 src/ScrapeBadger/Model/VintedUserProfile.cs
 src/ScrapeBadger/Model/VintedUserSummary.cs
 src/ScrapeBadger/Model/WebDetectRequest.cs
+src/ScrapeBadger/Model/WebPreset.cs
+src/ScrapeBadger/Model/WebPresetSettings.cs
 src/ScrapeBadger/Model/WebScrapeRequest.cs
 src/ScrapeBadger/Model/WebhookCreate.cs
 src/ScrapeBadger/Model/WebhookDeliveries.cs

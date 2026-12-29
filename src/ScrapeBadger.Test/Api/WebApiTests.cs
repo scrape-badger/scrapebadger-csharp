@@ -92,6 +92,18 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test WebGetAHostSPreset
+        /// </summary>
+        [Fact]
+        public void WebGetAHostSPresetTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string host = null;
+            //var response = instance.WebGetAHostSPreset(host);
+            //Assert.IsType<WebPreset>(response);
+        }
+
+        /// <summary>
         /// Test WebPollAnAutoUnblockDiscoveryJob
         /// </summary>
         [Fact]
