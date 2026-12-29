@@ -172,6 +172,25 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test TwitterGetAboutThisAccount
+        /// </summary>
+        [Fact]
+        public void TwitterGetAboutThisAccountTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string username = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetAboutThisAccount(username, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test TwitterGetArticleById
         /// </summary>
         [Fact]
@@ -229,6 +248,48 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test TwitterGetCommunityMembers
+        /// </summary>
+        [Fact]
+        public void TwitterGetCommunityMembersTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string communityId = null;
+            //long? count = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetCommunityMembers(communityId, count, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterGetCommunityModerators
+        /// </summary>
+        [Fact]
+        public void TwitterGetCommunityModeratorsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string communityId = null;
+            //long? count = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetCommunityModerators(communityId, count, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test TwitterGetCommunityNotes
         /// </summary>
         [Fact]
@@ -257,6 +318,7 @@ namespace ScrapeBadger.Test.Api
             //string communityId = null;
             //string tweetType = null;
             //string cursor = null;
+            //long? count = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -264,7 +326,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.TwitterGetCommunityTweets(communityId, tweetType, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.TwitterGetCommunityTweets(communityId, tweetType, cursor, count, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -292,6 +354,86 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test TwitterGetFollowerIds
+        /// </summary>
+        [Fact]
+        public void TwitterGetFollowerIdsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string username = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetFollowerIds(username, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterGetFollowingIds
+        /// </summary>
+        [Fact]
+        public void TwitterGetFollowingIdsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string username = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetFollowingIds(username, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterGetLatestFollowers
+        /// </summary>
+        [Fact]
+        public void TwitterGetLatestFollowersTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string username = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetLatestFollowers(username, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterGetLatestFollowing
+        /// </summary>
+        [Fact]
+        public void TwitterGetLatestFollowingTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string username = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetLatestFollowing(username, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test TwitterGetListDetails
         /// </summary>
         [Fact]
@@ -307,6 +449,46 @@ namespace ScrapeBadger.Test.Api
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TwitterGetListDetails(listId, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterGetListMembers
+        /// </summary>
+        [Fact]
+        public void TwitterGetListMembersTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string listId = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetListMembers(listId, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterGetListSubscribers
+        /// </summary>
+        [Fact]
+        public void TwitterGetListSubscribersTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string listId = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetListSubscribers(listId, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -397,6 +579,24 @@ namespace ScrapeBadger.Test.Api
             //string monitorId = null;
             //var response = instance.TwitterGetStreamMonitor(monitorId);
             //Assert.IsType<StreamMonitorResponse>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterGetTrendLocations
+        /// </summary>
+        [Fact]
+        public void TwitterGetTrendLocationsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetTrendLocations(prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
         }
 
         /// <summary>
@@ -585,6 +785,7 @@ namespace ScrapeBadger.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string userId = null;
             //string cursor = null;
+            //long? count = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -592,7 +793,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.TwitterGetUserArticles(userId, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.TwitterGetUserArticles(userId, cursor, count, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -675,6 +876,26 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test TwitterGetUserHighlights
+        /// </summary>
+        [Fact]
+        public void TwitterGetUserHighlightsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string userId = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetUserHighlights(userId, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test TwitterGetUserMentions
         /// </summary>
         [Fact]
@@ -732,6 +953,26 @@ namespace ScrapeBadger.Test.Api
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TwitterGetUserTweets(username, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterGetVerifiedFollowers
+        /// </summary>
+        [Fact]
+        public void TwitterGetVerifiedFollowersTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string userId = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterGetVerifiedFollowers(userId, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -851,6 +1092,7 @@ namespace ScrapeBadger.Test.Api
             //string listId = null;
             //string query = null;
             //string cursor = null;
+            //long? count = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -858,7 +1100,27 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.TwitterSearchListTweets(listId, query, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.TwitterSearchListTweets(listId, query, cursor, count, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterSearchLists
+        /// </summary>
+        [Fact]
+        public void TwitterSearchListsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterSearchLists(query, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -872,6 +1134,9 @@ namespace ScrapeBadger.Test.Api
             //string query = null;
             //double? lat = null;
             //double? varLong = null;
+            //string ip = null;
+            //string granularity = null;
+            //long? maxResults = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -879,7 +1144,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.TwitterSearchPlaces(query, lat, varLong, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.TwitterSearchPlaces(query, lat, varLong, ip, granularity, maxResults, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -902,6 +1167,28 @@ namespace ScrapeBadger.Test.Api
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.TwitterSearchTweetsAcrossCommunities(query, tweetType, count, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test TwitterSearchTweetsInACommunity
+        /// </summary>
+        [Fact]
+        public void TwitterSearchTweetsInACommunityTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string communityId = null;
+            //string query = null;
+            //long? count = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.TwitterSearchTweetsInACommunity(communityId, query, count, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 

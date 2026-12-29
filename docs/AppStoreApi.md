@@ -258,7 +258,7 @@ catch (ApiException e)
 
 <a id="appstoregetdeveloperapps"></a>
 # **AppStoreGetDeveloperApps**
-> Object AppStoreGetDeveloperApps (string artistId, string country = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, long? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
+> Object AppStoreGetDeveloperApps (string artistId, string country = null, long? limit = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, long? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
 
 Get developer apps
 
@@ -292,6 +292,7 @@ namespace Example
             var apiInstance = new AppStoreApi(httpClient, config, httpClientHandler);
             var artistId = "artistId_example";  // string | Numeric artistId (developer id)
             var country = "\"us\"";  // string |  (optional)  (default to "us")
+            var limit = 50L;  // long? | Most apps to return, 1-200. (optional)  (default to 50)
             var prefer = respond-async, wait=25;  // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional) 
             var xCallbackURL = "xCallbackURL_example";  // string | An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`. (optional) 
             var idempotencyKey = "idempotencyKey_example";  // string | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`. (optional) 
@@ -303,7 +304,7 @@ namespace Example
             try
             {
                 // Get developer apps
-                Object result = apiInstance.AppStoreGetDeveloperApps(artistId, country, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+                Object result = apiInstance.AppStoreGetDeveloperApps(artistId, country, limit, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -324,7 +325,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get developer apps
-    ApiResponse<Object> response = apiInstance.AppStoreGetDeveloperAppsWithHttpInfo(artistId, country, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+    ApiResponse<Object> response = apiInstance.AppStoreGetDeveloperAppsWithHttpInfo(artistId, country, limit, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -343,6 +344,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **artistId** | **string** | Numeric artistId (developer id) |  |
 | **country** | **string** |  | [optional] [default to &quot;us&quot;] |
+| **limit** | **long?** | Most apps to return, 1-200. | [optional] [default to 50] |
 | **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional]  |
 | **xCallbackURL** | **string** | An &#x60;https&#x60; URL that receives the signed &#x60;request.completed&#x60; webhook when the call finishes. Implies async: on its own (no &#x60;Prefer&#x60;, &#x60;async&#x60; or &#x60;async_wait&#x60;) the answer is an immediate &#x60;202&#x60;; with &#x60;Prefer: respond-async&#x60; or &#x60;async&#x3D;true&#x60; the call still waits 25 s unless a wait is given. Wins over &#x60;callback_url&#x60;. | [optional]  |
 | **idempotencyKey** | **string** | 1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call&#39;s current state (&#x60;Idempotent-Replayed: true&#x60;) without running or billing it again; on a different call it is &#x60;409 idempotency_key_reused&#x60;. Applies to async calls only; on a synchronous call it is ignored. Wins over &#x60;idempotency_key&#x60;. | [optional]  |
@@ -637,7 +639,7 @@ namespace Example
             var query = "query_example";  // string | Search term, e.g. 'chat'
             var country = "\"us\"";  // string | App Store country code (optional)  (default to "us")
             var entity = "\"software\"";  // string | software | iPadSoftware | macSoftware (optional)  (default to "software")
-            var limit = 25L;  // long? |  (optional)  (default to 25)
+            var limit = 50L;  // long? |  (optional)  (default to 50)
             var offset = 0L;  // long? |  (optional)  (default to 0)
             var lang = "lang_example";  // string | Language, e.g. 'en_us' (optional) 
             var prefer = respond-async, wait=25;  // string | `respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait. (optional) 
@@ -692,7 +694,7 @@ catch (ApiException e)
 | **query** | **string** | Search term, e.g. &#39;chat&#39; |  |
 | **country** | **string** | App Store country code | [optional] [default to &quot;us&quot;] |
 | **entity** | **string** | software | iPadSoftware | macSoftware | [optional] [default to &quot;software&quot;] |
-| **limit** | **long?** |  | [optional] [default to 25] |
+| **limit** | **long?** |  | [optional] [default to 50] |
 | **offset** | **long?** |  | [optional] [default to 0] |
 | **lang** | **string** | Language, e.g. &#39;en_us&#39; | [optional]  |
 | **prefer** | **string** | &#x60;respond-async[, wait&#x3D;N]&#x60; (RFC 7240): run the call async. If it has not finished after &#x60;wait&#x60; seconds (0-120, default 25) the answer is &#x60;202&#x60; with a &#x60;request_id&#x60;; poll &#x60;GET /v1/requests/{request_id}&#x60;. Its &#x60;wait&#x3D;&#x60; wins over &#x60;async_wait&#x60;; without one, &#x60;async_wait&#x60; sets the wait. | [optional]  |
