@@ -5475,7 +5475,7 @@ catch (ApiException e)
 
 <a id="googlesearchproducts"></a>
 # **GoogleSearchProducts**
-> Object GoogleSearchProducts (string q, string gl = null, long? minPrice = null, long? maxPrice = null, string sortBy = null, string hl = null, string domain = null, string lr = null, long? page = null, long? start = null, bool? freeShipping = null, bool? onSale = null, string safe = null, long? nfpr = null, string tbs = null, string shoprs = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, long? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
+> Object GoogleSearchProducts (string q, string gl = null, long? minPrice = null, long? maxPrice = null, string sortBy = null, string hl = null, string domain = null, string lr = null, long? page = null, long? start = null, bool? freeShipping = null, bool? onSale = null, bool? includeAds = null, string safe = null, long? nfpr = null, string tbs = null, string shoprs = null, string prefer = null, string xCallbackURL = null, string idempotencyKey = null, bool? async = null, long? asyncWait = null, string callbackUrl = null, string idempotencyKey2 = null)
 
 Search products
 
@@ -5517,6 +5517,7 @@ namespace Example
             var start = 789L;  // long? | Number of results to skip. (optional) 
             var freeShipping = false;  // bool? | Only products with free shipping. (optional)  (default to false)
             var onSale = false;  // bool? | Only products on sale. (optional)  (default to false)
+            var includeAds = false;  // bool? | When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional)  (default to false)
             var safe = "\"off\"";  // string | SafeSearch: `active` or `off`. (optional)  (default to "off")
             var nfpr = 0L;  // long? | `1` turns off results for a corrected spelling. (optional)  (default to 0)
             var tbs = "tbs_example";  // string | Google's own advanced filter string. (optional) 
@@ -5532,7 +5533,7 @@ namespace Example
             try
             {
                 // Search products
-                Object result = apiInstance.GoogleSearchProducts(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+                Object result = apiInstance.GoogleSearchProducts(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, includeAds, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -5553,7 +5554,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Search products
-    ApiResponse<Object> response = apiInstance.GoogleSearchProductsWithHttpInfo(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+    ApiResponse<Object> response = apiInstance.GoogleSearchProductsWithHttpInfo(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, includeAds, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -5582,6 +5583,7 @@ catch (ApiException e)
 | **start** | **long?** | Number of results to skip. | [optional]  |
 | **freeShipping** | **bool?** | Only products with free shipping. | [optional] [default to false] |
 | **onSale** | **bool?** | Only products on sale. | [optional] [default to false] |
+| **includeAds** | **bool?** | When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. | [optional] [default to false] |
 | **safe** | **string** | SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. | [optional] [default to &quot;off&quot;] |
 | **nfpr** | **long?** | &#x60;1&#x60; turns off results for a corrected spelling. | [optional] [default to 0] |
 | **tbs** | **string** | Google&#39;s own advanced filter string. | [optional]  |

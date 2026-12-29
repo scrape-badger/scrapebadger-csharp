@@ -2060,6 +2060,7 @@ namespace ScrapeBadger.Api
         /// <param name="start">Number of results to skip. (optional)</param>
         /// <param name="freeShipping">Only products with free shipping. (optional, default to false)</param>
         /// <param name="onSale">Only products on sale. (optional, default to false)</param>
+        /// <param name="includeAds">When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)</param>
         /// <param name="safe">SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to &quot;off&quot;)</param>
         /// <param name="nfpr">&#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)</param>
         /// <param name="tbs">Google&#39;s own advanced filter string. (optional)</param>
@@ -2072,7 +2073,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        Object GoogleSearchProducts(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        Object GoogleSearchProducts(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), bool? includeAds = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
 
         /// <summary>
         /// Search products
@@ -2093,6 +2094,7 @@ namespace ScrapeBadger.Api
         /// <param name="start">Number of results to skip. (optional)</param>
         /// <param name="freeShipping">Only products with free shipping. (optional, default to false)</param>
         /// <param name="onSale">Only products on sale. (optional, default to false)</param>
+        /// <param name="includeAds">When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)</param>
         /// <param name="safe">SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to &quot;off&quot;)</param>
         /// <param name="nfpr">&#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)</param>
         /// <param name="tbs">Google&#39;s own advanced filter string. (optional)</param>
@@ -2105,7 +2107,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> GoogleSearchProductsWithHttpInfo(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
+        ApiResponse<Object> GoogleSearchProductsWithHttpInfo(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), bool? includeAds = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string));
         /// <summary>
         /// Search Scholar author profiles
         /// </summary>
@@ -4463,6 +4465,7 @@ namespace ScrapeBadger.Api
         /// <param name="start">Number of results to skip. (optional)</param>
         /// <param name="freeShipping">Only products with free shipping. (optional, default to false)</param>
         /// <param name="onSale">Only products on sale. (optional, default to false)</param>
+        /// <param name="includeAds">When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)</param>
         /// <param name="safe">SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to &quot;off&quot;)</param>
         /// <param name="nfpr">&#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)</param>
         /// <param name="tbs">Google&#39;s own advanced filter string. (optional)</param>
@@ -4476,7 +4479,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> GoogleSearchProductsAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<Object> GoogleSearchProductsAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), bool? includeAds = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
 
         /// <summary>
         /// Search products
@@ -4497,6 +4500,7 @@ namespace ScrapeBadger.Api
         /// <param name="start">Number of results to skip. (optional)</param>
         /// <param name="freeShipping">Only products with free shipping. (optional, default to false)</param>
         /// <param name="onSale">Only products on sale. (optional, default to false)</param>
+        /// <param name="includeAds">When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)</param>
         /// <param name="safe">SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to &quot;off&quot;)</param>
         /// <param name="nfpr">&#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)</param>
         /// <param name="tbs">Google&#39;s own advanced filter string. (optional)</param>
@@ -4510,7 +4514,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchProductsWithHttpInfoAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<Object>> GoogleSearchProductsWithHttpInfoAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), bool? includeAds = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken));
         /// <summary>
         /// Search Scholar author profiles
         /// </summary>
@@ -17219,6 +17223,7 @@ namespace ScrapeBadger.Api
         /// <param name="start">Number of results to skip. (optional)</param>
         /// <param name="freeShipping">Only products with free shipping. (optional, default to false)</param>
         /// <param name="onSale">Only products on sale. (optional, default to false)</param>
+        /// <param name="includeAds">When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)</param>
         /// <param name="safe">SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to &quot;off&quot;)</param>
         /// <param name="nfpr">&#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)</param>
         /// <param name="tbs">Google&#39;s own advanced filter string. (optional)</param>
@@ -17231,9 +17236,9 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>Object</returns>
-        public Object GoogleSearchProducts(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public Object GoogleSearchProducts(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), bool? includeAds = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchProductsWithHttpInfo(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = GoogleSearchProductsWithHttpInfo(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, includeAds, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             return localVarResponse.Data;
         }
 
@@ -17253,6 +17258,7 @@ namespace ScrapeBadger.Api
         /// <param name="start">Number of results to skip. (optional)</param>
         /// <param name="freeShipping">Only products with free shipping. (optional, default to false)</param>
         /// <param name="onSale">Only products on sale. (optional, default to false)</param>
+        /// <param name="includeAds">When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)</param>
         /// <param name="safe">SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to &quot;off&quot;)</param>
         /// <param name="nfpr">&#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)</param>
         /// <param name="tbs">Google&#39;s own advanced filter string. (optional)</param>
@@ -17265,7 +17271,7 @@ namespace ScrapeBadger.Api
         /// <param name="callbackUrl">Query form of &#x60;X-Callback-URL&#x60; (URL-encode it). Implies async; on its own the answer is an immediate &#x60;202&#x60; (wait 0). Not sent to the scraper. (optional)</param>
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchProductsWithHttpInfo(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
+        public ScrapeBadger.Client.ApiResponse<Object> GoogleSearchProductsWithHttpInfo(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), bool? includeAds = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -17331,6 +17337,10 @@ namespace ScrapeBadger.Api
             if (onSale != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "on_sale", onSale));
+            }
+            if (includeAds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "include_ads", includeAds));
             }
             if (safe != null)
             {
@@ -17411,6 +17421,7 @@ namespace ScrapeBadger.Api
         /// <param name="start">Number of results to skip. (optional)</param>
         /// <param name="freeShipping">Only products with free shipping. (optional, default to false)</param>
         /// <param name="onSale">Only products on sale. (optional, default to false)</param>
+        /// <param name="includeAds">When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)</param>
         /// <param name="safe">SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to &quot;off&quot;)</param>
         /// <param name="nfpr">&#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)</param>
         /// <param name="tbs">Google&#39;s own advanced filter string. (optional)</param>
@@ -17424,9 +17435,9 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> GoogleSearchProductsAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<Object> GoogleSearchProductsAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), bool? includeAds = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
-            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchProductsWithHttpInfoAsync(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
+            ScrapeBadger.Client.ApiResponse<Object> localVarResponse = await GoogleSearchProductsWithHttpInfoAsync(q, gl, minPrice, maxPrice, sortBy, hl, domain, lr, page, start, freeShipping, onSale, includeAds, safe, nfpr, tbs, shoprs, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -17446,6 +17457,7 @@ namespace ScrapeBadger.Api
         /// <param name="start">Number of results to skip. (optional)</param>
         /// <param name="freeShipping">Only products with free shipping. (optional, default to false)</param>
         /// <param name="onSale">Only products on sale. (optional, default to false)</param>
+        /// <param name="includeAds">When the results page has no sponsored products, read them from Google&#39;s ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only. (optional, default to false)</param>
         /// <param name="safe">SafeSearch: &#x60;active&#x60; or &#x60;off&#x60;. (optional, default to &quot;off&quot;)</param>
         /// <param name="nfpr">&#x60;1&#x60; turns off results for a corrected spelling. (optional, default to 0)</param>
         /// <param name="tbs">Google&#39;s own advanced filter string. (optional)</param>
@@ -17459,7 +17471,7 @@ namespace ScrapeBadger.Api
         /// <param name="idempotencyKey2">Query form of &#x60;Idempotency-Key&#x60;. Not sent to the scraper. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchProductsWithHttpInfoAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
+        public async System.Threading.Tasks.Task<ScrapeBadger.Client.ApiResponse<Object>> GoogleSearchProductsWithHttpInfoAsync(string q, string gl = default(string), long? minPrice = default(long?), long? maxPrice = default(long?), string sortBy = default(string), string hl = default(string), string domain = default(string), string lr = default(string), long? page = default(long?), long? start = default(long?), bool? freeShipping = default(bool?), bool? onSale = default(bool?), bool? includeAds = default(bool?), string safe = default(string), long? nfpr = default(long?), string tbs = default(string), string shoprs = default(string), string prefer = default(string), string xCallbackURL = default(string), string idempotencyKey = default(string), bool? async = default(bool?), long? asyncWait = default(long?), string callbackUrl = default(string), string idempotencyKey2 = default(string), System.Threading.CancellationToken cancellationToken = default(global::System.Threading.CancellationToken))
         {
             // verify the required parameter 'q' is set
             if (q == null)
@@ -17527,6 +17539,10 @@ namespace ScrapeBadger.Api
             if (onSale != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "on_sale", onSale));
+            }
+            if (includeAds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ScrapeBadger.Client.ClientUtils.ParameterToMultiMap("", "include_ads", includeAds));
             }
             if (safe != null)
             {
