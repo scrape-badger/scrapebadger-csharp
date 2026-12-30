@@ -427,6 +427,7 @@ namespace ScrapeBadger.Test.Api
             //bool? product = null;
             //bool? visualMatches = null;
             //bool? exactMatches = null;
+            //bool? imageOnlyFallback = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -434,7 +435,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.GoogleGoogleLensVisualSearch(url, query, country, language, gl, hl, product, visualMatches, exactMatches, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.GoogleGoogleLensVisualSearch(url, query, country, language, gl, hl, product, visualMatches, exactMatches, imageOnlyFallback, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 

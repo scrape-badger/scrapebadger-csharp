@@ -36636,6 +36636,10 @@ paths:
         be applied — including an exact-match lookup that came back empty — is
         named in the ``warnings`` array rather than silently dropped.
 
+        ``image_only_fallback=true`` is for texts Google does not answer, whatever
+        the image: the matches for the image alone come back instead of an error,
+        with ``query_applied: false`` and a warning.
+
         When Google has no matches for an image — it filters explicit images and
         matches removed under DMCA — the response is ``404`` with
         ``error: lens_no_visual_matches``. That is Google's final answer for the
@@ -36741,6 +36745,23 @@ paths:
             \ Available for most images (8/10 in sampling); falls back to the full\
             \ grid otherwise, saying so in warnings"
           title: Exact Matches
+          type: boolean
+        style: form
+      - description: "When Google does not answer the image together with `query`,\
+          \ return the matches for the image alone instead of an error, after about\
+          \ 15 seconds. `query_applied` in the response says whether the text was\
+          \ used, and `warnings` says when it was not. No effect without `query`."
+        explode: true
+        in: query
+        name: image_only_fallback
+        required: false
+        schema:
+          default: false
+          description: "When Google does not answer the image together with `query`,\
+            \ return the matches for the image alone instead of an error, after about\
+            \ 15 seconds. `query_applied` in the response says whether the text was\
+            \ used, and `warnings` says when it was not. No effect without `query`."
+          title: Image Only Fallback
           type: boolean
         style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
