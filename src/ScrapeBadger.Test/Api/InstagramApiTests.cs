@@ -131,6 +131,28 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test InstagramGetCommentReplies
+        /// </summary>
+        [Fact]
+        public void InstagramGetCommentRepliesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string code = null;
+            //string commentId = null;
+            //long? amount = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramGetCommentReplies(code, commentId, amount, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test InstagramGetComments
         /// </summary>
         [Fact]
@@ -214,6 +236,25 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test InstagramGetHighlight
+        /// </summary>
+        [Fact]
+        public void InstagramGetHighlightTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string highlightPk = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramGetHighlight(highlightPk, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test InstagramGetHighlights
         /// </summary>
         [Fact]
@@ -271,6 +312,44 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test InstagramGetOembed
+        /// </summary>
+        [Fact]
+        public void InstagramGetOembedTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string code = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramGetOembed(code, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramGetPinnedPosts
+        /// </summary>
+        [Fact]
+        public void InstagramGetPinnedPostsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string username = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramGetPinnedPosts(username, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test InstagramGetPostReelDetail
         /// </summary>
         [Fact]
@@ -305,6 +384,25 @@ namespace ScrapeBadger.Test.Api
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.InstagramGetProfile(username, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramGetStory
+        /// </summary>
+        [Fact]
+        public void InstagramGetStoryTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string storyPk = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramGetStory(storyPk, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -372,6 +470,47 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test InstagramGetUserVideos
+        /// </summary>
+        [Fact]
+        public void InstagramGetUserVideosTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string username = null;
+            //long? amount = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramGetUserVideos(username, amount, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramHashtagReels
+        /// </summary>
+        [Fact]
+        public void InstagramHashtagReelsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string tag = null;
+            //long? amount = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramHashtagReels(tag, amount, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test InstagramHealth
         /// </summary>
         [Fact]
@@ -390,6 +529,26 @@ namespace ScrapeBadger.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //var response = instance.InstagramHealthHead();
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramMediaUsingAnAudioTrack
+        /// </summary>
+        [Fact]
+        public void InstagramMediaUsingAnAudioTrackTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string audioId = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramMediaUsingAnAudioTrack(audioId, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -415,6 +574,27 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test InstagramRecentLocationPosts
+        /// </summary>
+        [Fact]
+        public void InstagramRecentLocationPostsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //long locationPk = null;
+            //long? amount = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramRecentLocationPosts(locationPk, amount, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test InstagramRelatedProfiles
         /// </summary>
         [Fact]
@@ -434,6 +614,26 @@ namespace ScrapeBadger.Test.Api
         }
 
         /// <summary>
+        /// Test InstagramSearchFollowers
+        /// </summary>
+        [Fact]
+        public void InstagramSearchFollowersTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string username = null;
+            //string query = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramSearchFollowers(username, query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
         /// Test InstagramSearchHashtags
         /// </summary>
         [Fact]
@@ -449,6 +649,84 @@ namespace ScrapeBadger.Test.Api
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.InstagramSearchHashtags(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramSearchLocations
+        /// </summary>
+        [Fact]
+        public void InstagramSearchLocationsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //double lat = null;
+            //double lng = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramSearchLocations(lat, lng, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramSearchMusic
+        /// </summary>
+        [Fact]
+        public void InstagramSearchMusicTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramSearchMusic(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramSearchReels
+        /// </summary>
+        [Fact]
+        public void InstagramSearchReelsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramSearchReels(query, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramSearchSuggestions
+        /// </summary>
+        [Fact]
+        public void InstagramSearchSuggestionsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string query = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramSearchSuggestions(query, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 
@@ -490,6 +768,46 @@ namespace ScrapeBadger.Test.Api
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
             //var response = instance.InstagramTopHashtagPosts(tag, amount, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramTopLocationPosts
+        /// </summary>
+        [Fact]
+        public void InstagramTopLocationPostsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //long locationPk = null;
+            //long? amount = null;
+            //string cursor = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramTopLocationPosts(locationPk, amount, cursor, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //Assert.IsType<Object>(response);
+        }
+
+        /// <summary>
+        /// Test InstagramTrendingAudio
+        /// </summary>
+        [Fact]
+        public void InstagramTrendingAudioTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string product = null;
+            //string prefer = null;
+            //string xCallbackURL = null;
+            //string idempotencyKey = null;
+            //bool? async = null;
+            //long? asyncWait = null;
+            //string callbackUrl = null;
+            //string idempotencyKey2 = null;
+            //var response = instance.InstagramTrendingAudio(product, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
     }
