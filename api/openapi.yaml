@@ -35363,7 +35363,10 @@ paths:
         style: form
       - description: "Multi-city trips only (`trip_type=multi_city`): a JSON array\
           \ of 2-5 flights, each `{\"departure_id\",\"arrival_id\",\"date\"}`. `departure_id`,\
-          \ `arrival_id` and `outbound_date` are then ignored."
+          \ `arrival_id` and `outbound_date` are then ignored. Each offer is one of\
+          \ the last flight's options, together with the first option (the cheapest\
+          \ with `sort_by=price`) for every flight before it, and `price` is for the\
+          \ whole trip."
         explode: true
         in: query
         name: legs
@@ -35371,7 +35374,10 @@ paths:
         schema:
           description: "Multi-city trips only (`trip_type=multi_city`): a JSON array\
             \ of 2-5 flights, each `{\"departure_id\",\"arrival_id\",\"date\"}`. `departure_id`,\
-            \ `arrival_id` and `outbound_date` are then ignored."
+            \ `arrival_id` and `outbound_date` are then ignored. Each offer is one\
+            \ of the last flight's options, together with the first option (the cheapest\
+            \ with `sort_by=price`) for every flight before it, and `price` is for\
+            \ the whole trip."
           title: Legs
           type: string
         style: form
