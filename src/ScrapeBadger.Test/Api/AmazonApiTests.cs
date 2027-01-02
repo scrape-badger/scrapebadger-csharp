@@ -242,6 +242,8 @@ namespace ScrapeBadger.Test.Api
             //string sellerId = null;
             //string domain = null;
             //long? page = null;
+            //double? minPrice = null;
+            //double? maxPrice = null;
             //string prefer = null;
             //string xCallbackURL = null;
             //string idempotencyKey = null;
@@ -249,7 +251,7 @@ namespace ScrapeBadger.Test.Api
             //long? asyncWait = null;
             //string callbackUrl = null;
             //string idempotencyKey2 = null;
-            //var response = instance.AmazonGetSellerStorefrontProducts(sellerId, domain, page, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
+            //var response = instance.AmazonGetSellerStorefrontProducts(sellerId, domain, page, minPrice, maxPrice, prefer, xCallbackURL, idempotencyKey, async, asyncWait, callbackUrl, idempotencyKey2);
             //Assert.IsType<Object>(response);
         }
 

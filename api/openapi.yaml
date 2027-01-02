@@ -7630,16 +7630,49 @@ paths:
           title: Domain
           type: string
         style: form
-      - explode: true
+      - description: "Page number, up to 170: Amazon repeats the last page after that.\
+          \ A page past the end of a shorter storefront has no products and is not\
+          \ billed."
+        explode: true
         in: query
         name: page
         required: false
         schema:
           default: 1
+          description: "Page number, up to 170: Amazon repeats the last page after\
+            \ that. A page past the end of a shorter storefront has no products and\
+            \ is not billed."
           format: int64
+          maximum: 170
           minimum: 1
           title: Page
           type: integer
+        style: form
+      - description: "Lowest price, to the cent, in the marketplace's currency. Read\
+          \ a storefront of more than 170 pages in price ranges."
+        explode: true
+        in: query
+        name: min_price
+        required: false
+        schema:
+          description: "Lowest price, to the cent, in the marketplace's currency.\
+            \ Read a storefront of more than 170 pages in price ranges."
+          format: double
+          minimum: 0
+          title: Min Price
+          type: number
+        style: form
+      - description: "Highest price, to the cent, in the marketplace's currency."
+        explode: true
+        in: query
+        name: max_price
+        required: false
+        schema:
+          description: "Highest price, to the cent, in the marketplace's currency."
+          format: double
+          minimum: 0
+          title: Max Price
+          type: number
         style: form
       - description: "`respond-async[, wait=N]` (RFC 7240): run the call async. If\
           \ it has not finished after `wait` seconds (0-120, default 25) the answer\
